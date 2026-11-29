@@ -7,6 +7,27 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-11-29-modelos-bare-metal-model-os",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-11-29-modelos-bare-metal-model-os.md",
+      "title": "ModelOS boots a GPU machine straight into serving models: a Rust kernel with no processes or file system, whose objects are weights, KV caches and experts, measured on one RTX 5090 at 2.4 times llama.cpp's batch throughput, a first token 4.95 s after boot and 31.44 of 32 GB left to models",
+      "summary": "ModelOS (yunwei37/modelos, MIT with GPL and third-party exceptions, opened 2026-10-31) is an operating system in Rust that runs one kernel in ring 0, drives the GPU itself, and serves models over HTTP and SSE. In place of pages, processes, a scheduler and files it has Objects (weights, KV, experts, recurrent state, GPU programs) placed across VRAM, RAM and disk in one ledger per tier, Images that a model activates by DMA, and Steps, fenced rounds of GPU work over a model's ready requests; the NIC, TCP, HTTP, tokenizer, scheduling and GPU launch run on one core. It takes its GPU kernels unchanged from cuBLAS, Strata and SGLang. Measured in a KVM guest that owns one RTX 5090 through VFIO: 128 concurrent Qwen3-0.6B requests finish a round in 2.39 s against 5.79 s for llama.cpp, whose first token comes sooner (0.57 s against 1.15 s); a first token 4.95 s after the guest starts against 54.6 s for SGLang and 24.5 s for a CRIU restore; a parked model ready again in 1.19 s; 31.44 GiB free for models after boot against at most 28.85 for vLLM; six models on one card completing 1,346 of 1,800 requests against 1,169 in fixed shares. On a single Qwen3-8B request llama.cpp is 1.13 times faster. Training is in development. The figures are the author's own, with job ids in the repository.",
+      "content_text": "ModelOS (yunwei37/modelos, MIT with GPL and third-party exceptions, opened 2026-10-31) is an operating system in Rust that runs one kernel in ring 0, drives the GPU itself, and serves models over HTTP and SSE. In place of pages, processes, a scheduler and files it has Objects (weights, KV, experts, recurrent state, GPU programs) placed across VRAM, RAM and disk in one ledger per tier, Images that a model activates by DMA, and Steps, fenced rounds of GPU work over a model's ready requests; the NIC, TCP, HTTP, tokenizer, scheduling and GPU launch run on one core. It takes its GPU kernels unchanged from cuBLAS, Strata and SGLang. Measured in a KVM guest that owns one RTX 5090 through VFIO: 128 concurrent Qwen3-0.6B requests finish a round in 2.39 s against 5.79 s for llama.cpp, whose first token comes sooner (0.57 s against 1.15 s); a first token 4.95 s after the guest starts against 54.6 s for SGLang and 24.5 s for a CRIU restore; a parked model ready again in 1.19 s; 31.44 GiB free for models after boot against at most 28.85 for vLLM; six models on one card completing 1,346 of 1,800 requests against 1,169 in fixed shares. On a single Qwen3-8B request llama.cpp is 1.13 times faster. Training is in development. The figures are the author's own, with job ids in the repository.",
+      "date_published": "2026-11-29T00:00:00Z",
+      "tags": [
+        "release",
+        "adopt",
+        "advice",
+        "operating-systems",
+        "bare-metal",
+        "gpu",
+        "inference",
+        "rust",
+        "kv-cache",
+        "cold-start",
+        "multi-model"
+      ]
+    },
+    {
       "id": "2026-11-28-arm-reference-takedown",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-11-28-arm-reference-takedown.md",
       "title": "Jon's Arm Reference, a searchable site for the AArch64 instruction set and system registers, closes on December 4, 2026 at Arm's request; a reference a project depends on is safest taken from the vendor's own published source",

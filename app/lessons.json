@@ -1921,6 +1921,47 @@
           "The commit of SpaceXAI's internal monorepo that the published source comes from."
         ]
       ]
+    },
+    "2026-11-29-modelos-bare-metal-model-os": {
+      "build": [
+        {
+          "why": "See how much GPU memory is free before any model loads on your own machine; ModelOS's figure is 31.44 of 32 GB. This only reads.",
+          "cmd": "nvidia-smi --query-gpu=memory.total,memory.used,memory.free --format=csv"
+        },
+        {
+          "why": "Time a server from start to its first streamed token, the cold-start measure in ModelOS's table. This only reads.",
+          "cmd": "time curl -sN localhost:8080/v1/completions -d '{\"prompt\":\"Hi\",\"max_tokens\":1}' -H 'Content-Type: application/json'"
+        }
+      ],
+      "lesson": "An operating system usually manages programs, files and memory pages. ModelOS is an operating system that manages AI models instead. When the machine starts, it goes straight to serving a model, keeps almost all of the graphics card's memory for models, and moves model data straight from disk to the card. On a busy server it finishes batches of requests more than twice as fast as a usual setup, though a single request is still a little slower.",
+      "terms": [
+        [
+          "ring 0",
+          "the most privileged level of a processor, where an operating system's kernel runs"
+        ],
+        [
+          "KV cache",
+          "what a model keeps from the text it has read, so it need not read it again for each new word"
+        ],
+        [
+          "cold start",
+          "the time from switching a service on to its first answer"
+        ],
+        [
+          "DMA",
+          "direct memory access: moving data between devices without the processor copying it"
+        ]
+      ],
+      "quiz": [
+        [
+          "Where is ModelOS slower than llama.cpp?",
+          "On a single request: 87.0 against 98.5 tokens per second on Qwen3-8B, and its first token in a batch comes later."
+        ],
+        [
+          "What replaces processes in ModelOS?",
+          "Images, which a model activates by DMA, and Instances, which park between uses."
+        ]
+      ]
     }
   }
 }
