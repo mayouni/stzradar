@@ -6,6 +6,73 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2026-11-29-coding-agent-harness-five-rewrites",
+      "date": "2026-11-29",
+      "title": "A coding-agent harness rebuilt five times over six months of real work: a deterministic supervisor in place of an LLM orchestrator, sub-agents in disposable containers, and a local model that prepares a context packet so frontier models take fewer turns",
+      "kind": "practice",
+      "summary": "Sreeram P's account (Medium, part 1 of 7, 2026-11-28) of agentic-harness, a local CLI harness run since late May 2026 on five projects, measured from its own records: 1,483 commits, 3,821 phase checkpoints, 49 multi-agent missions, 1,757 sub-agent sessions, 230,392 lifecycle events, a Neo4j graph of 20,508 nodes. Each rewrite followed a failure that repeated. Iteration 1, an LLM orchestrator typing into tmux panes: 64% of its shell calls scraped screens, about 10% of runtime was engineering. Iteration 2, native protocols per CLI under a long-lived LLM supervisor: one session sat at 99.93% of a 1M context for 303 turns and cost $515 API-equivalent; a supervisor read 74.18M tokens against 72.12M for its 67 sub-agents; 13 of 30 missions ended handed off. Iteration 3, a Python supervisor ticking at 0 tokens and consulting short-lived models from a 2.8 KB brief, exposed the real failures: a 16.5% first-claim launch rate. Iteration 4, one disposable container per task with limits and liveness probes: launch failures 2,994 to 12, first-claim launches 91.7%, recovery 13.5% to 94.4%. Iteration 5 adds a local Qwen3.8 Flash Next on a DGX Spark that reads and prepares a context packet, with no verdicts; its savings, 80% fewer review turns and 85 to 91% fewer input tokens, are projections from measured baselines.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "developer": "If a frontier model runs your agents' loop, it pays frontier prices for scheduling, locks and retries, and it stops when it stops talking. This author measured each step away from that: code owns the mission, models answer bounded questions from a small brief, and each sub-agent runs in its own box. Iteration 5's savings are projections from measured baselines.",
+        "maintainer": "Softanza's estate works the same way: desks are sessions, the protocol, mailboxes and gates are code and files, and a model proposes while a governed actor decides. This account adds measures to that shape, and one new figure to test: 80 to 89% of frontier sub-agent turns only read, so a local model that prepares the reading could cut a frontier model's turns.",
+        "learner": "Coding agents are AI programs that write software. This engineer found that the AI should not run the whole operation: ordinary code should manage the schedule and the retries, and the AI should be called only to judge, with a short, prepared summary in front of it."
+      },
+      "areas": [
+        "aicha",
+        "agents",
+        "softanza"
+      ],
+      "domains": [
+        "agents",
+        "models",
+        "code"
+      ],
+      "concerns": [
+        "cost",
+        "trust",
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "measure the context packet on one Softanza review task: the frontier model's turns and input tokens with and without a packet prepared before its first turn, split into what deterministic gathering gives (diff, acceptance criteria, failing tests) and what a local model adds (choosing the files that matter, mapping a diff to its requirement), with every citation of the local model checked against git",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-11-29",
+            "routed": "2026-11-29"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "I Rebuilt My Coding-Agent Harness Five Times. Here's What Forced Each Rewrite.",
+          "url": "https://medium.com/@psreeram/i-rebuilt-my-coding-agent-harness-five-times-heres-what-forced-each-rewrite-4cce3dcf505a",
+          "by": "Sreeram P",
+          "read": "2026-11-29"
+        }
+      ],
+      "review_by": "2027-02-28",
+      "tags": [
+        "coding-agents",
+        "orchestration",
+        "harness",
+        "context-engineering",
+        "local-models",
+        "containers",
+        "observability"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-11-29-coding-agent-harness-five-rewrites.md"
+    },
+    {
       "id": "2026-11-29-habitat-rust-rewrite-by-agents",
       "date": "2026-11-29",
       "title": "OpenAI's Habitat storage service, rewritten from Python to Rust by two engineers with Codex and GPT-5.5, serves 95% of production requests at 6 times the CPU efficiency and 15 times the memory efficiency; Anthropic reported a similar move of its Messages API",

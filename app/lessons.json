@@ -2032,6 +2032,39 @@
           "No: OpenAI credits nearby replicas, regional caching and the rewrite together."
         ]
       ]
+    },
+    "2026-11-29-coding-agent-harness-five-rewrites": {
+      "build": [
+        {
+          "why": "Count how many of an agent session's tool calls only read: the figure behind Iteration 5. This only reads a log you point it at.",
+          "cmd": "jq -r '.message.content[]? | select(.type==\"tool_use\") | .name' session.jsonl | sort | uniq -c | sort -rn"
+        }
+      ],
+      "lesson": "One engineer ran AI coding agents on real projects for six months and rebuilt the system around them five times. Each time, something kept breaking. The lessons: let ordinary code run the schedule and the retries, call the AI only to judge, give each agent its own sealed box, and let a cheaper local model do the reading so the expensive model takes fewer steps.",
+      "terms": [
+        [
+          "orchestrator",
+          "the part of an agent system that hands out work and follows its progress"
+        ],
+        [
+          "context window",
+          "the text a model can read at once; every new turn reads it again"
+        ],
+        [
+          "context packet",
+          "a summary prepared before an agent starts, so it begins already knowing what matters"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why did the author take the LLM out of the supervisor role?",
+          "It cost more than all the agents it managed, filled its context, and stopped working whenever it stopped taking turns."
+        ],
+        [
+          "Are Iteration 5's savings measured?",
+          "No: 80% fewer turns and 85 to 91% fewer input tokens are projections from measured baselines."
+        ]
+      ]
     }
   }
 }
