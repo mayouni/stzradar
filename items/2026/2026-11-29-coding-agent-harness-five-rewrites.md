@@ -13,14 +13,14 @@
   "audiences": ["developer", "maintainer", "learner"],
   "notice": {
     "developer": "If a frontier model runs your agents' loop, it pays frontier prices for scheduling, locks and retries, and it stops when it stops talking. This author measured each step away from that: code owns the mission, models answer bounded questions from a small brief, and each sub-agent runs in its own box. Iteration 5's savings are projections from measured baselines.",
-    "maintainer": "Softanza's estate works the same way: desks are sessions, the protocol, mailboxes and gates are code and files, and a model proposes while a governed actor decides. This account adds measures to that shape, and one new figure to test: 80 to 89% of frontier sub-agent turns only read, so a local model that prepares the reading could cut a frontier model's turns.",
+    "maintainer": "Takamba, Softanza's harness, runs many working sessions on one body of work through files, git and laws each cited to the incident that taught it. This account is the same kind of record from another harness: each rewrite cited to the failure that forced it. Its wall at iteration 2, a long-lived model supervisor that costs more than its workers and sleeps between turns, is one to measure in any harness with a coordinating session.",
     "learner": "Coding agents are AI programs that write software. This engineer found that the AI should not run the whole operation: ordinary code should manage the schedule and the retries, and the AI should be called only to judge, with a short, prepared summary in front of it."
   },
-  "areas": ["aicha", "agents", "softanza"],
+  "areas": ["takamba", "agents", "softanza"],
   "domains": ["agents", "models", "code"],
   "concerns": ["cost", "trust", "correctness"],
   "actions": [
-    {"area": "stzlib.intelligence", "do": "measure the context packet on one Softanza review task: the frontier model's turns and input tokens with and without a packet prepared before its first turn, split into what deterministic gathering gives (diff, acceptance criteria, failing tests) and what a local model adds (choosing the files that matter, mapping a diff to its requirement), with every citation of the local model checked against git", "state": "routed", "dates": {"proposed": "2026-11-29", "routed": "2026-11-29"}}
+    {"area": "takamba", "do": "read the six lessons against Takamba's laws and name which each law already holds; measure, on the estate's own records, the coordinating session's token share against the desks it coordinates and the hours between its turns, the wall this harness hit with a long-lived supervisor; and measure at a desk's start the share of turns that only read, with and without a prepared packet of its queue row, mailbox and recent conclusions", "state": "routed", "dates": {"proposed": "2026-11-29", "routed": "2026-11-29"}}
   ],
   "status": "routed",
   "confidence": "read",
@@ -58,16 +58,17 @@ deterministic gathering alone.
 
 ## Why it matters to Softanza
 
-Softanza's estate runs desks as sessions under a written protocol, with mailboxes, gates and ledgers held in files
-and code, and its agents let a model propose while a governed actor decides. This account measures each step toward
-that shape on one person's work: code owns time, state, locks and retries; a model answers a bounded question from a
-small brief; each sub-agent runs in its own box. It adds a figure to test: most of a frontier agent's turns only read,
-which is work a local model and plain code can prepare before the first turn.
+Takamba is Softanza's harness: many working sessions on one body of work, coordinated through files and git, under
+laws each cited to the incident that taught it. This account is a second harness written the same way, each rewrite
+cited to the failure that forced it, and several of its lessons are Takamba laws reached from the other side: the
+world governs and the model proposes; evidence the environment writes is a record. Two of its measures apply to
+Takamba directly: what a long-lived coordinating session costs against the sessions it coordinates, and how many of a
+session's first turns only read, which a prepared packet can shorten.
 
 ## What we do
 
-- Route to the intelligence plane: measure a context packet on one review task, with and without it, split between
-  what code gathers and what a local model adds.
+- Route to Takamba: read the six lessons against its laws, and measure on the estate's own records the coordinating
+  session's share and idle hours and the read-only share of a desk's first turns.
 - Read the next parts of the series as they appear. Look again by 2027-02-28.
 
 ## Sources
