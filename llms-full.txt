@@ -2,6 +2,31 @@
 
 > What changed in AI and the tech field this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Magmide: Blaine Hansen's plan for a mainstream verifiable language, revised in 2026 to SMT-checked refinement types on WebAssembly with Lean as the proof layer; the project is dormant and its repository holds notes and exploratory proofs
+
+- id: 2026-11-29-magmide-mainstream-verifiable-language
+- date: 2026-11-29
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-11-29-magmide-mainstream-verifiable-language.md
+
+Blaine Hansen has worked on Magmide since 2020-08-21 (magmide/magmide, 869 stars, no licence file, last commit 2026-05-14 marking it dormant). Its README describes a split design: Logic, a dependently typed calculus of constructions like Coq's, where types are defined and proofs conducted, and Host, an imperative language that runs; Rust was to be Host, with Iris separation logic verifying imperative and unsafe code, and Coq bootstrapping the compiler. The repository holds notes, speculative writing and exploratory proofs in Rocq and Rust. In a post of 2026-06-21, updated 2026-11-27, Hansen argues that code written by models needs a mainstream verifiable language, and states what he would build now: WebAssembly through WasmGC, a Rust-like type system without a borrow checker, refinement types checked by an SMT solver and tracked effects first, Lean later as the proof layer, and Iris to verify the language's own implementation. He dropped his own proof assistant because Lean progressed fast. Neither post describes a working compiler or gives a measure.
+
+For each reader:
+- developer: Magmide is a design, not a tool: its repository is dormant and holds notes and exploratory proofs. Read its 2026 plan for the order it chose: automatic refinement checks in the compiler first, a proof assistant behind them later.
+- maintainer: Haro's ruled design for proof makes the same choices Hansen arrived at in 2026: a programming language with no proof assistant of its own, decidable checks given to a solver, and what a solver cannot settle exported to a prover that exists. His first targets, an index out of bounds and a division by zero, are run-time refusals Haro already names one by one.
+- learner: Formal verification proves a program correct instead of testing it on examples. Magmide's author wants a language where simple proofs, such as never dividing by zero, happen while compiling, the way type checks do today.
+
+Proposed:
+- haro: read Magmide's 2026 plan beside Haro's ruled design for proof, which reaches the same order (solver-checked conditions first, an existing prover for the rest); and take the two properties it names first, an index within bounds and a divisor that is not zero, as the first run-time refusals that `haro check` proves unreachable or leaves as a check, counted on one real program (routed)
+
+Sources:
+- magmide/magmide: https://github.com/magmide/magmide
+- To save software engineering from LLMs, we need a mainstream verifiable language: https://blainehansen.me/post/mainstream-verifiable-language/
+- My path to Magmide: https://blainehansen.me/post/my-path-to-magmide/
+
 ## ModelOS boots a GPU machine straight into serving models: a Rust kernel with no processes or file system, whose objects are weights, KV caches and experts, measured on one RTX 5090 at 2.4 times llama.cpp's batch throughput, a first token 4.95 s after boot and 31.44 of 32 GB left to models
 
 - id: 2026-11-29-modelos-bare-metal-model-os

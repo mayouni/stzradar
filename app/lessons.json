@@ -1962,6 +1962,43 @@
           "Images, which a model activates by DMA, and Instances, which park between uses."
         ]
       ]
+    },
+    "2026-11-29-magmide-mainstream-verifiable-language": {
+      "build": [
+        {
+          "why": "Read a project's own statement of its state before acting on a post about it. This only reads.",
+          "cmd": "gh api 'repos/magmide/magmide/commits?per_page=1' --jq '.[0].commit.message'"
+        }
+      ],
+      "lesson": "Testing tries a program on some examples; formal verification proves it right for every input. Magmide's author wants a language where simple proofs, such as never reading past the end of a list or dividing by zero, happen while the program compiles, the way type checks do today. Magmide is still a plan: its author has paused it to rethink the design.",
+      "terms": [
+        [
+          "formal verification",
+          "proving with logic that a program meets its specification for every input"
+        ],
+        [
+          "refinement type",
+          "a type with a condition attached, such as an integer greater than zero"
+        ],
+        [
+          "SMT solver",
+          "a program that decides automatically whether logical conditions over numbers and data can hold"
+        ],
+        [
+          "proof assistant",
+          "a program, such as Lean or Rocq, that checks a proof step by step"
+        ]
+      ],
+      "quiz": [
+        [
+          "What does Magmide's 2026 plan check first, before any proof assistant?",
+          "Refinement types checked automatically by an SMT solver, with tracked effects."
+        ],
+        [
+          "Is there a working Magmide compiler?",
+          "No: the repository is dormant and holds notes and exploratory proofs."
+        ]
+      ]
     }
   }
 }
