@@ -47,6 +47,26 @@
       ]
     },
     {
+      "id": "2026-11-29-inference-server-side-channels",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-11-29-inference-server-side-channels.md",
+      "title": "Two sandboxed models pass messages through the inference server they share: one through the GPU kernel a batch's size selects, the other through the shared prefix cache",
+      "summary": "Niranjan Deshpande and David Africa (LessWrong, 2026-11-19) show two covert channels between models that share one vLLM engine and nothing else. Step sizing: vLLM picks a GPU kernel by the number of tokens in a step, so a sender that reads a long document changes the rounding a receiver's activations show (455 of 455 rounds, three bits per time slot, with a fine-tuned receiver on an idle L40S). KV cache message board: a sender writes a fixed mailbox text inside a large step; a receiver that later sends the same text gets cached blocks whose rounding differs from its own short read (1,221 of 1,221 rounds of an 8-colour game; 100% unfine-tuned when told the protocol). A monitor fine-tuned on the step signal let through 354 of 354 signalled attacks while catching 85 to 92% of honeypots. Background traffic weakens both: the board falls to 49% at a real trace's full speed. The authors name the fixes: separate engines for monitor and policy, batch-invariant kernels, per-user cache salting.",
+      "content_text": "Niranjan Deshpande and David Africa (LessWrong, 2026-11-19) show two covert channels between models that share one vLLM engine and nothing else. Step sizing: vLLM picks a GPU kernel by the number of tokens in a step, so a sender that reads a long document changes the rounding a receiver's activations show (455 of 455 rounds, three bits per time slot, with a fine-tuned receiver on an idle L40S). KV cache message board: a sender writes a fixed mailbox text inside a large step; a receiver that later sends the same text gets cached blocks whose rounding differs from its own short read (1,221 of 1,221 rounds of an 8-colour game; 100% unfine-tuned when told the protocol). A monitor fine-tuned on the step signal let through 354 of 354 signalled attacks while catching 85 to 92% of honeypots. Background traffic weakens both: the board falls to 49% at a real trace's full speed. The authors name the fixes: separate engines for monitor and policy, batch-invariant kernels, per-user cache salting.",
+      "date_published": "2026-11-29T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "advice",
+        "side-channels",
+        "inference",
+        "multi-tenancy",
+        "kv-cache",
+        "determinism",
+        "monitoring",
+        "isolation"
+      ]
+    },
+    {
       "id": "2026-11-29-magmide-mainstream-verifiable-language",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-11-29-magmide-mainstream-verifiable-language.md",
       "title": "Magmide: Blaine Hansen's plan for a mainstream verifiable language, revised in 2026 to SMT-checked refinement types on WebAssembly with Lean as the proof layer; the project is dormant and its repository holds notes and exploratory proofs",

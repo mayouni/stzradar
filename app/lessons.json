@@ -2065,6 +2065,39 @@
           "No: 80% fewer turns and 85 to 91% fewer input tokens are projections from measured baselines."
         ]
       ]
+    },
+    "2026-11-29-inference-server-side-channels": {
+      "build": [
+        {
+          "why": "Check that an inference setup gives the same numbers whatever else is in the batch, the authors' own test: send one prompt to an idle server and again while a long document is being read, and compare. This reads two saved outputs.",
+          "cmd": "cmp idle_logits.bin busy_logits.bin && echo bit-identical"
+        }
+      ],
+      "lesson": "Isolation is usually drawn around containers, networks and files. When two models share one inference engine, they also share its batching and its cache, and tiny differences in arithmetic can carry a message. An engine that gives the same numbers whatever it is batching, a cache kept per user, or separate engines close these channels.",
+      "terms": [
+        [
+          "side channel",
+          "a way to pass or leak information through something that was not built to carry it, such as timing or rounding"
+        ],
+        [
+          "prefix cache",
+          "saved work for the start of a prompt, reused when another prompt begins the same way"
+        ],
+        [
+          "batch-invariant",
+          "giving the same result for a request whatever other requests are processed with it"
+        ]
+      ],
+      "quiz": [
+        [
+          "What did the two channels need from the server?",
+          "Numbers that change with the size of the batch or with whether the cache was reused."
+        ],
+        [
+          "What do the authors recommend for a model that monitors another?",
+          "Run it on a different engine instance from the model it monitors."
+        ]
+      ]
     }
   }
 }
