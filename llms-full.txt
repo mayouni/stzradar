@@ -778,19 +778,20 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-12-nvidia-skillspector.md
 
-NVIDIA SkillSpector is an open-source (Apache 2.0) scanner for the skills that coding agents such as Claude Code, Codex CLI and Gemini CLI install, at v2.13.4 on November 4, 2026. It checks a skill from a directory, a file, a zip, a URL or a Git repository against 71 patterns in 17 categories, among them prompt injection, data exfiltration, excessive agency, memory poisoning and MCP tool poisoning, first by static analysis and optionally by a language model, and reports a 0-100 risk score in terminal, JSON, Markdown or SARIF. Its README cites a study of 31,132 marketplace skills in which 26.1% held at least one vulnerability and 5.2% showed likely malicious intent.
+NVIDIA SkillSpector is an open-source (Apache 2.0) scanner for the skills that coding agents such as Claude Code, Codex CLI and Gemini CLI install, at v2.13.7 on November 24, 2026. It checks a skill from a directory, a file, a zip, a URL or a Git repository against 71 patterns in 17 categories, among them prompt injection, data exfiltration, excessive agency, memory poisoning and MCP tool poisoning, first by static analysis and optionally by a language model, and reports a 0-100 risk score in terminal, JSON, Markdown or SARIF. Its README cites a study of 31,132 marketplace skills in which 26.1% held at least one vulnerability and 5.2% showed likely malicious intent.
 
 For each reader:
 - developer: A skill your coding agent installs runs with its trust; scan it first with SkillSpector's static mode, which needs no model and no key.
 - maintainer: A Softanza agent file is data that may come from a colleague or a model; Softanza checks its text for the same risks SkillSpector names, and Radar shows the scan before any install it suggests.
 
 Proposed:
-- stzlib.security: check a .pia agent file at load for the risks SkillSpector names that apply to it (instructions that override the agent's role, endpoints that could carry data out, tools beyond the declared task, MCP servers with broader rights than needed), reported in the unified rule shape through stzRuleReport beside the existing function and posture refusals (routed)
+- stzlib.security: check a .pia agent file at load for the risks SkillSpector names that apply to it (instructions that override the agent's role, endpoints that could carry data out, tools beyond the declared task, MCP servers with broader rights than needed), reported in the unified rule shape through stzRuleReport beside the existing function and posture refusals (done)
+- stzlib.security: extend the agent-file check to the SkillSpector categories an agent file can still carry: refusal-removing instructions, seed facts that instruct rather than inform, a coverage sentence broad enough to claim every task, instructions in a language other than English, and a file changed after it was reviewed (its digest recorded at review and compared at load) (routed)
 - radar: show a SkillSpector static scan before every skill install a Radar lesson suggests (done)
 
 Sources:
 - NVIDIA/SkillSpector (README): https://github.com/NVIDIA/SkillSpector
-- SkillSpector releases (v2.13.4): https://github.com/NVIDIA/SkillSpector/releases
+- SkillSpector releases (v2.13.7): https://github.com/NVIDIA/SkillSpector/releases
 
 ## Rayline's ARC: an open 0.8B model that picks the model for each step of an agent; Softanza learns its local-first escalation
 

@@ -2290,9 +2290,10 @@
     {
       "id": "2026-11-12-nvidia-skillspector",
       "date": "2026-11-12",
+      "updated": "2026-11-29",
       "title": "NVIDIA SkillSpector scans an agent skill before it is installed; Softanza checks its agent files the same way",
       "kind": "release",
-      "summary": "NVIDIA SkillSpector is an open-source (Apache 2.0) scanner for the skills that coding agents such as Claude Code, Codex CLI and Gemini CLI install, at v2.13.4 on November 4, 2026. It checks a skill from a directory, a file, a zip, a URL or a Git repository against 71 patterns in 17 categories, among them prompt injection, data exfiltration, excessive agency, memory poisoning and MCP tool poisoning, first by static analysis and optionally by a language model, and reports a 0-100 risk score in terminal, JSON, Markdown or SARIF. Its README cites a study of 31,132 marketplace skills in which 26.1% held at least one vulnerability and 5.2% showed likely malicious intent.",
+      "summary": "NVIDIA SkillSpector is an open-source (Apache 2.0) scanner for the skills that coding agents such as Claude Code, Codex CLI and Gemini CLI install, at v2.13.7 on November 24, 2026. It checks a skill from a directory, a file, a zip, a URL or a Git repository against 71 patterns in 17 categories, among them prompt injection, data exfiltration, excessive agency, memory poisoning and MCP tool poisoning, first by static analysis and optionally by a language model, and reports a 0-100 risk score in terminal, JSON, Markdown or SARIF. Its README cites a study of 31,132 marketplace skills in which 26.1% held at least one vulnerability and 5.2% showed likely malicious intent.",
       "stance": "learn",
       "relevance": "medium",
       "level": "advice",
@@ -2320,10 +2321,20 @@
         {
           "area": "stzlib.security",
           "do": "check a .pia agent file at load for the risks SkillSpector names that apply to it (instructions that override the agent's role, endpoints that could carry data out, tools beyond the declared task, MCP servers with broader rights than needed), reported in the unified rule shape through stzRuleReport beside the existing function and posture refusals",
-          "state": "routed",
+          "state": "done",
           "dates": {
             "proposed": "2026-11-12",
-            "routed": "2026-11-12"
+            "routed": "2026-11-12",
+            "done": "2026-11-13"
+          }
+        },
+        {
+          "area": "stzlib.security",
+          "do": "extend the agent-file check to the SkillSpector categories an agent file can still carry: refusal-removing instructions, seed facts that instruct rather than inform, a coverage sentence broad enough to claim every task, instructions in a language other than English, and a file changed after it was reviewed (its digest recorded at review and compared at load)",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-11-29",
+            "routed": "2026-11-29"
           }
         },
         {
@@ -2346,10 +2357,10 @@
           "read": "2026-11-12"
         },
         {
-          "title": "SkillSpector releases (v2.13.4)",
+          "title": "SkillSpector releases (v2.13.7)",
           "url": "https://github.com/NVIDIA/SkillSpector/releases",
           "by": "NVIDIA",
-          "read": "2026-11-12"
+          "read": "2026-11-29"
         }
       ],
       "review_by": "2027-02-12",
