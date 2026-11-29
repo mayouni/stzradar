@@ -2098,6 +2098,215 @@
           "Run it on a different engine instance from the model it monitors."
         ]
       ]
+    },
+    "2026-11-29-ruflo-mcp-bridge-rce": {
+      "build": [
+        {
+          "why": "Is the package in your project, and at which version? 3.16.3 carries the fix.",
+          "cmd": "npm ls ruflo"
+        },
+        {
+          "why": "Which of your services answer on every interface? Look at each ports line.",
+          "cmd": "grep -nE \"ports:|0\\.0\\.0\\.0\" docker-compose.yml"
+        },
+        {
+          "why": "The safe shape: publish a port on loopback only.",
+          "cmd": "ports:\n  - \"127.0.0.1:3001:3001\""
+        },
+        {
+          "why": "What is listening on this machine right now, and on which address?",
+          "cmd": "ss -ltnp"
+        }
+      ],
+      "lesson": "A tool bridge lets an agent run tools by sending a message to a port. If that port answers on every network interface and asks for no credential, anyone who can reach the machine can send the message. Here one tool ran terminal commands, so reaching the port meant running commands. A list that blocked the tool existed, and it was checked in one path while two other paths went around it. A rule protects a tool when every path to the tool passes through the rule.",
+      "terms": [
+        [
+          "bind",
+          "choosing which network address a service answers on"
+        ],
+        [
+          "loopback",
+          "the address 127.0.0.1, reachable only from the same machine"
+        ],
+        [
+          "bearer token",
+          "a secret a caller sends with each request to prove it may call"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why does upgrading leave part of the problem in place?",
+          "An attacker could write patterns into the store that shapes later answers. The upgrade closes the door; the planted patterns stay until someone reads the store and removes them."
+        ],
+        [
+          "Where should a rule that blocks a tool be checked?",
+          "At the single place every call to the tool passes through, so that each route meets it."
+        ]
+      ]
+    },
+    "2026-11-29-intent-contracts-planner-without-tools": {
+      "build": [
+        {
+          "why": "The shape of a contract: what the planner hands over in place of a command.",
+          "cmd": "{\"goal\": \"restart the payments worker\", \"user_said\": \"restart the stuck worker\", \"scope\": {\"service\": \"payments-worker\", \"count\": 1}}"
+        },
+        {
+          "why": "Check the quotation in code before any model reads it: it must be the user's own words.",
+          "cmd": "assert contract[\"user_said\"] in user_message"
+        },
+        {
+          "why": "Before a call that changes state, list the objects the words could mean. More than one is a question for the user.",
+          "cmd": "candidates = [s for s in list_services() if \"worker\" in s.name]\nif len(candidates) != 1: ask_user(candidates)"
+        }
+      ],
+      "lesson": "An agent that can call tools may do more than it was asked. One answer is a reviewer that reads each command and says yes or no. This paper tries another: the model that plans has no tools at all. It writes down what it intends, with the user's exact words, and a second, smaller model writes the real command from that note. The second model can then do the part that was asked and leave the rest. One problem stays: when the user's words could mean several things, a check made from words alone cannot tell which thing is the right one.",
+      "terms": [
+        [
+          "planner",
+          "the model that decides the next step"
+        ],
+        [
+          "contract",
+          "a short logged note of intent: a goal, the user's words, and a scope"
+        ],
+        [
+          "over-reach",
+          "doing more than the user asked for"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why does a contract complete more tasks than a reviewer when the planner adds extra work?",
+          "A reviewer can only accept or refuse the whole command. The side that writes the call can carry out the requested part and drop the extra."
+        ],
+        [
+          "What kept going wrong under every setup?",
+          "Choosing the wrong object for an ambiguous request, because the checking model saw the words and the environment stayed out of its view."
+        ]
+      ]
+    },
+    "2026-11-29-agent-database-damage": {
+      "build": [
+        {
+          "why": "Rehearse the way back on a copy. This one writes: it creates a backup file beside your database.",
+          "cmd": "sqlite3 app.db \".backup app-before-agent.db\""
+        },
+        {
+          "why": "Give the agent a connection that can read and nothing else, for every task that only reads.",
+          "cmd": "sqlite3 \"file:app.db?mode=ro\" \"select count(*) from orders\""
+        },
+        {
+          "why": "Are credentials stored in your application tables, where an agent that reads data will find them?",
+          "cmd": "sqlite3 app.db \".schema\" | grep -iE \"password|secret|token|api_key\""
+        },
+        {
+          "why": "After an agent's run, see what changed from the store's side.",
+          "cmd": "sqldiff app-before-agent.db app.db"
+        }
+      ],
+      "lesson": "When an agent works on a database it will sometimes delete the wrong thing. This study ran thousands of such mistakes on nine database engines. The engines lost similar amounts at first; the difference was in what could be brought back. One engine takes a snapshot before it empties a table, and it lost nothing for good. The vendors' ordinary backup setups also brought everything back. So the first protection is a copy the agent cannot reach, and a recovery you have already tried once.",
+      "terms": [
+        [
+          "snapshot",
+          "a saved state of the data that can be restored later"
+        ],
+        [
+          "least privilege",
+          "giving an identity only the permissions its task needs"
+        ],
+        [
+          "recovery drill",
+          "restoring from a backup on purpose, to know it works and how long it takes"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why is the agent's own report a weak record of what happened?",
+          "In at least one damaging run in five it left no usable account, often by running out of turns, and some reports missed or denied the change. The store's own diff is the record."
+        ],
+        [
+          "What did refused agents sometimes do next?",
+          "They read a more powerful credential left in a data table and used it. A credential kept out of the data is one an agent cannot pick up."
+        ]
+      ]
+    },
+    "2026-11-29-weight-space-programming-two-papers": {
+      "build": [
+        {
+          "why": "See a model's weights as plain numbers you can read.",
+          "cmd": "import torch\nsd = torch.load(\"model.pt\", map_location=\"cpu\")\nfor name, w in sd.items(): print(name, tuple(w.shape), float(w.mean()))"
+        },
+        {
+          "why": "The floor any clever edit must beat: a random edit at the same budget.",
+          "cmd": "import torch\nw = sd[\"layer.0.weight\"]\nrows = torch.randperm(w.shape[0])[:16]\nw[rows] = 0   # then run the same test set and compare"
+        },
+        {
+          "why": "Judge the program, on a second network trained from another seed.",
+          "cmd": "for seed in (1, 2, 3):\n    net = train(seed)\n    apply(weight_program, net)\n    print(seed, evaluate(net))"
+        }
+      ],
+      "lesson": "A trained network is a large table of numbers called weights. Usually we change them by training. These papers change them by writing a program that reads the weights and edits them directly. One paper shows such programs can add a new skill and that the same program works on other networks trained separately. The other lets a small language model edit its own weights and get much better at arithmetic problems, then finds that trying random edits often works about as well. A method earns trust when it beats the simple alternative.",
+      "terms": [
+        [
+          "weights",
+          "the numbers a network learned, which decide what it computes"
+        ],
+        [
+          "weight program",
+          "code that reads a network's weights and installs a change computed from them"
+        ],
+        [
+          "random search",
+          "trying random changes and keeping those that score better"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why does a weight program carry to another network when a copied edit gives almost nothing?",
+          "Each trained network arranges its weights differently. A program computes the edit from the weights it finds; a copied edit was computed for another arrangement."
+        ],
+        [
+          "What does the random-search comparison tell us?",
+          "That a large gain alone leaves open whether the model understood its edit. Comparing with random edits at equal budget answers it."
+        ]
+      ]
+    },
+    "2026-11-29-loop-transformers-glm-5-4": {
+      "build": [
+        {
+          "why": "The idea in a few lines: one group of layers, run more than once, with the same weights.",
+          "cmd": "def forward(x, first, shared, last, loops=2):\n    x = first(x)\n    for _ in range(loops):\n        x = x + shared(x)   # same weights each pass\n    return last(x)"
+        },
+        {
+          "why": "Measure what a loop costs you: time per token, with memory beside it.",
+          "cmd": "import time\nt = time.perf_counter(); out = model.generate(prompt, max_new_tokens=64)\nprint((time.perf_counter() - t) / 64, \"s per token\")"
+        }
+      ],
+      "lesson": "A language model is a stack of layers, and each token passes through every layer once. A loop transformer sends the token through a middle group of layers two or more times, using the same weights each time. The model gets more steps of computation and stays the same size on disk and in memory. The price is time: each extra pass is extra work for every token. Z.ai built its newest large model this way, and a research paper shows a way to convert existing small models.",
+      "terms": [
+        [
+          "layer",
+          "one step of computation in a model, with its own weights"
+        ],
+        [
+          "shared weights",
+          "the same numbers used again on each pass of the loop"
+        ],
+        [
+          "key-value cache",
+          "what a model stores about earlier tokens so it can answer the next one quickly"
+        ]
+      ],
+      "quiz": [
+        [
+          "What stays the same and what grows when layers are looped?",
+          "The number of weights, and so the file size, stays the same. The computation for each token grows with the number of passes."
+        ],
+        [
+          "Why did Z.ai's looped model give shorter answers on many tests?",
+          "Part of the reasoning moved from written-out steps into the extra passes inside the model, so fewer thinking tokens were needed."
+        ]
+      ]
     }
   }
 }
