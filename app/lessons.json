@@ -1999,6 +1999,39 @@
           "No: the repository is dormant and holds notes and exploratory proofs."
         ]
       ]
+    },
+    "2026-11-29-habitat-rust-rewrite-by-agents": {
+      "build": [
+        {
+          "why": "Measure a program's CPU time and peak memory, the two figures OpenAI reports for each version. This only reads.",
+          "cmd": "/usr/bin/time -v ./your-program 2>&1 | grep -E 'User time|System time|Maximum resident'"
+        }
+      ],
+      "lesson": "OpenAI used an AI coding assistant to help two engineers rewrite a huge storage service from Python into Rust, a faster language. The new version does the same work with a sixth of the processor time and a fifteenth of the memory. The rewrite was the quick part; the careful part was moving real traffic to it step by step.",
+      "terms": [
+        [
+          "Rust",
+          "a programming language that compiles to fast machine code and checks memory use while compiling"
+        ],
+        [
+          "p50 latency",
+          "the median response time: half of the requests are faster than this"
+        ],
+        [
+          "shadow traffic",
+          "real requests copied to a new system, whose answers are compared with the old one's without being used"
+        ]
+      ],
+      "quiz": [
+        [
+          "What share of Habitat's production requests does the Rust version serve?",
+          "95%."
+        ],
+        [
+          "Did the Rust rewrite alone bring read latency from 120 ms to 10 ms?",
+          "No: OpenAI credits nearby replicas, regional caching and the rewrite together."
+        ]
+      ]
     }
   }
 }

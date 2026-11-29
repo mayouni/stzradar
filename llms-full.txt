@@ -2,6 +2,31 @@
 
 > What changed in AI and the tech field this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## OpenAI's Habitat storage service, rewritten from Python to Rust by two engineers with Codex and GPT-5.5, serves 95% of production requests at 6 times the CPU efficiency and 15 times the memory efficiency; Anthropic reported a similar move of its Messages API
+
+- id: 2026-11-29-habitat-rust-rewrite-by-agents
+- date: 2026-11-29
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-11-29-habitat-rust-rewrite-by-agents.md
+
+Habitat is OpenAI's online storage platform: more than 70 million requests a second, more than 500 PB, almost 40 regions, for more than a billion people a week. Part I of OpenAI's account (2026-09-11) states that in the second quarter of 2026 two engineers rewrote the whole service, a Python service since mid-2025 that had passed 20 million requests a second, in Rust with Codex and GPT-5.5. The Rust service handles 95% of production requests and is 6 times more CPU-efficient and 15 times more memory-efficient than the Python one, with lower average and tail latency given without figures; the Python service is to be retired. Part II (2026-10-23) reports global read p50 from about 120 ms to about 10 ms, the joint result of nearby replicas, in-region caching and the rewrite. The account names the Python limits (asyncio scheduling delays of hundreds of milliseconds, a connection-reuse failure, per-process connection storms) and does not describe how the two versions were compared. Anthropic's move of its Messages API from Python to Rust, with Claude writing much of the code and shadow traffic compared before the switch, was told on a podcast on 2026-10-27; its figures, 40 to 50% less CPU and 10 to 20% faster first tokens, come from reports of that conversation.
+
+For each reader:
+- developer: Two engineers and a coding agent rewrote a service at 70 million requests a second and moved 95% of traffic to it, measuring 6 times the CPU efficiency and 15 times the memory efficiency. The gain came with the move off an interpreter's event loop; the larger latency drop came from caching and replicas.
+- maintainer: Softanza is moving its library to Haro module by module, with agents writing much of the code. Both accounts put the same three things around an agent's rewrite: the old and new versions answering the same requests, traffic moved in steps, and the gain measured per resource. OpenAI also shows the gain to divide among causes, as its read latency came from three changes at once.
+- learner: Companies now use AI coding assistants to rewrite whole systems in a faster language. The careful part is the move: the new version runs beside the old one on real requests until it gives the same answers, and only then takes over.
+
+Proposed:
+- stzlib: for each module moved to Haro, run the old and the new version on the same recorded inputs and count the outputs that differ before the old one retires, and record CPU time and peak memory for both, so each move states its gain per resource as OpenAI's does (routed)
+
+Sources:
+- Rapidly scaling online storage to serve over 1 billion ChatGPT users: https://openai.com/index/scaling-storage-one-billion-users-part-one/
+- Rapidly scaling online storage to serve over 1 billion ChatGPT users (Part II): https://openai.com/index/scaling-storage-one-billion-users-part-two/
+- Anthropic's Messages API move to Rust, claimed and verified: https://explainx.ai/blog/anthropic-messages-api-rust-rewrite-claude-wrote-code-cpu-40-50-percent-claimed-vs-verified-2026
+
 ## Magmide: Blaine Hansen's plan for a mainstream verifiable language, revised in 2026 to SMT-checked refinement types on WebAssembly with Lean as the proof layer; the project is dormant and its repository holds notes and exploratory proofs
 
 - id: 2026-11-29-magmide-mainstream-verifiable-language
