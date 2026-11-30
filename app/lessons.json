@@ -1125,7 +1125,7 @@
           "cmd": "curl http://localhost:8080/v1/chat -d @request.json"
         }
       ],
-      "lesson": "An agent runs code and reads text that other people wrote, so it can be tricked. If it holds a password or a key, a trick can make it send that key away. The remedy is a boundary: the agent runs in a closed room, a sandbox, with no key inside. When it needs a service, it sends its request to a gateway at the door. The gateway checks the request against a policy and, only then, adds the key and passes it on. Google's Agent Substrate builds this for thousands of agents at once. The same idea works on one machine with a small program that listens on a local port.",
+      "lesson": "An agent is a program that uses a language model to act on a computer. It runs code and reads text that other people wrote, so it can be tricked. If it holds a password or a key, a trick can make it send that key away. The remedy is a boundary. The agent runs in a sandbox, a closed space where it can reach only the files and network it was given, and no key is inside it. When it needs a service, it sends its request to a gateway, a separate program that every outgoing request passes through. The gateway checks the request against a policy, the written rules, and only then adds the key and passes the request on. Google's Agent Substrate does this for thousands of agents at once. The same idea works on one machine, with a small program that listens on a local port.",
       "terms": [
         [
           "sandbox",
@@ -1170,7 +1170,7 @@
           "cmd": "grep -c late.env denied.txt; case late.env in *.env) echo refused;; esac"
         }
       ],
-      "lesson": "A coding agent runs commands on your computer, so its makers put it in a sandbox: the operating system refuses what the rules forbid. OpenAI described its own sandbox and named three places where such rules can fall short. A helper program the agent starts may run outside the rules. A list of forbidden files made at the start misses a file created later. And looking up a site's name can carry a few bytes out even when the network is closed. Each is a question you can ask of any tool that confines a program: who else runs, when is the rule read, and what leaves by a side door.",
+      "lesson": "A coding agent runs commands on your computer, so the company that makes it places it in a sandbox: the operating system refuses what the rules forbid. OpenAI described the sandbox of its coding agent, Codex, and named three cases where such rules do not cover everything. A helper program the agent starts may run outside the rules. A list of forbidden files made at the start misses a file created later. And asking the network for a site's address can carry a few bytes out even when the network is closed. Each is a question you can ask of any tool that confines a program: which other programs run, when is the rule read, and what can leave by a path the rules did not name.",
       "terms": [
         [
           "permission profile",
@@ -1350,7 +1350,7 @@
           "cmd": "git log --since='4 weeks ago' --format='%an' | sort | uniq -c | sort -rn"
         }
       ],
-      "lesson": "Anthropic talked to people in 58 companies about how they use AI at work. Most said the gain was more work done, not money saved, and the biggest gains came when one person or team took charge of a whole job from start to end. Where work got stuck, it was usually waiting for someone to check what the AI had made. So when you add AI to your work, count the checking too: how many things a person must review, and how long each takes. If checking grows faster than the work, the tool has moved the queue rather than removed it.",
+      "lesson": "Anthropic, the company that makes the Claude AI models, talked to people in 58 companies about how they use AI at work. Most said the gain was more work done, not money saved. The biggest gains came when one person or team took charge of a whole job, from its first step to its last. Where work stopped, it was usually waiting for someone to check what the AI had made. So when you add AI to your work, count the checking too: how many things a person must check, and how long each takes. If checking grows faster than the work, the tool has only moved the waiting from one step to another.",
       "terms": [
         [
           "bottleneck",
@@ -1481,7 +1481,7 @@
           "cmd": "grep -v ',list,' prices.csv"
         }
       ],
-      "lesson": "Microsoft announced seven new AI models in one day: for writing code, defending systems, making images, talking in real time, and choosing which model should answer a request. Its coding model is said to do almost as well as the best models of OpenAI and Anthropic for a small part of their cost. The footnote matters: that cost uses a launch discount of half the normal price. When you compare models, write down the price you used and whether it is a discount, and test them on your own work, because a score averaged over someone else's tests may not match yours.",
+      "lesson": "Microsoft announced seven new AI models in one day: for writing code, defending computer systems, making images, talking in real time, and choosing which model should answer a request. Its coding model is said to do almost as well as the strongest models of OpenAI and Anthropic, two other AI companies, for a small part of their cost. A footnote changes that figure: the cost uses a launch discount of half the normal price. When you compare models, write down the price you used and whether it is a discount, and test them on your own work, because a score averaged over someone else's tests may not match yours.",
       "terms": [
         [
           "benchmark",
@@ -1526,7 +1526,7 @@
           "cmd": "git log --since='30 days ago' --name-only --format= -- docs | sort -u | wc -l"
         }
       ],
-      "lesson": "Most AI assistants answer questions about your documents by searching them first, then reading the passages they found. A new paper tries another way: it trains a smaller AI on many questions and answers made from the documents, and the main AI asks that smaller one. On long stories, where the answer is spread across the whole text, this did twice as well as search. On other tests, search did as well or better. The trained memory costs hundreds of hours of computing per set of documents, and it must be trained again when they change. So the choice depends on your documents: how long, how connected, and how often they change.",
+      "lesson": "Most AI assistants answer questions about your documents by searching them first, then reading the passages they found. A new paper tries another way. It trains a smaller AI on many questions and answers made from the documents, and the main AI asks that smaller one. On long stories, where the answer is spread across the whole text, this did twice as well as search. On other tests, search did as well or better. The trained memory costs hundreds of hours of computing for each set of documents, and it must be trained again when they change. So the choice depends on your documents: how long they are, how connected, and how often they change.",
       "terms": [
         [
           "RAG",
@@ -1571,7 +1571,7 @@
           "cmd": "time llama-cli -m model.gguf -p 'Hello' -n 1"
         }
       ],
-      "lesson": "A program that runs an AI model usually sits on a tall stack: an operating system, libraries, Python, a framework. One developer wrote the whole thing in assembly, the language closest to the processor, for a small model from Qwen. One version runs on Linux without any library; another boots the computer by itself and runs the model with no operating system at all. The program is a few kilobytes; the model's numbers are still over 600 megabytes. It shows how little an AI really needs beneath it, and that the model, not the software, is the heavy part.",
+      "lesson": "A program that runs an AI model usually needs many layers of software beneath it: an operating system, libraries, the Python language and a framework for AI. One developer wrote the whole program in assembly, the programming language closest to the processor, for a small model from Qwen. One version runs on Linux without any library. Another starts the computer by itself and runs the model with no operating system at all. The program is a few kilobytes; the model's numbers (its weights) are still over 600 megabytes. It shows how little software an AI model needs beneath it, and that the model, not the software, is the large part.",
       "terms": [
         [
           "assembly",
@@ -1586,8 +1586,20 @@
           "the standard C library most programs rely on to talk to the operating system"
         ],
         [
+          "kernel",
+          "the program at the centre of an operating system, which runs the computer's hardware"
+        ],
+        [
+          "weights",
+          "the numbers a model learned in training; they make up almost all of a model's size"
+        ],
+        [
           "Q8_0",
           "a way of storing a model's numbers in 8 bits each, in blocks that share one scale"
+        ],
+        [
+          "llama.cpp",
+          "a widely used program for running AI models on ordinary computers"
         ]
       ],
       "quiz": [
@@ -1631,8 +1643,16 @@
           "the part of a model that cuts text into the pieces it reads; two models may cut text differently"
         ],
         [
+          "LoRA",
+          "a way of training a model by adding a small set of new numbers, rather than changing all of its numbers"
+        ],
+        [
           "chrF++",
           "a translation score that compares the letters and words of a translation with a reference"
+        ],
+        [
+          "guard language",
+          "a language you are not teaching, mixed into the training and measured, to check the model keeps it"
         ]
       ],
       "quiz": [
@@ -1657,7 +1677,7 @@
           "cmd": "curl -s -o /dev/null -w '%{time_total}\\n' http://localhost:8080/v1/chat/completions -H 'Content-Type: application/json' -d '{\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'"
         }
       ],
-      "lesson": "When you ask an AI assistant on a watch or glasses a question, the answer usually comes from a big model far away, and you wait a second or more for the first word. These researchers built tiny models, thousands of times smaller than the big ones, that run on the device and write the first few words at once. The big model then continues the same sentence. Most people found the joined answer as good as the big model's alone, and clearly faster. When the tiny model starts wrong, the big one steers the answer back smoothly.",
+      "lesson": "When you ask an AI assistant on a watch or glasses a question, the answer usually comes from a big model on a distant server, and you wait a second or more for the first word. These researchers built tiny models, thousands of times smaller than the big ones, that run on the device and write the first few words at once. The big model then continues the same sentence. Most people found the joined answer as good as the big model's alone, and clearly faster. When the tiny model starts wrong, the big one turns the sentence in a new direction so that the answer still reads naturally.",
       "terms": [
         [
           "parameters",
@@ -1674,6 +1694,14 @@
         [
           "continuator",
           "a model asked to continue a text already started, rather than to answer from scratch"
+        ],
+        [
+          "cloud model",
+          "a large AI model that runs on a company's distant servers and answers over the internet"
+        ],
+        [
+          "token",
+          "a word or a piece of a word, the unit in which a model reads and writes text"
         ]
       ],
       "quiz": [
@@ -1704,6 +1732,10 @@
       ],
       "lesson": "When a security flaw is announced, the fix can take days to reach your servers. OpenAI and Cisco published a tool that fills those days: a small program, loaded into the running system's kernel, that blocks the input the attack needs, without restarting anything. Each program must carry a signature the kernel trusts, and the machine's security chip keeps a record of every one loaded. An AI agent can write the program, but it cannot sign it.",
       "terms": [
+        [
+          "kernel",
+          "the core of an operating system, which controls memory, programs and devices"
+        ],
         [
           "eBPF",
           "a way to run small, checked programs inside the Linux kernel without changing the kernel itself"
@@ -1768,15 +1800,19 @@
           "cmd": "grep -rn 'arm.jonpalmisc.com' ."
         }
       ],
-      "lesson": "Programmers who write code close to the processor need a reference that lists every instruction. A developer built a fast, searchable one for Arm processors, from Arm's own documentation. Arm's lawyers asked him to take it down, and it closes on December 4. If your project depends on such a page, link to the maker's own documentation and keep a copy of the version you used.",
+      "lesson": "Programmers who write code that works directly with the processor need a reference that lists every instruction the processor understands. A developer built a fast, searchable one for Arm processors, from the documentation of Arm, the company that designs them. Arm's lawyers asked him to take it down, and it closes on December 4. If your project depends on such a page, link to the company's own documentation and keep a copy of the version you used.",
       "terms": [
+        [
+          "instruction set",
+          "the fixed list of instructions a processor understands"
+        ],
         [
           "AArch64",
           "the 64-bit instruction set of Arm processors"
         ],
         [
           "system register",
-          "a processor register that controls or reports the state of the machine"
+          "a small storage place in the processor that holds its settings or reports its state"
         ]
       ],
       "quiz": [
@@ -1797,15 +1833,23 @@
           "cmd": "llama-bench -m Qwen3-0.6B-Q4_K_M.gguf -t 8 -p 0 -n 64"
         }
       ],
-      "lesson": "An AI model can run inside a web page. LLM.OS downloads a small Qwen model once, keeps it in the browser, and computes every word on your own processor with a tiny engine of about 52 kilobytes. It reaches about three quarters of the speed of the usual native program on the same computer. The model can also write a short Python program, which runs in a sandbox in the same tab, to count or calculate what it would otherwise guess.",
+      "lesson": "An AI model can run inside a web page. LLM.OS downloads a small Qwen model once, keeps it in the browser, and computes every word on your own processor with a small engine of about 52 kilobytes. It reaches about three quarters of the speed of llama.cpp, a widely used program that runs models outside the browser, on the same computer. The model can also write a short Python program, which runs in a sandbox in the same page, to count or calculate what it would otherwise guess.",
       "terms": [
         [
           "WebAssembly",
-          "a compact program format that web browsers run at close to native speed"
+          "a compact program format that web browsers run at close to the speed of an ordinary program"
         ],
         [
           "Q4_K_M",
           "a way of storing a model's numbers in about 4 to 6 bits each, to make the model smaller"
+        ],
+        [
+          "quantization",
+          "storing a model's numbers in fewer bits, which makes it smaller and changes its answers slightly"
+        ],
+        [
+          "sandbox",
+          "a closed space in which a program runs and can reach only what it is allowed to"
         ],
         [
           "Pyodide",
@@ -1847,6 +1891,14 @@
         [
           "JIT",
           "just-in-time compilation: turning often-run code into faster code while the program runs"
+        ],
+        [
+          "WebAssembly",
+          "a compact code format that web browsers can run safely and quickly"
+        ],
+        [
+          "emulated processor",
+          "a program that imitates a processor, so programs built for that processor can run elsewhere"
         ]
       ],
       "quiz": [
@@ -1880,6 +1932,14 @@
         [
           "open weights",
           "a model whose numbers are published; its licence still sets what you may do with them"
+        ],
+        [
+          "Markdown",
+          "a plain-text format for documents, in which simple marks show headings, lists and tables"
+        ],
+        [
+          "quantization",
+          "storing a model's numbers in fewer bits, which makes it smaller and less exact"
         ]
       ],
       "quiz": [
@@ -1904,8 +1964,16 @@
           "cmd": "gh api 'repos/xai-org/grok-prompts/commits?per_page=1' --jq '.[0].commit.author.date'"
         }
       ],
-      "lesson": "Lists of 'secret' AI tools spread fast. Checking one takes a few minutes: open each link and read its licence, its age and its last change. This list's links were all real, but its claims were not: the tools were already popular, and the prompts it called the real ones had not changed in a year.",
+      "lesson": "Lists of 'secret' AI tools spread fast. Checking one takes a few minutes: open each link on GitHub, the website where programmers publish code, and read its licence, its age and its last change. This list's links were all real, but its claims were not: the tools were already popular, and the prompts it called the real ones had not changed in a year.",
       "terms": [
+        [
+          "repository",
+          "one project's code and the history of its changes, kept on a site such as GitHub"
+        ],
+        [
+          "licence",
+          "the terms under which anyone may use, change and share a piece of code"
+        ],
         [
           "coding agent",
           "a program in which an AI edits files and runs commands to complete a programming task"
@@ -1913,6 +1981,10 @@
         [
           "system prompt",
           "the hidden instructions a chat assistant receives before your message"
+        ],
+        [
+          "monorepo",
+          "a single repository that holds all of a company's code"
         ]
       ],
       "quiz": [
@@ -1933,7 +2005,7 @@
           "cmd": "time curl -sN localhost:8080/v1/completions -d '{\"prompt\":\"Hi\",\"max_tokens\":1}' -H 'Content-Type: application/json'"
         }
       ],
-      "lesson": "An operating system usually manages programs, files and memory pages. ModelOS is an operating system that manages AI models instead. When the machine starts, it goes straight to serving a model, keeps almost all of the graphics card's memory for models, and moves model data straight from disk to the card. On a busy server it finishes batches of requests more than twice as fast as a usual setup, though a single request is still a little slower.",
+      "lesson": "An operating system usually manages programs, files and memory pages. ModelOS is an operating system that manages AI models instead. When the machine starts, it goes straight to serving a model, keeps almost all of the graphics card's memory for models, and moves model data straight from disk to the card. On a server with many requests at once it finishes a batch more than twice as fast as llama.cpp, a common program for running models, and on a single request it is a little slower.",
       "terms": [
         [
           "ring 0",
@@ -1996,7 +2068,7 @@
         ],
         [
           "Is there a working Magmide compiler?",
-          "No: the repository is dormant and holds notes and exploratory proofs."
+          "No: the project is paused, and its repository holds notes and exploratory proofs."
         ]
       ]
     },
@@ -2028,8 +2100,8 @@
           "95%."
         ],
         [
-          "Did the Rust rewrite alone bring read latency from 120 ms to 10 ms?",
-          "No: OpenAI credits nearby replicas, regional caching and the rewrite together."
+          "What brought read latency from 120 ms to 10 ms?",
+          "Three changes together, as OpenAI credits them: nearby replicas, regional caching and the Rust rewrite."
         ]
       ]
     },
@@ -2040,8 +2112,16 @@
           "cmd": "jq -r '.message.content[]? | select(.type==\"tool_use\") | .name' session.jsonl | sort | uniq -c | sort -rn"
         }
       ],
-      "lesson": "One engineer ran AI coding agents on real projects for six months and rebuilt the system around them five times. Each time, something kept breaking. The lessons: let ordinary code run the schedule and the retries, call the AI only to judge, give each agent its own sealed box, and let a cheaper local model do the reading so the expensive model takes fewer steps.",
+      "lesson": "One engineer ran AI coding agents on real projects for six months and rebuilt the system around them five times. Each time, the same kind of failure kept coming back. The lessons: let ordinary code run the schedule and the retries, call the AI only to judge, give each agent its own isolated container, and let a cheaper model on the engineer's own machine do the reading so the expensive model takes fewer steps.",
       "terms": [
+        [
+          "harness",
+          "the program that runs AI agents: it hands them work, starts and stops them, and records what they do"
+        ],
+        [
+          "LLM",
+          "large language model: an AI model that writes text, like those behind chat assistants"
+        ],
         [
           "orchestrator",
           "the part of an agent system that hands out work and follows its progress"
@@ -2053,6 +2133,10 @@
         [
           "context packet",
           "a summary prepared before an agent starts, so it begins already knowing what matters"
+        ],
+        [
+          "container",
+          "an isolated, throwaway environment in which one program runs apart from the others"
         ]
       ],
       "quiz": [
@@ -2061,8 +2145,8 @@
           "It cost more than all the agents it managed, filled its context, and stopped working whenever it stopped taking turns."
         ],
         [
-          "Are Iteration 5's savings measured?",
-          "No: 80% fewer turns and 85 to 91% fewer input tokens are projections from measured baselines."
+          "How were Iteration 5's savings obtained?",
+          "They are projections from measured baselines: 80% fewer turns and 85 to 91% fewer input tokens."
         ]
       ]
     },
@@ -2073,11 +2157,15 @@
           "cmd": "cmp idle_logits.bin busy_logits.bin && echo bit-identical"
         }
       ],
-      "lesson": "Isolation is usually drawn around containers, networks and files. When two models share one inference engine, they also share its batching and its cache, and tiny differences in arithmetic can carry a message. An engine that gives the same numbers whatever it is batching, a cache kept per user, or separate engines close these channels.",
+      "lesson": "Programs are usually kept apart by separate containers (packaged environments), network rules and file systems. When two models share one inference engine, the program that runs models and answers requests, they also share how it groups requests into batches and its cache of saved work. Tiny differences in arithmetic can then carry a message from one model to the other. An engine that gives the same numbers whatever it is batching, a cache kept per user, or a separate engine for each model blocks these channels.",
       "terms": [
         [
           "side channel",
           "a way to pass or leak information through something that was not built to carry it, such as timing or rounding"
+        ],
+        [
+          "inference engine",
+          "the program that runs a trained model and answers the requests sent to it"
         ],
         [
           "prefix cache",
@@ -2120,6 +2208,10 @@
       ],
       "lesson": "A tool bridge lets an agent run tools by sending a message to a port. If that port answers on every network interface and asks for no credential, anyone who can reach the machine can send the message. Here one tool ran terminal commands, so reaching the port meant running commands. A list that blocked the tool existed, and it was checked in one path while two other paths went around it. A rule protects a tool when every path to the tool passes through the rule.",
       "terms": [
+        [
+          "MCP",
+          "Model Context Protocol: a standard way for an AI agent to call tools offered by another program"
+        ],
         [
           "bind",
           "choosing which network address a service answers on"
@@ -2217,6 +2309,14 @@
         [
           "recovery drill",
           "restoring from a backup on purpose, to know it works and how long it takes"
+        ],
+        [
+          "AI agent",
+          "a program in which an AI model chooses actions and runs them, such as commands on a database"
+        ],
+        [
+          "diff",
+          "the list of changes between two versions of the same data"
         ]
       ],
       "quiz": [
@@ -2245,7 +2345,7 @@
           "cmd": "for seed in (1, 2, 3):\n    net = train(seed)\n    apply(weight_program, net)\n    print(seed, evaluate(net))"
         }
       ],
-      "lesson": "A trained network is a large table of numbers called weights. Usually we change them by training. These papers change them by writing a program that reads the weights and edits them directly. One paper shows such programs can add a new skill and that the same program works on other networks trained separately. The other lets a small language model edit its own weights and get much better at arithmetic problems, then finds that trying random edits often works about as well. A method earns trust when it beats the simple alternative.",
+      "lesson": "A trained network is a large table of numbers called weights. Usually we change them by training. These papers change them by writing a program that reads the weights and edits them directly. One paper shows such programs can add a new skill, and that the same program works on other networks trained separately. The other lets a small language model edit its own weights and get much better at arithmetic problems, then finds that trying random edits often works about as well. A method deserves trust when it does better than the simple alternative.",
       "terms": [
         [
           "weights",

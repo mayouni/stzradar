@@ -1,25 +1,26 @@
-# Google gives Agent Substrate 1.0 and gVisor to the CNCF: an agent holds no credential, and the gateway adds it outside the sandbox; Softanza reads its credential broker against that line
+# Google gives Agent Substrate 1.0 and gVisor to the CNCF, a foundation for open-source software: an agent holds no secret key, and a gateway outside the agent's sandbox adds the key; Softanza checks its own credential broker against that rule
 
 ```json
 {
   "id": "2026-11-23-agent-substrate-gvisor",
   "date": "2026-11-23",
-  "title": "Google gives Agent Substrate 1.0 and gVisor to the CNCF: an agent holds no credential, and the gateway adds it outside the sandbox; Softanza reads its credential broker against that line",
+  "updated": "2026-11-30",
+  "title": "Google gives Agent Substrate 1.0 and gVisor to the CNCF, a foundation for open-source software: an agent holds no secret key, and a gateway outside the agent's sandbox adds the key; Softanza checks its own credential broker against that rule",
   "kind": "release",
-  "summary": "On November 5, 2026 Google Cloud announced the donation of Agent Substrate and gVisor to the Cloud Native Computing Foundation, with Agent Substrate at version 1.0 under Apache-2.0. Each agent session, called an actor, runs in its own gVisor sandbox or Cloud Hypervisor microVM on Kubernetes, with its own files, memory and network rules; plain Linux containers are refused. Networking is deny by default, and an actor holds no API key or cloud token: an egress gateway outside the sandbox adds the credential to each approved outbound request. An idle actor is snapshotted and its slot freed; the project reports a resume in under 500 ms and more than 500 activations per second. The figures are the project's own.",
+  "summary": "On November 5, 2026 Google Cloud announced that it gives two projects to the Cloud Native Computing Foundation (CNCF), a foundation that holds open-source software for cloud computing. Agent Substrate, at version 1.0 under the open Apache-2.0 licence, runs AI agents. gVisor is a sandbox: it confines a program to the files, memory and network it was given. Each agent session, called an actor, runs in its own gVisor sandbox or its own small virtual machine (a Cloud Hypervisor microVM) on Kubernetes, a system that runs programs across many computers. Plain Linux containers, a lighter way of separating programs, are refused. The network is closed unless a rule opens it. An actor holds no API key or cloud token (the secrets that let a program use a service): a gateway outside the sandbox adds the secret to each outgoing request that a rule approved. An idle actor is saved and its place is freed; the project reports that an actor resumes, starting again where it stopped, in under 500 ms, and that more than 500 actors can be woken per second. The figures are the project's own.",
   "stance": "learn",
   "relevance": "medium",
   "level": "advice",
   "audiences": ["developer", "maintainer"],
   "notice": {
-    "developer": "The safest place for a secret is outside the process that could be tricked. An agent that never holds its credential cannot leak it: a gateway it cannot change adds the credential to the requests a policy approved.",
-    "maintainer": "Softanza brokers a credential by name inside the agent's process. Agent Substrate draws the line one step further out, at the outbound request, and Softanza's own boundary outside the process is the place to state which side each guarantee stands on."
+    "developer": "A secret is safest outside the program that could be tricked into giving it away. An agent that never holds its key cannot leak it: a gateway, which the agent cannot change, adds the key only to the requests a rule approved.",
+    "maintainer": "Softanza's credential broker, the part that gives an agent a secret by its name, works inside the agent's own process. Agent Substrate puts the secret one step further out, on the outgoing request. Softanza also has a boundary outside the agent's process, and that boundary is the place to state which protection each side gives."
   },
   "areas": ["security", "agents", "harobanda"],
   "domains": ["agents", "security"],
   "concerns": ["trust", "sovereignty"],
   "actions": [
-    {"area": "stzlib.security", "do": "state in the threat model which guarantees of the credential broker hold when the agent's own process is hostile, and measure one governed outbound call whose credential is added by a process outside the agent, so that the agent's memory never holds it", "state": "routed", "dates": {"proposed": "2026-11-23", "routed": "2026-11-23"}}
+    {"area": "stzlib.security", "do": "write in the threat model (the list of attacks a design must resist) which protections of the credential broker still hold when the agent's own process is hostile, and measure one approved outgoing call whose secret is added by a separate process, so that the agent's memory never holds the secret", "state": "routed", "dates": {"proposed": "2026-11-23", "routed": "2026-11-23"}}
   ],
   "status": "routed",
   "confidence": "claimed",
@@ -35,35 +36,51 @@
 ## What happened
 
 Google Cloud announced on November 5, 2026 that it gives Agent Substrate and gVisor to the Cloud Native Computing
-Foundation. Agent Substrate, at version 1.0 under Apache-2.0, runs agent sessions on Kubernetes. A session is an
-actor: it has its own files, environment, memory and network rules. Each actor runs in a dedicated gVisor sandbox,
-which answers the program's system calls in user space, or in a Cloud Hypervisor microVM; the project refuses plain
-containers.
+Foundation (CNCF), a foundation that holds open-source software for cloud computing.
+
+Agent Substrate is the name of Google's system for running AI agents, programs that use a language model to take
+actions on a computer. It is at version 1.0, under the Apache-2.0 licence, which lets anyone use and change it. It
+runs on Kubernetes, a system that spreads programs over many computers. Each agent session is called an actor. An
+actor has its own files, settings, memory and network rules.
+
+Each actor runs in one of two kinds of sandbox, a closed space where a program can reach only what it was given:
+
+- a gVisor sandbox. When a program asks the operating system for something (to open a file, to send data), gVisor
+  answers in place of the operating system, so the program never talks to it directly;
+- a Cloud Hypervisor microVM, a small virtual machine: a whole computer imitated in software.
+
+The project refuses plain containers, a lighter way of separating programs that shares more of the operating system.
 
 Three rules of its design stand out:
 
-- **An actor holds no credential.** A gateway outside the sandbox adds the API key or token to each outbound request
-  the policy approved. Each actor has a short-lived identity certificate.
-- **The network is closed by default.** An actor has a private network stack, one way in through a router, and no
-  path to another actor or to the control plane.
-- **An idle actor costs a snapshot.** Its memory and files are saved and its slot is freed; the project reports a
-  resume in under 500 ms, more than 500 activations per second, and ten times the density of standard containers.
-  The conditions of these figures are the project's to state.
+- **An actor holds no secret.** A service on the internet often asks for an API key or a token, a secret that
+  proves who is asking. In Agent Substrate the actor never holds it. A gateway outside the sandbox adds the key to each
+  outgoing request that the policy, the written rules, approved. Each actor also carries a short-lived certificate,
+  a signed file that proves which actor it is.
+- **The network is closed unless a rule opens it.** An actor has its own private network, one way in through a router,
+  and no path to another actor or to the control plane, the part that manages all the actors.
+- **An idle actor is saved and its place freed.** Its memory and files are saved as a snapshot, a copy it can resume
+  from, starting again where it stopped. The project reports a resume in under 500 ms, more than 500 actors woken per
+  second, and ten times as many actors per machine as standard containers. The conditions of these figures are the project's to state.
 
 The repository describes the project as young, with a promise of stable interfaces from version 1.0.
 
 ## Why it matters to Softanza
 
-Softanza governs an agent by rules decided in code, keeps secrets by name, and has a boundary outside the agent's
-process for files, commands and the network. Agent Substrate gives a clear rule for one question on that boundary:
-where a credential is used. Inside the agent's process, a broker protects the secret from the agent's code that runs
-after it; outside, at the outbound request, the secret is beyond the reach of everything the agent runs. Softanza's
-parts already stand on both sides, and the rule says which guarantee each side can give.
+Softanza controls an agent with rules decided in code, and keeps each secret under a name, so that a program asks for
+the secret by name and never writes it. It also has a boundary outside the agent's process that controls files,
+commands and the network. Agent Substrate gives a clear rule for one question on that boundary: where a secret is
+added to a request.
+
+There are two places. Inside the agent's process, Softanza's credential broker protects the secret from the agent's
+code that runs after the broker. Outside the process, on the outgoing request, the secret is out of reach of
+everything the agent runs. Softanza already has parts on both sides, and the rule says which protection each side can
+give.
 
 ## What we do
 
-- Route to the security side a statement of which broker guarantees hold against a hostile agent process, and one
-  measured call with the credential added outside it.
+- Route to Softanza's security work a written statement of which protections of the credential broker hold when the
+  agent's process is hostile, and one measured call whose secret is added outside that process.
 - Look again by 2027-02-23.
 
 ## Sources
