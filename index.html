@@ -782,20 +782,23 @@ addEventListener("scroll", spy, {passive:true});
    gives stand as one row of three columns. Every word comes from radar.yaml's home section. */
 function viewHome(){
   const H = CONFIG.home, frag = document.createDocumentFragment();
-  const weeks = weeksAll(), wk = weeks.find(x => DIGESTS.includes(x)) || weeks[0];
+  /* the home shows the last FULL week: the newest week with a digest that has ended, never the week in progress
+     (author, 2026-11-30: "the home should show the last full week, not W49") */
+  const weeks = weeksAll(), now = weekOf(new Date().toISOString().slice(0, 10));
+  const wk = weeks.find(x => x < now && DIGESTS.includes(x)) || weeks.find(x => x < now) || weeks[0];
   const items = FEED.items.filter(i => weekOf(i.date) === wk && i.status !== "superseded").sort(byLevel);
   const hero = el("div","head hero"), w = el("div","wrap herogrid"), txt = el("div","herotext");
-  const go = el("a","btn big","See this week on the radar →"); go.href = "#/week";
+  const go = el("a","btn big","See last week on the radar →"); go.href = "#/week/" + wk;
   const site = link("Visit the " + NAME() + " website ↗", CONFIG.project.site); site.className = "out";   /* ↗: it leaves this site */
   const cta = el("p","cta"); cta.append(go, site);
   const facts = el("div","facts herofacts");
   const fact = (n, t) => { const f = el("div","fact"); f.append(el("b",null,String(n)), document.createTextNode(t)); facts.append(f); };
-  fact(items.length, items.length === 1 ? "signal this week" : "signals this week");
+  fact(items.length, items.length === 1 ? "signal last week" : "signals last week");
   fact(items.filter(i => i.level === "action" || i.level === "urgent").length, "to do");
   fact(new Set(items.flatMap(projectsOf)).size, "projects touched");
   txt.append(titleEl(H.headline), el("p","lede",H.promise), cta, el("p","herofact","Week " + wk + ", " + weekSpan(wk)), facts);
   const pane = el("div","scope heroradar");
-  pane.append(radar(items, "This week across " + NAME()));
+  pane.append(radar(items, "Last week across " + NAME()));
   w.append(txt, pane); hero.append(w); frag.append(hero);
   const outer = el("div","wrap");
   { const tk = el("div","hometake"); tk.append(takeaways(wk)); outer.append(tk); }
