@@ -1,26 +1,26 @@
-# NVIDIA Snapshot restores a warmed-up GPU inference worker in seconds; Softanza saves the warm state it pays for, a read prompt
+# NVIDIA Snapshot saves a GPU model server once it is fully started and restores it in seconds; Softanza saves the part that costs it time, a prompt the model has already read
 
 ```json
 {
   "id": "2026-11-11-nvidia-snapshot",
   "date": "2026-11-11",
-  "updated": "2026-11-12",
-  "title": "NVIDIA Snapshot restores a warmed-up GPU inference worker in seconds; Softanza saves the warm state it pays for, a read prompt",
+  "updated": "2026-11-30",
+  "title": "NVIDIA Snapshot saves a GPU model server once it is fully started and restores it in seconds; Softanza saves the part that costs it time, a prompt the model has already read",
   "kind": "release",
-  "summary": "On November 8, 2026 NVIDIA released Snapshot v0.3.0, an open-source (Apache 2.0) Kubernetes system that checkpoints a fully initialised GPU inference pod, CPU and GPU memory together, and restores it on another node instead of starting it again. It combines CRIU for the process with NVIDIA's cuda-checkpoint for the GPU, and works with vLLM, SGLang and TensorRT-LLM. On NVIDIA's own B200 tests, restore was 8.1 to 35.9 times faster than a cold start across 22 configurations, for example 4.7 seconds against 104 seconds for Qwen3-0.6B on vLLM.",
+  "summary": "On November 8, 2026 NVIDIA released Snapshot v0.3.0, open-source software (Apache 2.0 licence) for Kubernetes, a system that runs programs across many servers. Snapshot saves a fully started GPU inference pod, a group of programs that serves a model, with its CPU and GPU memory together, and restores it on another server instead of starting it again. It combines CRIU, a tool that saves a running Linux process, with NVIDIA's cuda-checkpoint, which saves the state of the GPU. It works with vLLM, SGLang and TensorRT-LLM, programs that serve models. On NVIDIA's own tests with B200 GPUs, restoring was 8.1 to 35.9 times faster than a cold start, a start from nothing, across 22 configurations: for example 4.7 seconds against 104 seconds for Qwen3-0.6B on vLLM.",
   "stance": "correct",
   "relevance": "medium",
   "level": "advice",
   "audiences": ["developer", "maintainer"],
   "notice": {
-    "developer": "Restoring a warm process beats rebuilding it; for a small local model the warm state worth keeping is the prompt the model has already read, which can be saved and reloaded.",
-    "maintainer": "Softanza loads a small model in 0.2 to 1.3 seconds, so its cost is reading long fixed prompts; it measures saving a prefilled KV cache and restoring it against prefilling again."
+    "developer": "Restoring a ready process is faster than building it again. For a small model on the user's own computer, the ready state worth keeping is the prompt the model has already read, which can be saved and reloaded.",
+    "maintainer": "Softanza loads a small model in 0.2 to 1.3 seconds, so its cost is reading long fixed prompts. It measures saving the KV cache, the work the model keeps from a prompt it has read, and restoring it, against reading the prompt again."
   },
   "areas": ["softanza", "aicha"],
   "domains": ["models", "agents"],
   "concerns": ["speed", "cost"],
   "actions": [
-    { "area": "stzlib.intelligence", "do": "save the KV cache of a prefilled fixed prompt (system instructions, examples, a document) to disk, keyed by the model's sha256 and the prompt's tokens, and restore it instead of prefilling; measure restore time against the recorded 38.5 tokens per second CPU prefill, and check the next-token probabilities are identical", "state": "done", "dates": { "proposed": "2026-11-11", "routed": "2026-11-11", "done": "2026-11-11" } }
+    { "area": "stzlib.intelligence", "do": "save to disk the KV cache of a fixed prompt the model has read (system instructions, examples, a document), keyed by the model's sha256 fingerprint and the prompt's tokens, and restore it instead of reading the prompt again; measure the restore time against the recorded CPU reading speed of 38.5 tokens per second, and check that the probabilities of the next token are identical", "state": "done", "dates": { "proposed": "2026-11-11", "routed": "2026-11-11", "done": "2026-11-11" } }
   ],
   "status": "done",
   "confidence": "claimed",
@@ -37,43 +37,48 @@
 
 ## What happened
 
-NVIDIA published Snapshot as a project of its own, `ai-dynamo/snapshot`, under Apache 2.0; v0.3.0 is dated November 8,
-2026, and NVIDIA's product team announced it publicly on November 10. Snapshot checkpoints a GPU pod once it is fully
-initialised (weights in GPU memory, CUDA initialised, kernels compiled and tuned, graphs captured) and restores that
-state on any node with the same GPU and driver, so the process resumes where it was paused. CRIU saves the process
-tree, NVIDIA's cuda-checkpoint saves the GPU state, and an operator with a privileged agent on each node drives both
-through Kubernetes resources. Snapshots live on shared storage or, since v0.3.0, in an S3-compatible store.
+NVIDIA published Snapshot as a project of its own, `ai-dynamo/snapshot`, under Apache 2.0. Version 0.3.0 is dated
+November 8, 2026, and NVIDIA's product team announced it publicly on November 10. Snapshot works on Kubernetes, a
+system that runs programs across many servers, where a pod is a group of programs run together. It saves a GPU pod
+once the pod is fully started: the model's weights are in GPU memory, CUDA (NVIDIA's system for programming its GPUs)
+is set up, the kernels (small GPU routines) are compiled and tuned, and the graphs (recorded sequences of GPU work) are
+captured. It restores that state on any server with the same GPU and driver, so the process resumes where it was
+paused. CRIU saves the tree of processes, NVIDIA's cuda-checkpoint saves the GPU state, and a Kubernetes operator, a
+program that manages others, drives both through a helper with high privileges on each server (node). Snapshots are
+kept on shared storage or, since v0.3.0, in a storage service compatible with Amazon's S3.
 
-A workload makes itself snapshot-ready by a small contract: it releases its KV cache, signals that it is safe to
-checkpoint, and waits for the restore to finish before reconnecting to the world. vLLM has merged that contract as
-its own checkpoint and restore endpoints, and TensorRT-LLM the memory management it relies on. NVIDIA tested 22
-configurations of vLLM, SGLang and TensorRT-LLM on one to eight B200 GPUs: restore was 8.1 to 35.9 times faster than a
-cold start, from 4.7 seconds against 104 for Qwen3-0.6B on vLLM to about 29 seconds against 394 for GLM-5.3 on eight
-GPUs. The figures are NVIDIA's own, on its hardware and storage. The project lists Linux on x86_64 or arm64, NVIDIA
-GPUs and one node per workload.
+A program makes itself ready for Snapshot by a small agreement: it releases its KV cache (the work it keeps from text
+already read), signals that it is safe to save, and waits for the restore to finish before it reconnects to the
+network and its clients. vLLM has added that agreement as its own save and restore endpoints, and TensorRT-LLM has
+added the memory management it relies on. NVIDIA tested 22 configurations of vLLM, SGLang and TensorRT-LLM on one to
+eight B200 GPUs: restoring was 8.1 to 35.9 times faster than a cold start, from 4.7 seconds against 104 for
+Qwen3-0.6B on vLLM to about 29 seconds against 394 for GLM-5.3 on eight GPUs. The figures are NVIDIA's own, on its
+hardware and storage. The project lists Linux on x86_64 or arm64, NVIDIA GPUs and one server per workload.
 
 ## Why it matters to Softanza
 
-Snapshot answers a cost that Softanza's design avoids. Most of the 104 seconds a GPU serving engine spends starting
-Qwen3-0.6B goes to compiling kernels, tuning them and capturing graphs; Softanza runs its small models through its own
-decoder on a CPU build of ggml, with no compilation step, and its measured load-swap between models is 0.2 to 1.3
-seconds. Snapshot itself is a Kubernetes and data-centre tool, and Softanza applications run on the user's machine.
+Snapshot answers a cost that Softanza's design avoids. Most of the 104 seconds a GPU model server spends starting
+Qwen3-0.6B goes to compiling kernels, tuning them and capturing graphs. Softanza runs its small models through its own
+decoder, the part of its engine that runs a model, on a CPU build of ggml, a library for the arithmetic of AI models,
+without a compilation step; switching from one model to another takes 0.2 to 1.3 seconds as measured. Snapshot itself
+is a tool for Kubernetes and data centres, and Softanza applications run on the user's own machine.
 
-The idea transfers all the same: keep the warm state you paid for, and restore it instead of rebuilding it. For
-Softanza the expensive warm state is a read prompt. On this estate's laptop, Qwen2.5-Coder-1.5B prefills at 38.5
-tokens per second on the CPU, so a fixed 1,000-token instruction costs about 26 seconds every time a flow starts, while
-its KV cache for that prefix is tens of megabytes that a disk returns in a fraction of a second. The engine already
-keeps the KV cache between the turns of one conversation; saving it to disk for a fixed prefix, keyed by the model and
-the exact tokens, carries the same saving across runs, agents and restarts. It pairs with the shared-prefill reading
-proposed from LFM3's decision models: read once, answer many times.
+The idea still applies: keep the ready state that took time to build, and restore it instead of building it again.
+For Softanza, the ready state that costs time is a prompt the model has read. On the laptop Softanza is built on,
+Qwen2.5-Coder-1.5B reads a prompt (prefills) at 38.5 tokens per second on the CPU. A fixed instruction of 1,000 tokens
+therefore costs about 26 seconds every time a flow starts, while its KV cache is tens of megabytes that a disk returns
+in a fraction of a second. The engine already keeps the KV cache between the turns of one conversation. Saving it to
+disk for a fixed prompt beginning, keyed by the model and the exact tokens, carries the same saving across runs,
+agents and restarts. It pairs with the shared reading of one input proposed from LFM3's decision models: read once,
+answer many times.
 
-The stance is to correct: take Snapshot's principle at Softanza's scale, where the warm state is a prompt and not a
-process, and measure it.
+The stance is to correct, which here means to adapt: take Snapshot's principle at Softanza's size, where the ready
+state is a prompt and not a process, and measure it.
 
 ## What we do
 
-- Propose to the intelligence plane a saved and restored prefix KV cache, measured against prefilling, with identical
-  next-token probabilities as the check.
+- Propose to the intelligence part of Softanza's library, the part that runs AI models, a prompt KV cache saved and
+  restored, measured against reading the prompt again, with identical next-token probabilities as the check.
 - Look again by 2027-01-11.
 
 ## Sources
@@ -86,7 +91,8 @@ process, and measure it.
 
 ## Corrections
 
-- 2026-11-12: the proposals are routed to their desks; the facts are unchanged.
-- 2026-11-12: the proposal was built and measured on 2026-11-11. Softanza keeps a read prompt in memory and on disk with
-  logits equal to the bit: six tickets behind a 113-token system turn answered in 4.0 s instead of 29.9 s on
+- 2026-11-12: the proposals are sent to the parts of Softanza that build them; the facts are unchanged.
+- 2026-11-12: the proposal was built and measured on 2026-11-11. Softanza keeps a prompt the model has read in memory
+  and on disk, with logits (the scores for each possible next token) equal to the bit. Six tickets behind a 113-token
+  system turn, the fixed instructions given before the conversation, were answered in 4.0 s instead of 29.9 s on
   Nemotron 3.5 Bolt E4B, and the turn restored from disk in 113 ms instead of about 4.3 s of reading.

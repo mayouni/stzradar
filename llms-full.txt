@@ -12,15 +12,15 @@
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-30-unesco-ai-competency-framework-students.md
 
-UNESCO's AI competency framework for students (Fengchun Miao, Kelly Shiohira and Natalie Lao; 2024, page updated 2026-01-16) gives curriculum designers twelve competencies: four aspects, each at three progression levels, Understand, Apply and Create. Human-centred mindset: human agency, human accountability, citizenship in the era of AI. Ethics of AI: embodied ethics, safe and responsible use, ethics by design. AI techniques and applications: AI foundations, application skills, creating AI tools. AI system design: problem scoping, architecture design, iteration and feedback loops. Students are framed as responsible users and co-creators of AI; the Create level asks them to build and iterate AI systems, using data on local languages or cultural features when they train models, and assessment follows the work rather than paper tests. A teachers' framework sets 15 competencies in five dimensions. The students' text is open under CC BY-SA 3.0 IGO, in Arabic, Bosnian, Chinese, English, French, Portuguese, Spanish, Thai, Turkish and Vietnamese.
+UNESCO's AI competency framework for students (Fengchun Miao, Kelly Shiohira and Natalie Lao; 2024, page updated 2026-01-16) is a list of what students should be able to do with AI, arranged so that the people who design school programmes can build lessons from it. It gives twelve competencies: four aspects, each at three levels of progress, Understand, Apply and Create. Human-centred mindset: human agency, human accountability, citizenship in the era of AI. Ethics of AI: embodied ethics, safe and responsible use, ethics by design. AI techniques and applications: AI foundations, application skills, creating AI tools. AI system design: problem scoping, architecture design, iteration and feedback loops. Students are treated as responsible users of AI and as people who help create it; the Create level asks them to build AI systems and improve them step by step, using data on local languages or cultural features when they train models, and students are assessed on their work rather than by paper tests. A framework for teachers sets 15 competencies in five dimensions. The students' text is open under the CC BY-SA 3.0 IGO licence, in Arabic, Bosnian, Chinese, English, French, Portuguese, Spanish, Thai, Turkish and Vietnamese.
 
 For each reader:
-- maintainer: A school or ministry that adopts AI education reads it through this framework. Zindara, Softanza's education offering, can show which of the twelve cells each of its courses teaches, in the framework's own names and in the languages the framework is published in.
+- maintainer: A school or ministry that brings AI into its teaching reads the subject through this framework. Zindara, Softanza's education offering, can show which of the twelve competencies each of its courses teaches, in the framework's own names and in the languages the framework is published in.
 - learner: UNESCO lists twelve things a student should be able to do with AI, from understanding who is responsible for an AI's decisions to building and improving a small AI system of one's own.
-- user: The framework gives each competency curricular goals and suggested methods, and asks for assessment by project and iteration rather than written tests. It is free to adapt with attribution, under the same licence.
+- user: The framework gives each competency goals for the school programme and suggested ways to teach it, and asks that students be assessed on projects they build and improve, rather than by written tests. Anyone may adapt it if they credit UNESCO and publish their version under the same licence.
 
 Proposed:
-- zindara: map Zindara's courses onto the framework's twelve competencies and three levels, naming for each cell the course and exercise that teaches it and the cells no course reaches; publish the map in the framework's own names, in French and Arabic from UNESCO's editions, with the CC BY-SA attribution it requires (routed)
+- zindara: map Zindara's courses onto the framework's twelve competencies and three levels, naming for each competency the course and exercise that teaches it, and the competencies that no course teaches; publish the map in the framework's own names, in French and Arabic from UNESCO's editions, with the CC BY-SA credit the licence requires (routed)
 
 Sources:
 - AI competency framework for students: https://www.unesco.org/en/articles/ai-competency-framework-students
@@ -722,7 +722,7 @@ Proposed:
 Sources:
 - Show Your Work: Can Small Open Models Read SEC Filings with Evidence a Machine Can Check?: https://arxiv.org/abs/2611.24990
 
-## GPUOS runs background work beside a latency-bound model on one GPU by making it yield at checkpoints; Softanza learns the yield rule for its own GPU jobs
+## GPUOS runs background work on one GPU beside a model that must answer quickly, by making the background work pause at set points; Softanza learns the pause rule for its own GPU jobs
 
 - id: 2026-11-15-gpuos-shared-gpu
 - date: 2026-11-15
@@ -732,20 +732,20 @@ Sources:
 - relevance: low
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-15-gpuos-shared-gpu.md
 
-GPUOS is an MIT research prototype from the Multi-V-VM group, described as sharing a GPU without NVIDIA's MIG or MPS. Its code keeps one persistent kernel running on the GPU with a work queue, replaces operators at run time through a table of device function pointers, and merges many tiny operations into one compiled batch. Its working-draft paper, pushed on November 12, 2026, builds on OpenInfer's 'The GPU Needs an Operating System' and specifies restartable tasks admitted under revocable resource leases. On one RTX 5090, background work that yields every 4 tiles costs a streaming foreground 0.62% at the 99th percentile, against 23.68% when it never yields. The authors state that the measurements support selected mechanisms.
+GPUOS is a research prototype under the MIT licence from the Multi-V-VM group, described as a way to share a graphics card (GPU) without MIG or MPS, NVIDIA's two ways of sharing one. Its code keeps one GPU program (a persistent kernel) running with a queue of tasks, replaces operations while it runs through a table that points to them, and merges many tiny operations into one compiled batch. Its draft paper, pushed on November 12, 2026, builds on OpenInfer's 'The GPU Needs an Operating System' and describes tasks that can be restarted, admitted under leases (permissions to use part of the GPU) that can be taken back. On one RTX 5090, background work that yields, that is gives the card back, every 4 tiles (small blocks of work) slows a streaming foreground job by 0.62% in its slowest 1% of steps, against 23.68% when it never yields. The authors state that the measurements support selected mechanisms.
 
 For each reader:
-- developer: Background work on a GPU is safe beside a latency-bound job when it is cut into short slices and checks, between slices, whether the foreground wants the device. The size of the slice is the price: GPUOS measured 0.62% of foreground cost with a short slice and 23.68% with none.
-- maintainer: Softanza's engine gives the GPU one owner at a time across processes. Inside that owner, the same rule applies one level down: a background job dispatches in short slices and yields to a foreground job between them, with the foreground's 99th-percentile time measured both ways.
+- developer: Background work on a GPU can run beside a job that must answer quickly when it is cut into short slices and checks, between slices, whether the foreground job wants the card. The size of the slice sets the cost: GPUOS measured 0.62% of extra time for the foreground with a short slice and 23.68% with no slicing.
+- maintainer: Softanza's engine gives the GPU one owner at a time across processes. Inside that owner, the same rule applies one level down: a background job sends its work in short slices and gives way to a foreground job between them, and the foreground's 99th-percentile time, the time that 99 of 100 steps stay under, is measured both ways.
 
 Proposed:
-- stzlib.gpu: inside the process that holds the GPU, let a background job dispatch in short slices and yield to a foreground job between them; measure the foreground's median and 99th-percentile step time alone, beside a background job that never yields and beside one that yields, with the background's own rate in each case; and measure the engine's fixed cost per dispatch, which says when merging small operations into one dispatch pays (done)
+- stzlib.gpu: inside the process that holds the GPU, let a background job send its work in short slices and give way to a foreground job between them; measure the foreground's median and 99th-percentile step time alone, beside a background job that never gives way and beside one that does, with the background's own rate in each case; and measure the engine's fixed cost for each piece of work it sends to the card, which says when merging small operations into one piece pays (done)
 
 Sources:
 - GPUOS (repository at commit 9eb66b9): https://github.com/Multi-V-VM/GPUOS
 - GPUOS: An Operating-System Architecture for Shared GPU Execution (working draft, source in the repository): https://github.com/Multi-V-VM/GPUOS/tree/main/paper/osdi
 
-## Tur serves eight requests from one small model at six times the speed of one by reading the weights once per step; Softanza measures the same rule on its own decoder
+## Tur serves eight requests from one small model at six times the speed of one by reading the model's weights once per step; Softanza measures the same rule on its own decoder
 
 - id: 2026-11-15-tur-metal-inference
 - date: 2026-11-15
@@ -755,14 +755,14 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-15-tur-metal-inference.md
 
-Tur, by Danylo Kravchenko, is an Apache-2.0 inference engine in Rust for Apple Silicon Macs: one binary for generation, an OpenAI-compatible server, Whisper transcription and quantization, on Metal kernels and the Candle framework. Its continuous batching packs every request's next token into one pass, so the weights are read once for all of them: on an M3 Pro, Qwen3.5-0.8B at 8 bits decodes 123 tokens per second for one sequence and 729 for eight, against llama.cpp's 113 and 456. It plans all memory before loading a weight, keeps most experts of a mixture-of-experts model on the SSD behind a fixed cache, reuses shared prefixes, and drafts tokens from the prompt's own text. Figures are the author's.
+Tur, by Danylo Kravchenko, is an inference engine, a program that runs trained models, written in Rust for Macs with Apple's own chips, under the Apache-2.0 licence. One program generates text, answers requests in the form OpenAI's service uses, transcribes speech with the Whisper model and quantizes models (stores their numbers with fewer bits). It runs on the Mac's graphics chip through Metal, Apple's way of programming it, and on the Candle framework. Its continuous batching puts every waiting request's next token (piece of a word) into one pass through the model, so the weights, the numbers the model learned, are read once for all of them: on an M3 Pro, Qwen3.5-0.8B at 8 bits writes 123 tokens per second for one text and 729 for eight, against llama.cpp's 113 and 456. It plans all memory before it loads a weight, keeps most experts (parts) of a mixture-of-experts model on the SSD behind a fixed cache, reuses the shared beginnings of prompts, and drafts tokens from the prompt's own text. Figures are the author's.
 
 For each reader:
-- developer: One decode step of a small model is mostly the time to read its weights from memory. Several sequences decoded in the same step share that read, so total speed grows with the number of sequences while each one slows a little: Tur reports a gap between tokens of 17.4 ms alone and 25.9 ms with eight.
-- maintainer: Softanza's decoder holds several models in slots under one memory budget and decodes one sequence at a time. Decoding several independent sequences of one model in one step is the next measure: total tokens per second at 1, 2, 4 and 8 sequences on the processor, with each sequence's text identical to its solo run.
+- developer: For a small model, the time of one step that writes a token is mostly the time to read the model's weights from memory. Several texts written in the same step share that read, so the total speed grows with the number of texts while each one slows a little: Tur reports a gap between tokens of 17.4 ms for one text and 25.9 ms with eight.
+- maintainer: Softanza's decoder, the part of its engine that writes text with a model, holds several models in slots under one memory budget and writes one text at a time. Writing several independent texts with one model in one step is the next measure: total tokens per second at 1, 2, 4 and 8 texts on the processor, with each text identical to the one it gives when written alone.
 
 Proposed:
-- stzlib.intelligence: decode several independent sequences of one model in one step and measure total tokens per second and the gap between tokens at 1, 2, 4 and 8 sequences on the processor, each sequence's text identical to its solo run; and measure drafting from the prompt's own text, which adds no second model, on a task that copies from its prompt (done)
+- stzlib.intelligence: write several independent texts with one model in one step and measure the total tokens per second and the gap between tokens at 1, 2, 4 and 8 texts on the processor, each text identical to the one written alone; and measure drafting from the prompt's own text, which needs no second model, on a task that copies from its prompt (done)
 
 Sources:
 - Tur: local inference with a little muscle: https://danylokravchenko.github.io/tur/
@@ -770,7 +770,7 @@ Sources:
 - Tur design: scope: https://danylokravchenko.github.io/tur/docs/design/scope/
 - tur (repository): https://github.com/danylokravchenko/tur
 
-## Google's TPU Sync moves a model's working memory between chip, host memory, disk and network; Softanza manages its small models' state as one memory budget
+## Google's TPU Sync moves what a model has already read between the chip, the host's memory, disk and network; Softanza manages its small models and their saved readings within one memory budget
 
 - id: 2026-11-14-google-tpu-sync
 - date: 2026-11-14
@@ -780,19 +780,19 @@ Sources:
 - relevance: low
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-14-google-tpu-sync.md
 
-On November 9, 2026 Google Cloud announced TPU Sync, an open-source C++ library with PyTorch and JAX bindings that treats a TPU's on-chip memory, the host's pinned memory, shared storage and the data-centre network as one hierarchy for a model's key-value cache and weights. Tensors keep the chip's own layout at every level and move by direct memory access while the chip computes. In Google's lab test of July 2026 on TPU v7x, serving Qwen3 235B with prefill and decode on separate nodes, the median transfer of the cache fell from several seconds to about 230 ms and time to first token fell by 60% on average; with prefix caching on 64K-token contexts it reports up to 90% lower time to first token.
+On November 9, 2026 Google Cloud announced TPU Sync, an open-source C++ library, usable from the PyTorch and JAX libraries, for Google's TPU chips, which run AI models. It treats four kinds of storage as one ladder from fast to slow: the chip's own memory, the host computer's pinned memory (memory reserved for direct transfers), shared storage and the data-centre network. It moves through them a model's key-value cache, what the model keeps of the text it has already read, and the model's weights. Data keeps the chip's own layout at every level and moves by direct memory access while the chip computes. In Google's lab test of July 2026 on TPU v7x, serving Qwen3 235B with the reading of the prompt (prefill) and the writing of the answer (decode) on separate machines, the median transfer of the cache fell from several seconds to about 230 ms, and the time to the first word of the answer fell by 60% on average. With prefix caching, the reuse of a prompt's shared beginning, on contexts of 64K tokens it reports up to 90% lower time to first token.
 
 For each reader:
-- developer: What a model has already read is an asset: stored in the layout the engine computes on, it can leave fast memory and come back without conversion. Keep it by a hash of the text it stands for, and evict the least recently used first.
-- maintainer: Softanza's decoder already keeps a read prompt in memory and on disk, keyed by the model's hash; with several small models on one machine it adds the layer above: one memory budget for weights and read prompts, with a measured time to bring each back.
+- developer: What a model has already read has value. Stored in the layout the engine computes on, it can leave fast memory and come back without conversion. Keep it by a hash of the text it stands for (a short fingerprint of that text), and remove first the entry used longest ago.
+- maintainer: Softanza's decoder, the part of its engine that writes a model's text, already keeps a prompt it has read in memory and on disk, under a hash of the model's file. With several small models on one machine it adds one more level: one memory budget for the models' weights and their saved prompts, with a measured time to bring each back.
 
 Proposed:
-- stzlib.intelligence: measure, for each model of the support-desk set, the time from disk to first token with a cold file, a file already in the system's cache and a restored prefix cache, and the memory each holds when ready; then give the engine one memory budget across loaded models and their prefix caches, evicting the least recently used to disk, and report how many models stay ready within the budget (done)
+- stzlib.intelligence: measure, for each model of the support-desk set, the time from disk to first token with a cold file (read from disk), a file already in the system's cache and a restored prefix cache (a saved reading of a prompt's beginning), and the memory each holds when ready; then give the engine one memory budget across loaded models and their prefix caches, moving the one used longest ago back to disk, and report how many models stay ready within the budget (done)
 
 Sources:
 - Introducing TPU Sync: Fast KV cache and weight transfer for inference and RL on TPU: https://cloud.google.com/blog/topics/ai-infrastructure/introducing-tpu-sync-fast-kv-cache-and-weight-transfer-on-tpu
 
-## llmgw puts one gateway in front of an organisation's own GPUs; Softanza learns its priority bands and its residency rule
+## llmgw puts one gateway in front of the language models an organisation runs on its own GPUs; Softanza learns its priority bands and its rule that keeps model calls in one place
 
 - id: 2026-11-14-llmgw-gateway
 - date: 2026-11-14
@@ -802,14 +802,14 @@ Sources:
 - relevance: low
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-14-llmgw-gateway.md
 
-llmgw, by Ilker Manap, is a gateway in one Go binary for organisations that run language models on their own GPU clusters: one OpenAI- and Anthropic-compatible endpoint over vLLM, SGLang, llama.cpp and TensorRT-LLM, with tenants, keys, budgets, guardrails, per-tenant knowledge bases and a three-machine high-availability setup. Its README, at version 0.16.3 of November 3, 2026, reports that the gateway adds 0.15 to 0.49 ms at the 99th percentile with authentication and guardrail patterns on, measured on loopback, and that with admission control interactive latency stays within 1.24 times idle while 500 batch requests run, against 58 times without. It is published under the Functional Source License, which becomes Apache 2.0 after two years.
+llmgw, by Ilker Manap, is a gateway, a program that receives every request to a service and decides how each is served. It is one Go program for organisations that run language models on their own graphics cards (GPUs). Applications call it as they would call OpenAI's or Anthropic's service, and it passes the calls to vLLM, SGLang, llama.cpp or TensorRT-LLM, programs that run models. It keeps tenants (groups of users), keys, budgets, guardrails (checks on what goes in and out), a knowledge base for each tenant, and a setup on three machines that keeps the service running when one of them fails. Its README, at version 0.16.3 of November 3, 2026, reports that the gateway adds 0.15 to 0.49 ms to the slowest 1% of requests with authentication and guardrail patterns on, measured on one computer talking to itself. With admission control, which makes background work wait, a person's answer stays within 1.24 times its idle time while 500 batch requests run, against 58 times without. It is published under the Functional Source License, which becomes Apache 2.0 after two years.
 
 For each reader:
-- developer: When people and background jobs share one model, give each request a priority band and let the low band wait: llmgw reports interactive answers within 1.24 times their idle latency under 500 batch requests, and 58 times without that rule.
-- maintainer: Softanza runs its agents and models on the user's own machine, where several agents share one local model; it takes from llmgw two declared rules: a person's request is admitted ahead of background work, and a project marked as resident refuses any model outside, as a fallback too.
+- developer: When people and background jobs share one model, give each request a priority band, a level that says how urgent it is, and let the low band wait: llmgw reports a person's answers within 1.24 times their idle time while 500 batch requests run, and 58 times without that rule.
+- maintainer: Softanza runs its agents (programs in which a model acts through tools) and its models on the user's own machine, where several agents share one local model. It takes from llmgw two declared rules: a person's request is served ahead of background work, and a project marked as resident, kept in one place, refuses any model outside that place, also when that model is only a fallback, the model used when the first one fails.
 
 Proposed:
-- stzlib.agentic: declare a priority band for each agent that calls a model, admit a person-facing call ahead of background calls when several agents share one local model, and measure a person's answer time with background agents running, with and without the rule; declare where a solution's model calls may run, refuse a model outside that place as a fallback too, and write the refusal in the run's record (routed)
+- stzlib.agentic: declare a priority band for each agent that calls a model; when several agents share one local model, serve a call for a person ahead of background calls; measure a person's answer time while background agents run, with and without the rule; declare where a solution's model calls may run, refuse a model outside that place, also as a fallback, and write the refusal in the run's record (routed)
 
 Sources:
 - ilker/llmgw (repository and README, v0.16.3): https://gitea.mynodes.xyz/ilker/llmgw
@@ -826,14 +826,14 @@ Sources:
 - relevance: low
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-14-nvidia-flare-confidential.md
 
-NVIDIA FLARE 2.9.1, released on November 12, 2026 under Apache-2.0, adds confidential computing as an optional technical preview to its federated-learning framework. Training runs inside confidential virtual machines or confidential containers on Intel TDX or AMD SEV-SNP, with or without NVIDIA confidential GPUs, on a site's own servers, on Kubernetes or on Azure, all in one federation. The application's image, code, configuration and secrets sit in an encrypted vault whose key the Trustee key broker releases only after the machine's measured boot matches approved reference values. Sites then check each other's evidence at registration and periodically; a site that fails is refused or quarantined.
+NVIDIA FLARE 2.9.1, released on November 12, 2026 under the Apache-2.0 licence, is a framework for federated learning, in which several organisations train one model together while each keeps its own data. It adds confidential computing as an optional technical preview: training runs in machines whose memory the processor keeps encrypted, so that even the site's own administrator cannot read it. These confidential virtual machines or containers run on Intel TDX or AMD SEV-SNP processors, with or without NVIDIA confidential GPUs, on a site's own servers, on Kubernetes or on Azure, all in one federation. The application's image, code, configuration and secrets sit in an encrypted vault. Its key is released by the Trustee key broker only after the machine's measurements at start-up match approved reference values. Sites then check each other's evidence when they register and again on a period; a site that fails is refused or quarantined, set apart from the work.
 
 For each reader:
-- developer: Two decisions protect a shared computation: the key that opens the workload is released only to a machine whose measurements match an approved list, and each participant checks the others' evidence when they join and again while they run. A valid proof says which code runs; it says nothing about whether that code is safe.
-- maintainer: Softanza's compute federation admits a host by name, endpoint and facets, then governs, signs and encrypts each call. The admission rule adds what the host runs: its engine build and model hashes compared with a list every party approved, checked at joining and on a period, with each refusal written to the security ledger.
+- developer: Two decisions protect a computation shared by several parties. The key that opens the workload is released only to a machine whose measurements match an approved list. And each participant checks the others' evidence when they join and again while they run. A valid proof says which code runs; it says nothing about whether that code is safe.
+- maintainer: Softanza's compute federation, a group of machines that serve each other's calls, admits a host by its name, its address and the services it offers, then governs, signs and encrypts each call. The admission rule adds what the host runs: its engine build and the hashes (short fingerprints) of its model files, compared with a list every party approved. The check is made at joining and on a period, and each refusal is written to the security ledger, Softanza's record of security events.
 
 Proposed:
-- stzlib.security: give the compute federation an admission rule: a joining host presents a signed statement of the engine build and model hashes it runs, the federation compares it with an approved reference list, repeats the check on a period, retires a host whose statement stops matching, and writes each refusal to the security ledger; state in the rule's own text that a statement is declared by the host and that hardware evidence is the stronger form (done)
+- stzlib.security: give the compute federation an admission rule: a joining host presents a signed statement of the engine build and the model hashes (fingerprints of the model files) it runs; the federation compares it with an approved reference list, repeats the check on a period, retires a host whose statement stops matching, and writes each refusal to the security ledger; the rule's own text states that the host declares the statement itself and that evidence signed by the hardware is the stronger form (done)
 
 Sources:
 - NVIDIA FLARE 2.9.1 release notes: https://nvflare.readthedocs.io/en/2.9.1/release_notes/flare_291.html
@@ -841,7 +841,7 @@ Sources:
 - Release 2.9.1: Confidential computing and security enhancements: https://github.com/NVIDIA/NVFlare/releases/tag/2.9.1
 - NVIDIA Confidential Computing: https://www.nvidia.com/en-us/data-center/solutions/confidential-computing/
 
-## OpenInfer measures a serving GPU's math units busy 6 to 11% of the time and schedules the rest; Softanza gives its one GPU a single owner
+## OpenInfer measures a GPU's arithmetic units busy 6 to 11% of the time while it runs a model, and proposes to give the rest to other work; Softanza gives its one GPU a single owner at a time
 
 - id: 2026-11-14-openinfer-gpu-os
 - date: 2026-11-14
@@ -851,20 +851,20 @@ Sources:
 - relevance: low
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-14-openinfer-gpu-os.md
 
-In 'The GPU Needs an Operating System' (arXiv 2611.08720, November 5, 2026), Reza Nourai and Behnam Bastani of OpenInfer measure two large open models served with stock vLLM on NVIDIA RTX PRO 6000 Blackwell cards: the tensor units are active 6 to 11% of the time while kernels occupy the GPU about 94% of it, because each decoding step waits on memory. They propose a scheduler that lends idle parts of the chip to background work in pieces of 20 microseconds or less. With NVIDIA's static partitions, work written to share adds about a quarter of a GPU at a 5% slower decode step; their research kernel, running Llama-3.1-8B, adds the same at 0.3 to 1.6%.
+In 'The GPU Needs an Operating System' (arXiv 2611.08720, November 5, 2026), Reza Nourai and Behnam Bastani of OpenInfer measure two large open models run by an unmodified vLLM, a program that runs models, on NVIDIA RTX PRO 6000 Blackwell graphics cards (GPUs). The tensor units, the parts of the chip that do the model's arithmetic, are active 6 to 11% of the time, while GPU programs (kernels) occupy the card about 94% of it, because each step that writes a token waits for its numbers to arrive from memory. They propose a scheduler, a part of the system that decides which work runs when, that lends idle parts of the chip to background work in pieces of 20 microseconds or less. With NVIDIA's fixed partitions of the chip, work written to share adds about a quarter of a GPU and makes each step 5% slower; their research kernel, running Llama-3.1-8B, adds the same at 0.3 to 1.6%.
 
 For each reader:
-- developer: A GPU that reports itself busy can have most of its arithmetic idle: text generation is limited by how fast memory delivers the weights. Read tokens per second and memory bandwidth, and treat the utilisation percentage as occupancy.
-- maintainer: Softanza's GPU faculty already reports each kernel against the measured arithmetic peak and the memory bandwidth of the adapter; the paper adds the question of who may use the GPU at a given moment, and Softanza answers it for one machine with one owner at a time.
+- developer: A GPU that reports itself busy can have most of its arithmetic idle: when a model writes text, its speed is limited by how fast memory delivers the model's weights, the numbers it learned. Read tokens per second and memory bandwidth (bytes delivered per second), and read the utilisation percentage as the share of time a program occupied the card.
+- maintainer: Softanza's GPU faculty, the part of its engine that runs work on the graphics card, already reports each kernel against the measured arithmetic peak and the memory bandwidth of the card. The paper adds the question of who may use the GPU at a given moment, and Softanza answers it for one machine: one owner at a time.
 
 Proposed:
-- stzlib.gpu: give the GPU one owner at a time across processes: a named lease the engine takes before it creates its device, so that a second process waits its turn or runs its job on the CPU; and report, for one decode step of a court model, the fraction of the adapter's measured peak and of its memory bandwidth (done)
+- stzlib.gpu: give the GPU one owner at a time across processes: a named lease, a lock with an owner's name, that the engine takes before it opens the card, so that a second process waits its turn or runs its job on the processor; and report, for one step that writes a token with a model of the model court (Softanza's bench that tests models side by side on the same questions), the share of the card's measured peak and of its memory bandwidth (done)
 
 Sources:
 - The GPU Needs an Operating System (arXiv 2611.08720v1): https://arxiv.org/html/2611.08720v1
 - Busy isn't efficient: why the GPU needs an operating system: https://openinfer.io/news/2026-11-09-busy-isnt-efficient-why-the-gpu-needs-an-operating-system/
 
-## llama.cpp and ggml reach version 1.0.0 with a versioning promise; Softanza moves its engine's ggml to the stable line
+## llama.cpp and ggml reach version 1.0.0, with a promise about what their version numbers mean; Softanza moves its engine's copy of ggml to the stable 1.x versions
 
 - id: 2026-11-13-llama-cpp-v1
 - date: 2026-11-13
@@ -874,21 +874,21 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-13-llama-cpp-v1.md
 
-On November 13, 2026 the ggml-org team at Hugging Face released llama.cpp v1.0.0 and ggml v1.0.0, three and a half years after the project began. Both libraries now follow semantic versioning: a breaking change to the public C API in their include folders raises the major version, a compatible feature, backend update or new model raises the minor, a bug fix raises the patch. To get there, llama.h loses 35 deprecated functions and ggml loses its deprecated API and the legacy DIAG_MASK operations. The release also adds FP8 key-value caches, an unbuffered model load on Windows, three text architectures, and fixes in llama-server for SSRF, CORS and DNS rebinding.
+On November 13, 2026 the ggml-org team at Hugging Face released llama.cpp v1.0.0 and ggml v1.0.0, three and a half years after the project began. llama.cpp is an open-source program that runs language models on one's own computer; ggml is the library of model arithmetic under it. Both now follow semantic versioning, a rule that gives each part of a version number a meaning. A change that breaks the public C API (the functions other programs call, declared in their include folders) raises the first number; a compatible feature, hardware support update or new model raises the second; a bug fix raises the third. To get there, llama.h loses 35 deprecated functions (functions already announced for removal) and ggml loses its deprecated API and the old DIAG_MASK operations. The release also adds key-value caches stored as 8-bit floating-point numbers (FP8), a model load on Windows that skips the system's file buffer, three text model designs, and fixes in llama-server against three kinds of network attack: SSRF, CORS and DNS rebinding.
 
 For each reader:
-- developer: From 1.0.0 the version number of llama.cpp and ggml tells you what an upgrade costs: only a new major version changes the C API your application calls. If you run llama-server on a network, take this release for its SSRF, CORS and DNS-rebinding fixes.
-- maintainer: Softanza's engine builds its own decoder directly on ggml, vendored at 0.29.0 from nine days earlier; it moves to 1.0.0, the first version whose number carries a compatibility promise, and keeps its neural checks as the proof.
+- developer: From 1.0.0 the version number of llama.cpp and ggml tells you what an upgrade costs: only a new first number changes the C functions your application calls. If you run llama-server on a network, take this release for its fixes against SSRF, CORS and DNS-rebinding attacks.
+- maintainer: Softanza's engine builds its own decoder, the part that writes a model's text, directly on ggml, from a copy kept in its own source at version 0.29.0, released nine days earlier. It moves that copy to 1.0.0, the first version whose number carries a compatibility promise, and keeps its checks of the engine's model code as the proof.
 
 Proposed:
-- stzlib.intelligence: move the engine's vendored ggml from 0.29.0 to tag v1.0.0 with the same pruning and patches, list every ggml function the engine calls against the 1.0.0 headers, run the neural, OCR and vision checks and the court's golden sets on both builds, and record 1.x as the line the engine follows (routed)
+- stzlib.intelligence: move the engine's vendored ggml (the copy kept in Softanza's own source) from 0.29.0 to tag v1.0.0, with the same parts removed and the same changes of Softanza's own applied; list every ggml function the engine calls against the 1.0.0 header files; run the checks of the engine's model, OCR (text recognition) and image code, and the court's golden sets, the question sets with known answers, on both builds; and record 1.x as the line of versions the engine follows (routed)
 
 Sources:
 - llama.cpp v1.0.0 (release notes): https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0
 - ggml v1.0.0 (release notes): https://github.com/ggml-org/ggml/releases/tag/v1.0.0
 - llama.cpp v1.0.0: A stronger foundation for the local AI ecosystem: https://huggingface.co/blog/ggml-org/llama-cpp-v1
 
-## A small recogniser trained on synthetic Arabic words reads words it never saw; Softanza trains its Arabic recogniser the same way
+## A small text recogniser trained on computer-drawn Arabic words reads words it never saw; Softanza trains its Arabic recogniser the same way
 
 - id: 2026-11-13-trocr-arabic-synthetic
 - date: 2026-11-13
@@ -898,21 +898,21 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-13-trocr-arabic-synthetic.md
 
-An engineer reports fine-tuning Microsoft's TrOCR-Small, a 61-million-parameter recogniser of single printed text lines trained on English receipts, into an Arabic word reader: 78,000 unique Arabic words rendered into about 900,000 synthetic images with realistic augmentation, 80 minutes on one RTX 3090, 97.6% exact-word accuracy on vocabulary held out of training and 77.3% on photographs of street signs. TrOCR pairs an image Transformer encoder with a text Transformer decoder, scores 95.86 F1 on SROIE in its small size, and reads one line at a time.
+An engineer reports turning Microsoft's TrOCR-Small into an Arabic word reader by fine-tuning it, that is, training it further on new examples. TrOCR-Small is a recogniser of single printed text lines, with 61 million parameters (learned numbers), trained on English receipts. He drew 78,000 unique Arabic words into about 900,000 synthetic images, made by a program, with damage that imitates real photographs. Training took 80 minutes on one RTX 3090 graphics card. He reports 97.6% of words read exactly right on words held out of training and 77.3% on photographs of street signs. TrOCR pairs two Transformer networks, an encoder that reads the image and a decoder that writes the text; its small size scores 95.86 F1 on the SROIE receipt set, and it reads one line at a time.
 
 For each reader:
-- developer: A recogniser learns a script from rendered text: tens of thousands of words, many fonts, realistic damage, and a test on words kept out of training; one consumer GPU and about an hour were enough for Arabic.
-- maintainer: Softanza's OCR already runs an Arabic recogniser in its own engine; it trains that recogniser on synthetic lines built from its Arabic word list, with the periods and Western digits real documents carry, and judges it on its Arabic golden sentences.
+- developer: A text recogniser learns a script from pictures of text that a program draws: tens of thousands of words, many fonts, realistic damage, and a test on words kept out of training. For Arabic, one consumer graphics card and about an hour were enough.
+- maintainer: Softanza's OCR, its text recognition, already runs an Arabic recogniser in its own engine. Softanza trains that recogniser on drawn lines built from its Arabic word list, with the periods and Western digits real documents carry, and judges it on its Arabic golden sentences, sentences whose right reading is known.
 
 Proposed:
-- stzlib.intelligence: generate synthetic Arabic text lines from the engine's Arabic word list, with punctuation, Western and Arabic-Indic digits and mixed Latin words, in several fonts with scan and photo damage; fine-tune the PP-OCR Arabic recogniser the engine already runs on them, test on words held out of training, and judge it on the Arabic golden sentences against the platform floor (routed)
+- stzlib.intelligence: generate synthetic Arabic text lines, drawn by a program, from the engine's Arabic word list, with punctuation, Western and Arabic-Indic digits and mixed Latin words, in several fonts with the damage of scanners and cameras; fine-tune (train further) the PP-OCR Arabic recogniser the engine already runs on them, test on words held out of training, and judge it on the Arabic golden sentences against the platform floor, the score of the reader built into the operating system (routed)
 
 Sources:
 - microsoft/trocr-small-printed (model card): https://huggingface.co/microsoft/trocr-small-printed
 - TrOCR: Transformer-based Optical Character Recognition with Pre-trained Models: https://arxiv.org/abs/2109.10282
 - microsoft/unilm, TrOCR (README): https://github.com/microsoft/unilm/tree/master/trocr
 
-## NVIDIA SkillSpector scans an agent skill before it is installed; Softanza checks its agent files the same way
+## NVIDIA SkillSpector checks a coding agent's skill for risks before it is installed; Softanza checks its own agent files the same way
 
 - id: 2026-11-12-nvidia-skillspector
 - date: 2026-11-12
@@ -922,22 +922,22 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-12-nvidia-skillspector.md
 
-NVIDIA SkillSpector is an open-source (Apache 2.0) scanner for the skills that coding agents such as Claude Code, Codex CLI and Gemini CLI install, at v2.13.7 on November 24, 2026. It checks a skill from a directory, a file, a zip, a URL or a Git repository against 71 patterns in 17 categories, among them prompt injection, data exfiltration, excessive agency, memory poisoning and MCP tool poisoning, first by static analysis and optionally by a language model, and reports a 0-100 risk score in terminal, JSON, Markdown or SARIF. Its README cites a study of 31,132 marketplace skills in which 26.1% held at least one vulnerability and 5.2% showed likely malicious intent.
+NVIDIA SkillSpector is an open-source (Apache 2.0) scanner for skills: folders of instructions, often with scripts, that coding agents such as Claude Code, Codex CLI and Gemini CLI install and then follow. It is at v2.13.7 on November 24, 2026. It checks a skill from a directory, a file, a zip, a URL or a Git repository against 71 patterns in 17 categories, among them prompt injection (text that makes a model obey the writer instead of the user), data exfiltration (carrying data out), excessive agency, memory poisoning and MCP tool poisoning. It checks first by static analysis, reading the files without running them, and optionally by a language model. It reports a 0-100 risk score in terminal, JSON, Markdown or SARIF, a standard format for the findings of scanners. Its README cites a study of 31,132 marketplace skills in which 26.1% held at least one vulnerability and 5.2% showed likely malicious intent.
 
 For each reader:
-- developer: A skill your coding agent installs runs with its trust; scan it first with SkillSpector's static mode, which needs no model and no key.
-- maintainer: A Softanza agent file is data that may come from a colleague or a model; Softanza checks its text for the same risks SkillSpector names, and Radar shows the scan before any install it suggests.
+- developer: A skill your coding agent installs runs with the agent's trust, so it can do whatever the agent can do. Scan it first with SkillSpector's static mode, which needs no model and no key.
+- maintainer: A Softanza agent file, the text file that declares an agent, is data that may come from a colleague or a model. Softanza checks its text for the same risks SkillSpector names, and Radar shows the scan before any install it suggests.
 
 Proposed:
-- stzlib.security: check a .pia agent file at load for the risks SkillSpector names that apply to it (instructions that override the agent's role, endpoints that could carry data out, tools beyond the declared task, MCP servers with broader rights than needed), reported in the unified rule shape through stzRuleReport beside the existing function and posture refusals (done)
-- stzlib.security: extend the agent-file check to the SkillSpector categories an agent file can still carry: refusal-removing instructions, seed facts that instruct rather than inform, a coverage sentence broad enough to claim every task, instructions in a language other than English, and a file changed after it was reviewed (its digest recorded at review and compared at load) (routed)
+- stzlib.security: check a .pia agent file (the text file that declares a Softanza agent) when it is loaded, for the risks SkillSpector names that apply to it: instructions that override the agent's role, network addresses that could carry data out, tools beyond the declared task, and MCP servers (programs that offer tools to an agent over a standard protocol) with broader rights than needed; report the findings in the shared format of Softanza's checks, through stzRuleReport, beside the existing refusals of functions and postures (a posture is the set of rights code grants an agent) (done)
+- stzlib.security: extend the agent-file check to the SkillSpector categories an agent file can still carry: instructions that remove the agent's refusals, seed facts (facts given to the agent at its start) that give orders instead of information, a sentence describing the agent's tasks so broadly that it claims every task, instructions in a language other than English, and a file changed after it was reviewed (a fingerprint of its content, its digest, recorded at review and compared at load) (routed)
 - radar: show a SkillSpector static scan before every skill install a Radar lesson suggests (done)
 
 Sources:
 - NVIDIA/SkillSpector (README): https://github.com/NVIDIA/SkillSpector
 - SkillSpector releases (v2.13.7): https://github.com/NVIDIA/SkillSpector/releases
 
-## Rayline's ARC: an open 0.8B model that picks the model for each step of an agent; Softanza learns its local-first escalation
+## Rayline's ARC: an open model of 0.8 billion weights picks which model handles each step of an agent; Softanza learns its rule of trying the local model first
 
 - id: 2026-11-12-rayline-arc
 - date: 2026-11-12
@@ -947,21 +947,21 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-12-rayline-arc.md
 
-On November 11, 2026 Rayline Labs announced ARC 1.0, an open-weight (Apache 2.0) routing model built on Qwen3.5-0.8B. For each step of an agent it predicts, per candidate model, the probability of success and the tokens the step will bill, then a policy weighs that success against the prices the application supplies; a question head answers developer-defined yes/no, choice and score questions with probabilities. On six benchmarks Rayline reports that ARC, routing between Opus 5.5 and a locally served DeepSeek model, keeps 97.5% of Opus 5.5's quality at 92.9% lower cost.
+On November 11, 2026 Rayline Labs announced ARC 1.0, a routing model, a model that chooses which other model handles a request. Its weights are open (Apache 2.0) and it is built on Qwen3.5-0.8B. An agent is a program in which a model works through a task in steps. For each step ARC predicts, for each candidate model, the chance of success and the number of tokens (pieces of words) the step will be billed for. A policy, a rule of choice, then weighs that success against the prices the application supplies. A question head, an added output of the model, answers yes/no, choice and score questions that the application's programmers write, each with a probability. On six benchmarks (standard test sets) Rayline reports that ARC, choosing between Opus 5.5 and a DeepSeek model run on the user's own hardware, keeps 97.5% of Opus 5.5's quality at 92.9% lower cost.
 
 For each reader:
-- developer: A small model can decide which model answers each step: ARC predicts success and cost per candidate, and its prefer-local policy keeps a step on your own machine whenever the local model is predicted to succeed.
-- maintainer: Softanza's court picks one local model per task from evidence; ARC shows the per-call layer above it, and Softanza measures escalating from a 1B model to a larger local pack only when the small model's own option probability is low.
+- developer: A small model can decide which model answers each step. ARC predicts success and cost for each candidate, and its prefer-local policy keeps a step on your own machine whenever the local model is predicted to succeed.
+- maintainer: Softanza's model court, its bench that tests models side by side on the same questions, picks one local model per task from evidence. ARC shows a choice made for each call on top of that. Softanza measures sending a question from a 1B model to a larger local model only when the small model gives low probability to its own chosen answer.
 
 Proposed:
-- stzlib.intelligence: measure local escalation on the support-desk golden sets: Granite-4.0-1b answers by StzOptionProbabilities, and a question whose top option probability falls below a threshold goes to the support-quality pack; first check on the same sets that the top probability is calibrated, then record accuracy and seconds per question against each model alone, across thresholds (done)
+- stzlib.intelligence: measure local escalation (sending a question on to a stronger local model) on the support-desk golden sets, the question sets with known answers: Granite-4.0-1b answers by StzOptionProbabilities, which gives the probability of each allowed answer, and a question whose top probability falls below a threshold goes to the support-quality pack, a larger set of local models; first check on the same sets that the top probability is calibrated (that it matches how often the answer is right), then record accuracy and seconds per question against each model alone, across thresholds (done)
 
 Sources:
 - rayline-ai/ARC-1.0 (model card): https://huggingface.co/rayline-ai/ARC-1.0
 - ARC: Learned Model Routing for Long-Horizon Agentic Workflows: https://rayline.ai/research/report
 - Rayline: https://rayline.ai/
 
-## Samsung's LittleBit stores a model's weights in under one bit each; Softanza weighs memory against quality on its small models
+## Samsung's LittleBit stores each of a model's weights in less than one bit; Softanza weighs memory against quality on its small models
 
 - id: 2026-11-12-samsung-littlebit
 - date: 2026-11-12
@@ -971,19 +971,19 @@ Sources:
 - relevance: low
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-12-samsung-littlebit.md
 
-LittleBit, from Samsung Research (NeurIPS 2025; fifth version February 5, 2026), compresses a language model's weights to between 0.1 and 1 bit per weight by factoring each weight matrix into two low-rank matrices of signs with three scaling vectors, plus a residual path of the same shape, trained against the original model. The paper reports Llama2-13B in under 0.9 GB at 0.1 bits per weight, about 31 times smaller than 16-bit, and a speedup of up to 11.6 times on one layer with its GPU kernel. Its code, with the follow-up LittleBit-2 (ICML 2026), is published under the non-commercial CC BY-NC 4.0 licence.
+LittleBit, from Samsung Research (NeurIPS 2025, a research conference; fifth version February 5, 2026), compresses a language model's weights, the numbers learned in training, to between 0.1 and 1 bit per weight. It writes each table of weights (a weight matrix) as the product of two thin tables whose entries are only signs, with three columns of scales, plus a second path of the same shape; both are then trained to imitate the original model. The paper reports Llama2-13B in under 0.9 GB at 0.1 bits per weight, about 31 times smaller than the usual 16-bit format, and a speedup of up to 11.6 times on one layer with its own GPU routine. Its code, with the follow-up LittleBit-2 (ICML 2026), is published under the CC BY-NC 4.0 licence, which allows only non-commercial use.
 
 For each reader:
-- maintainer: Below one bit per weight, a 13B model fits in under a gigabyte, at a measurable cost in quality; Softanza's own question is how low its small models can go and still win their court hearings.
+- maintainer: Below one bit per weight, a model of 13 billion weights fits in under a gigabyte, at a measurable cost in quality. Softanza's own question is how small its small models' files can be and still win in its model court, the bench that tests models side by side on the same questions.
 
 Proposed:
-- stzlib.intelligence: measure Nemotron 3.5 Bolt E4B in the lowest-bit GGUF formats the engine's ggml reads, against its Q4_K_M file on the support-desk golden sets: memory, CPU speed and court score at each format, to find the smallest file that keeps its triage-extract win (done)
+- stzlib.intelligence: measure Nemotron 3.5 Bolt E4B in the GGUF formats with the fewest bits per weight that the engine's ggml reads, against its Q4_K_M file (about 4 bits per weight) on the support-desk golden sets, the question sets with known answers: memory, CPU speed and court score at each format, to find the smallest file that keeps its win at extracting the facts of support requests (triage extraction) (done)
 
 Sources:
 - LittleBit: Ultra Low-Bit Quantization via Latent Factorization (arXiv 2506.13771v5): https://arxiv.org/html/2506.13771v5
 - SamsungLabs/LittleBit (README and licence): https://github.com/SamsungLabs/LittleBit
 
-## A2UI 1.0: an open protocol for agents to answer with a native screen; Zane gives it intent and law, and a projection to it
+## A2UI 1.0: an open protocol lets an AI agent answer with a screen that each app draws with its own components; Softanza's Zane can produce such screens and check them
 
 - id: 2026-11-11-a2ui-1-0
 - date: 2026-11-11
@@ -993,23 +993,23 @@ Sources:
 - relevance: high
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-11-a2ui-1-0.md
 
-On November 11, 2026 the A2UI project, started at Google, released A2UI 1.0 under Apache 2.0: a streaming protocol in which an agent sends a screen as data, built only from components the app registered in a locked catalog, and each app draws it with its own native components in React, Angular, Lit, Flutter, SwiftUI and soon Jetpack Compose. Version 1.0 adds typed function calls in both directions, components from several catalogs on one screen, and A2UI Express, which its authors say describes the same screen in about three times fewer output tokens than JSON. Gemini, Atlassian and ByteDance ship it.
+On November 11, 2026 the A2UI project, started at Google, released A2UI 1.0 under the Apache 2.0 open-source licence. It is a streaming protocol, a set of rules for messages sent one after another, in which an AI agent sends a screen as data. The screen is built only from components the app registered in a locked catalog, and each app draws it with its own native components in React, Angular, Lit, Flutter, SwiftUI and soon Jetpack Compose, which are toolkits for building app screens. Version 1.0 adds typed function calls in both directions, components from several catalogs on one screen, and A2UI Express, a shorter form which its authors say describes the same screen in about three times fewer output tokens (the pieces of words a model writes) than JSON. Gemini, Atlassian and ByteDance use it in their products.
 
 For each reader:
-- developer: An agent can now answer with a form, a chart or a choice that every app draws natively, sent as data and never as code; A2UI 1.0 is the open protocol for it.
-- maintainer: Zane declares what the human is doing and checks it against its constitution; an A2UI projection lets a checked Zane declaration reach every A2UI renderer, and an A2UI check lets Zane judge screens other agents send.
+- developer: An AI agent can now answer with a form, a chart or a choice that every app draws with its own components, sent as data and never as code; A2UI 1.0 is the open protocol for it.
+- maintainer: Zane, Softanza's language for user interfaces, declares what the person using a screen is doing and checks it against its constitution, a fixed set of design rules. Translating a checked Zane declaration into A2UI lets it reach every A2UI renderer, and an A2UI check lets Zane judge screens that other agents send.
 
 Proposed:
-- zane: add an A2UI v1.0 projection: compile a checked Zane declaration into createSurface, updateComponents and updateDataModel messages over a Zane catalog, so a screen the constitution passed renders natively in every A2UI renderer (routed)
-- zane: read an A2UI message stream an agent produced and check it against the constitution's structural rules before it renders, citing rule numbers, as the verifier does for .zane files (routed)
-- stzlib.intelligence: measure which screen format a small local model writes validly under the engine's constrained decoding: a Zane declaration, A2UI JSON or A2UI Express, counting valid screens and output tokens with Granite-4.0-1b on a fixed set of requests (done)
+- zane: add a translation from Zane to A2UI v1.0: compile a checked Zane declaration into createSurface, updateComponents and updateDataModel messages over a Zane catalog, so a screen the constitution passed is drawn with native components by every A2UI renderer (routed)
+- zane: read an A2UI message stream an agent produced and check it against the constitution's structural rules before it is drawn, citing rule numbers, as the verifier does for .zane files (routed)
+- stzlib.intelligence: measure which screen format a small local model writes validly under the engine's constrained decoding (the engine lets the model write only tokens that keep its output inside a grammar): a Zane declaration, A2UI JSON or A2UI Express, counting valid screens and output tokens with Granite-4.0-1b on a fixed set of requests (done)
 
 Sources:
 - A2UI: https://a2ui.org/
 - A2UI v1.0 Protocol Specification: https://a2ui.org/specification/v1.0-a2ui/
 - a2ui-project/a2ui (README and releases): https://github.com/a2ui-project/a2ui
 
-## Liquid AI's LFM3: six 2B-class models on one backbone, built for the device; Softanza learns from its decision models
+## Liquid AI's LFM3: six small models of about 2 billion parameters, built from one base model to run on the user's own devices; Softanza learns from its decision models
 
 - id: 2026-11-11-liquid-lfm3
 - date: 2026-11-11
@@ -1019,21 +1019,21 @@ Sources:
 - relevance: high
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-11-liquid-lfm3.md
 
-On October 27, 2026 Liquid AI released LFM3, six open-weight models of about 2 billion parameters each (text, vision with video, audio with speech output, omni, and two d1 decision models), all branched from one 1.7B base. The base mixes 13 gated short-convolution layers with 5 sliding-window and 6 global attention layers, fits in about 1 GB at 4 bits, reads 256K tokens and covers 16 languages, Arabic and French among them. The d1 models answer a list of questions about one input in a single forward pass, each answer with a calibrated probability.
+On October 27, 2026 Liquid AI released LFM3, six open-weight models (their trained numbers are published for anyone to run) of about 2 billion parameters each: text, vision with video, audio with speech output, omni (images, sound and text together), and two d1 decision models. All are branched from one 1.7B base. The base mixes 13 gated short-convolution layers with 5 sliding-window and 6 global attention layers, two kinds of layer explained below. It fits in about 1 GB when its numbers are stored in 4 bits, reads 256K tokens (pieces of words) at once and covers 16 languages, Arabic and French among them. The d1 models answer a list of questions about one input in a single forward pass, one run of the model over the input, each answer with a calibrated probability, one that matches how often the answer is right.
 
 For each reader:
-- developer: A 1 GB open model for local agents now reads Arabic and French with a 256K context, and its d1 sibling answers several yes/no, choice and score questions about one input in one pass.
-- maintainer: Softanza already reads answers by probability, which beat generation on its golden sets; it measures LFM3's d1 shape, many questions over one shared prefill, and weighs the LFM3 decoder family beside Gemma 4.
+- developer: A 1 GB open model for local agents, AI programs that run on the user's own computer, now reads Arabic and French and 256K tokens at once; its d1 sibling answers several yes/no, choice and score questions about one input in one pass.
+- maintainer: Softanza already reads a model's answer by the probability of each allowed option, which beat letting the model write its answer on Softanza's golden sets (fixed test questions with known answers). It measures LFM3's d1 shape, many questions over one shared reading of the input, and weighs the LFM3 family of model designs beside Gemma 4.
 
 Proposed:
-- stzlib.intelligence: measure answering several option questions over one shared prefill of the same input, the shape of LFM3's d1 models, against one StzOptionProbabilities call per question, on the support-desk golden sets: same answers, fewer prefill tokens (done)
-- stzlib.intelligence: weigh the LFM3 decoder family (gated short convolutions, sliding-window and gated global attention, partial RoPE) beside Gemma 4 for the engine's next decoder port, then put LFM3-1.7B before the model court against Granite-4.0-1b with its speeds recorded (done)
+- stzlib.intelligence: measure answering several option questions over one shared prefill (one reading) of the same input, the shape of LFM3's d1 models, against one StzOptionProbabilities call per question, on the support-desk golden sets: same answers, fewer tokens read (done)
+- stzlib.intelligence: weigh the LFM3 decoder family (gated short convolutions, sliding-window and gated global attention, partial RoPE) beside Gemma 4 as the next model design the engine's own decoder learns to run, then put LFM3-1.7B before the model court, Softanza's bench that tests models side by side on the same questions, against Granite-4.0-1b with its speeds recorded (done)
 
 Sources:
 - Build specialized multimodal models with LFM3: https://huggingface.co/blog/LiquidAI/lfm3
 - LiquidAI/LFM3-1.7B (model card): https://huggingface.co/LiquidAI/LFM3-1.7B
 
-## NVIDIA's Nemotron 3.5 Bolt E4B: a 4 GB model for local agents; Softanza adds its Gemma 4 family and takes it to the model court
+## NVIDIA's Nemotron 3.5 Bolt E4B: a 4 GB model for AI agents on the user's own computer; Softanza's engine learns its Gemma 4 design and the model court tests it
 
 - id: 2026-11-11-nemotron-bolt-e4b
 - date: 2026-11-11
@@ -1043,21 +1043,21 @@ Sources:
 - relevance: high
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-11-nemotron-bolt-e4b.md
 
-On October 23, 2026 NVIDIA released Nemotron 3.5 Bolt E4B, a small language model post-trained by reinforcement learning from Google's Gemma 4 E4B for multi-turn tool use, instruction following and grounding. It has 8 billion parameters, 4 billion of them effective, a 64K-token context, and ships as a 4 GB Q4_K_M GGUF file for llama.cpp with a companion DFlash drafter for speculative decoding. Its weights, training data and recipes are published under the OpenMDW-1.1 licence, and NVIDIA's own benchmark table puts it ahead of Gemma 4 E4B on most of 21 agent and instruction tests.
+On October 23, 2026 NVIDIA released Nemotron 3.5 Bolt E4B, a small language model made from Google's Gemma 4 E4B by further training with reinforcement learning, a method that rewards the model for good results. It was trained for using tools over several turns of a conversation, following instructions, and grounding, which means answering from the sources it is given. It has 8 billion parameters, 4 billion of them effective, reads 64K tokens (pieces of words) at once, and ships as a 4 GB Q4_K_M GGUF file (its numbers stored in about 4 bits) for llama.cpp, a program that runs models on ordinary computers. A companion DFlash drafter, a small model that guesses the next tokens so the large one only checks them, speeds it up; this is speculative decoding. Its weights, training data and recipes are published under the OpenMDW-1.1 licence, and NVIDIA's own benchmark table puts it ahead of Gemma 4 E4B on most of 21 agent and instruction tests.
 
 For each reader:
-- developer: A 4 GB open model tuned for tool calls and short answers now runs locally through llama.cpp; Softanza tests it on its own golden sets before it offers it.
-- maintainer: Bolt E4B uses the Gemma 4 architecture, so Softanza's engine adds that decoder family first, then the model court compares Bolt with Granite-4.0-1b on extraction, classification and brief.
+- developer: A 4 GB open model trained for tool calls and short answers now runs on an ordinary computer through llama.cpp; Softanza tests it on its own golden sets, fixed questions with known answers, before it offers it.
+- maintainer: Bolt E4B uses the Gemma 4 design, so Softanza's engine learns to run that model family first. Then the model court, Softanza's bench that tests models side by side on the same questions, compares Bolt with Granite-4.0-1b on extraction, classification and brief.
 
 Proposed:
-- stzlib: add the Gemma 4 decoder family (Gemma 4 E4B and its per-layer embeddings) to the engine's own Zig decoder, checked token by token against a reference run of the same GGUF file (routed)
-- stzlib.intelligence: put Nemotron 3.5 Bolt E4B (Q4_K_M) before the model court as a challenger to Granite-4.0-1b on the support-desk golden sets, read by probability as the incumbent is, and record CPU and wgpu speeds on the 6 GB laptop GPU beside the scores (routed)
+- stzlib: add the Gemma 4 decoder family (Gemma 4 E4B and its per-layer embeddings) to the engine's own decoder, the part of Softanza's engine, written in the Zig language, that runs a model; check it token by token against a reference run of the same GGUF file (routed)
+- stzlib.intelligence: put Nemotron 3.5 Bolt E4B (Q4_K_M) before the model court as a challenger to Granite-4.0-1b on the support-desk golden sets, read by the probability of each allowed answer as the current model is, and record its speeds on the CPU and through wgpu, a library that runs work on the graphics card, on the 6 GB laptop GPU beside the scores (routed)
 
 Sources:
 - NVIDIA-Nemotron-3.5-Bolt-E4B-4GB (model card): https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB
 - NVIDIA's models on Hugging Face, Nemotron 3.5: https://huggingface.co/models?author=nvidia&sort=created&search=nemotron-3.5
 
-## NVIDIA's Nemotron 3.5 Embed 1B finds pages by text or by image in 34 languages; Softanza measures it on Arabic and French retrieval
+## NVIDIA's Nemotron 3.5 Embed 1B finds document pages from their text or their image in 34 languages; Softanza measures it on Arabic and French search
 
 - id: 2026-11-11-nemotron-embed-1b
 - date: 2026-11-11
@@ -1067,19 +1067,19 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-11-nemotron-embed-1b.md
 
-On October 20, 2026 NVIDIA released Nemotron 3.5 Embed 1B, an embedding model that turns a query, a passage or the image of a document page into one vector, for retrieval across text, tables, charts and infographics. NVIDIA evaluated text retrieval in 34 languages, Arabic, French and Persian among them, and image retrieval in 18; its vectors can be cut to 1024 or 512 dimensions and stay usable once normalised. It is published under OpenMDW-1.1, with an NVFP4 variant for recent NVIDIA GPUs.
+On October 20, 2026 NVIDIA released Nemotron 3.5 Embed 1B, an embedding model: it turns a query, a passage or the image of a document page into one vector, a list of numbers that stands for its meaning, so that a search finds the pages whose vectors are closest to the question's. It is built for retrieval, finding what answers a question, across text, tables, charts and infographics. NVIDIA evaluated text retrieval in 34 languages, Arabic, French and Persian among them, and image retrieval in 18. Its vectors can be cut to their first 1024 or 512 numbers and stay usable once normalised, rescaled to length one. It is published under the OpenMDW-1.1 licence, with an NVFP4 variant, a copy stored in NVIDIA's 4-bit number format for its recent GPUs.
 
 For each reader:
-- developer: A 1B open model now retrieves document pages from their images as well as their text, in many languages; Softanza keeps its own embedding model until a multilingual test says otherwise.
-- maintainer: Softanza adds Arabic and French retrieval items to its embedding golden set, so the court can judge multilingual challengers such as Nemotron 3.5 Embed against MiniLM and SigLIP2.
+- developer: A 1B open model now finds document pages from their images as well as their text, in many languages; Softanza keeps its own embedding models until a multilingual test says otherwise.
+- maintainer: Softanza adds Arabic and French search items to its embedding golden set, fixed questions with known answers, so the model court can judge multilingual challengers such as Nemotron 3.5 Embed against MiniLM and SigLIP2, the models in use.
 
 Proposed:
-- stzlib.intelligence: add Arabic and French items to the retrieval golden set, so the model court can judge a multilingual embedding challenger against all-MiniLM-L6-v2 on text and SigLIP2 on page images (routed)
+- stzlib.intelligence: add Arabic and French items to the retrieval golden set, so the model court, Softanza's bench that tests models side by side on the same questions, can judge a multilingual embedding challenger against all-MiniLM-L6-v2 on text and SigLIP2 on page images (routed)
 
 Sources:
 - Nemotron-3.5-Embed-1B-BF16 (model card): https://huggingface.co/nvidia/Nemotron-3.5-Embed-1B-BF16
 
-## NVIDIA's Nemotron 3.5 Parse reads a page into text, tables and layout with 0.63 billion parameters; Softanza's OCR court hears it
+## NVIDIA's Nemotron 3.5 Parse reads a page image into text, tables and layout with 0.63 billion parameters; Softanza's OCR court tests it
 
 - id: 2026-11-11-nemotron-parse
 - date: 2026-11-11
@@ -1089,19 +1089,19 @@ Sources:
 - relevance: high
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-11-nemotron-parse.md
 
-On October 17, 2026 NVIDIA released Nemotron 3.5 Parse, a 0.631-billion-parameter model that turns a page image into text, tables, chart data, reading order, semantic classes and bounding boxes, exported as Markdown, HTML or JSON. NVIDIA reports 75.20 on the ParseBench benchmark in its three-pass mode, the best of the systems it compares, and multilingual OCR evaluated over 163 language and script entries. On November 4 it added a native 89.3-million-parameter DFlash2 drafter for speculative decoding; the model is published under OpenMDW-1.1.
+On October 17, 2026 NVIDIA released Nemotron 3.5 Parse, a model of 0.631 billion parameters that turns a page image into text, tables, chart data, reading order, the kind of each block (title, table, chart and so on) and the rectangle each block occupies, exported as Markdown, HTML or JSON. NVIDIA reports 75.20 on ParseBench, a public test of document reading, in its three-pass mode, the best of the systems it compares, and multilingual OCR (reading the text in an image) evaluated over 163 language and script entries. On November 4 it added an 89.3-million-parameter DFlash2 drafter, a small model that guesses the next tokens so the main model only checks them, which speeds up writing; this is speculative decoding. The model is published under the OpenMDW-1.1 licence.
 
 For each reader:
-- developer: An open 0.63B model now reads whole pages, tables and charts included, into Markdown or JSON; Softanza measures it against its own OCR pipeline before choosing.
-- maintainer: Softanza's OCR court measures Nemotron 3.5 Parse on its golden pages, by a reference run, before any port of its encoder and decoder is planned.
+- developer: An open 0.63B model now reads whole pages, tables and charts included, into Markdown or JSON; Softanza measures it against its own OCR pipeline, its chain of text-reading steps, before choosing.
+- maintainer: Softanza's OCR court, its bench that compares text-reading models on the same golden pages, measures Nemotron 3.5 Parse by a reference run, the way its authors publish for running it, before Softanza's engine plans to run its encoder and decoder.
 
 Proposed:
-- stzlib: run Nemotron 3.5 Parse once by its published reference path on the OCR plane's golden pages, single and triple pass, and enter the result in the OCR court beside the PP-OCR pipeline and Granite-Docling, with the languages and scripts each one reads (routed)
+- stzlib: run Nemotron 3.5 Parse once by its published reference path on the golden pages of the OCR part of Softanza's library, single and triple pass, and enter the result in the OCR court beside the PP-OCR pipeline and Granite-Docling, with the languages and scripts each one reads (routed)
 
 Sources:
 - Nemotron-3.5-Parse (model card): https://huggingface.co/nvidia/Nemotron-3.5-Parse
 
-## NVIDIA OpenShell governs an agent from outside its process; Softanza adds that boundary to the rules it already decides in code
+## NVIDIA OpenShell controls an AI agent from outside the program the agent runs in; Softanza adds that boundary to the rules its own code already sets for agents
 
 - id: 2026-11-11-nvidia-openshell
 - date: 2026-11-11
@@ -1111,23 +1111,23 @@ Sources:
 - relevance: high
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-11-nvidia-openshell.md
 
-NVIDIA OpenShell is an open-source (Apache 2.0) runtime for AI agents, at v0.1.8 on November 10, 2026, and moving to the CNCF. Each agent runs in a sandbox whose files, system calls and network are confined by the kernel, a supervisor outside the agent checks every outbound request against a deny-by-default policy and adds real credentials only to requests bound for approved endpoints, and a prover uses formal logic to show what new access a policy change would grant before it is applied. It runs on Linux, on macOS with Apple Silicon, and on Windows through WSL 2 or Microsoft MXC.
+NVIDIA OpenShell is open-source software (Apache 2.0 licence) that runs and controls AI agents, programs in which a model acts through tools. It is at v0.1.8 on November 10, 2026, and is moving to the CNCF, the Cloud Native Computing Foundation, which hosts open-source projects. Each agent runs in a sandbox, an isolated environment whose files, system calls (requests to the operating system) and network are limited by the kernel, the core of the operating system. A supervisor outside the agent checks every outgoing request against a policy that refuses everything it does not allow, and adds real credentials (passwords and keys) only to requests bound for approved addresses. A prover uses formal logic to show what new access a policy change would grant before it is applied. It runs on Linux, on macOS with Apple Silicon, and on Windows through WSL 2 (which runs Linux inside Windows) or Microsoft MXC.
 
 For each reader:
-- developer: An agent that never holds a real credential cannot leak it: OpenShell adds the secret only to a request bound for an approved endpoint, outside the agent's reach.
-- maintainer: Softanza already decides in code which functions an agent may call and under which posture; it adds the boundary OpenShell shows, enforcement outside the agent's process, for secrets first and for model-written code next.
+- developer: An agent that never holds a real credential, a password or a key, cannot leak it: OpenShell adds the secret only to a request bound for an approved address, outside the agent's reach.
+- maintainer: Softanza's code already decides which functions an agent may call and under which posture, the level of trust a function runs with. It adds the boundary OpenShell shows, rules enforced outside the agent's process, for secrets first and for code written by a model next.
 
 Proposed:
-- stzlib.security: broker credentials for agents: an agent's outbound call names a secret held in stzSecretStore, and the engine attaches its value only to a request bound for an endpoint the governance approves, so neither the agent's code nor the model ever holds the value (routed)
-- stzlib.security: run model-written code and an agent's child processes inside an operating-system boundary outside the agent's process, deny by default on files and network (on Windows a job object or AppContainer, on Linux namespaces with seccomp or Landlock), and measure what each platform enforces natively (routed)
-- stzlib.intelligence: show, before a governance change is accepted, the access it adds: the functions, postures, endpoints and secrets an agent could reach after the change and not before, computed from the rules themselves (routed)
+- stzlib.security: hold credentials on behalf of agents: an agent's outgoing call names a secret kept in stzSecretStore, Softanza's store of secrets, and the engine attaches its value only to a request bound for an address the agent's rules (its governance) approve, so neither the agent's code nor the model ever holds the value (routed)
+- stzlib.security: run model-written code and an agent's child processes inside an operating-system boundary outside the agent's process, refusing all file and network access that is not allowed (on Windows a job object or AppContainer, on Linux namespaces with seccomp or Landlock, the means each system offers to confine a program), and measure what each platform enforces by itself (routed)
+- stzlib.intelligence: show, before a change to an agent's rules is accepted, the access it adds: the functions, postures, addresses and secrets an agent could reach after the change and not before, computed from the rules themselves (routed)
 
 Sources:
 - NVIDIA OpenShell: https://build.nvidia.com/openshell
 - NVIDIA/OpenShell (README): https://github.com/NVIDIA/OpenShell
 - OpenShell v0.1.8 release notes: https://github.com/NVIDIA/OpenShell/releases/tag/v0.1.8
 
-## NVIDIA Snapshot restores a warmed-up GPU inference worker in seconds; Softanza saves the warm state it pays for, a read prompt
+## NVIDIA Snapshot saves a GPU model server once it is fully started and restores it in seconds; Softanza saves the part that costs it time, a prompt the model has already read
 
 - id: 2026-11-11-nvidia-snapshot
 - date: 2026-11-11
@@ -1137,14 +1137,14 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-11-nvidia-snapshot.md
 
-On November 8, 2026 NVIDIA released Snapshot v0.3.0, an open-source (Apache 2.0) Kubernetes system that checkpoints a fully initialised GPU inference pod, CPU and GPU memory together, and restores it on another node instead of starting it again. It combines CRIU for the process with NVIDIA's cuda-checkpoint for the GPU, and works with vLLM, SGLang and TensorRT-LLM. On NVIDIA's own B200 tests, restore was 8.1 to 35.9 times faster than a cold start across 22 configurations, for example 4.7 seconds against 104 seconds for Qwen3-0.6B on vLLM.
+On November 8, 2026 NVIDIA released Snapshot v0.3.0, open-source software (Apache 2.0 licence) for Kubernetes, a system that runs programs across many servers. Snapshot saves a fully started GPU inference pod, a group of programs that serves a model, with its CPU and GPU memory together, and restores it on another server instead of starting it again. It combines CRIU, a tool that saves a running Linux process, with NVIDIA's cuda-checkpoint, which saves the state of the GPU. It works with vLLM, SGLang and TensorRT-LLM, programs that serve models. On NVIDIA's own tests with B200 GPUs, restoring was 8.1 to 35.9 times faster than a cold start, a start from nothing, across 22 configurations: for example 4.7 seconds against 104 seconds for Qwen3-0.6B on vLLM.
 
 For each reader:
-- developer: Restoring a warm process beats rebuilding it; for a small local model the warm state worth keeping is the prompt the model has already read, which can be saved and reloaded.
-- maintainer: Softanza loads a small model in 0.2 to 1.3 seconds, so its cost is reading long fixed prompts; it measures saving a prefilled KV cache and restoring it against prefilling again.
+- developer: Restoring a ready process is faster than building it again. For a small model on the user's own computer, the ready state worth keeping is the prompt the model has already read, which can be saved and reloaded.
+- maintainer: Softanza loads a small model in 0.2 to 1.3 seconds, so its cost is reading long fixed prompts. It measures saving the KV cache, the work the model keeps from a prompt it has read, and restoring it, against reading the prompt again.
 
 Proposed:
-- stzlib.intelligence: save the KV cache of a prefilled fixed prompt (system instructions, examples, a document) to disk, keyed by the model's sha256 and the prompt's tokens, and restore it instead of prefilling; measure restore time against the recorded 38.5 tokens per second CPU prefill, and check the next-token probabilities are identical (done)
+- stzlib.intelligence: save to disk the KV cache of a fixed prompt the model has read (system instructions, examples, a document), keyed by the model's sha256 fingerprint and the prompt's tokens, and restore it instead of reading the prompt again; measure the restore time against the recorded CPU reading speed of 38.5 tokens per second, and check that the probabilities of the next token are identical (done)
 
 Sources:
 - ai-dynamo/snapshot (README): https://github.com/ai-dynamo/snapshot
@@ -1152,7 +1152,7 @@ Sources:
 - Snapshot performance: https://github.com/ai-dynamo/snapshot/blob/main/docs/overview/performance.md
 - NVIDIA Dynamo Snapshot: Fast Startup for Inference Workloads on Kubernetes: https://developer.nvidia.com/blog/nvidia-dynamo-snapshot-fast-startup-for-inference-workloads-on-kubernetes/
 
-## NVIDIA ships a small drafter with each new model and speeds up llama.cpp; Softanza takes the algorithm into its own decoder
+## NVIDIA ships a small drafter model with each new model and speeds up llama.cpp; Softanza builds the same method into its own decoder
 
 - id: 2026-11-11-speculative-decoding-dflash
 - date: 2026-11-11
@@ -1162,21 +1162,21 @@ Sources:
 - relevance: high
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-11-speculative-decoding-dflash.md
 
-On September 3, 2026 NVIDIA said its work with the llama.cpp and vLLM communities gives up to 1.9 times higher local throughput on a GeForce RTX 5090, from GPU kernel work, better speculative decoding and faster prefill. Since then its new models ship with a small DFlash drafter, which llama.cpp's official server runs, and its open-source C++ runtime TensorRT Edge-LLM (0.11.1, October 28) added the Bolt E4B drafter and TensorRT for RTX on Windows. Most of the speed comes from CUDA code for NVIDIA's newest GPUs; the speculative-decoding algorithm itself is portable.
+On September 3, 2026 NVIDIA said its work with llama.cpp and vLLM, two open-source programs that run language models, gives up to 1.9 times higher local throughput (text written per second) on a GeForce RTX 5090. It credits GPU kernel work, better speculative decoding and faster prefill. In speculative decoding, a small drafter model guesses the next words and the large model checks them. Since then NVIDIA's new models ship with a small DFlash drafter, which llama.cpp's official server runs, and its open-source C++ runtime TensorRT Edge-LLM (0.11.1, October 28) added the Bolt E4B drafter and TensorRT for RTX on Windows. Most of the speed comes from CUDA code, written in NVIDIA's own programming system for its newest GPUs; the speculative-decoding method itself works on any hardware.
 
 For each reader:
-- maintainer: Softanza's decoder keeps its CPU and wgpu paths and measures speculative decoding with a small drafter of the same tokenizer, against its recorded 17.6 tokens per second decode.
+- maintainer: Softanza's decoder, the part of its engine that writes a model's text, keeps its two paths: the CPU, and wgpu, a library that reaches any graphics card. It measures speculative decoding with a small drafter that cuts text into the same pieces as the main model (the same tokenizer), against its recorded decode speed of 17.6 tokens per second.
 
 Proposed:
-- stzlib: measure speculative decoding in the engine's Zig decoder (a small drafter proposes several tokens, the main model checks them in one pass), with a drafter that shares the main model's tokenizer, against the recorded Qwen2.5-Coder-1.5B decode of 17.6 tokens per second on the CPU (routed)
-- stzlib: record the upstream ggml commit Softanza's vendored copy came from, so each later ggml improvement can be judged against it (routed)
+- stzlib: measure speculative decoding in the engine's decoder, written in the Zig programming language (a small drafter proposes several tokens, the main model checks them in one pass), with a drafter that shares the main model's tokenizer, the rule that cuts text into tokens, against the recorded Qwen2.5-Coder-1.5B decode of 17.6 tokens per second on the CPU (routed)
+- stzlib: record the exact upstream ggml commit, the point in ggml's own history, from which Softanza's vendored copy (the copy of ggml kept inside Softanza's own source) was taken, so each later ggml improvement can be judged against it (routed)
 
 Sources:
 - Sparks Fly: NVIDIA Accelerates Local AI at IFA 2026: https://blogs.nvidia.com/blog/local-ai-ifa-next-gen-agents-nv-pair-rtx-spark/
 - TensorRT Edge-LLM releases (0.11.0 and 0.11.1): https://github.com/NVIDIA/TensorRT-Edge-LLM/releases
 - NVIDIA-Nemotron-3.5-Bolt-E4B-4GB (model card, quick start with the DFlash drafter): https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB
 
-## Radar runs for any project: one file says what its agent learns and watches
+## Radar, Softanza's news watch, runs for any project: one file says what its agent learns and follows
 
 - id: 2026-11-09-lookout-for-any-project
 - date: 2026-11-09
@@ -1186,11 +1186,11 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-09-lookout-for-any-project.md
 
-Radar now reads everything that belongs to its project from one file, radar.yaml: the project, the watch, its readers, its map, and what the watching agent learns before each survey. The feed, the site with its trends, and the bar take their names and texts from it, and version 1.1.0 of the bar reads any watch's feed with the key the page gives it.
+Radar is the watch that reads news for Softanza and publishes this feed. It now reads everything that belongs to its project from one configuration file, radar.yaml: the project, what it watches, its readers, its map of topics, and what the watching agent (the AI model that reads the sources and writes the entries) learns before each survey. The feed, the site with its trends, and the bar (a small script a web page includes to show a watch's latest entries) take their names and texts from it. Version 1.1.0 of the bar reads any watch's feed with the signing key the page gives it.
 
 For each reader:
-- developer: Any project can run its own Radar: copy the repository, write radar.yaml, and point the bar at your feed with data-feed and data-key.
-- maintainer: Radar's project-specific values now live in radar.yaml, checked before every run; bar 1.1.0 is the version to pin, and 1.0.0 keeps working.
+- developer: Any project can run its own Radar: copy the repository, write radar.yaml, and point the bar at your feed with its data-feed and data-key settings.
+- maintainer: Radar's project-specific values now live in radar.yaml, which is checked before every run. Bar 1.1.0 is the version to pin, that is, to name exactly in the page that uses it; 1.0.0 keeps working.
 
 Sources:
 - Your own Radar (docs/ADOPT.md): https://github.com/mayouni/stzradar/blob/main/docs/ADOPT.md
@@ -1206,17 +1206,17 @@ Sources:
 - relevance: high
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-08-agent-approvals-leak-secrets.md
 
-Apiiro reports that when a Claude Code user approves a command with "Yes, and don't ask again", the exact command, including any password or key typed into it, is saved as a permission rule in .claude/settings.local.json inside the project. The file is kept out of git only by the developer's global ignore list, not by the repository's own .gitignore, and Apiiro counted 1,122 public copies on GitHub holding a real secret, out of 104,185.
+Apiiro, a security company, reports on Claude Code, a coding agent (an AI program that writes code and runs commands for a programmer). When a user approves a command with "Yes, and don't ask again", the exact command, including any password or key typed into it, is saved as a permission rule in .claude/settings.local.json inside the project. Git, the tool that records a project's history, is told to leave this file out only by an ignore list on the programmer's own machine, not by the .gitignore file that travels with the project. Apiiro counted 1,122 public copies on GitHub holding a real secret, out of 104,185.
 
 For each reader:
-- developer: Open .claude/settings.local.json in each project you use a coding agent in, delete any rule that contains a password, key or token, and rotate it if the file was ever committed.
-- maintainer: Add .claude/settings.local.json to your repository's own .gitignore, and scan agent folders, transcripts and memory files for passwords written inside commands.
+- developer: Open .claude/settings.local.json in each project where you use a coding agent. Delete any rule that contains a password, key or token. If the file was ever committed (saved into the project's history), rotate the secret: replace it with a new one.
+- maintainer: Add .claude/settings.local.json to your repository's own .gitignore, the file that lists what git leaves out. Scan agent folders, session transcripts and memory files for passwords written inside commands.
 
 Proposed:
-- stzlib: add .claude/settings.local.json to the repository's own .gitignore, so the protection travels with the repository and not with one machine (routed)
+- stzlib: add .claude/settings.local.json to the repository's own .gitignore, so the protection goes with every copy of the repository and does not depend on one machine (routed)
 - haro: add .claude/settings.local.json to the repository's own .gitignore, for the same reason (routed)
-- stzlib.security: add a check for passwords written inside commands (PGPASSWORD=, sshpass -p, mysql -p, bearer headers) over agent settings, transcripts, memory files and handoff notes (routed)
-- softanza: write the house rule: a secret is referenced as an environment variable in a command, never typed into it (routed)
+- stzlib.security: add a check that finds passwords written inside commands (PGPASSWORD=, sshpass -p, mysql -p, bearer headers) in agent settings, session transcripts, memory files and handoff notes (routed)
+- softanza: write Softanza's working rule: a command refers to a secret by the name of an environment variable, and never contains the secret itself (routed)
 
 Sources:
 - Coding Agents Copy Your Secrets to a Hidden File. Thousands Are on GitHub: https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again
@@ -1231,14 +1231,14 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-08-feed-signing.md
 
-Radar publishes an SSH signature beside each feed file, feed/index.json.sig and feed/feed.json.sig, made with one Ed25519 key kept for this purpose by Radar's maintainer. Any reader with OpenSSH can check a feed with ssh-keygen against the public key and the namespace radar-feed. The change adds files and adds nothing to the feed itself, so the feed stays at version 1; docs/FEED.md gives the key, its fingerprint and the command.
+Radar's feed is the data file that programs read to show its notices. Radar now publishes an SSH signature beside each feed file, feed/index.json.sig and feed/feed.json.sig: a short file, made with a secret key, that proves the feed file is exactly what was signed. It is made with one Ed25519 key (a common kind of signing key) kept for this purpose by Radar's maintainer. Any reader with OpenSSH, a common set of security tools, can check a feed with its ssh-keygen command against the public key and the namespace radar-feed. The change adds files and adds nothing to the feed itself, so the feed stays at version 1; docs/FEED.md gives the key, its fingerprint and the command.
 
 For each reader:
-- developer: Radar's feed carries a signature beside each file; a program that shows its notices should check it with ssh-keygen before showing anything.
-- maintainer: Pin Radar's key fingerprint in your reader rather than fetching the key from the same place as the feed.
+- developer: Radar's feed carries a signature beside each file. A program that shows its notices should check the signature with ssh-keygen before it shows anything.
+- maintainer: Write Radar's key fingerprint, a short code that names the key, into your reader's own code, and compare it there. Do not rely only on a key fetched from the same place as the feed.
 
 Proposed:
-- stzlib: add the signature check to the reader proposed in docs/READER.md, with the key's fingerprint pinned in the library (proposed)
+- stzlib: add the signature check to the feed reader proposed in docs/READER.md, with the key's fingerprint written into the library (proposed)
 
 Sources:
 - The feed contract, version 1: https://github.com/mayouni/stzradar/blob/main/docs/FEED.md
@@ -1253,10 +1253,10 @@ Sources:
 - relevance: low
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-08-github-blocks-pull-request-target.md
 
-GitHub announced on November 2, 2026 that from December 2, 2026, GitHub Actions blocks pull_request_target events by default in every public repository unless an Actions event policy allows them. Enforcement is tried in two windows, November 9 and November 16, 16:00 to 18:00 UTC. Private and internal repositories are not affected.
+GitHub announced on November 2, 2026 that from December 2, 2026, GitHub Actions, its service that runs automated jobs on a repository, blocks pull_request_target events by default in every public repository, unless an Actions event policy (a setting that says which events may start a job) allows them. pull_request_target starts a job, with access to the repository's secrets, when someone proposes a change. The block is tried in two periods, November 9 and November 16, 16:00 to 18:00 UTC. Private and internal repositories are not affected.
 
 For each reader:
-- developer: If your public project's workflows use pull_request_target, expect them to fail on November 9 and 16 between 16:00 and 18:00 UTC, and to stop from December 2 unless you allow them.
+- developer: If the automated jobs of your public project use pull_request_target, expect them to fail on November 9 and 16 between 16:00 and 18:00 UTC, and to stop from December 2 unless you allow them.
 - maintainer: Check your public repositories for pull_request_target before December 2; Softanza's own repositories do not use it.
 
 Sources:
@@ -1272,15 +1272,15 @@ Sources:
 - relevance: high
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-08-llm-repairs-pass-wrong.md
 
-A study submitted on November 5, 2026 looks at code that models repair after documented changes in CPython, Node.js and SQLite. Repairs that run cleanly can still give wrong answers: a gate built on typical inputs let 41% of the wrong repairs through, and adding one input written from the release note cut that to 6.5%. The expected outputs came from the old program on the old runtime.
+An API is the set of functions and commands one program offers to others. A study submitted on November 5, 2026 looks at code that AI models repair after documented changes in the APIs of CPython, Node.js and SQLite. Repairs that run without errors can still give wrong answers: a set of checks built on typical inputs let 41% of the wrong repairs through, and adding one input written from the release note, the text that lists what changed, cut that to 6.5%. The expected outputs came from the old program on the old version of the software it runs on.
 
 For each reader:
-- developer: When an agent repairs code for a changed API, test the repair with one input that exercises the change, and take the expected answer from the old version.
+- developer: When an agent repairs code for a changed API, test the repair with one input that uses the change, and take the expected answer from the old version.
 - learner: A program that runs without errors can still be wrong: test it with the case that changed, not only with the usual ones.
-- maintainer: Gate every model-made port or repair on edge inputs taken from the change itself, with expected outputs from the old runtime, never from the model's own tests alone.
+- maintainer: Before you accept code that a model ported or repaired, test it on edge inputs, inputs chosen to hit the exact case that changed, with expected outputs taken from the old version. Do not rely only on the tests the model wrote for itself.
 
 Proposed:
-- stzlib: for code ported to Haro by an agent, gate each change on at least one input that exercises the documented difference, with the expected output read off the old runtime (routed)
+- stzlib: for code moved to Haro by an agent, accept each change only after it passes at least one input that uses the documented difference, with the expected output taken from the old runtime (routed)
 
 Sources:
 - Accepted but Wrong: Silent Failures of LLM Code Repairs after API Migrations: https://arxiv.org/abs/2611.08269
@@ -1296,16 +1296,16 @@ Sources:
 - relevance: high
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-08-lookout-opens.md
 
-Softanza opened Radar, a public repository that reads developments in AI at their source and judges each one against what Softanza builds. Every entry is written twice in one file, as a page for people and as data for programs, and a feed is generated from the data.
+Softanza opened Radar, a public repository that reads developments in AI at their source and judges each one against what Softanza builds. Every entry is written twice in one file, as a page for people and as data for programs, and a feed, a data file that other programs can fetch and read, is generated from the data.
 
 For each reader:
-- developer: Softanza now keeps a public watch on AI developments: read it on GitHub, or fetch feed/index.json to show its notices in your own tools.
+- developer: Softanza now keeps a public watch on AI developments. Read it on GitHub, or fetch feed/index.json to show its notices in your own tools.
 - learner: There is now one place that explains, in plain words, what changes in AI mean for what you learn with Softanza.
-- maintainer: Radar is open: send it the AI developments that touch your project, and expect the tasks it proposes to reach you through Bangalo.
+- maintainer: Radar is open. Send it the AI developments that touch your project, and expect the tasks it proposes to reach you through Bangalo, the system that coordinates Softanza's projects.
 
 Proposed:
-- softanza: run the first weekly survey and publish its digest (proposed)
-- stzlib: propose a command that reads this feed for its user's audience and level (proposed)
+- softanza: run the first weekly survey of AI developments and publish its digest, the weekly summary (proposed)
+- stzlib: propose a command that reads this feed and selects the notices for its user's audience and level (proposed)
 
 Sources:
 - Radar's README: https://github.com/mayouni/stzradar
@@ -1321,14 +1321,14 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-08-mcp-oauth-resource-check.md
 
-Two advisories published on November 5, 2026 describe the same flaw in two MCP clients, the Go SDK mcp-go before 1.2.1 and the ChatCLI agent before 1.215.2: the client took the resource named in a server's protected resource metadata without checking that it matched the server it had connected to. A malicious MCP server could name another server on the same authorization server, have the user sign in, and replay the token it received.
+MCP (Model Context Protocol) is a standard way for an AI agent, the client, to use tools offered by programs called MCP servers. Two security advisories published on November 5, 2026 describe the same flaw in two MCP clients, the Go library mcp-go before 1.2.1 and the ChatCLI agent before 1.215.2. When it asked for a token, a string that proves the user signed in, the client took the resource the token was for from the server's own description of itself, without checking that this resource matched the server it had connected to. A malicious MCP server could name another server that uses the same sign-in service, have the user sign in, and reuse the token it received to act on that other server.
 
 For each reader:
-- developer: If you use mcp-go or ChatCLI, update to mcp-go 1.2.1 or ChatCLI 1.215.2, and only sign in to MCP servers you chose yourself.
-- maintainer: An MCP client must check that the resource a server declares is the server URL it connected to before it asks for a token.
+- developer: If you use mcp-go or ChatCLI, update to mcp-go 1.2.1 or ChatCLI 1.215.2, and sign in only to MCP servers you chose yourself.
+- maintainer: Before an MCP client asks for a token, it must check that the resource the server declares is the server address it connected to.
 
 Proposed:
-- stzlib: record as a requirement for any MCP client Softanza builds: the declared resource is checked against the configured server URL before a token is requested, with a guard that a mismatching server is refused (routed)
+- stzlib: record as a requirement for any MCP client Softanza builds: the declared resource is checked against the configured server address before a token is requested, with a guard, a test that runs with the library, showing that a server whose resource does not match is refused (routed)
 
 Sources:
 - GHSA-h3x9-8c36-m89w: mcp-go OAuth protected resource metadata not validated: https://github.com/advisories/GHSA-h3x9-8c36-m89w
@@ -1345,14 +1345,14 @@ Sources:
 - relevance: high
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-08-spillway-target-admission.md
 
-A paper submitted on November 4, 2026 proposes a defence for tool-using agents against prompt injection that does not rely on a model: a call with side effects is admitted only if every target it names that is not in the user's request was returned in a typed identity field, such as an email address or a channel, by a read-only tool. A rule-based sanitizer removes instruction-like text, and a local model reviews only the calls the rule refused. The authors report no successful in-scope attack across twelve benchmark settings.
+Prompt injection is an attack that hides instructions in text an AI agent reads, such as an email, so that the agent obeys them. A paper submitted on November 4, 2026 proposes a defence for agents that use tools, and the defence does not rely on a model. A call that changes something (sending, paying, deleting) is allowed only if every target it names that is not in the user's request was returned by a tool that only reads, in a field whose type marks it as an identity, such as an email address or a channel. A sanitizer written as fixed rules removes text that looks like instructions, and a model run on the user's own machine reviews only the calls the rule refused. The authors report no successful attack within the scope of the defence across twelve test settings.
 
 For each reader:
-- developer: A strong defence against prompt injection is a plain rule, not a smarter model: let an agent send or pay only to a target that came from the user or from a trusted, typed field.
-- maintainer: Compare Softanza's tool governance with SPILLWAY's admission rule: where a side effect's target comes from matters as much as which tool is allowed.
+- developer: A strong defence against prompt injection is a plain rule rather than a smarter model: let an agent send or pay only to a target that came from the user or from a trusted, typed field.
+- maintainer: Compare the rules Softanza uses to govern its agents' tools with SPILLWAY's admission rule: where the target of an action comes from matters as much as which tool is allowed.
 
 Proposed:
-- stzlib.security: study whether Softanza's agent governance can check the provenance of a side effect's target, not only the tool's name, and report what it would take (done)
+- stzlib.security: study whether the rules that govern Softanza's agents can check where the target of an action came from, and not only the tool's name, and report what it would take (done)
 
 Sources:
 - SPILLWAY: Separating Target Admission from Sanitization to Defend Tool-Using Agents against Prompt Injection: https://arxiv.org/abs/2611.07222
@@ -1368,20 +1368,20 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-08-tool-paths-from-prompts-run-code.md
 
-The Python prompt library banks, up to version 2.4.2, read a tool's import path from the text of a prompt template and imported and called whatever it named when the model asked for that tool (CVE-2026-61536, high). Whoever could write a template, in a shared registry or a fetched prompt, could run code in the application. Version 2.4.3 resolves tools only from a registry filled at render time.
+banks is a Python library for writing prompts, the text sent to an AI model, as templates. Up to version 2.4.2 it read a tool's import path, the name that locates a piece of code, from the text of a prompt template, and loaded and called whatever that path named when the model asked for the tool (CVE-2026-61536, rated high). Whoever could write a template, in a shared store of prompts or in a prompt fetched from elsewhere, could run code inside the application. Version 2.4.3 looks tools up only in a registry, a fixed list of tools that the program fills when it prepares the prompt.
 
 For each reader:
-- developer: If your agent resolves a tool from a name or path found in a prompt or a config file, resolve it only against a list of tools you registered in code.
-- maintainer: Check that every way an agent finds a tool goes through an explicit registry, never through an import or a lookup built from text.
+- developer: If your agent finds a tool from a name or path written in a prompt or a configuration file, look it up only in a list of tools you registered in your code.
+- maintainer: Check that every way an agent finds a tool goes through an explicit registry, never through loading code by a name built from text.
 
 Proposed:
-- stzlib.intelligence: check that declarative agents resolve their tools only against tools registered in code, and add a guard that a tool named only in the agent's text is refused (routed)
+- stzlib.intelligence: check that agents described in text find their tools only among tools registered in code, and add a guard, a test that runs with the library, showing that a tool named only in the agent's text is refused (routed)
 
 Sources:
 - GHSA-64vx-6h2c-rjh7: banks CompletionExtension tool import path: https://github.com/advisories/GHSA-64vx-6h2c-rjh7
 - The fix: resolve tool callables from an explicit registry: https://github.com/masci/banks/commit/e443f112b80a20ac24438afe4eb8f8a746a8396d
 
-## Zig 0.17.1 fixes the blockers of 0.17.0; Softanza measures the move from 0.15.2
+## Zig 0.17.1 fixes the problems that stopped upgrades to 0.17.0; Softanza measures the move from 0.15.2
 
 - id: 2026-11-08-zig-0-17-1
 - date: 2026-11-08
@@ -1391,14 +1391,14 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-11-08-zig-0-17-1.md
 
-Zig 0.17.1 is a bug-fix release that addresses more than 57 issues reported after 0.17.0, chiefly regressions and upgrade blockers; the project says most users who could not move to 0.17.0 should be able to move to 0.17.1. Its news page dates it November 3, 2026 and its download page November 2.
+Zig is a programming language. Zig 0.17.1 is a release that fixes errors: it addresses more than 57 issues reported after 0.17.0, chiefly regressions (things that worked before and broke) and problems that stopped people from upgrading. The project says most users who could not move to 0.17.0 should be able to move to 0.17.1. Its news page dates it November 3, 2026 and its download page November 2.
 
 For each reader:
-- maintainer: Zig 0.17.1 is the first 0.17 release meant to be upgraded to; Softanza builds on 0.15.2 and measures the move on a branch before it plans it.
+- maintainer: Zig 0.17.1 is the first 0.17 release meant to be upgraded to. Softanza builds on 0.15.2, and it measures the move on a branch, a separate line of work in its repository, before it plans it.
 
 Proposed:
-- stzlib: measure what building the engine on Zig 0.17.1 breaks, on a branch, as one capped build, and report the count before planning the move (routed)
-- haro: measure the same for Haro's VM, after stzlib's measurement and never at the same time (routed)
+- stzlib: measure what building the engine on Zig 0.17.1 breaks, on a branch, in one build with limited parallel work, and report the count before planning the move (routed)
+- haro: measure the same for Haro's virtual machine, the program that runs Haro code, after stzlib's measurement and never at the same time (routed)
 
 Sources:
 - 0.17.1 Released: https://ziglang.org/news/0.17.1-released/

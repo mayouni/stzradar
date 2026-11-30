@@ -4,23 +4,23 @@
 {
   "id": "2026-11-08-feed-signing",
   "date": "2026-11-08",
-  "updated": "2026-11-09",
+  "updated": "2026-11-30",
   "title": "Radar's feed is signed: check it came from this repository unchanged",
   "kind": "feature",
-  "summary": "Radar publishes an SSH signature beside each feed file, feed/index.json.sig and feed/feed.json.sig, made with one Ed25519 key kept for this purpose by Radar's maintainer. Any reader with OpenSSH can check a feed with ssh-keygen against the public key and the namespace radar-feed. The change adds files and adds nothing to the feed itself, so the feed stays at version 1; docs/FEED.md gives the key, its fingerprint and the command.",
+  "summary": "Radar's feed is the data file that programs read to show its notices. Radar now publishes an SSH signature beside each feed file, feed/index.json.sig and feed/feed.json.sig: a short file, made with a secret key, that proves the feed file is exactly what was signed. It is made with one Ed25519 key (a common kind of signing key) kept for this purpose by Radar's maintainer. Any reader with OpenSSH, a common set of security tools, can check a feed with its ssh-keygen command against the public key and the namespace radar-feed. The change adds files and adds nothing to the feed itself, so the feed stays at version 1; docs/FEED.md gives the key, its fingerprint and the command.",
   "stance": "adopt",
   "relevance": "medium",
   "level": "info",
   "audiences": ["developer", "maintainer"],
   "notice": {
-    "developer": "Radar's feed carries a signature beside each file; a program that shows its notices should check it with ssh-keygen before showing anything.",
-    "maintainer": "Pin Radar's key fingerprint in your reader rather than fetching the key from the same place as the feed."
+    "developer": "Radar's feed carries a signature beside each file. A program that shows its notices should check the signature with ssh-keygen before it shows anything.",
+    "maintainer": "Write Radar's key fingerprint, a short code that names the key, into your reader's own code, and compare it there. Do not rely only on a key fetched from the same place as the feed."
   },
   "areas": ["softanza", "stzlib", "radar"],
   "domains": ["security"],
   "concerns": ["trust"],
   "actions": [
-    { "area": "stzlib", "do": "add the signature check to the reader proposed in docs/READER.md, with the key's fingerprint pinned in the library", "state": "proposed", "dates": { "proposed": "2026-11-08" } }
+    { "area": "stzlib", "do": "add the signature check to the feed reader proposed in docs/READER.md, with the key's fingerprint written into the library", "state": "proposed", "dates": { "proposed": "2026-11-08" } }
   ],
   "status": "done",
   "confidence": "read",
@@ -34,27 +34,36 @@
 
 ## What happened
 
-`docs/FEED.md` has promised, since the feed opened, a signature beside each feed file. On 2026-11-08 the maintainer
-chose how: an SSH signature, made with `ssh-keygen -Y sign`, with a key used for nothing else. The key lives on the
-maintainer's machine, outside every repository, and is allowed to sign Radar's feed and nothing else. This entry
-announced it before it landed, as the contract requires.
+Radar is Softanza's public watch on AI: it reads developments in AI and judges each one against what Softanza builds.
+Its feed is the data file that other programs fetch to show Radar's notices. `docs/FEED.md`, the document that sets
+the rules of the feed, has promised since the feed opened that a signature would sit beside each feed file.
+
+A signature works with a pair of keys. The secret key, which only the publisher holds, makes the signature; the public
+key, which anyone may hold, checks it. If a single byte of the file changes, the check fails. On 2026-11-08 the
+maintainer chose how to sign: an SSH signature, made with the command `ssh-keygen -Y sign`, with a key used for
+nothing else. SSH is a common tool for secure connections between computers, and its `ssh-keygen` command can also
+sign files. The key lives on the maintainer's machine, outside every repository, and is allowed to sign Radar's feed
+and nothing else. This entry announced the change before it was made, as the feed's rules require.
 
 ## Why it matters to Softanza
 
-A feed that puts text in front of users is an attack surface. Today a reader can trust the feed only as far as it
-trusts the address it fetched it from. A signature lets a reader check, with a tool already installed on most
-developer machines, that the bytes it holds are the bytes Radar's maintainer published, and refuse anything else.
+A feed puts text in front of users, so an attacker who could change it would reach those users. Today a reader can
+trust the feed only as far as it trusts the address it fetched it from. A signature lets a reader check, with a tool
+already installed on most programmers' machines, that the bytes it holds are the bytes Radar's maintainer published,
+and refuse anything else.
 
-The choice of SSH signatures is deliberate: nothing to install, one command to verify, and a namespace that keeps a
-Radar signature from being mistaken for a signature on anything else.
+SSH signatures were chosen for three reasons: nothing has to be installed, one command checks a file, and a
+namespace (a label written into the signature, here `radar-feed`) keeps a Radar signature from being taken as a
+signature on anything else.
 
 ## What we do
 
-- Publish the public key and its fingerprint in the repository and in `docs/FEED.md`, with the command that checks a
-  feed, and sign both files at every publish from then on.
-- A week goes public only after the maintainer reads its digest; the feed is signed at that moment, never by a
-  scheduled run.
-- When it lands, this entry is corrected to say so, with the key's fingerprint.
+- Publish the public key and its fingerprint (a short code computed from the key that names it) in the repository
+  and in `docs/FEED.md`, with the command that checks a feed, and sign both feed files at every publication from then
+  on.
+- A week is published only after the maintainer reads its digest, the weekly summary; the feed is signed at that
+  moment, by the maintainer, never by a program that runs on a schedule.
+- When signing is in place, correct this entry to say so, with the key's fingerprint.
 
 ## Sources
 

@@ -4,23 +4,23 @@
 {
   "id": "2026-11-08-tool-paths-from-prompts-run-code",
   "date": "2026-11-08",
-  "updated": "2026-11-09",
+  "updated": "2026-11-30",
   "title": "A prompt library ran any function a template named: tools must come from a registry",
   "kind": "security",
-  "summary": "The Python prompt library banks, up to version 2.4.2, read a tool's import path from the text of a prompt template and imported and called whatever it named when the model asked for that tool (CVE-2026-61536, high). Whoever could write a template, in a shared registry or a fetched prompt, could run code in the application. Version 2.4.3 resolves tools only from a registry filled at render time.",
+  "summary": "banks is a Python library for writing prompts, the text sent to an AI model, as templates. Up to version 2.4.2 it read a tool's import path, the name that locates a piece of code, from the text of a prompt template, and loaded and called whatever that path named when the model asked for the tool (CVE-2026-61536, rated high). Whoever could write a template, in a shared store of prompts or in a prompt fetched from elsewhere, could run code inside the application. Version 2.4.3 looks tools up only in a registry, a fixed list of tools that the program fills when it prepares the prompt.",
   "stance": "learn",
   "relevance": "medium",
   "level": "advice",
   "audiences": ["developer", "maintainer"],
   "notice": {
-    "developer": "If your agent resolves a tool from a name or path found in a prompt or a config file, resolve it only against a list of tools you registered in code.",
-    "maintainer": "Check that every way an agent finds a tool goes through an explicit registry, never through an import or a lookup built from text."
+    "developer": "If your agent finds a tool from a name or path written in a prompt or a configuration file, look it up only in a list of tools you registered in your code.",
+    "maintainer": "Check that every way an agent finds a tool goes through an explicit registry, never through loading code by a name built from text."
   },
   "areas": ["stzlib", "stzlib.intelligence", "stzlib.security"],
   "domains": ["agents", "security"],
   "concerns": ["trust"],
   "actions": [
-    { "area": "stzlib.intelligence", "do": "check that declarative agents resolve their tools only against tools registered in code, and add a guard that a tool named only in the agent's text is refused", "state": "routed", "dates": { "proposed": "2026-11-08", "routed": "2026-11-08" } }
+    { "area": "stzlib.intelligence", "do": "check that agents described in text find their tools only among tools registered in code, and add a guard, a test that runs with the library, showing that a tool named only in the agent's text is refused", "state": "routed", "dates": { "proposed": "2026-11-08", "routed": "2026-11-08" } }
   ],
   "status": "routed",
   "confidence": "read",
@@ -35,29 +35,35 @@
 
 ## What happened
 
-banks is a Python library for writing prompts as templates. A template can declare the tools a model may call, and
-each tool carried an import path. When the model emitted a call to that tool, banks imported the module the path
-named, took the function, and called it with the model's arguments. Nothing checked the path. The advisory, published
-to the GitHub Advisory Database on November 5, 2026 (CVE-2026-61536, CVSS 7.5), names who could control it: anyone
-who can write a template body, for example through a shared prompt registry, files on shared storage, or prompts
-fetched over the network. An earlier fix for a sibling flaw did not cover this path.
+banks is a Python library for writing prompts, the text given to an AI model, as templates: texts with blanks that
+the program fills before sending them. A template can declare the tools a model may call, that is, functions of the
+program the model may ask to run. Each tool carried an import path, the name Python uses to find a module (a file of
+code) and a function inside it. When the model asked for that tool, banks loaded the module the path named, took the
+function, and called it with the arguments the model gave. Nothing checked the path.
 
-The fix in 2.4.3 registers each tool's function by name when the template is rendered, looks tools up only in that
-registry, no longer imports anything named in text, and stops sending the path to the model.
+A security advisory is a public notice of a flaw in a program. This one was published in the GitHub Advisory Database
+on November 5, 2026 (CVE-2026-61536, the flaw's shared identifier; CVSS 7.5, a score of how serious it is, from 0 to
+10). It names who could control the path: anyone who can write the body of a template, for example through a shared
+store of prompts, files on shared storage, or prompts fetched over the network. An earlier fix, for a related flaw
+in the same library, did not cover this path.
+
+The fix in 2.4.3 registers each tool's function by name when the template is filled in, looks tools up only in that
+registry, no longer loads anything named in text, and stops sending the path to the model.
 
 ## Why it matters to Softanza
 
 Softanza has declarative agents: an agent described as text, which names the tools it may use. The pattern that
-failed here is general. When text names code and something resolves that name dynamically, whoever writes the text
-chooses the code. The cure is equally general, and it is the one the maintainers chose: the text may only pick
-among tools that code registered beforehand.
+failed here is general. When text names code, and the program finds that code by the name while it runs, whoever
+writes the text chooses the code. The remedy is general too, and it is the one the maintainers chose: the text may
+only pick among tools that the program's code registered beforehand.
 
-The action asks the owning plane to confirm that Softanza's agents resolve their tools this way, and to keep a guard
-that proves a tool named only in text is refused.
+The action asks the part of Softanza that owns its agents to confirm that they find their tools this way, and to keep
+a guard, a test that runs with the library, that proves a tool named only in text is refused.
 
 ## What we do
 
-- Propose to stzlib's intelligence plane, through Central, the check and the guard above.
+- Propose to the intelligence part of stzlib, Softanza's library, through Central (the session that coordinates
+  Softanza's work across its repositories), the check and the guard above.
 
 ## Sources
 

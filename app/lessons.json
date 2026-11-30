@@ -20,7 +20,7 @@
           "cmd": "psql \"$DATABASE_URL\" -c \"select 1\""
         }
       ],
-      "lesson": "A coding agent asks before it runs a command. When you approve a command for good, it remembers the exact text of that command, so it can recognise it next time. If the command contained a password, the password is now stored in a plain file inside your project. Files in a project tend to get committed and published. The cure is to keep secrets out of commands: put them in environment variables and write their names.",
+      "lesson": "A coding agent is an AI program that writes code and runs commands for a programmer, and it asks before it runs a command. When you approve a command for good, it remembers the exact text of that command, so it can recognise it next time. If the command contained a password, the password is now stored in a plain file inside your project. Files in a project are often committed, saved into the project's history, and then published. The fix is to keep secrets out of commands: put them in environment variables and write only their names.",
       "terms": [
         [
           "allow list",
@@ -29,6 +29,10 @@
         [
           "environment variable",
           "a named value the shell keeps outside your files"
+        ],
+        [
+          "commit",
+          "a change saved into a project's history with git"
         ],
         [
           "rotate",
@@ -115,8 +119,12 @@
           "cmd": "grep -rn \"pull_request_target\" .github/workflows"
         }
       ],
-      "lesson": "GitHub Actions can run a workflow when someone opens a pull request. The pull_request_target event runs it with the main repository's secrets, even for a pull request from a stranger's fork. If that workflow runs the stranger's code, the code can take the secrets. GitHub now blocks the event by default in public repositories.",
+      "lesson": "GitHub Actions is GitHub's service that runs automated jobs on a repository. It can run a job when someone opens a pull request, a proposed change. The pull_request_target event runs that job with the main repository's secrets, even for a pull request from a stranger's fork. If that job runs the stranger's code, the code can take the secrets. GitHub now blocks the event by default in public repositories.",
       "terms": [
+        [
+          "pull request",
+          "a proposed change to a repository, waiting to be accepted"
+        ],
         [
           "fork",
           "a copy of a repository under another account"
@@ -198,11 +206,15 @@
           "cmd": "# expected output recorded on the OLD runtime\nexpected = run_on_old_runtime(edge_input)\nassert repaired(edge_input) == expected"
         }
       ],
-      "lesson": "When an API changes, an AI can repair code so that it runs without errors and still gives wrong answers. Tests with ordinary inputs miss this. One input chosen from the change note, with the right answer taken from the old program, catches most wrong repairs.",
+      "lesson": "An API is the set of functions one program offers to others. When an API changes, an AI can repair code so that it runs without errors and still gives wrong answers. Tests with ordinary inputs miss this. One input chosen from the release note, the text that lists what changed, with the right answer taken from the old program, catches most wrong repairs.",
       "terms": [
         [
+          "API",
+          "the set of functions and commands one program offers to others"
+        ],
+        [
           "regression test",
-          "a test that pins behaviour so a change cannot alter it unseen"
+          "a test that fixes the expected behaviour, so a change cannot alter it unnoticed"
         ],
         [
           "edge input",
@@ -231,7 +243,7 @@
         ],
         [
           "fingerprint",
-          "a short hash that names one key"
+          "a short code computed from a key, which names that one key"
         ]
       ],
       "quiz": [
@@ -285,7 +297,7 @@
           "cmd": "ssh-keygen -t ed25519 -f ~/.ssh/watch_feed -C feed@your-watch"
         }
       ],
-      "lesson": "A tool built for one project usually hides that project everywhere in its code: names, addresses, texts. Radar gathered all of it into one file, radar.yaml, and the tools read that file instead. Changing the file changes the whole watch: what its agent studies, what it reads, who it writes for, and what the site and the bar show. The parts every watch shares, like the feed's fields and its signature, stay the same, so one reader works for all of them.",
+      "lesson": "Radar is a news watch: an AI agent reads sources and writes short entries, and Radar publishes them as a feed, a signed list of entries that other pages read. A tool built for one project usually repeats that project's names, addresses and texts all through its code. Radar gathered all of them into one file, radar.yaml, and its tools read that file instead. Changing the file changes the whole watch: what its agent studies, what it reads, who it writes for, and what the site and the bar (the small script a web page includes to show the latest entries) show. The parts every watch shares, such as the feed's fields and its signature, stay the same, so one reader works for all of them.",
       "terms": [
         [
           "configuration file",
@@ -478,7 +490,7 @@
           "cmd": "state = model.prefill(ticket); answers = [state.ask(q) for q in questions]"
         }
       ],
-      "lesson": "A small model can be asked to write an answer, or to say how likely each allowed answer is. The second is often more reliable, because the model cannot wander off the list. Liquid AI's d1 models take this further: they read one input once and answer a whole list of questions about it, each with a probability you can trust as a probability. LFM3 is also built for small devices: most of its layers are cheap convolutions, with attention kept for long context.",
+      "lesson": "A small model can be asked to write an answer, or to say how likely each allowed answer is. The second is often more reliable, because the model can only choose from the list. Liquid AI's d1 models take this further: they read one input once and answer a whole list of questions about it, each with a probability that matches how often the answer is right. LFM3 is also built to run on phones and laptops. Most of its layers are convolutions, a cheap operation that mixes each word with its close neighbours; a few layers use attention, which compares each word with many earlier words and is kept for long texts.",
       "terms": [
         [
           "forward pass",
@@ -519,7 +531,7 @@
           "cmd": "diff answer_prefilled.txt answer_restored.txt"
         }
       ],
-      "lesson": "Before a language model can answer, it must read its prompt, and it stores what it read in a KV cache. Reading a long prompt is slow on an ordinary computer. NVIDIA Snapshot saves a whole warmed-up GPU process and restores it in seconds instead of minutes. The same idea works on a laptop at a smaller scale: save the KV cache of a prompt you always use, and load it next time instead of reading the prompt again.",
+      "lesson": "Before a language model can answer, it must read its prompt, and it keeps what it read in a KV cache. Reading a long prompt is slow on an ordinary computer. NVIDIA Snapshot saves a whole GPU model server once it is fully started, and restores it in seconds instead of minutes. The same idea works on a laptop at a smaller size: save the KV cache of a prompt you always use, and load it next time instead of reading the prompt again.",
       "terms": [
         [
           "cold start",
@@ -560,7 +572,7 @@
           "cmd": "grep -rnE \"https?://\" agent/ | sort -u"
         }
       ],
-      "lesson": "An AI agent is useful because it can act: read files, run code, call services. The danger is that a model's output decides what it does, and that output can be manipulated. OpenShell puts the rules outside the agent: the operating system limits what files and network it can touch, a supervisor checks each request, and real passwords are added only when a request goes to an approved place, so the agent never holds them. A prover can show what a change of rules would newly allow before anyone accepts it.",
+      "lesson": "An AI agent is useful because it can act: read files, run code, call services. The danger is that a model's output decides what the agent does, and that output can be manipulated. OpenShell puts the rules outside the agent: the operating system limits which files and network addresses it can touch, a supervisor program checks each request, and real passwords are added only when a request goes to an approved address, so the agent never holds them. A prover, a program that reasons over every case the rules allow, can show what a change of rules would newly allow before anyone accepts it.",
       "terms": [
         [
           "sandbox",
@@ -605,7 +617,7 @@
           "cmd": "jq -r '.. | objects | select(.component? == \"Button\") | .label' screen.json"
         }
       ],
-      "lesson": "Most AI agents answer with text, even when a form or a chart would serve the user better. A2UI lets an agent answer with a screen. The agent does not send code: it sends a description built only from components the app has approved, and the app draws them with its own buttons, charts and fields. A protocol makes the screen possible; whether the screen is clear and usable still has to be checked, which is what a design law like Zayn's is for.",
+      "lesson": "Most AI agents answer with text, even when a form or a chart would serve the user better. A2UI lets an agent answer with a screen. The agent does not send code: it sends a description built only from components the app has approved, and the app draws them with its own buttons, charts and fields. The protocol makes the screen possible. Whether the screen is clear and easy to use is a separate check, and that is what a set of design rules is for, such as the rules of Zane, Softanza's language for user interfaces.",
       "terms": [
         [
           "generative UI",
@@ -658,7 +670,7 @@
         ],
         [
           "SARIF",
-          "a standard format for the findings of code scanners, read by CI systems and editors"
+          "a standard format for the findings of code scanners, read by code editors and by the systems that build and test a project automatically after each change"
         ]
       ],
       "quiz": [
@@ -687,7 +699,7 @@
           "cmd": "answer = small(q) if small.top_probability(q) >= 0.85 else large(q)"
         }
       ],
-      "lesson": "An agent makes many calls, and they are not equally hard. A router is a small model that looks at each step and predicts which of the available models will succeed at it and what that will cost; a policy then picks the cheapest model likely to succeed. ARC does this with an open 0.8B model. Its prefer-local policy keeps a step on your own machine whenever the local model is predicted to succeed, and sends only the rest to a larger model. The same idea works between two local models when the small one says how sure it is.",
+      "lesson": "An agent, a program in which a model works through a task in steps, makes many calls, and they are not equally hard. A router is a small model that looks at each step and predicts which of the available models will succeed at it and what that will cost; a policy, a rule of choice, then picks the cheapest model likely to succeed. ARC does this with an open model of 0.8 billion weights. Its prefer-local policy keeps a step on your own machine whenever the local model is predicted to succeed, and sends only the rest to a larger model. The same idea works between two local models when the small one says how sure it is.",
       "terms": [
         [
           "router",
@@ -709,7 +721,7 @@
         ],
         [
           "What must be true before a small model's confidence can decide escalation?",
-          "Its confidence must be calibrated: when it says 0.9 it must be right about nine times in ten, which a golden set can check."
+          "Its confidence must be calibrated: when it says 0.9 it must be right about nine times in ten, which a set of questions with known answers can check."
         ]
       ]
     },
@@ -855,7 +867,7 @@
           "cmd": "ratio = peak_operations_per_second / memory_bytes_per_second"
         }
       ],
-      "lesson": "A GPU has two speed limits: how fast it can calculate, and how fast its memory can deliver the numbers to calculate with. When a language model writes a token it reads all of its weights and does only a little arithmetic on each one, so the memory limit is reached first and the calculating units wait. A utilisation gauge shows the GPU as busy during that wait, because a program is occupying it. One company measured the calculating units active only 6 to 11% of the time on large models, and proposes to lend the waiting time to other work in very short pieces, the way an operating system shares a processor among programs.",
+      "lesson": "A GPU has two speed limits: how fast it can calculate, and how fast its memory can deliver the numbers to calculate with. When a language model writes a token it reads all of its weights and does only a little arithmetic on each one, so the memory limit is reached first and the calculating units wait. A utilisation gauge shows the GPU as busy during that wait, because a program is occupying it. OpenInfer, a company, measured the calculating units active only 6 to 11% of the time on large models, and proposes to lend the waiting time to other work in very short pieces, the way an operating system shares a processor among programs.",
       "terms": [
         [
           "memory bandwidth",
@@ -900,7 +912,7 @@
           "cmd": "llmgw keys residency --project finance/reports --in-cluster"
         }
       ],
-      "lesson": "When many programs and people share one language model, something has to stand in front of it and decide three things: who may call it, whose call goes first, and where a call may run. That something is called a gateway. Its simplest and most useful rule is the queue: requests from a waiting person go ahead, and background jobs wait their turn. One gateway reports that a person's answer took 1.24 times its usual time while 500 background jobs ran, and 58 times as long with the rule turned off. A second rule keeps data at home: a project marked as resident is refused any model outside the building.",
+      "lesson": "When many programs and people share one language model, something has to stand in front of it and decide three things: who may call it, whose call goes first, and where a call may run. That something is called a gateway. Its simplest and most useful rule is the queue: requests from a waiting person go ahead, and background jobs wait their turn. llmgw, one such gateway, reports that a person's answer took 1.24 times its usual time while 500 background jobs ran, and 58 times as long with the rule turned off. A second rule keeps data in one place: a project marked as resident is refused any model that runs outside the organisation's own machines.",
       "terms": [
         [
           "gateway",
@@ -926,7 +938,7 @@
         ],
         [
           "A project must keep its data on its own machines. Why must the rule also cover the fallback model?",
-          "A fallback is used when the first model fails; if it runs outside, the data leaves at exactly the moment nobody is watching."
+          "A fallback is used when the first model fails. If the fallback runs outside, the data leaves at the moment of a failure, when people are busy with the failure and the rule matters most."
         ]
       ]
     },
@@ -990,7 +1002,7 @@
           "cmd": "ssh-keygen -Y sign -f approver_key -n approved-list approved.txt"
         }
       ],
-      "lesson": "In federated learning several organisations train one model together and each keeps its own data. Each has to trust the others' machines. Attestation replaces that trust with a check: a machine measures what it has started, as a chain of hashes, and a verifier compares the measurements with a list that all parties approved. In confidential computing the processor itself signs the measurements and keeps the machine's memory encrypted, so that even the site's administrator stays outside. NVIDIA FLARE 2.9.1 uses the result twice: the key that opens the training code is released only after the check, and each site checks the others when they join and again while they run. The check says which code runs. Whether that code is safe remains a question for the people who approved it.",
+      "lesson": "In federated learning several organisations train one model together and each keeps its own data. Each has to trust the others' machines. Attestation replaces that trust with a check: a machine measures what it has started, as a chain of hashes (a hash is a short fingerprint computed from data), and a verifier compares the measurements with a list that all parties approved. In confidential computing the processor itself signs the measurements and keeps the machine's memory encrypted, so that even the site's own administrator cannot read it. NVIDIA FLARE 2.9.1 uses the result twice: the key that opens the training code is released only after the check, and each site checks the others when they join and again while they run. The check says which code runs. Whether that code is safe remains a question for the people who approved it.",
       "terms": [
         [
           "federated learning",
@@ -1007,6 +1019,10 @@
         [
           "key broker",
           "a service that releases a secret only to a machine whose evidence passed"
+        ],
+        [
+          "confidential computing",
+          "running work in a machine whose memory the processor keeps encrypted, and whose start the processor measures and signs"
         ]
       ],
       "quiz": [
@@ -1080,8 +1096,16 @@
           "cmd": "per_sequence = total_tokens_per_second / n_sequences"
         }
       ],
-      "lesson": "To write one token, a language model reads all of its weights from memory and does arithmetic with them. For a small model the reading takes most of the time. If several people are waiting, the model can advance all their texts in the same pass: it reads the weights once and does the arithmetic for each text. This is called batching. The total number of tokens per second rises almost with the number of texts, and each person's text slows only a little. Tur measured 123 tokens per second for one text and 729 for eight on one laptop. The limit comes when the arithmetic, and no longer the reading, takes most of the time.",
+      "lesson": "A language model writes text one token, a piece of a word, at a time. To write one token, it reads all of its weights, the numbers it learned, from memory and does arithmetic with them. For a small model the reading takes most of the time. If several people are waiting, the model can advance all their texts in the same pass: it reads the weights once and does the arithmetic for each text. This is called batching. The total number of tokens per second rises almost with the number of texts, and each person's text slows only a little. Tur measured 123 tokens per second for one text and 729 for eight on one laptop. The limit comes when the arithmetic, and no longer the reading, takes most of the time.",
       "terms": [
+        [
+          "token",
+          "a piece of a word, the unit a model reads and writes"
+        ],
+        [
+          "weights",
+          "the numbers a model learned in training, read at every step"
+        ],
         [
           "decode step",
           "one pass through the model that produces the next token"
