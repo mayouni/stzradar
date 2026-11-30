@@ -257,13 +257,25 @@ section.block{padding-block:28px 8px}
 /* the info bar under the radar: one height, information only; the level stands out as its tinted label */
 /* the bar holds one line and its slot keeps that height, so the radar keeps its size; a longer text makes the bar
    grow downward over the legend, never upward into the radar (author, 2026-11-16) */
-.infoslot{position:relative;height:3.3rem;margin-top:8px;flex:none}
+.infoslot{position:relative;height:3.6rem;margin-top:8px;flex:none}
 .infobar{position:absolute;left:0;right:0;top:0;min-height:100%;box-sizing:border-box;z-index:2;padding:5px 12px;border-left:4px solid var(--line);background:var(--bg);border-radius:0 10px 10px 0;display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
 .infobar.on{border-left-color:var(--accent)}
 .infobar .ihint{color:var(--ink2);font-size:var(--read)}
 .blip.picked circle.halo{stroke-width:4}
 .infobar .iopen{color:var(--deep);text-decoration:underline;font-size:1.125rem;white-space:nowrap}
-.infobar .ititle{font:400 1.125rem/1.3 var(--f-title);flex:1 1 14rem;min-width:0}
+/* a title runs two lines at most, so the bar stays inside the card at any title's length (author, 2026-11-30: the
+   description "goes out the radar div"); the whole title is on the signal's page */
+.infobar .ititle{font:400 1.125rem/1.3 var(--f-title);flex:1 1 14rem;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+/* on a phone the radar does not share its height with the bar, so the bar takes the height its words need */
+@media (max-width:600px){.infoslot{height:auto}.infobar{position:static}}
+/* the week's takeaways for Softanza, read from the week's digest: a short list beside or under the radar */
+.takeaway{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 14px 14px 0;padding:14px 18px;margin:0 0 24px}
+.takeaway h2,.takeaway h3{font:700 1.3rem/1.25 var(--f-title);margin:0 0 8px}
+.takeaway ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:var(--read);line-height:1.5}
+.takeaway li b{color:var(--ink)}
+.takeaway .from{margin:10px 0 0;font-size:1rem;color:var(--ink2)}
+.hometake{padding-top:28px}
+.hometake .takeaway{margin:0}
 /* around the rim, each slice's number sits just outside it and its name runs outward from the number, as plain text
    (author, 2026-11-09: labels are not links) */
 .radarstage .sl{position:absolute;display:flex;align-items:center;gap:.4em;font-size:1.125rem;line-height:1.25;color:var(--lab)}
@@ -785,7 +797,9 @@ function viewHome(){
   const pane = el("div","scope heroradar");
   pane.append(radar(items, "This week across " + NAME()));
   w.append(txt, pane); hero.append(w); frag.append(hero);
-  const outer = el("div","wrap"), cols = el("div","homecols"); outer.append(cols);
+  const outer = el("div","wrap");
+  { const tk = el("div","hometake"); tk.append(takeaways(wk)); outer.append(tk); }
+  const cols = el("div","homecols"); outer.append(cols);
   const list = xs => { const ul = el("ul"); for (const t of xs) ul.append(el("li",null,t)); return ul; };
   const col = (t, ...kids) => { const c = el("section","homecol"); c.append(el("h2",null,t), ...kids); cols.append(c); };
   col("Why it exists", Array.isArray(H.why) ? list(H.why) : el("p",null,H.why));   /* short points, not a dense paragraph (author, 2026-11-09) */
@@ -800,6 +814,43 @@ function viewHome(){
   outer.append(ad);
   frag.append(outer);
   return frag;
+}
+/* ------------------------------------------------------------ the week's takeaways */
+/* The week's digest carries a section "## Takeaways for <project>": a few bullets, each opening with its point in bold.
+   The page reads that section from the digest itself, so the takeaways are written once, with the week's narrative
+   (author, 2026-11-30: "a small week takeaway to help the reader get the most important learnings"). A week with no
+   such section shows no box. */
+const TAKES = {};
+function takeaways(wk, heading){
+  const box = el("section","takeaway"); box.hidden = true;
+  const fill = list => {
+    if (!list || !list.length) return;
+    box.append(el(heading || "h2", null, "The week's takeaways for " + NAME()));
+    const ul = el("ul");
+    for (const t of list){
+      const li = el("li"), m = t.match(/^\*\*(.+?)\*\*\s*(.*)$/);
+      if (m){ li.append(el("b", null, m[1]), document.createTextNode(m[2] ? " " + m[2] : "")); } else li.textContent = t;
+      ul.append(li);
+    }
+    const from = el("p","from"), a = el("a",null,"Read the week's digest");
+    const rp = CONFIG.watch?.repository;
+    a.href = rp ? rp.replace(/\/$/, "") + "/blob/main/digests/" + wk + ".md" : "digests/" + wk + ".md";
+    from.append(a, document.createTextNode(" for every entry of the week."));
+    box.append(ul, from); box.hidden = false;
+  };
+  if (!DIGESTS.includes(wk)) return box;
+  if (TAKES[wk]) { fill(TAKES[wk]); return box; }
+  fetch("digests/" + wk + ".md", {cache:"no-cache"}).then(r => r.ok ? r.text() : "").then(md => {
+    const lines = md.split(/\r?\n/), at = lines.findIndex(x => /^##\s+Takeaways\b/i.test(x)), out = [];
+    if (at >= 0) for (const x of lines.slice(at + 1)){
+      if (/^##\s/.test(x)) break;
+      if (/^\s*-\s+/.test(x)) out.push(x.replace(/^\s*-\s+/, ""));
+      else if (out.length && /^\s+\S/.test(x)) out[out.length - 1] += " " + x.trim();   /* a bullet continued on the next line */
+    }
+    TAKES[wk] = out.map(t => t.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"));          /* a link keeps its words */
+    fill(TAKES[wk]);
+  }).catch(() => {});
+  return box;
 }
 /* ------------------------------------------------------------ view: this week */
 /* every week that holds an entry, newest first; a past week keeps its entries even after their review date */
@@ -842,6 +893,7 @@ function viewWeek(wkArg){
   const s = el("section","block wrap week");
   const scope = el("div","scope"); scope.append(radar(items, "The week across " + NAME()));   /* a few, each worth a look (docs/METHOD.md) */
   const list = el("div");
+  list.append(takeaways(wk));
   for (const lv of ["urgent","action","advice","info"]){
     const g = items.filter(i => i.level === lv); if (!g.length) continue;
     const grp = el("div","group"); grp.append(el("h3",null,GROUP[lv] + " (" + g.length + ")"));
@@ -943,85 +995,47 @@ function radar(items, title, limit = radarLimit()){
     g.addEventListener("focusout", () => { if (!picked) hide(); });
     blips.push(g); svg.append(g);
   }
-  /* each slice's number stands just outside the rim and its name runs outward from it (author, 2026-11-09). They are HTML, so they
-     keep the page's reading size at any radar size; place() sizes the radar to leave them room. Where the card is too
-     narrow for names beside a radar worth reading (a phone), the names go in a short list under it instead. */
-  const labs = layers.map((l, i) => {
-    const m = ((i + .5) * step) * Math.PI / 180, s = el("div", "sl" + (Math.sin(m) < 0 ? " left" : "") + (Math.cos(m) > 0 ? " up" : " down") + (n <= 8 && Math.abs(Math.sin(m)) > .7 ? " side" : ""));
-    s.append(el("b",null,String(i + 1)), el("span",null,l.name)); s.hidden = true; stage.append(s);   /* shown once place() has put it */
-    return { s, m, b: s.firstChild, pole: Math.abs(Math.cos(m)) > .9 };   /* pole: above or below the circle */
+  /* Each slice's name runs along the rim of its own slice, upright in every half of the circle, so a name and its
+     slice are one thing to the eye (author, 2026-11-30: the numbers around the radar "are chaotic and non
+     understandable"). A long name is shortened on the rim and kept whole in its tooltip; the type keeps one size on
+     every slice, as near the page's reading size as the slices' width allows. */
+  const SHORT = { experience: "Interfaces", web: "Web and server", built: "Products" }, TINY = { web: "Web" };
+  const shortOf = l => SHORT[l.id] || l.name;
+  const uid = "rl" + Math.random().toString(36).slice(2, 8);
+  const P = (r, deg) => { const t = deg * Math.PI / 180; return (C + r * Math.sin(t)).toFixed(2) + " " + (C - r * Math.cos(t)).toFixed(2); };
+  const names = layers.map((l, i) => {
+    const c = (i + .5) * step, low = c > 90 && c < 270;               /* the lower half reads left to right too */
+    const path = mk("path", { id: uid + i, fill: "none", stroke: "none" });
+    const t = mk("text", { "font-weight": "600", fill: css("--lab") });
+    const tp = mk("textPath", { href: "#" + uid + i, startOffset: "50%", "text-anchor": "middle" });
+    tp.textContent = shortOf(l);
+    const tt = mk("title", {}); tt.textContent = l.name + ": " + (l.line || "");
+    t.append(tt, tp); svg.append(path, t);
+    return { l, c, low, path, t, tp };
   });
-  /* With more than eight slices, two names share each corner of the card, one above the other. Each then also has its
-     number on the rim, at its slice, so a name in a corner is tied to its slice by that number. */
-  const many = n > 8; stage.classList.toggle("many", many);
-  const digits = layers.map((l, i) => { const a = ((i + .5) * step) * Math.PI / 180;
-    const d = mk("text",{x:C + 199 * Math.sin(a), y:C - 199 * Math.cos(a), "text-anchor":"middle", "dominant-baseline":"central", "font-size":"13", "font-weight":"700", fill:css("--ink")});
-    d.textContent = String(i + 1); d.style.display = "none"; svg.append(d); return d; });
-  const quadOf = o => (Math.sin(o.m) >= 0 ? "R" : "L") + (Math.cos(o.m) > 0 ? "U" : "D");
-  const poles = labs.filter(o => o.pole), corners = Object.values(labs.filter(o => !o.pole).reduce((a, o) => ((a[quadOf(o)] = a[quadOf(o)] || []).push(o), a), {}));
-  corners.forEach(g => g.sort((a, b) => Math.abs(Math.cos(a.m)) - Math.abs(Math.cos(b.m))));   /* nearest the level line first */
-  const order = el("ol","slices"); layers.forEach(l => order.append(el("li",null,l.name)));
+  const fitNames = D => {
+    const u = 440 / D;                                                /* user units per screen pixel */
+    let fs = Math.min(26, 15 * u);                                    /* 15 px wanted, 26 units at most (the margin) */
+    const arc = r => (step - 4) * Math.PI / 180 * r;
+    const lay = (f, list = names) => list.forEach(o => {
+      const a0 = o.c - step / 2 + 2, a1 = o.c + step / 2 - 2;
+      if (o.low){ const r = 186 + 5 + .72 * f; o.path.setAttribute("d", "M " + P(r, a1) + " A " + r + " " + r + " 0 0 0 " + P(r, a0)); }
+      else { const r = 186 + 6; o.path.setAttribute("d", "M " + P(r, a0) + " A " + r + " " + r + " 0 0 1 " + P(r, a1)); }
+      o.t.setAttribute("font-size", f.toFixed(2));
+    });
+    lay(fs);
+    /* every name keeps one size: the largest at which each fits its slice, down to 10 px. A name with a shorter form
+       takes it where its long form would cost the others more than a sixth of their size (a phone) */
+    const need = o => { const len = o.tp.getComputedTextLength ? o.tp.getComputedTextLength() : 0; return len > arc(192) ? fs * arc(192) / len : fs; };
+    names.forEach(o => { o.tp.textContent = shortOf(o.l); if (TINY[o.l.id] && need(o) < fs * .85) o.tp.textContent = TINY[o.l.id]; });
+    const f = Math.max(10 * u, Math.min(...names.map(need)));
+    if (f < fs) lay(f);
+  };
   const place = () => {
-    const W = stage.clientWidth, H0 = stage.clientHeight; let H = H0; if (!W || !H) return;
-    if (!order.hidden && getComputedStyle(stage).flexGrow === "1") H += order.offsetHeight + 10;   /* judge with the list gone, as it will be */
-    labs.forEach(o => { o.s.hidden = false; o.s.classList.remove("numonly"); });   /* measure every label at its full size */
-    /* the largest rim at which every label, at its own width and height, stays inside the stage. The labels above and
-       below the circle sit clear of its top and bottom (the author's drawing, 2026-11-09) and keep their name on one
-       line while the radar stays a readable size; only a narrow card lets them wrap. */
-    const gap = 18, clear = 8;                                      /* the number's centre this far outside the rim keeps its box off the circle */
-    /* A name beside the circle used to set the circle's size by its own width. Now, when it has no room on the line out
-       from its slice, it moves to the card's side edge and up (or down) into the corner the circle leaves free, its
-       number nearest the rim, and the circle takes the height it is given (author, 2026-11-16: "enlarge it"). */
-    const layout = r => {                                           /* where each side name goes at rim r, or null when one has no place */
-      const out = new Map();
-      for (const g of corners){
-        const radial = g.length === 1 && g.every(o => { const w = o.s.offsetWidth - o.b.offsetWidth / 2 + 4, h = o.s.offsetHeight + 4, sx = Math.abs(Math.sin(o.m)), cyy = Math.abs(Math.cos(o.m));
-          return (r + gap) * sx + w <= W / 2 && (r + gap) * cyy + (h - o.b.offsetHeight / 2) <= H / 2; });
-        if (radial){ out.set(g[0], { corner:false }); continue; }
-        const wmax = Math.max(...g.map(o => o.s.offsetWidth)), x0 = W / 2 - wmax - 2; if (x0 < 0) return null;
-        let y = Math.sqrt(Math.max(0, (r + (many ? 26 : clear + 4)) ** 2 - x0 * x0));   /* the lowest box's inner corner stays off the rim (and off its number) */
-        const pl = poles.find(q => quadOf(q) === quadOf(g[0]));     /* the name above (or below) the circle on this side */
-        const lim = pl && (r + gap) * Math.abs(Math.sin(pl.m)) + pl.s.offsetWidth > x0 ? r + clear - 2 : H / 2;
-        for (const o of g){ out.set(o, { corner:true, yb:y }); y += o.s.offsetHeight + 4; }
-        if (y - 4 > Math.min(H / 2, lim)) return null;
-      }
-      return out;
-    };
-    const holds = r => poles.every(o => {
-      const w = o.s.offsetWidth - o.b.offsetWidth / 2 + 4, h = o.s.offsetHeight + 4, sx = Math.abs(Math.sin(o.m));
-      return (r + gap) * sx + w <= W / 2 && r <= H / 2 - h - clear;
-    }) && layout(r);
-    const fit = () => { let lo = 0, hi = Math.min(W, H) / 2; if (holds(hi)) return hi;
-      for (let i = 0; i < 18; i++){ const mid = (lo + hi) / 2; if (holds(mid)) lo = mid; else hi = mid; }
-      return lo; };
-    labs.forEach(o => o.s.classList.toggle("one", o.pole));
-    let rim = fit();
-    /* a name above or below the circle keeps one line only while that costs the circle next to nothing */
-    { labs.forEach(o => o.s.classList.remove("one")); const wrapped = fit();
-      if (rim < 110 || wrapped > rim * 1.06) rim = wrapped; else labs.forEach(o => o.s.classList.toggle("one", o.pole)); }
-    const beside = rim >= 80;
-    order.hidden = beside;
-    labs.forEach(o => { o.s.hidden = false; o.s.classList.toggle("numonly", !beside); });   /* too narrow for names: the numbers stay, the names go in the list */
-    if (!beside) rim = Math.min(W, H0) / 2 * 186 / 220;
-    const D = rim * 2 * 220 / 186, cx = W / 2, cy = H / 2;
-    Object.assign(svg.style, { inset:"auto", position:"absolute", width: D + "px", height: D + "px", left: (cx - D / 2) + "px", top: (cy - D / 2) + "px" });
-    if (!beside) for (const o of labs){
-      const g = rim * 34 / 186 / 2, x = cx + (rim + g) * Math.sin(o.m), y = cy - (rim + g) * Math.cos(o.m);
-      Object.assign(o.s.style, { left: x + "px", top: y + "px", right: "auto", transform: "translate(-50%,-50%)" });
-    }
-    const lay = (beside && layout(rim)) || new Map();
-    labs.forEach((o, i) => { const at = lay.get(o); digits[i].style.display = many && at && at.corner ? "" : "none"; });
-    if (beside) for (const o of labs){
-      const sx = Math.sin(o.m), cyy = Math.cos(o.m), x = cx + (rim + gap) * sx, half = o.b.offsetWidth / 2;
-      /* above the circle a label's foot rests just over its top; below, its head just under its bottom; beside it, the
-         number stands on the rim's line out from the slice */
-      const pos = o.pole ? (cyy > 0 ? { top: (cy - rim - clear) + "px", transform: "translateY(-100%)" } : { top: (cy + rim + clear) + "px", transform: "none" })
-                         : { top: (cy - (rim + gap) * cyy) + "px", transform: cyy > 0 ? "translateY(calc(-100% + " + (o.b.offsetHeight / 2) + "px))" : "translateY(-" + (o.b.offsetHeight / 2) + "px)" };
-      const at = lay.get(o);
-      if (at && at.corner) Object.assign(o.s.style, sx >= 0 ? { right: "0px", left: "auto" } : { left: "0px", right: "auto" },
-        cyy > 0 ? { top: (cy - at.yb) + "px", transform: "translateY(-100%)" } : { top: (cy + at.yb) + "px", transform: "none" });
-      else Object.assign(o.s.style, sx >= 0 ? { left: (x - half) + "px", right: "auto" } : { right: (W - x - half) + "px", left: "auto" }, pos);
-    }
+    const W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return;
+    const D = Math.min(W, H);
+    Object.assign(svg.style, { inset:"auto", position:"absolute", width: D + "px", height: D + "px", left: (W - D) / 2 + "px", top: (H - D) / 2 + "px" });
+    fitNames(D);
   };
   new ResizeObserver(place).observe(stage);
   setTimeout(place, 0); setTimeout(place, 120); document.fonts?.ready.then(place);   /* no frame runs in a background tab */
@@ -1059,7 +1073,7 @@ function radar(items, title, limit = radarLimit()){
   }
   choose(want);
   const slot = el("div","infoslot"); slot.append(info);
-  box.append(stage, slot, key, order); return box;
+  box.append(stage, slot, key); return box;
 }
 
 /* ------------------------------------------------------------ view: the estate */
