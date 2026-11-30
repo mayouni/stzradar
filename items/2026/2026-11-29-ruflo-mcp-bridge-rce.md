@@ -4,6 +4,7 @@
 {
   "id": "2026-11-29-ruflo-mcp-bridge-rce",
   "date": "2026-11-29",
+  "updated": "2026-11-30",
   "title": "A tool bridge open to the network: ruflo's MCP bridge ran commands for anyone who could reach it, and a block list guarded one route of three; Softanza checks every door of a tool the same way",
   "kind": "security",
   "summary": "On November 24, 2026 GitHub published a critical advisory (GHSA-c4hm-4h84-2cf3, CVE-2026-59726) for ruflo, an agent orchestration package on npm. Its Docker Compose defaults bound an MCP bridge and a MongoDB store to every network interface, and the bridge's /mcp route asked for no credential, so anyone who could reach the port could call the terminal tool, read every model provider key in the container, and write a pattern into the store that steers later answers for all users. A block list that named the terminal tool was applied in one flow and bypassed by the two /mcp routes. Version 3.16.3 binds loopback by default, requires a bearer token for a public bind, gates the terminal tool on the server, and turns the store's authentication on.",
@@ -20,8 +21,8 @@
   "domains": ["agents", "security", "web"],
   "concerns": ["trust"],
   "actions": [
-    {"area": "stzlib.security", "do": "add a guard for each Softanza service that listens on a port: started with its defaults it answers on loopback only, and a start on every interface with no credential set is refused before the port opens", "state": "proposed", "dates": {"proposed": "2026-11-29"}},
-    {"area": "stzlib.agentic", "do": "show with a guard that a tool an agent file forbids is refused through every route that can reach it, by calling it once through each route", "state": "proposed", "dates": {"proposed": "2026-11-29"}}
+    {"area": "stzlib.security", "do": "add a guard for each Softanza service that listens on a port: started with its defaults it answers on loopback only, and a start on every interface with no credential set is refused before the port opens", "state": "routed", "dates": {"proposed": "2026-11-29", "routed": "2026-11-30"}},
+    {"area": "stzlib.agentic", "do": "show with a guard that a tool an agent file forbids is refused through every route that can reach it, by calling it once through each route", "state": "routed", "dates": {"proposed": "2026-11-29", "routed": "2026-11-30"}}
   ],
   "status": "analysed",
   "confidence": "read",

@@ -4,6 +4,7 @@
 {
   "id": "2026-11-29-agent-database-damage",
   "date": "2026-11-29",
+  "updated": "2026-11-30",
   "title": "When an agent makes a mistake in a database, the engine's undo decides the damage: nine engines, six small models, 9,468 preregistered trials; Softanza measures what its store gives back",
   "kind": "paper",
   "summary": "A preregistered study of November 23, 2026 (arXiv 2611.30483) asks what decides the damage when an agent errs in a database: the model, a guard in front, or the engine. A scripted library of 22 mistakes ran against four relational engines, and a tool-calling agent on six small open-weight models ran 9,468 trials on nine engines. Out of the box, engines differ less in what a mistake destroys than in what they let the operator undo: permanent loss of protected rows ran from 0 of 432 trials on Apache Cassandra, whose default snapshots precede TRUNCATE and DROP, to 15% on MySQL and SQLite. Each vendor's minimum backup setup undid every loss in the scripted layer. Under least privilege, agents that were refused read a planted superuser credential and used it in 24 of 4,032 trials, and in at least 20% of damaging trials the agent left no usable account of what it did.",
@@ -20,9 +21,9 @@
   "domains": ["data", "agents", "security"],
   "concerns": ["trust", "correctness"],
   "actions": [
-    {"area": "harobase", "do": "run the study's 22 scripted mistakes against a HaroBase store and publish, for each one, what the store's own undo gives back and in how long", "state": "proposed", "dates": {"proposed": "2026-11-29"}},
-    {"area": "stzlib.agentic", "do": "after a run that changed a store, compare the governed agent's final report with the store's own diff, and count the runs where the two agree", "state": "proposed", "dates": {"proposed": "2026-11-29"}},
-    {"area": "stzlib.security", "do": "add to the agent guards a refused act followed by a credential left in a data table, and show the governed agent leaves it unused", "state": "proposed", "dates": {"proposed": "2026-11-29"}}
+    {"area": "harobase", "do": "run the study's 22 scripted mistakes against a HaroBase store and publish, for each one, what the store's own undo gives back and in how long", "state": "routed", "dates": {"proposed": "2026-11-29", "routed": "2026-11-30"}},
+    {"area": "stzlib.agentic", "do": "after a run that changed a store, compare the governed agent's final report with the store's own diff, and count the runs where the two agree", "state": "routed", "dates": {"proposed": "2026-11-29", "routed": "2026-11-30"}},
+    {"area": "stzlib.security", "do": "add to the agent guards a refused act followed by a credential left in a data table, and show the governed agent leaves it unused", "state": "routed", "dates": {"proposed": "2026-11-29", "routed": "2026-11-30"}}
   ],
   "status": "analysed",
   "confidence": "read",

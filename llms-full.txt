@@ -45,9 +45,9 @@ For each reader:
 - maintainer: SQLite, which HaroBase builds on, lost protected rows in 15.5% of trials and carries no permission system of its own, so the guard and the undo belong to the layer above it. The study's mistake library is public and runs with no model.
 
 Proposed:
-- harobase: run the study's 22 scripted mistakes against a HaroBase store and publish, for each one, what the store's own undo gives back and in how long (proposed)
-- stzlib.agentic: after a run that changed a store, compare the governed agent's final report with the store's own diff, and count the runs where the two agree (proposed)
-- stzlib.security: add to the agent guards a refused act followed by a credential left in a data table, and show the governed agent leaves it unused (proposed)
+- harobase: run the study's 22 scripted mistakes against a HaroBase store and publish, for each one, what the store's own undo gives back and in how long (routed)
+- stzlib.agentic: after a run that changed a store, compare the governed agent's final report with the store's own diff, and count the runs where the two agree (routed)
+- stzlib.security: add to the agent guards a refused act followed by a credential left in a data table, and show the governed agent leaves it unused (routed)
 
 Sources:
 - When an AI agent makes a mistake in a database, what decides the damage?: https://arxiv.org/abs/2611.30483
@@ -142,7 +142,7 @@ For each reader:
 - maintainer: Softanza already has the model propose and a governed actor commit. The paper gives two counts for the model court: tasks completed when the planner over-reaches, and state changes that land on a wrong target when the request is ambiguous.
 
 Proposed:
-- stzlib.agentic: measure a contract step on the model court: the planner states a goal, a verbatim quotation of the user and a scope, a small local model writes the call; count tasks completed when the planner adds unrequested work, and count changes that land on a wrong target for an ambiguous request, with the actor reading the environment before it commits (proposed)
+- stzlib.agentic: measure a contract step on the model court: the planner states a goal, a verbatim quotation of the user and a scope, a small local model writes the call; count tasks completed when the planner adds unrequested work, and count changes that land on a wrong target for an ambiguous request, with the actor reading the environment before it commits (routed)
 
 Sources:
 - Intent Contracts: Taking Tools Away from Agents: https://arxiv.org/abs/2611.24025
@@ -164,7 +164,7 @@ For each reader:
 - maintainer: A looped model has the file size of a small model and the step time of a deeper one, so the model court's two columns, memory and time, move apart. Softanza's engine runs each layer once per pass today; the measurement is due when a looped model ships open weights.
 
 Proposed:
-- stzlib.intelligence: when a looped model is published with open weights in a format the engine loads, measure it on the model court against an unlooped model of the same file size: answers kept, time per token, and memory for the cache of each pass (proposed)
+- stzlib.intelligence: when a looped model is published with open weights in a format the engine loads, measure it on the model court against an unlooped model of the same file size: answers kept, time per token, and memory for the cache of each pass (routed)
 
 Sources:
 - GLM-5.4: Toward Generalized Coding with Our First Loop Transformer: https://z.ai/blog/glm-5.4
@@ -238,8 +238,8 @@ For each reader:
 - maintainer: Softanza's code is clear of the package. The advisory gives two guards for any Softanza service that listens: a default start answers on loopback only, and a start on every interface with no credential set is refused.
 
 Proposed:
-- stzlib.security: add a guard for each Softanza service that listens on a port: started with its defaults it answers on loopback only, and a start on every interface with no credential set is refused before the port opens (proposed)
-- stzlib.agentic: show with a guard that a tool an agent file forbids is refused through every route that can reach it, by calling it once through each route (proposed)
+- stzlib.security: add a guard for each Softanza service that listens on a port: started with its defaults it answers on loopback only, and a start on every interface with no credential set is refused before the port opens (routed)
+- stzlib.agentic: show with a guard that a tool an agent file forbids is refused through every route that can reach it, by calling it once through each route (routed)
 
 Sources:
 - ruflo MCP bridge allows unauthenticated remote code execution in default Docker Compose deployments (GHSA-c4hm-4h84-2cf3): https://github.com/advisories/GHSA-c4hm-4h84-2cf3
@@ -261,7 +261,7 @@ For each reader:
 - maintainer: Softanza's weight-space governance note puts every edit before a court. Self-WSP supplies the floor that court needs: an edit found by reasoning is kept when it beats an edit found by random search at the same budget.
 
 Proposed:
-- stzlib.intelligence: add to the weight-space court a random-search floor at equal budget, and judge a weight edit by rerunning its program on a second trained network of the same shape (proposed)
+- stzlib.intelligence: add to the weight-space court a random-search floor at equal budget, and judge a weight edit by rerunning its program on a second trained network of the same shape (routed)
 
 Sources:
 - WeightCode: Installing New Capabilities into Neural Networks via Weight-Space Programming: https://arxiv.org/abs/2611.25476

@@ -4,6 +4,7 @@
 {
   "id": "2026-11-29-loop-transformers-glm-5-4",
   "date": "2026-11-29",
+  "updated": "2026-11-30",
   "title": "Loop transformers reach a flagship: GLM-5.4 runs 28 shared layers twice, and a paper turns pretrained small models into loops; Softanza measures a looped model when its weights open",
   "kind": "release",
   "summary": "On November 23, 2026 Z.ai released GLM-5.4, its first flagship built as a Loop Transformer: 28 layers of its 750B base model run for two iterations with shared weights, adapted from the pretrained base by continued training. Z.ai states that on a 30B model the looped version gains at equal parameter count for about 10% more training compute, that answers on most benchmarks come out 10 to 14% shorter, and that the service gives 70 to 80 tokens a second at peak load; open weights are announced for a later date. The same week a paper (arXiv 2611.31094) presents LoopRes, which lets each looped layer attend to the outputs of a window of earlier loops, and reports a 29.1% improvement over plain fine-tuning for Qwen3-1.7B-Base at twice the compute, across six pretrained models from three families.",
@@ -19,7 +20,7 @@
   "domains": ["models"],
   "concerns": ["speed", "cost"],
   "actions": [
-    {"area": "stzlib.intelligence", "do": "when a looped model is published with open weights in a format the engine loads, measure it on the model court against an unlooped model of the same file size: answers kept, time per token, and memory for the cache of each pass", "state": "proposed", "dates": {"proposed": "2026-11-29"}}
+    {"area": "stzlib.intelligence", "do": "when a looped model is published with open weights in a format the engine loads, measure it on the model court against an unlooped model of the same file size: answers kept, time per token, and memory for the cache of each pass", "state": "routed", "dates": {"proposed": "2026-11-29", "routed": "2026-11-30"}}
   ],
   "status": "analysed",
   "confidence": "claimed",

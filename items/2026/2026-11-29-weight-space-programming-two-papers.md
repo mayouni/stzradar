@@ -4,6 +4,7 @@
 {
   "id": "2026-11-29-weight-space-programming-two-papers",
   "date": "2026-11-29",
+  "updated": "2026-11-30",
   "title": "Weight-space programming, two papers on: programs that install a capability into a trained network and carry over to retrained ones, and a 0.8B model that edits its own weights where random search often does as well",
   "kind": "paper",
   "summary": "Two papers of November 2026 extend weight-space programming, in which a language model writes programs that read and change a network's weights. WeightCode (arXiv 2611.25476) has a frozen language model write weight programs that install new computations with no gradient training: unseen command compositions go from 0% to 99.8% exact match, four programs add 8.84 to 17.62 points on ImageNet robustness while clean accuracy holds, and ten programs rerun on five independently trained Vision Transformers keep 83 to 110% of their gains, where copying the fixed edits gives almost nothing. Self-WSP (arXiv 2611.28833) lets Qwen3.5-0.8B edit its own weights: GSM8K rises from 11.8% to 62.2%, sometimes by changing 16 parameters, and the authors report that random search sometimes performs comparably.",
@@ -19,7 +20,7 @@
   "domains": ["models"],
   "concerns": ["correctness", "sovereignty"],
   "actions": [
-    {"area": "stzlib.intelligence", "do": "add to the weight-space court a random-search floor at equal budget, and judge a weight edit by rerunning its program on a second trained network of the same shape", "state": "proposed", "dates": {"proposed": "2026-11-29"}}
+    {"area": "stzlib.intelligence", "do": "add to the weight-space court a random-search floor at equal budget, and judge a weight edit by rerunning its program on a second trained network of the same shape", "state": "routed", "dates": {"proposed": "2026-11-29", "routed": "2026-11-30"}}
   ],
   "status": "analysed",
   "confidence": "read",

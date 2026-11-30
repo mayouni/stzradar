@@ -4,6 +4,7 @@
 {
   "id": "2026-11-29-intent-contracts-planner-without-tools",
   "date": "2026-11-29",
+  "updated": "2026-11-30",
   "title": "Intent contracts: the planning model holds no tools, and a small trusted model writes every call from a logged contract; the measured gain is partial execution, and the wrong target stays",
   "kind": "paper",
   "summary": "A paper of November 2026 (arXiv 2611.24025) studies an authorization interface in which the planning model holds no tools. For each step it submits a short logged contract: a goal, a verbatim quotation of the user, and scope fields. Code validates the contract and a small trusted model writes the tool call. With gpt-6.1-terra planning and GLM-5.3-Flash trusted, on three AmPermBench task families, contracts completed the user's task in 27 of 30 runs when the planner added work nobody asked for, against 16 of 30 for a reviewer that sees the intent, because a reviewer accepts or refuses a whole command. Unauthorized actions stayed level with blind review: every condition that changes state hit a wrong target in 40 to 49% of those runs, the planner's reading of an ambiguous reference.",
@@ -20,7 +21,7 @@
   "domains": ["agents", "security"],
   "concerns": ["trust", "correctness"],
   "actions": [
-    {"area": "stzlib.agentic", "do": "measure a contract step on the model court: the planner states a goal, a verbatim quotation of the user and a scope, a small local model writes the call; count tasks completed when the planner adds unrequested work, and count changes that land on a wrong target for an ambiguous request, with the actor reading the environment before it commits", "state": "proposed", "dates": {"proposed": "2026-11-29"}}
+    {"area": "stzlib.agentic", "do": "measure a contract step on the model court: the planner states a goal, a verbatim quotation of the user and a scope, a small local model writes the call; count tasks completed when the planner adds unrequested work, and count changes that land on a wrong target for an ambiguous request, with the actor reading the environment before it commits", "state": "routed", "dates": {"proposed": "2026-11-29", "routed": "2026-11-30"}}
   ],
   "status": "analysed",
   "confidence": "read",
