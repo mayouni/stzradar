@@ -28,7 +28,7 @@ project:                          # the project the watch serves
 watch:                            # the watch itself
   name: Radar                   # the tool's name: the repository, the feed format, the bar's script
   title: "{project} Radar"          # what readers see: the site's title, the feed's title, the bar's link
-  topic: AI and the tech field
+  topic: AI and software engineering
   repository: https://github.com/mayouni/stzradar
   pages: https://mayouni.github.io/stzradar/
   language: en
@@ -48,13 +48,13 @@ watch:                            # the watch itself
 
 home:                             # the front page: what the watch is for, before any week is shown
   headline: >
-    {topic} change every week. {project} hears what concerns it the same week.
+    {topic} change every week. {project} learns the same week which changes concern it.
   promise: >
     {title} reads the week's papers, releases, security findings and practices at their source, judges each
     one from {project}'s point of view, and tells us, the {project} team, what it means for us and what we
     should do about it: a check to run, a lesson to learn, or work proposed to the part it concerns.
   why:
-    - Almost every development in {topic} touches something {project} builds, from its engine to its intelligence layer
+    - Almost every new development in {topic} touches something {project} builds, from its engine to its AI models and agents
     - A finding that matters reaches the part it concerns within days, as work someone can act on
     - What was learned is written down once, with its sources, where every session and reader finds it again
   need:
@@ -62,7 +62,7 @@ home:                             # the front page: what the watch is for, befor
     - Where {project} stands on each one, to adopt, learn from, correct, defend against, watch or decline
     - What each reader does next, whether developer, maintainer, learner or user
   value:
-    - Each project of {project} hears what concerns it, as a dated proposal it decides on
+    - Each project of {project} receives what concerns it, as a dated proposal it decides on
     - A record that lasts, every entry with its sources, its stance and its corrections
     - A signed feed any program can read, and a bar any site can show
     - The same watch for any project, from one file, radar.yaml
@@ -91,7 +91,7 @@ readers:                          # who the notices are written for, and what ea
 
 agent:                            # what the watching agent learns before it reads the week
   goal: >
-    Keep Softanza, and the people who build, learn and work with it, ahead of what changes in AI and the tech field: read each
+    Keep Softanza, and the people who build, learn and work with it, ahead of what changes in {topic}: read each
     development at its source, say what it means for each part of Softanza, and propose the work it calls for.
   learn:                          # read these first, every run, to know the project
     - map/estate.json
@@ -101,7 +101,7 @@ agent:                            # what the watching agent learns before it rea
   in_scope:
     - new projects, libraries, languages, runtimes, agents and tools
     - papers that change how we think about programming, learning, models or safety
-    - features the labs and tool makers ship
+    - features the AI companies and tool makers ship
     - practices of teams and companies with AI and software
     - security findings and fixes in models, agents, tool protocols and supply chains
     - regulation and standards that reach software like Softanza

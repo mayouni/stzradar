@@ -812,7 +812,7 @@ function viewHome(){
   /* the offer said plainly, and a button that says what it does (author, 2026-11-09) */
   const ad = el("div","homeadopt"), adt = el("div","adtext"), go2 = el("a","btn big","Make your own radar →"); go2.href = "#/yours";
   adt.append(el("h2",null,"Run this radar for your own project"),
-    el("p",null,"Radar is open source and part of the Softanza Agentic Harness. Adopt it, and every week it reads your field and tells your team, your apps and your users what it means for them, in your project's name and from one file."));
+    el("p",null,"Radar is open source and part of the Softanza Agentic Harness. Adopt it, and every week it reads the news on the subjects your project depends on and tells your team, your apps and your users what it means for them, in your project's name and from one file."));
   ad.append(adt, go2);
   outer.append(ad);
   frag.append(outer);
@@ -1482,7 +1482,7 @@ function viewYours(){
   const frag = document.createDocumentFragment();
   const repo = CONFIG.watch.repository;
   frag.append(head("", "A radar like this one, for your own project",
-    [RADAR() + " is built with " + WATCH() + ", an open tool. Run it for your project and your team gets a weekly watch on your field, your apps get a signed feed, and your users get one plain notice for their role -- all from one file you write, radar.yaml."]));
+    [RADAR() + " is built with " + WATCH() + ", an open tool. Run it for your project and your team gets a weekly watch on the subjects your project depends on, your apps get a signed feed, and your users get one plain notice for their role -- all from one file you write, radar.yaml."]));
 
   /* the value, said first and by who receives it (author, 2026-11-09: "the value proposition for the adopter and its
      apps and users is not clear") */
@@ -1493,7 +1493,7 @@ function viewYours(){
      group, with no separators */
   const vg = el("div","vtext");
   const row = (who, items) => { const ul = el("ul"); for (const t of items) ul.append(el("li",null,t)); vg.append(el("p",null,who + (who === "Your team" ? " gets:" : " get:")), ul); };
-  row("Your team", ["Your field read at its source every week: papers, releases, security findings, practices.",
+  row("Your team", ["The news on the subjects your project depends on, read at its source every week: papers, releases, security findings, practices.",
                     "Each finding judged from your point of view: adopt, learn, correct, defend, watch or decline.",
                     "Work proposed to the part of your project it concerns, dated and followed.",
                     "A record that lasts, with its sources and corrections."]);
@@ -1581,7 +1581,7 @@ function viewYours(){
   field("repo", "Which repository holds it?", "https://github.com/you/your-watch", "input", "Its site will be at https://you.github.io/your-watch/.");
   group("What the agent learns");
   field("goal", "Why should the agent watch at all? One or two sentences.", "", "textarea");
-  field("scope", "What counts as news for you?", "new tools and libraries in our field\nsecurity findings that reach our users\npapers that change how we build", "textarea", "One kind per line.");
+  field("scope", "What counts as news for you?", "new tools and libraries we use\nsecurity findings that reach our users\npapers that change how we build", "textarea", "One kind per line.");
   field("out", "What must never go into the watch?", "a private person's name, or anything about a client\na key, a token or a password", "textarea", "One per line.");
   field("sources", "Where should it look?", "GitHub Security Advisories | https://github.com/advisories\narXiv cs.SE | https://arxiv.org/list/cs.SE/recent", "textarea", "One source per line: its name, a bar, and its address.");
   group("Who reads it, and who acts");

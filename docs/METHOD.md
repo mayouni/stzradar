@@ -22,11 +22,11 @@ flowchart TD
 
 ## What is watched
 
-Anything in AI and the tech field that can change what Softanza builds, how it builds it, or how it protects the people who use it:
+Anything in AI and software engineering that can change what Softanza builds, how it builds it, or how it protects the people who use it:
 
 - **projects**: new libraries, languages, runtimes, agents, tools;
 - **papers**: results that change how we think about programming, learning, models or safety;
-- **features**: what the labs and the tool makers ship;
+- **features**: what AI companies and tool makers ship;
 - **practices**: how teams and companies work, sell, charge and govern with AI;
 - **security**: vulnerabilities, attacks and fixes, in models, agents, tool protocols and supply chains;
 - **regulation and standards** that reach software like Softanza;

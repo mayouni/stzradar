@@ -13,7 +13,7 @@ beside it. A source the desk could not read is kept, with the reason, until a la
 - [Hugging Face daily papers](https://huggingface.co/papers). Its week view runs Saturday to Friday, not the ISO
   week, so it is read by day.
 
-## Labs and tool makers
+## AI companies and tool makers
 
 - [Anthropic news](https://www.anthropic.com/news)
 - [OpenAI news](https://openai.com/news): refused automated reading on 2026-11-08 (HTTP 403); to be read in a browser

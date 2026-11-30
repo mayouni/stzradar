@@ -1,6 +1,6 @@
 # Softanza Radar: every signal, in full
 
-> What changed in AI and the tech field this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
+> What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
 ## UNESCO's AI competency framework for students: twelve competencies in four aspects and three levels, open under CC BY-SA in ten languages
 
