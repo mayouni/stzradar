@@ -577,7 +577,7 @@ footer .made{color:var(--ink2);font-weight:400;font-size:1.125rem}   /* auxiliar
   <div class="row1">
     <a class="brand" href="#/" id="brand"><img class="logo lt" id="logoLt" alt="Softanza"><img class="logo dk" id="logoDk" alt=""><span class="bn" id="brandName">Softanza</span><span class="rest" id="brandRest">Radar</span></a>
     <nav class="views" aria-label="Views">
-      <a href="#/week" data-view="week">This week</a>
+      <a href="#/week" data-view="week">Last week</a>
       <a href="#/softanza" data-view="softanza" id="navIn">In Softanza</a>
       <a href="#/signals" data-view="signals">All signals</a>
       <a href="#/trends" data-view="trends">Trends</a>
@@ -868,14 +868,16 @@ function weekSpan(wk){
 }
 function viewWeek(wkArg){
   const weeks = weeksAll();
-  /* with no week asked for, the newest week a survey has closed (it has a digest); a newer week stays one step ahead */
-  const surveyed = weeks.find(w => DIGESTS.includes(w)) || weeks[0];
+  /* with no week asked for, the last FULL week, as on the home (author, 2026-11-30): the newest week with a digest that
+     has ended; the week in progress stays one step ahead */
+  const now = weekOf(new Date().toISOString().slice(0, 10));
+  const surveyed = weeks.find(w => w < now && DIGESTS.includes(w)) || weeks.find(w => w < now) || weeks[0];
   const wk = weeks.includes(wkArg) ? wkArg : surveyed;
-  const latest = wk === surveyed;
+  const when = wk === now ? "this week" : wk === surveyed ? "last week" : "that week";
   const items = FEED.items.filter(i => weekOf(i.date) === wk && i.status !== "superseded").sort(byLevel);
   const frag = document.createDocumentFragment();
   const h = head("Week " + wk + " · " + weekSpan(wk),
-    wk >= surveyed ? CONFIG.watch.tagline : (CONFIG.watch.tagline_past || "What changed in {topic} in week {week}").replace("{topic}", TOPIC()).replace("{week}", wk),
+    wk >= now ? CONFIG.watch.tagline : (CONFIG.watch.tagline_past || "What changed in {topic} in week {week}").replace("{topic}", TOPIC()).replace("{week}", wk),
     [CONFIG.watch.intro]);
   /* the week stepper: the weeks that hold signals, one step at a time, or any of them from the list */
   const nav = el("nav","weeks"); nav.setAttribute("aria-label","Weeks");
@@ -887,7 +889,7 @@ function viewWeek(wkArg){
   sl.value = wk; sl.addEventListener("change", () => { location.hash = "#/week/" + sl.value; }); lab.append(sl); nav.append(lab);
   const facts = el("div","facts");
   const fact = (n, w) => { if (n > 0){ const f = el("div","fact"); f.append(el("b",null,String(n)), document.createTextNode(w)); facts.append(f); } };
-  fact(items.length, items.length === 1 ? (latest ? "signal this week" : "signal that week") : (latest ? "signals this week" : "signals that week"));
+  fact(items.length, (items.length === 1 ? "signal " : "signals ") + when);
   fact(items.filter(i => i.level === "action" || i.level === "urgent").length, "to do");
   fact(items.filter(i => i.notice?.[reader]).length, "written for a " + reader);
   fact(new Set(items.flatMap(projectsOf)).size, "projects touched");
@@ -1687,7 +1689,7 @@ function dress(){
   for (const [t, d] of [
     ["What it is", "News of " + TOPIC() + ", read at its source, and where it lands in " + NAME() + "."],
     ["Reading as", "Who you are: each signal speaks to you and opens on what you need first."],
-    ["This week", "The week on a radar (slices are layers, the centre matters most); arrows reach earlier weeks."],
+    ["Last week", "The last full week on a radar (slices are layers, the centre matters most); arrows reach the week in progress and earlier weeks."],
     ["In " + NAME(), NAME() + " layer by layer; every number opens its signals."],
     ["All signals", "Filter by project, layer, domain, concern, level or week."],
     ["Trends", "The weeks together, each chart with its table."],
