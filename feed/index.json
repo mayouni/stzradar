@@ -1,10 +1,110 @@
 {
   "feed": "radar",
   "version": 1,
-  "updated": "2026-11-30T00:00:00Z",
+  "updated": "2026-12-01T00:00:00Z",
   "home": "https://github.com/mayouni/stzradar",
   "title": "Softanza Radar",
   "items": [
+    {
+      "id": "2026-12-01-granite-docling-v2",
+      "date": "2026-12-01",
+      "title": "IBM's Granite Docling V2: two small open models that turn a page image into a structured document, with Arabic among the languages they read better",
+      "kind": "release",
+      "summary": "IBM released Granite Docling V2 on November 30, 2026: two open models, 500M and 2B in size (0.54 and 2.5 billion parameters, the numbers a model learns), under the Apache 2.0 licence. Each reads the image of a page and writes the whole page in one pass, in DocLang, a markup language in which every element (heading, paragraph, list, table cell, formula, code, picture and caption) carries its type, its position on the page and its place in the reading order. On IBM's own scoring of 16,205 pages from nine benchmarks, the 2B model keeps 96.5% of the page's text right and the 500M 94.9%, against 79.4% for the earlier Granite-Docling 258M and 92.9% for NVIDIA's Nemotron 3.5 Parse. On one H100 graphics card the 500M converts 18.5 pages per second with speculative decoding and 14.2 without. The model card says both read Arabic, Chinese, Japanese, Korean, Hindi and Russian far better than the 258M model.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "developer": "Granite Docling V2 converts a page image into DocLang, which the docling-core library turns into Markdown, HTML or JSON. A short task prompt asks for only the tables, the formulas or the text. Decode with special tokens kept: DocLang's tags and positions are special tokens, and dropping them leaves bare text.",
+        "maintainer": "Softanza's OCR part, the part of its library that reads text from images, is measured on its own golden pages, pages whose correct text is written down in advance, in French, Arabic and Russian. Arabic is where it reads least well, and Arabic is one of the languages this model card names. So the 500M model goes to the OCR court, Softanza's bench that compares readers on the same pages, beside Nemotron 3.5 Parse and Granite-Docling 258M.",
+        "learner": "Reading a page is more than reading its letters. A program must also know which line is a title, which numbers form a table, and in what order a person reads the columns. Granite Docling V2 writes all of that at once, as text with labels, from the picture of the page."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "models",
+        "data"
+      ],
+      "concerns": [
+        "correctness",
+        "speed",
+        "sovereignty"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "run Granite Docling V2 500M once by its published reference path on the golden pages of the OCR court, per language (French, Arabic, Russian), beside the platform reader, the ported PP-OCR models, Nemotron 3.5 Parse and Granite-Docling 258M, and file the result with the time per page on this machine",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-01",
+            "routed": "2026-12-01"
+          }
+        },
+        {
+          "area": "stzlib.intelligence",
+          "do": "read the DocLang 0.9 specification and write how its elements map onto the blocks Softanza's PDF reader already produces (headings, paragraphs, list items, tables, figures), so a DocLang page can enter Softanza's document model",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-01",
+            "routed": "2026-12-01"
+          }
+        },
+        {
+          "area": "stzlib.intelligence",
+          "do": "if the 500M model reads Arabic better than the platform reader on the golden pages, measure what Softanza's engine lacks to run it itself: its language part is built on IBM's Granite 4.0 350M model, and the vision encoder (157M parameters), the density router and the drafting heads are the parts to count",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-01",
+            "routed": "2026-12-01"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+          "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+          "by": "Ahmed Nassar, Peter Staar and Madison Lee (IBM)",
+          "read": "2026-12-01"
+        },
+        {
+          "title": "ibm-granite/granite-docling-v2-500m (model card)",
+          "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+          "by": "IBM Granite",
+          "read": "2026-12-01"
+        },
+        {
+          "title": "New Granite models help agents put enterprise documents to work",
+          "url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+          "by": "IBM Research",
+          "read": "2026-12-01"
+        },
+        {
+          "title": "Granite Docling V2: Technical Report",
+          "url": "https://arxiv.org/abs/2611.37727",
+          "by": "Ahmed Nassar, Peter Staar and others (IBM)",
+          "read": "2026-12-01"
+        }
+      ],
+      "review_by": "2027-03-01",
+      "tags": [
+        "ocr",
+        "documents",
+        "vision-language",
+        "doclang",
+        "granite",
+        "arabic",
+        "small-models"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-granite-docling-v2.md"
+    },
     {
       "id": "2026-11-30-unesco-ai-competency-framework-students",
       "date": "2026-11-30",

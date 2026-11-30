@@ -2458,6 +2458,45 @@
           "Creating AI tools."
         ]
       ]
+    },
+    "2026-12-01-granite-docling-v2": {
+      "lesson": "Granite Docling V2 reads the image of a page and writes the whole page in DocLang, a markup language in which every element carries its type, its position and its place in the reading order. IBM's two models (0.54 and 2.5 billion parameters) are open under Apache 2.0. On IBM's own scoring they keep 94.9% and 96.5% of a page's text right, and the smaller one converts 18.5 pages per second on one H100 card.",
+      "terms": [
+        [
+          "OCR",
+          "optical character recognition: reading text from an image"
+        ],
+        [
+          "vision-language model",
+          "a model that takes an image and writes text about it"
+        ],
+        [
+          "DocLang",
+          "a markup language for documents: each element gives its type, its position on the page and its content, in reading order"
+        ],
+        [
+          "1 - NED",
+          "one minus the normalised edit distance: the share of characters that match the correct text without correction"
+        ],
+        [
+          "speculative decoding",
+          "a fast part guesses the next few tokens and the model checks them all at once, which saves time without changing the output"
+        ],
+        [
+          "density router",
+          "a very small part that looks at a page first and decides whether to read it at a finer resolution"
+        ]
+      ],
+      "quiz": [
+        [
+          "What does each DocLang element carry besides its content?",
+          "Its type and its position on the page, and it appears in reading order."
+        ],
+        [
+          "Why does Softanza measure the model on its own golden pages?",
+          "Because IBM's figures are IBM's own scoring, and Softanza needs to know how the model reads its pages, Arabic above all."
+        ]
+      ]
     }
   }
 }
