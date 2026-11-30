@@ -2307,6 +2307,33 @@
           "Part of the reasoning moved from written-out steps into the extra passes inside the model, so fewer thinking tokens were needed."
         ]
       ]
+    },
+    "2026-11-30-unesco-ai-competency-framework-students": {
+      "lesson": "UNESCO's framework names twelve AI competencies for students: four aspects (a human-centred mindset, ethics, AI techniques, AI system design), each at three levels (understand, apply, create). It treats students as people who will build AI as well as use it, and it is free to adapt with attribution.",
+      "terms": [
+        [
+          "competency framework",
+          "a list of what a learner should be able to do, arranged so a curriculum can be built from it"
+        ],
+        [
+          "progression level",
+          "a stage of mastery; here understand, then apply, then create"
+        ],
+        [
+          "CC BY-SA",
+          "a licence that lets anyone reuse and adapt a work if they credit it and share their version under the same licence"
+        ]
+      ],
+      "quiz": [
+        [
+          "What are the framework's three levels?",
+          "Understand, Apply and Create."
+        ],
+        [
+          "Which competency sits at Create in AI techniques and applications?",
+          "Creating AI tools."
+        ]
+      ]
     }
   }
 }
