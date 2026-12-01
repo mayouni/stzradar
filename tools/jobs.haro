@@ -1,0 +1,413 @@
+# Radar's monthly reading of AI jobs (docs/METHOD.md, "The monthly reading of AI jobs").
+#
+#   haro tools/jobs.haro            read every board in tools/jobs-boards.txt, then count
+#   haro tools/jobs.haro count      count again from the boards already read
+#
+# Run from the repository's root. Each board is fetched with curl into .central/jobs/cache/,
+# which is never published. The reading keeps the postings located in Saudi Arabia or the
+# United Arab Emirates, and writes them to .central/jobs/gulf-<date>.tsv with the counts.
+
+load "feedlib.haro"
+load "doors.haro"
+
+$sDoors = doors'DEFINE COMMAND fetch AS (RUNS "curl", TAKES [option, option, option, number, option, text, option, place, text]) RATIONALE "curl, reading one public job board into the cache"
+DEFINE ROOT cache AS (AT ".central/jobs/cache", ALLOWS [read, write]) RATIONALE "the job boards read, kept beside Radar and never published"'
+
+func Main
+    vArgs = sysargv
+    bFetch = true
+    if Len(vArgs) >= 3 and vArgs[Len(vArgs)] = "count" bFetch = false end
+    oRun = new JobReading
+    oRun.Go(bFetch)
+end
+
+# ---------------------------------------------------------------- words
+
+func LowerText(tS)
+    tOut = ""
+    nLen = Len(tS)
+    for i = 1 to nLen
+        nA = Ascii(tS[i])
+        if nA >= 65 and nA <= 90
+            tOut += Char(nA + 32)
+        else
+            tOut += tS[i]
+        end
+    end
+    return tOut
+end
+
+# The text as one line of lower-case words separated by single spaces, with a space at each end,
+# so that a phrase is found by looking for " phrase " and never inside a longer word.
+func Words(tS)
+    tLow = LowerText(tS)
+    tOut = " "
+    bSpace = true
+    nLen = Len(tLow)
+    for i = 1 to nLen
+        tC = tLow[i]
+        nA = Ascii(tC)
+        if (nA >= 97 and nA <= 122) or (nA >= 48 and nA <= 57) or nA >= 128
+            tOut += tC
+            bSpace = false
+        elseif not bSpace
+            tOut += " "
+            bSpace = true
+        end
+    end
+    if not bSpace tOut += " " end
+    return tOut
+end
+
+func HasAny(tWords, vPhrases)
+    nN = Len(vPhrases)
+    for i = 1 to nN
+        if SubStr(tWords, " " + vPhrases[i] + " ") > 0 return true end
+    end
+    return false
+end
+
+func Field(xObj, tKey)
+    if JKind(xObj) != "object" return "" end
+    xV = JGet(xObj, tKey)
+    if IsString(xV) return xV end
+    if JKind(xV) = "number" return xV[2] end
+    return ""
+end
+
+# Date() answers dd/mm/yyyy; the reading names its files yyyy-mm-dd.
+func Today
+    tD = Date()
+    return SubStr(tD, 7, 4) + "-" + SubStr(tD, 4, 2) + "-" + SubStr(tD, 1, 2)
+end
+
+# ---------------------------------------------------------------- the reading
+
+class JobReading
+    vBoards = []
+    vRows = []
+    vGulf = ["dubai", "abu dhabi", "uae", "united arab emirates", "emirates", "sharjah", "mbz city", "riyadh",
+             "jeddah", "dammam", "khobar", "saudi", "saudi arabia", "ksa", "neom", "makkah", "mecca", "medina"]
+    vSaudi = ["riyadh", "jeddah", "dammam", "khobar", "saudi", "ksa", "neom", "makkah", "mecca", "medina"]
+    vAi = ["ai", "artificial intelligence", "machine learning", "ml", "llm", "llms", "genai", "gen ai", "generative ai",
+           "deep learning", "nlp", "computer vision", "data science", "data scientist", "large language model",
+           "large language models", "foundation model", "foundation models", "agentic"]
+    vAiCompanies = ["openai", "cohere", "scaleai", "elevenlabs", "cerebras", "lucidya", "anthropic", "mistral",
+                    "perplexity", "together", "togetherai", "huggingface", "langchain", "writer", "harvey", "sierra",
+                    "decagon", "g42-group"]
+    vKinds = [
+        ["at the customer's site", ["forward deployed", "forward deployment", "solutions architect", "sales engineer",
+                                    "technical success", "ai delivery", "deployment engineer", "fde"]],
+        ["sales and customer roles", ["account executive", "sales", "business development", "account manager",
+                                      "partnerships", "customer success", "commercial"]],
+        ["AI, data science and data engineering", ["ai engineer", "ai tech lead", "applied ai", "data scientist",
+                                                   "data science", "data engineering", "machine learning",
+                                                   "ml engineer", "research scientist", "ai scientist", "builders program data"]],
+        ["policy and government affairs", ["government affairs", "policy"]]]
+    vDemands = [
+        ["1 engineers at the customer's site", ["forward deployed", "forward deployment", "fde", "solutions architect",
+                                                "customer engineer", "deployment engineer"]],
+        ["2 serving large models", ["vllm", "triton", "tensorrt", "sglang", "inference", "model serving", "llm serving"]],
+        ["3 GPU platforms", ["gpu", "gpus", "cuda", "kubernetes", "mlops", "llmops", "ml platform", "ai platform",
+                             "ai infrastructure"]],
+        ["4 governance as code", ["ai governance", "model governance", "responsible ai", "ai risk", "model risk",
+                                  "policy as code", "data residency", "data sovereignty", "ai act", "iso 42001",
+                                  "governance"]],
+        ["5 agents in company systems", ["agentic", "ai agent", "ai agents", "multi agent", "tool use", "tool calling",
+                                         "function calling", "mcp", "model context protocol", "human in the loop",
+                                         "langgraph"]],
+        ["x prompt writing alone", ["prompt engineer", "prompt engineering"]]]
+    vArabic = ["arabic"]
+
+    def Go(bFetch)
+        ReadBoards()
+        nB = Len(vBoards)
+        for b = 1 to nB
+            tSvc = vBoards[b][1]
+            tName = vBoards[b][2]
+            if bFetch Fetch(tSvc, tName, vBoards[b][3]) end
+            Collect(tSvc, tName, vBoards[b][3])
+        end
+        Report()
+    end
+
+    def ReadBoards
+        vLines = Lines(Read("tools/jobs-boards.txt"))
+        nL = Len(vLines)
+        for i = 1 to nL
+            tLine = Trim(vLines[i])
+            if tLine = "" or tLine[1] = "#" loop end
+            vP = SplitSpaces(tLine)
+            if vP[1] = "phenom"
+                vBoards + ["phenom", vP[3], vP[2]]
+            else
+                vBoards + [vP[1], vP[2], ""]
+            end
+        end
+    end
+
+    def Lines(tS)
+        vOut = []
+        tCur = ""
+        nLen = Len(tS)
+        for i = 1 to nLen
+            tC = tS[i]
+            if tC = Char(10)
+                vOut + tCur
+                tCur = ""
+            elseif tC != Char(13)
+                tCur += tC
+            end
+        end
+        if tCur != "" vOut + tCur end
+        return vOut
+    end
+
+    def SplitSpaces(tS)
+        vOut = []
+        tCur = ""
+        nLen = Len(tS)
+        for i = 1 to nLen
+            if tS[i] = " "
+                if tCur != "" vOut + tCur end
+                tCur = ""
+            else
+                tCur += tS[i]
+            end
+        end
+        if tCur != "" vOut + tCur end
+        return vOut
+    end
+
+    def Url(tSvc, tName, tSite, nFrom)
+        if tSvc = "greenhouse" return "https://boards-api.greenhouse.io/v1/boards/" + tName + "/jobs?content=true" end
+        if tSvc = "lever" return "https://api.lever.co/v0/postings/" + tName + "?mode=json" end
+        if tSvc = "ashby" return "https://api.ashbyhq.com/posting-api/job-board/" + tName end
+        if tSvc = "workable" return "https://apply.workable.com/api/v1/widget/accounts/" + tName end
+        return "https://" + tSite + "/search-results?from=" + String(nFrom) + "&s=1"
+    end
+
+    def CacheName(tSvc, tName, nFrom)
+        if tSvc = "phenom" return tSvc + "-" + tName + "-" + String(nFrom) + ".html" end
+        return tSvc + "-" + tName + ".json"
+    end
+
+    def FetchOne(tUrl, tFile)
+        hPlace = $sDoors.Place("cache", tFile)
+        System($sDoors.Invocation("fetch", ["-s", "-L", "--max-time", 60, "-A", "radar-job-reading/1.0", "-o", hPlace, tUrl]))
+    end
+
+    def Fetch(tSvc, tName, tSite)
+        if tSvc != "phenom"
+            FetchOne(Url(tSvc, tName, tSite, 0), CacheName(tSvc, tName, 0))
+            return
+        end
+        nFrom = 0
+        while nFrom < 500
+            tFile = CacheName(tSvc, tName, nFrom)
+            FetchOne(Url(tSvc, tName, tSite, nFrom), tFile)
+            xD = PhenomData(".central/jobs/cache/" + tFile)
+            if JKind(xD) != "object" exit end
+            xS = JGet(JGet(xD, "eagerLoadRefineSearch"), "data")
+            nTotal = Number(Field(JGet(xD, "eagerLoadRefineSearch"), "totalHits"))
+            nFrom += 10
+            if nFrom >= nTotal exit end
+        end
+    end
+
+    def ReadJson(tPath)
+        if not FExists(tPath) return ["n"] end
+        tT = Read(tPath)
+        if Len(tT) = 0 or (tT[1] != "{" and tT[1] != "[") return ["n"] end
+        oJ = new JsonReader
+        try
+            return oJ.Parse(tT, tPath)
+        catch e
+            return ["n"]
+        end
+    end
+
+    def PhenomData(tPath)
+        if not FExists(tPath) return ["n"] end
+        tH = Read(tPath)
+        nS = SubStr(tH, "phApp.ddo = ")
+        if nS = 0 return ["n"] end
+        tRest = SubStr(tH, nS + 12, Len(tH) - nS - 11)
+        nE = SubStr(tRest, "; phApp.experimentData")
+        if nE = 0 return ["n"] end
+        oJ = new JsonReader
+        try
+            return oJ.Parse(SubStr(tRest, 1, nE - 1), tPath)
+        catch e
+            return ["n"]
+        end
+    end
+
+    def Add(tSvc, tName, tTitle, tLoc, tUrl, tText)
+        vRows + [tSvc, tName, tTitle, tLoc, tUrl, tText]
+    end
+
+    def Collect(tSvc, tName, tSite)
+        tC = ".central/jobs/cache/" + CacheName(tSvc, tName, 0)
+        if tSvc = "greenhouse"
+            xD = ReadJson(tC)
+            if JKind(xD) != "object" return end
+            vJ = JItems(JGet(xD, "jobs"))
+            nJ = Len(vJ)
+            for i = 1 to nJ
+                Add(tSvc, tName, Field(vJ[i], "title"), Field(JGet(vJ[i], "location"), "name"),
+                    Field(vJ[i], "absolute_url"), Field(vJ[i], "content"))
+            end
+        elseif tSvc = "lever"
+            xD = ReadJson(tC)
+            if JKind(xD) != "array" return end
+            vJ = JItems(xD)
+            nJ = Len(vJ)
+            for i = 1 to nJ
+                xC = JGet(vJ[i], "categories")
+                tLoc = Field(xC, "location")
+                if JKind(xC) = "object" and JKind(JGet(xC, "allLocations")) = "array"
+                    vL = JItems(JGet(xC, "allLocations"))
+                    for k = 1 to Len(vL)
+                        if IsString(vL[k]) tLoc += " | " + vL[k] end
+                    end
+                end
+                Add(tSvc, tName, Field(vJ[i], "text"), tLoc, Field(vJ[i], "hostedUrl"), Field(vJ[i], "descriptionPlain"))
+            end
+        elseif tSvc = "ashby"
+            xD = ReadJson(tC)
+            if JKind(xD) != "object" return end
+            vJ = JItems(JGet(xD, "jobs"))
+            nJ = Len(vJ)
+            for i = 1 to nJ
+                tLoc = Field(vJ[i], "location")
+                if JKind(JGet(vJ[i], "secondaryLocations")) = "array"
+                    vL = JItems(JGet(vJ[i], "secondaryLocations"))
+                    for k = 1 to Len(vL)
+                        tLoc += " | " + Field(vL[k], "location")
+                    end
+                end
+                Add(tSvc, tName, Field(vJ[i], "title"), tLoc, Field(vJ[i], "jobUrl"), Field(vJ[i], "descriptionPlain"))
+            end
+        elseif tSvc = "workable"
+            xD = ReadJson(tC)
+            if JKind(xD) != "object" return end
+            vJ = JItems(JGet(xD, "jobs"))
+            nJ = Len(vJ)
+            for i = 1 to nJ
+                tLoc = Field(vJ[i], "city") + " " + Field(vJ[i], "state") + " " + Field(vJ[i], "country")
+                if JKind(JGet(vJ[i], "locations")) = "array"
+                    vL = JItems(JGet(vJ[i], "locations"))
+                    for k = 1 to Len(vL)
+                        tLoc += " | " + Field(vL[k], "city") + " " + Field(vL[k], "country")
+                    end
+                end
+                Add(tSvc, tName, Field(vJ[i], "title"), tLoc, Field(vJ[i], "url"), "")
+            end
+        else
+            nFrom = 0
+            while nFrom < 500
+                xD = PhenomData(".central/jobs/cache/" + CacheName(tSvc, tName, nFrom))
+                if JKind(xD) != "object" exit end
+                xR = JGet(xD, "eagerLoadRefineSearch")
+                vJ = JItems(JGet(JGet(xR, "data"), "jobs"))
+                nJ = Len(vJ)
+                for i = 1 to nJ
+                    tUrl = "https://" + tSite + "/job/" + Field(vJ[i], "jobId")
+                    Add(tSvc, tName, Field(vJ[i], "title"), Field(vJ[i], "cityStateCountry") + " " + Field(vJ[i], "country"),
+                        tUrl, Field(vJ[i], "descriptionTeaser"))
+                end
+                nFrom += 10
+                if nFrom >= Number(Field(xR, "totalHits")) exit end
+            end
+        end
+    end
+
+    def Report
+        nAll = Len(vRows)
+        vSeen = []
+        vGulfRows = []
+        for i = 1 to nAll
+            tLocW = Words(vRows[i][4])
+            if not HasAny(tLocW, vGulf) loop end
+            tKey = vRows[i][2] + "|" + LowerText(Trim(vRows[i][3]))
+            if Find(vSeen, tKey) > 0 loop end
+            vSeen + tKey
+            vGulfRows + vRows[i]
+        end
+        vAiRows = []
+        nG = Len(vGulfRows)
+        for i = 1 to nG
+            tTitleW = Words(vGulfRows[i][3])
+            if Find(vAiCompanies, vGulfRows[i][2]) > 0 or HasAny(tTitleW, vAi) or HasAny(tTitleW, ["forward deployed"])
+                vAiRows + vGulfRows[i]
+            end
+        end
+        nA = Len(vAiRows)
+        vEmployers = []
+        nSaudi = 0
+        nUae = 0
+        for i = 1 to nA
+            if Find(vEmployers, vAiRows[i][2]) = 0 vEmployers + vAiRows[i][2] end
+            tLocW = Words(vAiRows[i][4] + " " + vAiRows[i][3])
+            if HasAny(tLocW, vSaudi) nSaudi++ end
+            if HasAny(tLocW, ["dubai", "abu dhabi", "uae", "united arab emirates", "emirates", "sharjah", "mbz city"]) nUae++ end
+        end
+        print "reading of " + Today()
+        print "postings read on the boards        " + String(nAll)
+        print "postings in Saudi Arabia or the UAE " + String(nG)
+        print "AI roles or roles at AI companies   " + String(nA) + ", at " + String(Len(vEmployers)) + " employers"
+        print "  in Saudi Arabia " + String(nSaudi) + ", in the UAE " + String(nUae)
+        print ""
+        print "by kind of role (title):"
+        vTaken = []
+        nK = Len(vKinds)
+        vTech = []
+        for k = 1 to nK
+            nN = 0
+            for i = 1 to nA
+                if Find(vTaken, i) > 0 loop end
+                if HasAny(Words(vAiRows[i][3]), vKinds[k][2])
+                    vTaken + i
+                    nN++
+                    if k = 1 or k = 3 vTech + vAiRows[i] end
+                end
+            end
+            print "  " + String(nN) + "  " + vKinds[k][1]
+        end
+        print "  " + String(nA - Len(vTaken)) + "  other roles"
+        nT = Len(vTech)
+        nTd = 0
+        for i = 1 to nT
+            if Len(vTech[i][6]) > 0 nTd++ end
+        end
+        print ""
+        print "by demand, over the " + String(nT) + " technical roles (title, and the " + String(nTd) + " published descriptions):"
+        nD = Len(vDemands)
+        for d = 1 to nD
+            nN = 0
+            for i = 1 to nT
+                if HasAny(Words(vTech[i][3] + " " + vTech[i][6]), vDemands[d][2]) nN++ end
+            end
+            print "  " + String(nN) + "  " + vDemands[d][1]
+        end
+        nP = 0
+        for i = 1 to nA
+            if HasAny(Words(vAiRows[i][3]), vDemands[nD][2]) nP++ end
+        end
+        print "  " + String(nP) + "  titles asking only for prompt writing, over all " + String(nA) + " AI roles"
+        nAr = 0
+        for i = 1 to nT
+            if HasAny(Words(vTech[i][3] + " " + vTech[i][6]), vArabic) nAr++ end
+        end
+        print "  " + String(nAr) + "  technical roles asking for Arabic"
+        tOut = "service" + Char(9) + "board" + Char(9) + "title" + Char(9) + "location" + Char(9) + "url" + Char(9) + "ai" + Char(10)
+        for i = 1 to nG
+            tAi = "no"
+            if Find(vAiRows, vGulfRows[i]) > 0 tAi = "yes" end
+            tOut += vGulfRows[i][1] + Char(9) + vGulfRows[i][2] + Char(9) + vGulfRows[i][3] + Char(9) +
+                    vGulfRows[i][4] + Char(9) + vGulfRows[i][5] + Char(9) + tAi + Char(10)
+        end
+        Write(".central/jobs/gulf-" + Today() + ".tsv", tOut)
+    end
+end

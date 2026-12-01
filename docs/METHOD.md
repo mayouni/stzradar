@@ -104,6 +104,8 @@ Once a month the desk reads what employers ask for in AI jobs, and writes one en
   forbid automated reading is read by a person, by hand.
 - **How.** Each ad is counted once, under every demand its title and description name. The entry lists the boards,
   the dates, the count for each demand and the month before, and links a sample of the ads.
+- **The tool.** `tools/jobs.haro` reads the boards listed in `tools/jobs-boards.txt` and prints the counts; the
+  postings it reads stay beside the desk and are never published.
 - **Three questions close every reading.** What Softanza already does, in the market's words. What it learns while
   keeping its own direction. What it teaches next.
 

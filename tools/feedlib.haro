@@ -1321,7 +1321,7 @@ class JsonReader
             if SubStr("0123456789abcdefABCDEF", tH[i]) = 0 Fail("\u needs four hex digits") end
         end
         nPos += 4
-        return Dec(tH)
+        return FromHex(tH)
     end
     def ReadNumber
         nStart = nPos
