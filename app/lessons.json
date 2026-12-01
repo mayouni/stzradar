@@ -2635,7 +2635,7 @@
       ]
     },
     "2026-12-01-nvidia-open-models-gtc-dc": {
-      "lesson": "NVIDIA announced open models at GTC Washington: Nemotron 4 Super for agents in early 2027, an 8-billion-parameter decision model for mid-December that picks among fixed options and knows when to escalate, and a Model Risk Bench for evaluating model risks with industry partners.",
+      "lesson": "NVIDIA announced open models at GTC Washington: Nemotron 4 Super for agents in early 2027, an 8-billion-parameter decision model for mid-December that picks among fixed options and knows when to escalate, and a Model Risk Bench for evaluating model risks with industry partners. The smallest useful model for Softanza is Kumo Relational: 31 million parameters, open weights, predictions over related tables with no training.",
       "terms": [
         [
           "open model",
@@ -2652,6 +2652,10 @@
         [
           "model risk",
           "the ways a model can cause harm, such as leaking data or acting unsafely"
+        ],
+        [
+          "in-context learning",
+          "the model learns a task from example rows given with the question, without changing its weights"
         ]
       ],
       "quiz": [
@@ -2662,6 +2666,10 @@
         [
           "When is it planned?",
           "Mid-December 2026."
+        ],
+        [
+          "Which announced model fits Softanza's table work, and why?",
+          "Kumo Relational: it predicts a column across related tables with no training, and is small enough to run on the processor."
         ]
       ]
     }

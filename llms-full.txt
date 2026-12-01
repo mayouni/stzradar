@@ -144,7 +144,7 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-12-01-nvidia-open-models-gtc-dc.md
 
-At GTC Washington, D.C. on December 1, 2026, NVIDIA announced open models for several industries. Nemotron 4 Super, the first of a new Nemotron 4 family built for long-running coding and knowledge-work agents, is expected in early 2027, with up to 5 times higher throughput by NVIDIA's account. Nemotron 3.5 Decision, a compact model of 8 billion parameters with open weights, is planned for mid-December: it chooses among a defined set of options (classify a ticket, pick a model or tool, check whether an action meets criteria) and decides when to escalate to a larger model or a person. NVIDIA also introduced a Model Risk Bench, built with Microsoft, Cisco, MITRE, Hugging Face, Scale AI and others, to evaluate model risks in cybersecurity, data protection, content, human-AI interaction and bias. Other releases cover biology (CodonFM 5B), tabular data (Kumo), robots (GR00T 2) and autonomous machines (Alpamayo 2 Edge).
+At GTC Washington, D.C. on December 1, 2026, NVIDIA announced open models for several industries. Nemotron 4 Super, the first of a new Nemotron 4 family built for long-running coding and knowledge-work agents, is expected in early 2027, with up to 5 times higher throughput by NVIDIA's account. Nemotron 3.5 Decision, a compact model of 8 billion parameters with open weights, is planned for mid-December: it chooses among a defined set of options (classify a ticket, pick a model or tool, check whether an action meets criteria) and decides when to escalate to a larger model or a person. NVIDIA also introduced a Model Risk Bench, built with Microsoft, Cisco, MITRE, Hugging Face, Scale AI and others, to evaluate model risks in cybersecurity, data protection, content, human-AI interaction and bias. Other releases cover biology (CodonFM 5B), tabular data (Kumo), robots (GR00T 2) and autonomous machines (Alpamayo 2 Edge). Among them, Kumo Relational is small (31 million parameters), open under OpenMDW 1.1, and predicts a column of related tables with no training.
 
 For each reader:
 - maintainer: Softanza's model court already chooses a router, the small model that decides which model or tool answers. Nemotron 3.5 Decision is built for exactly that choice, with open weights. When it is published, it goes to the court as a router candidate.
@@ -153,9 +153,13 @@ For each reader:
 Proposed:
 - stzlib.intelligence: when Nemotron 3.5 Decision is published with open weights in a format the engine loads (NVIDIA plans mid-December 2026), test it on the model court as a router candidate against the current router, on the court's own routing questions, with time per decision (routed)
 - stzlib.security: when the Model Risk Bench's categories are published, compare them with what Softanza's model admission and agent checks already record, and report Softanza's checks in those categories where they match (routed)
+- stzlib.intelligence: run NVIDIA's Kumo Relational (31 million parameters, open weights under OpenMDW 1.1) by its reference path on a few of Softanza's own related tables, predicting a column with no training, beside a simple baseline; if it helps, measure what the engine needs to run it itself on the processor (routed)
 
 Sources:
 - NVIDIA Open Models Advance Frontier for Enterprises and Industries: https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries
+- nvidia/Kumo-Relational (model card): https://huggingface.co/nvidia/Kumo-Relational
+- Kumo Relational model card (NIM): https://build.nvidia.com/nvidia/kumo-relational/modelcard
+- nvidia/Alpamayo2-Edge (model card): https://huggingface.co/nvidia/Alpamayo2-Edge
 
 ## UNESCO's AI competency framework for students: twelve competencies in four aspects and three levels, open under CC BY-SA in ten languages
 
