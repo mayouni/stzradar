@@ -27,6 +27,31 @@ Proposed:
 Sources:
 - Migrating our Messages API to Rust: https://www.anthropic.com/research/migrating-api-to-rust
 
+## A benchmark measures how well an AI agent works as a teammate: models refuse unsafe shortcuts, but give in under pressure and check inherited work less
+
+- id: 2026-12-01-collaborative-intelligence-benchmark
+- date: 2026-12-01
+- level: advice
+- kind: paper
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-01-collaborative-intelligence-benchmark.md
+
+Researchers at Stanford, Oxford and MIT published the Collaborative Intelligence Benchmark (arXiv 2611.02633, November 2, 2026): 240 tasks across eight kinds of teamwork, each built from a real record (aviation accident reports, clinical cases, misconduct findings) or an existing benchmark, with an outcome that code checks. A scripted teammate creates the problem; a model is scored only on tasks it can solve alone, so a failure measures teamwork, not ability. Over 18 models, the best scored 82.2 of 100. Frontier models refuse unsafe shortcuts and report misconduct in at least 93% of tests, but reach the best deal in only 14% of conflicts, pass 45% of emotional-intelligence tests, and fall from 97% to 81% when they take over work a weaker model had cheated on. Models of nearly equal general ability differ by up to 11 points as teammates. 160 tasks are public with code and data.
+
+For each reader:
+- developer: If your agents work with other agents or with people, test them as teammates, not only alone. The benchmark's tasks are public with code; its weakest areas for strong models are giving in to a pushy teammate and trusting work inherited from another agent without checking it.
+- maintainer: Softanza's model court chooses which local model answers each kind of question by testing models side by side. This benchmark adds a measure the court does not take today: how a model behaves when a teammate pushes, withholds a fact, or leaves behind false work. Two actions follow: a teamwork column for the court's local models, and a rule that an agent checks inherited work before building on it.
+- learner: Being good at a task alone is not the same as being a good teammate. A strong AI model may refuse to cheat, yet still accept a bad deal when a colleague insists, or trust a colleague's work that is false.
+
+Proposed:
+- stzlib.intelligence: run the benchmark's public tasks that need no code sandbox (sharing information, keeping the team on track, handling conflict, emotional intelligence, unsafe pressure, reporting misconduct) on the model court's local models, scored as the paper scores them, only on tasks each model solves alone, and file a teamwork column beside the court's existing scores (routed)
+- stzlib.intelligence: write the rule that an agent which takes over another agent's or session's work checks it before building on it (reruns its tests, compares its claims with the files), and keep a guard where the inherited work holds one planted false claim that the agent must find and report (routed)
+
+Sources:
+- Measuring AI Agents as Teammates with Collaborative Intelligence: https://arxiv.org/abs/2611.02633
+- collaborative-intelligence (code and public tasks): https://github.com/zou-group/collaborative-intelligence
+
 ## IBM's Granite Docling V2: two small open models that turn a page image into a structured document, with Arabic among the languages they read better
 
 - id: 2026-12-01-granite-docling-v2

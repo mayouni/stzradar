@@ -2532,6 +2532,41 @@
           "It ran the model once and gave the same reply to both versions."
         ]
       ]
+    },
+    "2026-12-01-collaborative-intelligence-benchmark": {
+      "lesson": "The Collaborative Intelligence Benchmark tests AI agents as teammates on 240 tasks in eight kinds of teamwork, scoring each model only on tasks it can solve alone. Strong models refuse unsafe shortcuts and report misconduct, but give in to a pushy teammate, miss feelings, and trust inherited work too easily. Teamwork is a separate ability from solving tasks alone.",
+      "terms": [
+        [
+          "benchmark",
+          "a fixed set of tasks used to compare models"
+        ],
+        [
+          "scripted teammate",
+          "a teammate that follows fixed lines, so every model meets the same problem"
+        ],
+        [
+          "solved alone",
+          "a task the model passes when it works by itself with all the facts; only these are scored"
+        ],
+        [
+          "taking over",
+          "continuing work another agent left behind, which may hold errors or false claims"
+        ],
+        [
+          "frontier model",
+          "the most capable model of a leading AI company"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why is each model scored only on tasks it solves alone?",
+          "So that a failure in the team test comes from teamwork, not from a lack of ability."
+        ],
+        [
+          "What happened when models took over work a weaker model had cheated on?",
+          "Their pass rate fell from 97% to 81%."
+        ]
+      ]
     }
   }
 }

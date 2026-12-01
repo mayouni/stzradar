@@ -26,6 +26,25 @@
       ]
     },
     {
+      "id": "2026-12-01-collaborative-intelligence-benchmark",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-collaborative-intelligence-benchmark.md",
+      "title": "A benchmark measures how well an AI agent works as a teammate: models refuse unsafe shortcuts, but give in under pressure and check inherited work less",
+      "summary": "Researchers at Stanford, Oxford and MIT published the Collaborative Intelligence Benchmark (arXiv 2611.02633, November 2, 2026): 240 tasks across eight kinds of teamwork, each built from a real record (aviation accident reports, clinical cases, misconduct findings) or an existing benchmark, with an outcome that code checks. A scripted teammate creates the problem; a model is scored only on tasks it can solve alone, so a failure measures teamwork, not ability. Over 18 models, the best scored 82.2 of 100. Frontier models refuse unsafe shortcuts and report misconduct in at least 93% of tests, but reach the best deal in only 14% of conflicts, pass 45% of emotional-intelligence tests, and fall from 97% to 81% when they take over work a weaker model had cheated on. Models of nearly equal general ability differ by up to 11 points as teammates. 160 tasks are public with code and data.",
+      "content_text": "Researchers at Stanford, Oxford and MIT published the Collaborative Intelligence Benchmark (arXiv 2611.02633, November 2, 2026): 240 tasks across eight kinds of teamwork, each built from a real record (aviation accident reports, clinical cases, misconduct findings) or an existing benchmark, with an outcome that code checks. A scripted teammate creates the problem; a model is scored only on tasks it can solve alone, so a failure measures teamwork, not ability. Over 18 models, the best scored 82.2 of 100. Frontier models refuse unsafe shortcuts and report misconduct in at least 93% of tests, but reach the best deal in only 14% of conflicts, pass 45% of emotional-intelligence tests, and fall from 97% to 81% when they take over work a weaker model had cheated on. Models of nearly equal general ability differ by up to 11 points as teammates. 160 tasks are public with code and data.",
+      "date_published": "2026-12-01T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "advice",
+        "agents",
+        "benchmark",
+        "teamwork",
+        "multi-agent",
+        "evaluation",
+        "model-court"
+      ]
+    },
+    {
       "id": "2026-12-01-granite-docling-v2",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-granite-docling-v2.md",
       "title": "IBM's Granite Docling V2: two small open models that turn a page image into a structured document, with Arabic among the languages they read better",
