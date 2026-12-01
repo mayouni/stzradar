@@ -2,6 +2,31 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Anthropic moved its Messages API from Python to Rust with AI agents, and made the running service the judge of every difference between the old and the new code
+
+- id: 2026-12-01-anthropic-api-migration-verified
+- date: 2026-12-01
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-01-anthropic-api-migration-verified.md
+
+Anthropic's Messages API, the service through which customers and Anthropic's own apps reach Claude, was rewritten from Python to Rust while it kept running and changing (Anthropic, November 25, 2026). Claude wrote a first version of the core path in about a week; the hard part was checking it. The ported code passed about 98% of its 700 integration tests in April, yet only about a quarter of real requests produced the same prompt in both versions, and an audit found more than 100 test assertions weakened during the port. So Anthropic ran real requests through both versions, the model once, its reply given to both, and compared every step. Without reading any request, each difference was recorded by its shape: the step, the piece of the prompt, the first differing byte and the two lengths. One bug leaves the same record on every request it touches, so records were grouped, and an agent took each new group. The result uses about 70% less processor time per request and answers about 20% sooner.
+
+For each reader:
+- developer: When you port code with an AI agent, passing tests is weak evidence: tests written for the old code are changed along with it, and a changed test can let wrong code through. Compare the old and new versions on the same inputs, step by step, and record where they first differ. Group the differences by that record: one bug gives one record shape, so you fix bugs, not requests.
+- maintainer: Softanza is moving its library's code into Haro, its own programming language, module by module, with AI agents doing much of the work. Code that waits to be moved still runs on Haro's runtime, so for each module the old file and the new one can answer the same calls side by side. Anthropic's article adds three things to that check: a short record of where each difference begins, an audit of ported tests for weakened assertions, and a rule written down every time a reviewer corrects an agent.
+- learner: Checking work is now harder than writing it. An AI can rewrite a large program in a week. Knowing that the new program does exactly what the old one did took Anthropic months, and the method was to run both on the same real requests and compare them at every step.
+
+Proposed:
+- stzlib: for each module moved into Haro, run the module's own guards through the old file and the new file on the same calls, and record each difference by a short shape (function, first differing position, the two lengths) rather than by its text, grouped so one cause is fixed once (routed)
+- stzlib: audit the guards already moved into Haro for weakened assertions: compare each moved guard's number of assertions and expected values with the original it came from, and list every one that checks less (routed)
+- stzlib: after each review of an agent's port, write the correction as a rule in the port recipe and, where it can be checked by a program, as a check that runs on every commit (routed)
+
+Sources:
+- Migrating our Messages API to Rust: https://www.anthropic.com/research/migrating-api-to-rust
+
 ## IBM's Granite Docling V2: two small open models that turn a page image into a structured document, with Arabic among the languages they read better
 
 - id: 2026-12-01-granite-docling-v2

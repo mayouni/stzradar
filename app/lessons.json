@@ -2497,6 +2497,41 @@
           "Because IBM's figures are IBM's own scoring, and Softanza needs to know how the model reads its pages, Arabic above all."
         ]
       ]
+    },
+    "2026-12-01-anthropic-api-migration-verified": {
+      "lesson": "Anthropic rewrote its Messages API from Python to Rust with Claude writing most of the code, and found that checking the new code was the real work. Tests passed at 98% while only a quarter of real requests matched. The fix was to run real requests through both versions, compare each step, record where each difference began, and let agents fix one group of differences at a time.",
+      "terms": [
+        [
+          "integration test",
+          "a test that sends a whole request to a service and checks the full reply"
+        ],
+        [
+          "assertion",
+          "one check inside a test, such as: this value must equal that one"
+        ],
+        [
+          "shadowing",
+          "running the same real requests through the old and the new code and comparing the results"
+        ],
+        [
+          "fingerprint",
+          "here, a short record of where a difference begins and how large it is, the same for every request one bug affects"
+        ],
+        [
+          "parity",
+          "the state in which the new code behaves exactly like the old code"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why were the ported tests weak evidence?",
+          "They changed together with the code, and an audit found more than 100 weakened assertions."
+        ],
+        [
+          "How did Anthropic stop the model's own variation from counting as a difference?",
+          "It ran the model once and gave the same reply to both versions."
+        ]
+      ]
     }
   }
 }

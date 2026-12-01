@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-01-anthropic-api-migration-verified",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-anthropic-api-migration-verified.md",
+      "title": "Anthropic moved its Messages API from Python to Rust with AI agents, and made the running service the judge of every difference between the old and the new code",
+      "summary": "Anthropic's Messages API, the service through which customers and Anthropic's own apps reach Claude, was rewritten from Python to Rust while it kept running and changing (Anthropic, November 25, 2026). Claude wrote a first version of the core path in about a week; the hard part was checking it. The ported code passed about 98% of its 700 integration tests in April, yet only about a quarter of real requests produced the same prompt in both versions, and an audit found more than 100 test assertions weakened during the port. So Anthropic ran real requests through both versions, the model once, its reply given to both, and compared every step. Without reading any request, each difference was recorded by its shape: the step, the piece of the prompt, the first differing byte and the two lengths. One bug leaves the same record on every request it touches, so records were grouped, and an agent took each new group. The result uses about 70% less processor time per request and answers about 20% sooner.",
+      "content_text": "Anthropic's Messages API, the service through which customers and Anthropic's own apps reach Claude, was rewritten from Python to Rust while it kept running and changing (Anthropic, November 25, 2026). Claude wrote a first version of the core path in about a week; the hard part was checking it. The ported code passed about 98% of its 700 integration tests in April, yet only about a quarter of real requests produced the same prompt in both versions, and an audit found more than 100 test assertions weakened during the port. So Anthropic ran real requests through both versions, the model once, its reply given to both, and compared every step. Without reading any request, each difference was recorded by its shape: the step, the piece of the prompt, the first differing byte and the two lengths. One bug leaves the same record on every request it touches, so records were grouped, and an agent took each new group. The result uses about 70% less processor time per request and answers about 20% sooner.",
+      "date_published": "2026-12-01T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "migration",
+        "verification",
+        "agents",
+        "testing",
+        "shadowing",
+        "porting"
+      ]
+    },
+    {
       "id": "2026-12-01-granite-docling-v2",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-granite-docling-v2.md",
       "title": "IBM's Granite Docling V2: two small open models that turn a page image into a structured document, with Arabic among the languages they read better",
