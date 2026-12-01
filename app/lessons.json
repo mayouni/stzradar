@@ -2567,6 +2567,37 @@
           "Their pass rate fell from 97% to 81%."
         ]
       ]
+    },
+    "2026-12-01-ai-jobs-gulf-december-2026": {
+      "lesson": "Radar's first monthly reading of AI jobs read 66 employers' public career boards. In Saudi Arabia and the UAE, AI companies mostly hire sellers and forward-deployed engineers, who build inside the customer's organisation; Arabic is asked in 5 of 12 technical ads with a description. Serving, GPU and AI-governance roles are rare on these boards, and no ad asks only for prompt writing.",
+      "terms": [
+        [
+          "forward-deployed engineer",
+          "an engineer who works inside a customer's organisation until the system runs in production"
+        ],
+        [
+          "solutions architect",
+          "a person who designs how a product fits into a customer's systems before the sale"
+        ],
+        [
+          "career board",
+          "the list of a company's open jobs, often published through a hiring service as public data"
+        ],
+        [
+          "on-premises",
+          "running on the customer's own servers rather than in a provider's cloud"
+        ]
+      ],
+      "quiz": [
+        [
+          "Which technical role do OpenAI, Cohere and Scale AI each advertise in the Gulf?",
+          "Forward-deployed engineers, who work at the customer's site."
+        ],
+        [
+          "How many of the Gulf AI ads asked only for prompt writing?",
+          "None."
+        ]
+      ]
     }
   }
 }

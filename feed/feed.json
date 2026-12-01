@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-01-ai-jobs-gulf-december-2026",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-ai-jobs-gulf-december-2026.md",
+      "title": "AI jobs in the Gulf, December 2026: AI companies hire engineers who work at the customer's site, and sellers; Arabic and on-premises deployment recur in what they ask",
+      "summary": "Radar's first monthly reading of AI jobs. On December 1, 2026 it read the public career boards of 66 employers (AI companies, data platforms and Gulf technology companies), 8,335 postings worldwide, of which 221 are in Saudi Arabia or the United Arab Emirates. 63 of those are AI roles or roles at AI companies, at 12 employers. By title: 16 are sales and customer roles, 9 are engineers who work at the customer's site (forward-deployed engineers, solutions architects, AI delivery), 7 are AI and data-science roles, and 1 is a government-affairs role. OpenAI, Cohere and Scale AI each advertise forward-deployed engineers in the region. Serving models on GPUs appears in 2 ads and AI governance in no title; no ad asks only for prompt writing. Arabic is asked in 5 of the 12 technical ads whose description the board publishes.",
+      "content_text": "Radar's first monthly reading of AI jobs. On December 1, 2026 it read the public career boards of 66 employers (AI companies, data platforms and Gulf technology companies), 8,335 postings worldwide, of which 221 are in Saudi Arabia or the United Arab Emirates. 63 of those are AI roles or roles at AI companies, at 12 employers. By title: 16 are sales and customer roles, 9 are engineers who work at the customer's site (forward-deployed engineers, solutions architects, AI delivery), 7 are AI and data-science roles, and 1 is a government-affairs role. OpenAI, Cohere and Scale AI each advertise forward-deployed engineers in the region. Serving models on GPUs appears in 2 ads and AI governance in no title; no ad asks only for prompt writing. Arabic is asked in 5 of the 12 technical ads whose description the board publishes.",
+      "date_published": "2026-12-01T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "jobs",
+        "gulf",
+        "market",
+        "forward-deployed",
+        "arabic",
+        "monthly-reading"
+      ]
+    },
+    {
       "id": "2026-12-01-anthropic-api-migration-verified",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-anthropic-api-migration-verified.md",
       "title": "Anthropic moved its Messages API from Python to Rust with AI agents, and made the running service the judge of every difference between the old and the new code",
