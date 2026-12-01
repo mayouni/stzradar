@@ -2598,6 +2598,72 @@
           "None."
         ]
       ]
+    },
+    "2026-12-01-asmevo-gpu-assembly-agent": {
+      "lesson": "AsmEvo speeds up compiled AMD GPU routines by letting an AI agent edit their machine instructions, and accepts an edit only when it behaves like the original on the same inputs: exact for integers, within a tolerance for decimals, with guard zones that catch writes outside a buffer. It improved 29 of 30 benchmark routines, up to 3.88 times. The equivalence holds on the inputs tested; it is not a proof.",
+      "terms": [
+        [
+          "GPU kernel",
+          "a small routine that runs on the graphics card, such as a matrix product"
+        ],
+        [
+          "assembly",
+          "the readable form of a processor's machine instructions"
+        ],
+        [
+          "guard zone",
+          "known values placed around a buffer and checked after a run, to catch a write outside it"
+        ],
+        [
+          "differential check",
+          "running the old and the new version on the same inputs and comparing their results"
+        ],
+        [
+          "tolerance",
+          "the largest difference accepted between two decimal results"
+        ]
+      ],
+      "quiz": [
+        [
+          "What does AsmEvo use as the judge of a correct edit?",
+          "The original compiled routine: an edit must give the same results on the same inputs."
+        ],
+        [
+          "What do the authors say about the strength of their equivalence check?",
+          "It holds on the inputs and launch settings tested; it is not a formal proof."
+        ]
+      ]
+    },
+    "2026-12-01-nvidia-open-models-gtc-dc": {
+      "lesson": "NVIDIA announced open models at GTC Washington: Nemotron 4 Super for agents in early 2027, an 8-billion-parameter decision model for mid-December that picks among fixed options and knows when to escalate, and a Model Risk Bench for evaluating model risks with industry partners.",
+      "terms": [
+        [
+          "open model",
+          "a model whose learned weights anyone may download and run"
+        ],
+        [
+          "decision model",
+          "a small model that answers a closed question with one of a fixed set of options"
+        ],
+        [
+          "router",
+          "the model that decides which model or tool answers a request"
+        ],
+        [
+          "model risk",
+          "the ways a model can cause harm, such as leaking data or acting unsafely"
+        ]
+      ],
+      "quiz": [
+        [
+          "What job is Nemotron 3.5 Decision built for?",
+          "Choosing among a defined set of options quickly, and deciding when to escalate to a larger model or a person."
+        ],
+        [
+          "When is it planned?",
+          "Mid-December 2026."
+        ]
+      ]
     }
   }
 }

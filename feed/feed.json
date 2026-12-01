@@ -45,6 +45,25 @@
       ]
     },
     {
+      "id": "2026-12-01-asmevo-gpu-assembly-agent",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-asmevo-gpu-assembly-agent.md",
+      "title": "AMD's AsmEvo: an AI agent speeds up compiled GPU code by editing its machine instructions, and keeps an edit only when it behaves like the original on recorded inputs",
+      "summary": "AMD researchers published AsmEvo (arXiv 2608.20711, August 21, 2026). It takes a GPU routine that is already compiled, with no source code, turns its machine code back into editable assembly, lets an AI agent (Claude Opus 4.8) propose low-level edits, rebuilds the routine so it can replace the original without other changes, and accepts an edit only after it gives the same results as the original under identical launches. Results are compared exactly for integers and within a tolerance for decimal numbers, and guard zones around each buffer catch writes outside it. On AMD MI308X it sped up 29 of 30 benchmark routines (1.35 times on average, 3.88 at most); on MI300X production routines from AITer, vLLM and SGLang, 1.09 to 1.34 times. The authors state that this is equivalence on the inputs tested, not a proof, and that the rebuild works for one family of AMD GPUs. Each routine had 12 hours on four GPUs.",
+      "content_text": "AMD researchers published AsmEvo (arXiv 2608.20711, August 21, 2026). It takes a GPU routine that is already compiled, with no source code, turns its machine code back into editable assembly, lets an AI agent (Claude Opus 4.8) propose low-level edits, rebuilds the routine so it can replace the original without other changes, and accepts an edit only after it gives the same results as the original under identical launches. Results are compared exactly for integers and within a tolerance for decimal numbers, and guard zones around each buffer catch writes outside it. On AMD MI308X it sped up 29 of 30 benchmark routines (1.35 times on average, 3.88 at most); on MI300X production routines from AITer, vLLM and SGLang, 1.09 to 1.34 times. The authors state that this is equivalence on the inputs tested, not a proof, and that the rebuild works for one family of AMD GPUs. Each routine had 12 hours on four GPUs.",
+      "date_published": "2026-12-01T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "advice",
+        "gpu",
+        "kernels",
+        "assembly",
+        "agents",
+        "verification",
+        "amd"
+      ]
+    },
+    {
       "id": "2026-12-01-collaborative-intelligence-benchmark",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-collaborative-intelligence-benchmark.md",
       "title": "A benchmark measures how well an AI agent works as a teammate: models refuse unsafe shortcuts, but give in under pressure and check inherited work less",
@@ -81,6 +100,25 @@
         "granite",
         "arabic",
         "small-models"
+      ]
+    },
+    {
+      "id": "2026-12-01-nvidia-open-models-gtc-dc",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-nvidia-open-models-gtc-dc.md",
+      "title": "NVIDIA announces Nemotron 4 Super for early 2027, an 8-billion-parameter open decision model for mid-December, and a Model Risk Bench",
+      "summary": "At GTC Washington, D.C. on December 1, 2026, NVIDIA announced open models for several industries. Nemotron 4 Super, the first of a new Nemotron 4 family built for long-running coding and knowledge-work agents, is expected in early 2027, with up to 5 times higher throughput by NVIDIA's account. Nemotron 3.5 Decision, a compact model of 8 billion parameters with open weights, is planned for mid-December: it chooses among a defined set of options (classify a ticket, pick a model or tool, check whether an action meets criteria) and decides when to escalate to a larger model or a person. NVIDIA also introduced a Model Risk Bench, built with Microsoft, Cisco, MITRE, Hugging Face, Scale AI and others, to evaluate model risks in cybersecurity, data protection, content, human-AI interaction and bias. Other releases cover biology (CodonFM 5B), tabular data (Kumo), robots (GR00T 2) and autonomous machines (Alpamayo 2 Edge).",
+      "content_text": "At GTC Washington, D.C. on December 1, 2026, NVIDIA announced open models for several industries. Nemotron 4 Super, the first of a new Nemotron 4 family built for long-running coding and knowledge-work agents, is expected in early 2027, with up to 5 times higher throughput by NVIDIA's account. Nemotron 3.5 Decision, a compact model of 8 billion parameters with open weights, is planned for mid-December: it chooses among a defined set of options (classify a ticket, pick a model or tool, check whether an action meets criteria) and decides when to escalate to a larger model or a person. NVIDIA also introduced a Model Risk Bench, built with Microsoft, Cisco, MITRE, Hugging Face, Scale AI and others, to evaluate model risks in cybersecurity, data protection, content, human-AI interaction and bias. Other releases cover biology (CodonFM 5B), tabular data (Kumo), robots (GR00T 2) and autonomous machines (Alpamayo 2 Edge).",
+      "date_published": "2026-12-01T00:00:00Z",
+      "tags": [
+        "release",
+        "watch",
+        "advice",
+        "nemotron",
+        "decision-model",
+        "router",
+        "model-risk",
+        "open-models",
+        "nvidia"
       ]
     },
     {
