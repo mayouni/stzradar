@@ -546,6 +546,90 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-nvidia-open-models-gtc-dc.md"
     },
     {
+      "id": "2026-12-01-sdaia-data-ai-dictionary-3rd-edition",
+      "date": "2026-12-01",
+      "title": "SDAIA's Data and AI Dictionary, third edition (2026): about 1,340 Arabic and English terms, now covering generative and agentic AI",
+      "kind": "release",
+      "summary": "The Saudi Data and AI Authority (SDAIA) published the third edition of its Data and AI Dictionary in 2026, prepared with the King Salman Global Academy for the Arabic Language, the International Center for AI Research and Ethics (ICAIRE), ISESCO and IE University. The Arabic and English edition read here has 267 pages and, by Radar's count, about 1,340 entries, each a term with a short definition in both languages; the dictionary also exists in French and Spanish. This edition adds terms of generative and agentic AI: agentic orchestration, agent memory and governance, AgentOps, LLMOps, agentic retrieval-augmented generation, the Model Context Protocol, prompt injection, guardrails, small language models, sovereign AI and vibe coding. Terms were gathered from more than 20 sources and passed a technical review and a language review.",
+      "stance": "adopt",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "learner",
+        "maintainer",
+        "user"
+      ],
+      "notice": {
+        "learner": "This is a reference for the Arabic words of data and AI, with a plain definition of each, made by the institutions that set Arabic usage in Saudi Arabia. When an Arabic text uses one of these terms, this dictionary says which Arabic word is the agreed one.",
+        "maintainer": "Softanza writes, teaches and reads Arabic: Zindara's courses, its pages, and its engine's recognition of Arabic speech and text. A shared reference for about 1,340 data and AI terms lets those parts use the same Arabic word for the same idea, and gives the speech recogniser a list of the words that matter in technical talk.",
+        "user": "Softanza's Arabic courses and pages use the Arabic words of this reference for data and AI terms, so a reader meets the same word in Softanza as in Saudi institutions."
+      },
+      "areas": [
+        "zindara",
+        "softanza"
+      ],
+      "domains": [
+        "learning",
+        "data"
+      ],
+      "concerns": [
+        "sovereignty",
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "zindara",
+          "do": "use the dictionary's Arabic terms as the reference vocabulary for data and AI in Zindara's Arabic courses: list the terms the courses already use, mark where they differ from the dictionary, and choose one word for each idea",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-01",
+            "routed": "2026-12-01"
+          }
+        },
+        {
+          "area": "stzlib.intelligence",
+          "do": "measure the dictionary's Arabic and English term list as a domain word list for Arabic speech recognition on technical talk, as the domain list measured earlier lowered the term error rate, and ask SDAIA's terms of reuse before any list derived from it is published",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-01",
+            "routed": "2026-12-01"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Data and Artificial Intelligence Glossary",
+          "url": "https://saudipedia.com/en/data-and-artificial-intelligence-glossary",
+          "by": "Saudipedia",
+          "read": "2026-12-01"
+        },
+        {
+          "title": "ICAIRE launches Data, AI Glossary to mark World Arabic Language Day",
+          "url": "https://english.aawsat.com/culture/5221062-icaire-launches-data-ai-glossary-mark-world-arabic-language-day",
+          "by": "Asharq Al-Awsat",
+          "read": "2026-12-01"
+        },
+        {
+          "title": "Saudi Data and AI Authority (SDAIA)",
+          "url": "https://sdaia.gov.sa/ar/default.aspx",
+          "by": "SDAIA",
+          "read": "2026-12-01"
+        }
+      ],
+      "review_by": "2027-03-01",
+      "tags": [
+        "arabic",
+        "terminology",
+        "glossary",
+        "sdaia",
+        "saudi-arabia",
+        "agentic-ai"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-sdaia-data-ai-dictionary-3rd-edition.md"
+    },
+    {
       "id": "2026-11-30-unesco-ai-competency-framework-students",
       "date": "2026-11-30",
       "updated": "2026-11-30",

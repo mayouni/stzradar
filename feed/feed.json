@@ -123,6 +123,25 @@
       ]
     },
     {
+      "id": "2026-12-01-sdaia-data-ai-dictionary-3rd-edition",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-sdaia-data-ai-dictionary-3rd-edition.md",
+      "title": "SDAIA's Data and AI Dictionary, third edition (2026): about 1,340 Arabic and English terms, now covering generative and agentic AI",
+      "summary": "The Saudi Data and AI Authority (SDAIA) published the third edition of its Data and AI Dictionary in 2026, prepared with the King Salman Global Academy for the Arabic Language, the International Center for AI Research and Ethics (ICAIRE), ISESCO and IE University. The Arabic and English edition read here has 267 pages and, by Radar's count, about 1,340 entries, each a term with a short definition in both languages; the dictionary also exists in French and Spanish. This edition adds terms of generative and agentic AI: agentic orchestration, agent memory and governance, AgentOps, LLMOps, agentic retrieval-augmented generation, the Model Context Protocol, prompt injection, guardrails, small language models, sovereign AI and vibe coding. Terms were gathered from more than 20 sources and passed a technical review and a language review.",
+      "content_text": "The Saudi Data and AI Authority (SDAIA) published the third edition of its Data and AI Dictionary in 2026, prepared with the King Salman Global Academy for the Arabic Language, the International Center for AI Research and Ethics (ICAIRE), ISESCO and IE University. The Arabic and English edition read here has 267 pages and, by Radar's count, about 1,340 entries, each a term with a short definition in both languages; the dictionary also exists in French and Spanish. This edition adds terms of generative and agentic AI: agentic orchestration, agent memory and governance, AgentOps, LLMOps, agentic retrieval-augmented generation, the Model Context Protocol, prompt injection, guardrails, small language models, sovereign AI and vibe coding. Terms were gathered from more than 20 sources and passed a technical review and a language review.",
+      "date_published": "2026-12-01T00:00:00Z",
+      "tags": [
+        "release",
+        "adopt",
+        "advice",
+        "arabic",
+        "terminology",
+        "glossary",
+        "sdaia",
+        "saudi-arabia",
+        "agentic-ai"
+      ]
+    },
+    {
       "id": "2026-11-30-unesco-ai-competency-framework-students",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-11-30-unesco-ai-competency-framework-students.md",
       "title": "UNESCO's AI competency framework for students: twelve competencies in four aspects and three levels, open under CC BY-SA in ten languages",

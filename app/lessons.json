@@ -2672,6 +2672,37 @@
           "Kumo Relational: it predicts a column across related tables with no training, and is small enough to run on the processor."
         ]
       ]
+    },
+    "2026-12-01-sdaia-data-ai-dictionary-3rd-edition": {
+      "lesson": "SDAIA's Data and AI Dictionary, third edition (2026), gives about 1,340 data and AI terms in Arabic and English, each with a short definition, made with the King Salman Global Academy for the Arabic Language and ICAIRE. This edition adds the vocabulary of generative and agentic AI. It is a shared reference for which Arabic word names which idea.",
+      "terms": [
+        [
+          "SDAIA",
+          "the Saudi Data and AI Authority, the government body for data and AI in Saudi Arabia"
+        ],
+        [
+          "glossary",
+          "a list of terms of a field, each with a short definition"
+        ],
+        [
+          "agentic AI",
+          "AI systems in which a model acts through tools to reach a goal"
+        ],
+        [
+          "domain word list",
+          "the words that matter in one subject, given to a recogniser so it hears them correctly"
+        ]
+      ],
+      "quiz": [
+        [
+          "What does the third edition add?",
+          "Terms of generative and agentic AI, such as agent memory, AgentOps, the Model Context Protocol and prompt injection."
+        ],
+        [
+          "How was the Arabic chosen?",
+          "The common translation was preferred to a literal or rare one, and the terms passed a technical and a language review."
+        ]
+      ]
     }
   }
 }
