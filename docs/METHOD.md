@@ -87,6 +87,26 @@ This repository is public. So it never holds:
 - **Follow one instruction.** `docs/WEEKLY.md` is the exact instruction a scheduled run follows.
 - **Depth beats breadth.** Four entries read properly are worth more than twenty headlines.
 
+## The monthly reading of AI jobs
+
+Once a month the desk reads what employers ask for in AI jobs, and writes one entry, "AI jobs in the Gulf,
+<month>".
+
+- **Why.** Job ads show what companies need, in their own words. The reading lets Softanza name what it already
+  builds in the words a buyer uses, and choose which courses its learning system, Zindara, offers next.
+- **What it may change.** Words and courses. A change of direction is proposed to the author and decided by them.
+- **The grid.** Five demands, first named by a practitioner reading Gulf AI ads in December 2026: engineers who work
+  at the customer's site; serving large models at a known cost; GPU platforms with quotas and a cost per product;
+  governance written as code; agents connected to company systems with declared tool permissions. One control:
+  roles that ask only for writing prompts. A demand is added when the ads show a new one.
+- **Where.** Saudi Arabia, the United Arab Emirates, and remote roles open to the region, read on job boards whose
+  terms allow automated reading, chiefly employers' own career boards published as open data. A board whose terms
+  forbid automated reading is read by a person, by hand.
+- **How.** Each ad is counted once, under every demand its title and description name. The entry lists the boards,
+  the dates, the count for each demand and the month before, and links a sample of the ads.
+- **Three questions close every reading.** What Softanza already does, in the market's words. What it learns while
+  keeping its own direction. What it teaches next.
+
 ## The radar shows every signal and highlights a few
 
 - **A signal stands in the slice of the part that acts on it:** the layer of the area its actions name, and the
