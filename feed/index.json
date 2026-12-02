@@ -1,10 +1,100 @@
 {
   "feed": "radar",
   "version": 1,
-  "updated": "2026-12-01T00:00:00Z",
+  "updated": "2026-12-02T00:00:00Z",
   "home": "https://github.com/mayouni/stzradar",
   "title": "Softanza Radar",
   "items": [
+    {
+      "id": "2026-12-02-agent-ergonomics-usabilis",
+      "date": "2026-12-02",
+      "title": "Usabilis on the ergonomics of AI agents: nine rules for how an agent behaves with its user, and a way to test it with real users",
+      "kind": "practice",
+      "summary": "Usabilis, a French user-experience consultancy, argues that projects with AI agents fail more often for reasons of ergonomics than of technology: the agent is set up for the official procedure of a job, while people do the job differently. The article lists six layers of an agent's setup (instructions, job procedures, context, tools, answer format, test cases) and nine rules for how an agent behaves with its user: announce the plan before acting, say at the start what it can and cannot do, speak the vocabulary of the job, give the decision first and the detail after, place each source beside the claim it supports, show its progress, ask agreement before any action that cannot be undone, name the information it lacks instead of inventing it, and let the user correct, cancel and understand. It proposes testing with real users on scenarios written before the prompt, and measuring the override rate: the share of the agent's proposals that the user corrects or rejects.",
+      "stance": "adopt",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "user",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Softanza builds agents: its library defines them, and Aicha is made of them. Four of the nine rules can be checked by a program on what an agent says and does: a plan before the first action, agreement before an action that cannot be undone, missing information named rather than invented, and a source beside each claim. The override rate is a figure Softanza's instruments can record for every agent.",
+        "user": "An agent built with Softanza tells you its plan before it acts, asks before anything it cannot undo, says when it lacks information, and shows where each statement comes from.",
+        "learner": "An agent is used well only if the people who use it understand what it does. Ergonomics, the study of how people do their work, gives the method: watch the real work, write the test cases from it, and measure how often people correct the agent."
+      },
+      "areas": [
+        "aicha",
+        "softanza"
+      ],
+      "domains": [
+        "agents",
+        "interfaces"
+      ],
+      "concerns": [
+        "trust",
+        "clarity"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.agentic",
+          "do": "turn the four rules a program can check into checks of an agent's behaviour: a plan announced before the first action, agreement asked before an action that cannot be undone, missing information named rather than invented, and a source beside each claim; and record the override rate, the share of an agent's proposals a person corrects or rejects, for each kind of case",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-02",
+            "routed": "2026-12-02"
+          }
+        },
+        {
+          "area": "aicha",
+          "do": "test each of Aicha's agents with the people who will use it, on scenarios written from their real work before the agent's instructions are written, including the hard cases; measure task success, review time and the override rate for each kind of case, and write the agent's answers in the vocabulary of the user's work",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-02",
+            "routed": "2026-12-02"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Ergonomie des agents IA : configurer et tester un agent pour qu'il soit adopté",
+          "url": "https://usabilis.com/ergonomie-agents-ia/",
+          "by": "Usabilis (Maxence Freixa)",
+          "read": "2026-12-02"
+        },
+        {
+          "title": "Guidelines for Human-AI Interaction",
+          "url": "https://www.microsoft.com/en-us/research/publication/guidelines-for-human-ai-interaction/",
+          "by": "Amershi et al., CHI 2019",
+          "read": "2026-12-02"
+        },
+        {
+          "title": "When combinations of humans and AI are useful: a systematic review and meta-analysis",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11659167/",
+          "by": "Vaccaro, Almaatouq, Malone, Nature Human Behaviour, 2024",
+          "read": "2026-12-02"
+        },
+        {
+          "title": "Demystifying evals for AI agents",
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+          "by": "Anthropic",
+          "read": "2026-12-02"
+        }
+      ],
+      "review_by": "2027-03-01",
+      "tags": [
+        "ergonomics",
+        "agents",
+        "user-testing",
+        "override-rate",
+        "human-oversight",
+        "ai-act"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-agent-ergonomics-usabilis.md"
+    },
     {
       "id": "2026-12-01-ai-jobs-gulf-december-2026",
       "date": "2026-12-01",

@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-02-agent-ergonomics-usabilis",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-agent-ergonomics-usabilis.md",
+      "title": "Usabilis on the ergonomics of AI agents: nine rules for how an agent behaves with its user, and a way to test it with real users",
+      "summary": "Usabilis, a French user-experience consultancy, argues that projects with AI agents fail more often for reasons of ergonomics than of technology: the agent is set up for the official procedure of a job, while people do the job differently. The article lists six layers of an agent's setup (instructions, job procedures, context, tools, answer format, test cases) and nine rules for how an agent behaves with its user: announce the plan before acting, say at the start what it can and cannot do, speak the vocabulary of the job, give the decision first and the detail after, place each source beside the claim it supports, show its progress, ask agreement before any action that cannot be undone, name the information it lacks instead of inventing it, and let the user correct, cancel and understand. It proposes testing with real users on scenarios written before the prompt, and measuring the override rate: the share of the agent's proposals that the user corrects or rejects.",
+      "content_text": "Usabilis, a French user-experience consultancy, argues that projects with AI agents fail more often for reasons of ergonomics than of technology: the agent is set up for the official procedure of a job, while people do the job differently. The article lists six layers of an agent's setup (instructions, job procedures, context, tools, answer format, test cases) and nine rules for how an agent behaves with its user: announce the plan before acting, say at the start what it can and cannot do, speak the vocabulary of the job, give the decision first and the detail after, place each source beside the claim it supports, show its progress, ask agreement before any action that cannot be undone, name the information it lacks instead of inventing it, and let the user correct, cancel and understand. It proposes testing with real users on scenarios written before the prompt, and measuring the override rate: the share of the agent's proposals that the user corrects or rejects.",
+      "date_published": "2026-12-02T00:00:00Z",
+      "tags": [
+        "practice",
+        "adopt",
+        "advice",
+        "ergonomics",
+        "agents",
+        "user-testing",
+        "override-rate",
+        "human-oversight",
+        "ai-act"
+      ]
+    },
+    {
       "id": "2026-12-01-ai-jobs-gulf-december-2026",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-ai-jobs-gulf-december-2026.md",
       "title": "AI jobs in the Gulf, December 2026: AI companies hire engineers who work at the customer's site, and sellers; Arabic and on-premises deployment recur in what they ask",

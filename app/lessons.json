@@ -2703,6 +2703,37 @@
           "The common translation was preferred to a literal or rare one, and the terms passed a technical and a language review."
         ]
       ]
+    },
+    "2026-12-02-agent-ergonomics-usabilis": {
+      "lesson": "An AI agent is adopted when it fits how people really do their work. Usabilis gives nine rules for how an agent behaves with its user, among them announcing its plan, asking before an action that cannot be undone, and naming missing information instead of inventing it. It tests agents with real users and measures how often they correct the agent.",
+      "terms": [
+        [
+          "ergonomics",
+          "the study of how people really do their work, which often differs from the official procedure"
+        ],
+        [
+          "override rate",
+          "the share of an agent's proposals that the user corrects or rejects"
+        ],
+        [
+          "irreversible action",
+          "an action that cannot be undone once taken, such as sending a message or deleting data"
+        ],
+        [
+          "human oversight",
+          "the duty, in article 14 of the European AI Act, that a person can understand, check and stop an AI system"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why can an override rate of zero be a bad sign?",
+          "It can mean the user approves the agent's work without reading it, so the rate is read for each kind of case."
+        ],
+        [
+          "When are the test scenarios written?",
+          "Before the agent's instructions, from the real work and its hard cases."
+        ]
+      ]
     }
   }
 }
