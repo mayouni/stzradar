@@ -2796,6 +2796,37 @@
           "Moroccan, Libyan, Tunisian, Algerian and Hassaniya."
         ]
       ]
+    },
+    "2026-12-02-modular-max-source-available": {
+      "lesson": "Modular published the whole MAX source under two licences set file by file: Apache 2.0 for kernels, models and serving, and a MAX License for the compiler, runtime and backends that allows free commercial use but keeps one version, through forks that contribute back. Its release 26.7 runs an operation eagerly or compiled through the same code.",
+      "terms": [
+        [
+          "source available",
+          "code anyone can read, under a licence with conditions an open source licence does not have"
+        ],
+        [
+          "graph compiler",
+          "software that turns a model's operations into optimised code for a given chip"
+        ],
+        [
+          "eager mode",
+          "running each operation as soon as it is called, instead of compiling the whole model first"
+        ],
+        [
+          "fragmentation",
+          "a platform splitting into many incompatible versions"
+        ]
+      ],
+      "quiz": [
+        [
+          "What may an AI tool do with the MAX-License files?",
+          "Read, analyse, improve or explain them; it may not use them to produce a replacement for MAX."
+        ],
+        [
+          "How does an MIT project keep one compatible version without restricting its code?",
+          "Through a name: a conformance mark that a version earns by passing the project's tests."
+        ]
+      ]
     }
   }
 }

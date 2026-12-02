@@ -26,6 +26,26 @@
       ]
     },
     {
+      "id": "2026-12-02-modular-max-source-available",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-modular-max-source-available.md",
+      "title": "Modular opens the whole MAX source under two licences: what Softanza learns from the code and from the licence",
+      "summary": "Modular, now part of Qualcomm, published the rest of MAX, its stack for running AI models on CPUs and GPUs: the graph compiler, the runtime and the hardware backends for NVIDIA, AMD, Apple Silicon and CPUs. Release 26.7 adds an eager mode, in which an operation declared once runs immediately for development or inside a compiled model for production, through the same code; on a slice of Gemma 4 31B the first token comes in about 30 seconds eagerly against 110 seconds compiled. Moving operations that went through the CPU onto the GPU made prefill 2.6 times faster for Qwen and GLM models. The kernels, models, serving code and Python interfaces stay under Apache 2.0; the compiler, runtime and backends come under a new MAX License that allows free commercial use, limits the publication of modified source to forks that contribute back, asks commercial hosted services to show a Modular Accelerated mark, and forbids feeding MAX to an AI system to produce a replacement for it, while allowing AI tools to read, analyse and explain it.",
+      "content_text": "Modular, now part of Qualcomm, published the rest of MAX, its stack for running AI models on CPUs and GPUs: the graph compiler, the runtime and the hardware backends for NVIDIA, AMD, Apple Silicon and CPUs. Release 26.7 adds an eager mode, in which an operation declared once runs immediately for development or inside a compiled model for production, through the same code; on a slice of Gemma 4 31B the first token comes in about 30 seconds eagerly against 110 seconds compiled. Moving operations that went through the CPU onto the GPU made prefill 2.6 times faster for Qwen and GLM models. The kernels, models, serving code and Python interfaces stay under Apache 2.0; the compiler, runtime and backends come under a new MAX License that allows free commercial use, limits the publication of modified source to forks that contribute back, asks commercial hosted services to show a Modular Accelerated mark, and forbids feeding MAX to an AI system to produce a replacement for it, while allowing AI tools to read, analyse and explain it.",
+      "date_published": "2026-12-02T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "modular",
+        "max",
+        "mojo",
+        "licensing",
+        "source-available",
+        "graph-compiler",
+        "business"
+      ]
+    },
+    {
       "id": "2026-12-02-nvidia-curf-radar-simulation",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-nvidia-curf-radar-simulation.md",
       "title": "NVIDIA cuRF: an open GPU library and simulator for radar signal processing",
