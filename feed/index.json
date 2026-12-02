@@ -105,6 +105,79 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-agent-ergonomics-usabilis.md"
     },
     {
+      "id": "2026-12-02-nvidia-curf-radar-simulation",
+      "date": "2026-12-02",
+      "title": "NVIDIA cuRF: an open GPU library and simulator for radar signal processing",
+      "kind": "release",
+      "summary": "NVIDIA published cuRF, a CUDA library and simulator for radar signals, under the Apache 2.0 licence. Its core gives GPU operations on data the application owns: pulse compression (turning a long transmitted pulse into a sharp echo), range-Doppler processing (measuring each target's distance and speed), beamforming (steering an antenna array in software), detection, and synthetic aperture radar (SAR) imaging. Its simulator models radar scenes, waveforms and returns, runs scenarios from a command line or inside a C++20 program, and calls the same core operations. The interface is C11 with the DLPack buffer convention, with C++20 wrappers; it builds on Linux with CUDA 13 and an NVIDIA GPU. It sits beside NVIDIA's open wireless tools, Sionna and Aerial.",
+      "stance": "watch",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Radar processing is built from operations Softanza's engine already performs: the fast Fourier transform on the processor and on the GPU, complex numbers, map projections and plots such as the spectrogram. cuRF shows, under an open licence, how each radar step is composed from them. It runs on CUDA and Linux, while Softanza's GPU plane runs on any vendor's card through wgpu, so cuRF is read as a reference for the steps rather than used as a dependency.",
+        "learner": "A radar sends a pulse and listens to its echoes. Pulse compression sharpens each echo, a Fourier transform across many pulses gives each target's distance and speed, beamforming points the antenna in software, and detection separates targets from noise. cuRF implements each of these steps on a GPU."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "devices",
+        "code"
+      ],
+      "concerns": [
+        "sovereignty",
+        "speed"
+      ],
+      "actions": [
+        {
+          "area": "softanza",
+          "do": "Compass: write a readiness page for radar simulation and display in Softanza, rating the parts the engine holds (fast Fourier transform on processor and GPU, complex numbers, map projections and geodesy, plots and the 3D scene) and the radar layer a plan would add (waveforms, range-Doppler processing, beamforming, detection, scene and clutter model, radar screens such as the rotating plan view), with cuRF as the reference for the processing steps",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-02",
+            "routed": "2026-12-02"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "cuRF: a CUDA library and simulator for radar signal processing and data generation",
+          "url": "https://github.com/NVIDIA/cuRF",
+          "by": "NVIDIA",
+          "read": "2026-12-02"
+        },
+        {
+          "title": "cuRF documentation",
+          "url": "https://nvidia.github.io/cuRF/",
+          "by": "NVIDIA",
+          "read": "2026-12-02"
+        },
+        {
+          "title": "vsRAD, radar visualizer toolkit in C code",
+          "url": "https://www.virtualsim.com/products/vsrad/",
+          "by": "VirtualSim",
+          "read": "2026-12-02"
+        }
+      ],
+      "review_by": "2027-03-01",
+      "tags": [
+        "radar",
+        "signal-processing",
+        "cuda",
+        "gpu",
+        "simulation",
+        "sar",
+        "nvidia"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-nvidia-curf-radar-simulation.md"
+    },
+    {
       "id": "2026-12-01-ai-jobs-gulf-december-2026",
       "date": "2026-12-01",
       "title": "AI jobs in the Gulf, December 2026: AI companies hire engineers who work at the customer's site, and sellers; Arabic and on-premises deployment recur in what they ask",

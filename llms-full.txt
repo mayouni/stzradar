@@ -30,6 +30,30 @@ Sources:
 - When combinations of humans and AI are useful: a systematic review and meta-analysis: https://pmc.ncbi.nlm.nih.gov/articles/PMC11659167/
 - Demystifying evals for AI agents: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
 
+## NVIDIA cuRF: an open GPU library and simulator for radar signal processing
+
+- id: 2026-12-02-nvidia-curf-radar-simulation
+- date: 2026-12-02
+- level: advice
+- kind: release
+- stance: watch
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-02-nvidia-curf-radar-simulation.md
+
+NVIDIA published cuRF, a CUDA library and simulator for radar signals, under the Apache 2.0 licence. Its core gives GPU operations on data the application owns: pulse compression (turning a long transmitted pulse into a sharp echo), range-Doppler processing (measuring each target's distance and speed), beamforming (steering an antenna array in software), detection, and synthetic aperture radar (SAR) imaging. Its simulator models radar scenes, waveforms and returns, runs scenarios from a command line or inside a C++20 program, and calls the same core operations. The interface is C11 with the DLPack buffer convention, with C++20 wrappers; it builds on Linux with CUDA 13 and an NVIDIA GPU. It sits beside NVIDIA's open wireless tools, Sionna and Aerial.
+
+For each reader:
+- maintainer: Radar processing is built from operations Softanza's engine already performs: the fast Fourier transform on the processor and on the GPU, complex numbers, map projections and plots such as the spectrogram. cuRF shows, under an open licence, how each radar step is composed from them. It runs on CUDA and Linux, while Softanza's GPU plane runs on any vendor's card through wgpu, so cuRF is read as a reference for the steps rather than used as a dependency.
+- learner: A radar sends a pulse and listens to its echoes. Pulse compression sharpens each echo, a Fourier transform across many pulses gives each target's distance and speed, beamforming points the antenna in software, and detection separates targets from noise. cuRF implements each of these steps on a GPU.
+
+Proposed:
+- softanza: Compass: write a readiness page for radar simulation and display in Softanza, rating the parts the engine holds (fast Fourier transform on processor and GPU, complex numbers, map projections and geodesy, plots and the 3D scene) and the radar layer a plan would add (waveforms, range-Doppler processing, beamforming, detection, scene and clutter model, radar screens such as the rotating plan view), with cuRF as the reference for the processing steps (routed)
+
+Sources:
+- cuRF: a CUDA library and simulator for radar signal processing and data generation: https://github.com/NVIDIA/cuRF
+- cuRF documentation: https://nvidia.github.io/cuRF/
+- vsRAD, radar visualizer toolkit in C code: https://www.virtualsim.com/products/vsrad/
+
 ## AI jobs in the Gulf, December 2026: AI companies hire engineers who work at the customer's site, and sellers; Arabic and on-premises deployment recur in what they ask
 
 - id: 2026-12-01-ai-jobs-gulf-december-2026

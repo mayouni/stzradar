@@ -2734,6 +2734,37 @@
           "Before the agent's instructions, from the real work and its hard cases."
         ]
       ]
+    },
+    "2026-12-02-nvidia-curf-radar-simulation": {
+      "lesson": "NVIDIA's cuRF is an open GPU library and simulator for radar: pulse compression, range-Doppler processing, beamforming, detection and synthetic aperture radar imaging. Each step is built from the fast Fourier transform and complex numbers, which Softanza's engine already performs on the processor and on any vendor's GPU.",
+      "terms": [
+        [
+          "pulse compression",
+          "turning a long transmitted radar pulse into a short, sharp echo by correlating the received signal with the pulse sent"
+        ],
+        [
+          "range-Doppler map",
+          "a picture of radar echoes by distance and by speed, made with a Fourier transform across many pulses"
+        ],
+        [
+          "beamforming",
+          "pointing an array of antennas in a chosen direction by delaying and adding their signals in software"
+        ],
+        [
+          "synthetic aperture radar (SAR)",
+          "a radar that builds an image of the ground from the echoes it receives while it moves"
+        ]
+      ],
+      "quiz": [
+        [
+          "Which operation is at the heart of pulse compression on a computer?",
+          "A convolution with the pulse sent, done fastest with the fast Fourier transform."
+        ],
+        [
+          "Why is cuRF read as a reference and not used as a dependency in Softanza?",
+          "It runs on CUDA and Linux, while Softanza's GPU plane runs on any vendor's card through wgpu."
+        ]
+      ]
     }
   }
 }

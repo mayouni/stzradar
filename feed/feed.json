@@ -26,6 +26,26 @@
       ]
     },
     {
+      "id": "2026-12-02-nvidia-curf-radar-simulation",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-nvidia-curf-radar-simulation.md",
+      "title": "NVIDIA cuRF: an open GPU library and simulator for radar signal processing",
+      "summary": "NVIDIA published cuRF, a CUDA library and simulator for radar signals, under the Apache 2.0 licence. Its core gives GPU operations on data the application owns: pulse compression (turning a long transmitted pulse into a sharp echo), range-Doppler processing (measuring each target's distance and speed), beamforming (steering an antenna array in software), detection, and synthetic aperture radar (SAR) imaging. Its simulator models radar scenes, waveforms and returns, runs scenarios from a command line or inside a C++20 program, and calls the same core operations. The interface is C11 with the DLPack buffer convention, with C++20 wrappers; it builds on Linux with CUDA 13 and an NVIDIA GPU. It sits beside NVIDIA's open wireless tools, Sionna and Aerial.",
+      "content_text": "NVIDIA published cuRF, a CUDA library and simulator for radar signals, under the Apache 2.0 licence. Its core gives GPU operations on data the application owns: pulse compression (turning a long transmitted pulse into a sharp echo), range-Doppler processing (measuring each target's distance and speed), beamforming (steering an antenna array in software), detection, and synthetic aperture radar (SAR) imaging. Its simulator models radar scenes, waveforms and returns, runs scenarios from a command line or inside a C++20 program, and calls the same core operations. The interface is C11 with the DLPack buffer convention, with C++20 wrappers; it builds on Linux with CUDA 13 and an NVIDIA GPU. It sits beside NVIDIA's open wireless tools, Sionna and Aerial.",
+      "date_published": "2026-12-02T00:00:00Z",
+      "tags": [
+        "release",
+        "watch",
+        "advice",
+        "radar",
+        "signal-processing",
+        "cuda",
+        "gpu",
+        "simulation",
+        "sar",
+        "nvidia"
+      ]
+    },
+    {
       "id": "2026-12-01-ai-jobs-gulf-december-2026",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-ai-jobs-gulf-december-2026.md",
       "title": "AI jobs in the Gulf, December 2026: AI companies hire engineers who work at the customer's site, and sellers; Arabic and on-premises deployment recur in what they ask",
