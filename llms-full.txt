@@ -83,6 +83,32 @@ Sources:
 - cuRF documentation: https://nvidia.github.io/cuRF/
 - vsRAD, radar visualizer toolkit in C code: https://www.virtualsim.com/products/vsrad/
 
+## usb2shell (CVE-2026-98232): a USB device takes root on Linux through lengths the kernel trusted
+
+- id: 2026-12-02-usb2shell-linux-usb-root
+- date: 2026-12-02
+- level: advice
+- kind: security
+- stance: defend
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-02-usb2shell-linux-usb-root.md
+
+Drivesec, an Italian security company, published usb2shell on 2026-11-30: a flaw in the Linux kernel's SCSI code, present from Linux 6.5, by which a USB device that presents itself as storage can make the kernel run a command of its choice as root. It happens during the automatic scan of the new device, with nobody logged in and nothing mounted. The kernel read a mode page from the device into a 64-byte stack buffer and used the lengths in the device's reply without checking them: an unsigned subtraction could wrap, and a pointer could land past the buffer. Drivesec turned this into root on a stock Debian kernel over a real USB port. The fix is in Linux 6.6.158, 6.12.112, 6.18.54, 7.2.8 and 7.3; Red Hat rates it 8.4 out of 10. Google's AI code reviewer Sashiko reported the same bug on the kernel's mailing list six weeks before Drivesec's report.
+
+For each reader:
+- maintainer: The bug is a length read from outside and trusted. Softanza's engine is built in Zig's ReleaseSafe mode, which checks bounds and overflow at run time, so this shape of bug in Softanza's own Zig stops with a clean error. Its vendored C libraries that read lengths from outside data, image and font decoders, compression, QR codes, network code and the model-file reader, are where the same class lives; four of them are fuzzed with the sanitiser's traps today.
+- user: Update the kernel of every Linux machine and device you run to a fixed version. Where a machine has a USB port strangers can reach and no use for USB storage, keep the storage drivers from loading.
+- learner: A length field is a number in incoming data that says how long the next part is. If code trusts it without checking it against the real size, a crafted value makes the code read or write outside its buffer. Here the incoming data came from a USB device, before any user saw it.
+
+Proposed:
+- stzlib.security: list the vendored C libraries in the engine that read lengths from outside data (stb, libwebp, quirc, zlib, harfbuzz, curl, nghttp2, mbedtls, the GGUF reader in ggml), mark which have a fuzz harness and the sanitiser's traps, and give each a fuzz case where the lengths disagree with each other, a total shorter than its own header, the exact shape of this bug; and weigh an AI review pass over those length checks, the way Sashiko found this one first (routed)
+- harobanda: where a declared machine runs a Linux kernel with USB ports, let the machine file declare the USB classes it accepts (storage off unless declared, unknown devices left unauthorised), and check at boot that the kernel carries the fix for CVE-2026-98232 (routed)
+
+Sources:
+- usb2shell: Root on Linux from a USB Plug-In (CVE-2026-98232): https://usb2shell.com/
+- CVE-2026-98232: scsi: core: Validate MODE SENSE lengths in scsi_cdl_enable(): https://www.cve.org/CVERecord?id=CVE-2026-98232
+- USB2Shell : une clé USB peut prendre le contrôle d'un PC Linux, même verrouillé: https://www.cyberattaque.org/usb2shell-linux-cle-usb-cve-2026-98232/
+
 ## Mistral's Voxtral Mini 4B Realtime Arabic: open weights that write Arabic speech while it is spoken, in fifteen dialects
 
 - id: 2026-12-02-voxtral-realtime-arabic

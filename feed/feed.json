@@ -66,6 +66,26 @@
       ]
     },
     {
+      "id": "2026-12-02-usb2shell-linux-usb-root",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-usb2shell-linux-usb-root.md",
+      "title": "usb2shell (CVE-2026-98232): a USB device takes root on Linux through lengths the kernel trusted",
+      "summary": "Drivesec, an Italian security company, published usb2shell on 2026-11-30: a flaw in the Linux kernel's SCSI code, present from Linux 6.5, by which a USB device that presents itself as storage can make the kernel run a command of its choice as root. It happens during the automatic scan of the new device, with nobody logged in and nothing mounted. The kernel read a mode page from the device into a 64-byte stack buffer and used the lengths in the device's reply without checking them: an unsigned subtraction could wrap, and a pointer could land past the buffer. Drivesec turned this into root on a stock Debian kernel over a real USB port. The fix is in Linux 6.6.158, 6.12.112, 6.18.54, 7.2.8 and 7.3; Red Hat rates it 8.4 out of 10. Google's AI code reviewer Sashiko reported the same bug on the kernel's mailing list six weeks before Drivesec's report.",
+      "content_text": "Drivesec, an Italian security company, published usb2shell on 2026-11-30: a flaw in the Linux kernel's SCSI code, present from Linux 6.5, by which a USB device that presents itself as storage can make the kernel run a command of its choice as root. It happens during the automatic scan of the new device, with nobody logged in and nothing mounted. The kernel read a mode page from the device into a 64-byte stack buffer and used the lengths in the device's reply without checking them: an unsigned subtraction could wrap, and a pointer could land past the buffer. Drivesec turned this into root on a stock Debian kernel over a real USB port. The fix is in Linux 6.6.158, 6.12.112, 6.18.54, 7.2.8 and 7.3; Red Hat rates it 8.4 out of 10. Google's AI code reviewer Sashiko reported the same bug on the kernel's mailing list six weeks before Drivesec's report.",
+      "date_published": "2026-12-02T00:00:00Z",
+      "tags": [
+        "security",
+        "defend",
+        "advice",
+        "linux",
+        "usb",
+        "cve",
+        "kernel",
+        "embedded",
+        "fuzzing",
+        "ai-code-review"
+      ]
+    },
+    {
       "id": "2026-12-02-voxtral-realtime-arabic",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-voxtral-realtime-arabic.md",
       "title": "Mistral's Voxtral Mini 4B Realtime Arabic: open weights that write Arabic speech while it is spoken, in fifteen dialects",

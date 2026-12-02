@@ -2827,6 +2827,37 @@
           "Through a name: a conformance mark that a version earns by passing the project's tests."
         ]
       ]
+    },
+    "2026-12-02-usb2shell-linux-usb-root": {
+      "lesson": "usb2shell shows how a length read from outside and trusted becomes root access: a USB device gave the Linux kernel lengths that made it read and write past a stack buffer during the automatic scan. Checking every outside length against the real size, and keeping the compiler's bounds checks on, closes this class of bug.",
+      "terms": [
+        [
+          "length field",
+          "a number in incoming data that says how long the next part is"
+        ],
+        [
+          "unsigned wrap",
+          "a subtraction on numbers that cannot be negative which, going below zero, gives a huge number instead"
+        ],
+        [
+          "root",
+          "the account with the highest rights on a Linux system"
+        ],
+        [
+          "fuzzing",
+          "testing a program by feeding it many malformed inputs to find the ones that break it"
+        ]
+      ],
+      "quiz": [
+        [
+          "When does usb2shell fire?",
+          "During the kernel's automatic scan of the new USB device, before anyone logs in or mounts it."
+        ],
+        [
+          "Why was Android only leaked from, not taken over?",
+          "Its kernels use compiler bounds checks that keep the write inside the buffer."
+        ]
+      ]
     }
   }
 }
