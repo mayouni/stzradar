@@ -21,7 +21,8 @@
   "concerns": ["trust", "clarity"],
   "actions": [
     {"area": "stzlib.agentic", "do": "turn the four rules a program can check into checks of an agent's behaviour: a plan announced before the first action, agreement asked before an action that cannot be undone, missing information named rather than invented, and a source beside each claim; and record the override rate, the share of an agent's proposals a person corrects or rejects, for each kind of case", "state": "routed", "dates": {"proposed": "2026-12-02", "routed": "2026-12-02"}},
-    {"area": "aicha", "do": "test each of Aicha's agents with the people who will use it, on scenarios written from their real work before the agent's instructions are written, including the hard cases; measure task success, review time and the override rate for each kind of case, and write the agent's answers in the vocabulary of the user's work", "state": "routed", "dates": {"proposed": "2026-12-02", "routed": "2026-12-02"}}
+    {"area": "aicha", "do": "test each of Aicha's agents with the people who will use it, on scenarios written from their real work before the agent's instructions are written, including the hard cases; measure task success, review time and the override rate for each kind of case, and write the agent's answers in the vocabulary of the user's work", "state": "routed", "dates": {"proposed": "2026-12-02", "routed": "2026-12-02"}},
+    {"area": "zayn", "do": "compare the nine rules with Zayn's law for agents and its planned law for agent surfaces; the law already covers confirm, cancel, undo and irreversible actions, and the candidates are a plan announced before an agent acts, the progress of a multi-step run shown, each source placed beside its claim, missing information named, and the decision given before the detail", "state": "routed", "dates": {"proposed": "2026-12-02", "routed": "2026-12-02"}}
   ],
   "status": "routed",
   "confidence": "read",
@@ -93,6 +94,8 @@ read it before accepting.
   record the override rate for each kind of case.
 - Send to Aicha: test each agent with its future users on scenarios from their real work, written before the agent's
   instructions, and measure task success, review time and the override rate.
+- Send to Zayn, Softanza's interface language: compare the nine rules with its law for agents. The law already covers
+  confirming, cancelling and undoing an action; the other rules are candidates for its rules on agent surfaces.
 - Look again by 2027-03-01.
 
 ## Sources

@@ -54,6 +54,15 @@
             "proposed": "2026-12-02",
             "routed": "2026-12-02"
           }
+        },
+        {
+          "area": "zayn",
+          "do": "compare the nine rules with Zayn's law for agents and its planned law for agent surfaces; the law already covers confirm, cancel, undo and irreversible actions, and the candidates are a plan announced before an agent acts, the progress of a multi-step run shown, each source placed beside its claim, missing information named, and the decision given before the detail",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-02",
+            "routed": "2026-12-02"
+          }
         }
       ],
       "status": "routed",
