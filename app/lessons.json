@@ -2920,6 +2920,37 @@
           "The macro turns each value into a bound parameter at compile time; it never joins text into the SQL."
         ]
       ]
+    },
+    "2026-12-02-nvidia-qwen38-nvfp4-qad": {
+      "lesson": "Quantization-aware distillation trains a 4-bit model to match the original model's answers: NVIDIA's NVFP4 Qwen3.8-27B is 2.8 times smaller and stays within 0.56 points of the original on six benchmarks, rising on two. Quantizing after training is cheaper; training against the original keeps more accuracy.",
+      "terms": [
+        [
+          "quantization",
+          "storing a model's numbers with fewer bits, to use less memory and run faster"
+        ],
+        [
+          "NVFP4",
+          "NVIDIA's 4-bit floating-point format, computed natively by its Blackwell GPUs"
+        ],
+        [
+          "distillation",
+          "training a smaller or cheaper model to reproduce the answers of a larger one"
+        ],
+        [
+          "QAD",
+          "quantization-aware distillation: training the quantized model against the original model's token probabilities"
+        ]
+      ],
+      "quiz": [
+        [
+          "How much smaller is the NVFP4 QAD checkpoint than the BF16 original?",
+          "2.8 times: 55.6 GB to 19.9 GB."
+        ],
+        [
+          "On which two benchmarks did the 4-bit model score higher than the original?",
+          "SciCode (48.34 to 48.82) and AA-LCR (78.63 to 79.13)."
+        ]
+      ]
     }
   }
 }
