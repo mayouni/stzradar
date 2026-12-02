@@ -2951,6 +2951,37 @@
           "SciCode (48.34 to 48.82) and AA-LCR (78.63 to 79.13)."
         ]
       ]
+    },
+    "2026-12-02-belfort-bel0-encrypted-llm": {
+      "lesson": "Fully homomorphic encryption lets a server run a language model on a prompt it cannot read: Belfort's Bel-0 runs Llama 3.1 8B encrypted at 1.7 tokens per second, 20 times faster than before, at about 2,000 times the cost of running the same model in-house. Running the model locally keeps data private at the lowest cost; encryption is the road when the model must run elsewhere.",
+      "terms": [
+        [
+          "fully homomorphic encryption (FHE)",
+          "encryption that lets a computer calculate on encrypted numbers and get an encrypted, correct result"
+        ],
+        [
+          "secret key",
+          "the key that decrypts the data; whoever holds it can read the prompt and the answer"
+        ],
+        [
+          "trusted execution environment",
+          "a protected area of a processor where data is decrypted and processed, trusting the hardware"
+        ],
+        [
+          "time to first token",
+          "the wait between sending a prompt and receiving the first word of the answer"
+        ]
+      ],
+      "quiz": [
+        [
+          "How much more does an encrypted token cost than the same model run in-house, at Bel-0's cheapest?",
+          "About 2,000 times: 2,800 tokens per dollar against 5.6 million."
+        ],
+        [
+          "What does encryption leave visible to the server?",
+          "The time, network address and size of each request, and nothing proves which model it ran."
+        ]
+      ]
     }
   }
 }

@@ -26,6 +26,25 @@
       ]
     },
     {
+      "id": "2026-12-02-belfort-bel0-encrypted-llm",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-belfort-bel0-encrypted-llm.md",
+      "title": "Belfort's Bel-0: a language model that answers a prompt it cannot read, by fully homomorphic encryption",
+      "summary": "Belfort, a company from the cryptography lab behind AES at KU Leuven, released Bel-0 on 2026-11-30, a research preview of a language model that runs entirely on encrypted data. The prompt is encrypted on the user's device, the server runs Llama 3.1 8B on the encrypted text by fully homomorphic encryption (FHE), and only the key holder can read the answer. On eight NVIDIA B200 GPUs it returns the first token after 4.8 seconds, then 1.7 tokens per second, about 20 times faster than the best academic system, and its chosen tokens differ from the unencrypted model's in 0.028% of cases. At its cheapest an encrypted token costs about 2,000 times more than the same model run unencrypted on a company's own card. The preview takes 128-token prompts and 513 tokens in all, serves one user at a time, and all its users share one secret key, so it is for test data only. Bel-1, a model designed for encryption, is planned for 2027 and a dedicated chip for 2029.",
+      "content_text": "Belfort, a company from the cryptography lab behind AES at KU Leuven, released Bel-0 on 2026-11-30, a research preview of a language model that runs entirely on encrypted data. The prompt is encrypted on the user's device, the server runs Llama 3.1 8B on the encrypted text by fully homomorphic encryption (FHE), and only the key holder can read the answer. On eight NVIDIA B200 GPUs it returns the first token after 4.8 seconds, then 1.7 tokens per second, about 20 times faster than the best academic system, and its chosen tokens differ from the unencrypted model's in 0.028% of cases. At its cheapest an encrypted token costs about 2,000 times more than the same model run unencrypted on a company's own card. The preview takes 128-token prompts and 513 tokens in all, serves one user at a time, and all its users share one secret key, so it is for test data only. Bel-1, a model designed for encryption, is planned for 2027 and a dedicated chip for 2029.",
+      "date_published": "2026-12-02T00:00:00Z",
+      "tags": [
+        "release",
+        "watch",
+        "advice",
+        "fhe",
+        "homomorphic-encryption",
+        "privacy",
+        "encrypted-inference",
+        "llm",
+        "sovereignty"
+      ]
+    },
+    {
       "id": "2026-12-02-laravel-for-rust",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-laravel-for-rust.md",
       "title": "Laravel for Rust: a web framework that turns its safety rules into compile errors, for code agents write",

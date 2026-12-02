@@ -105,6 +105,90 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-agent-ergonomics-usabilis.md"
     },
     {
+      "id": "2026-12-02-belfort-bel0-encrypted-llm",
+      "date": "2026-12-02",
+      "title": "Belfort's Bel-0: a language model that answers a prompt it cannot read, by fully homomorphic encryption",
+      "kind": "release",
+      "summary": "Belfort, a company from the cryptography lab behind AES at KU Leuven, released Bel-0 on 2026-11-30, a research preview of a language model that runs entirely on encrypted data. The prompt is encrypted on the user's device, the server runs Llama 3.1 8B on the encrypted text by fully homomorphic encryption (FHE), and only the key holder can read the answer. On eight NVIDIA B200 GPUs it returns the first token after 4.8 seconds, then 1.7 tokens per second, about 20 times faster than the best academic system, and its chosen tokens differ from the unencrypted model's in 0.028% of cases. At its cheapest an encrypted token costs about 2,000 times more than the same model run unencrypted on a company's own card. The preview takes 128-token prompts and 513 tokens in all, serves one user at a time, and all its users share one secret key, so it is for test data only. Bel-1, a model designed for encryption, is planned for 2027 and a dedicated chip for 2029.",
+      "stance": "watch",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "user",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Belfort names three ways to use AI on sensitive data: run the model in-house, run it in a protected hardware enclave, or compute on encrypted data. Softanza is built on the first: its engine runs models on the user's own machine, and its rules decide which model may see which data. Bel-0 adds a third kind of destination to weigh in those rules, with its own conditions: a key generated on the user's device and a cost about 2,000 times the local one today.",
+        "user": "With Bel-0 a server can answer a prompt it never reads. Today it answers short prompts slowly and costs far more than a local model, and it suits batch work such as classifying or summarising documents.",
+        "learner": "Fully homomorphic encryption lets a computer add and multiply encrypted numbers and get an encrypted result that decrypts to the right answer, so a server can run a whole model without ever seeing the data. Its cost is speed: every operation on encrypted numbers is far slower."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "security",
+        "models"
+      ],
+      "concerns": [
+        "sovereignty",
+        "trust",
+        "cost"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.security",
+          "do": "weigh adding a destination kind, computed under encryption, to the rules that decide which model may see which data, with its conditions (the secret key generated on the user's device, the request's time, address and size still visible to the server, no proof that the server ran the stated model), and look again when Bel-1 serves many users with their own keys",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-02",
+            "routed": "2026-12-02"
+          }
+        },
+        {
+          "area": "stz-business",
+          "do": "use Belfort's own figure as evidence for the local offer: the same model run unencrypted on a company's own card gives about 2,000 times more tokens per dollar than encrypted cloud inference, and keeps the data in the company",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-02",
+            "routed": "2026-12-02"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Bel-0 never sees your prompt. It still knows the answer.",
+          "url": "https://belfortlabs.com/blog/bel-0",
+          "by": "Belfort",
+          "read": "2026-12-02"
+        },
+        {
+          "title": "Introducing Bel-0: an LLM that runs on encrypted data (results and limitations)",
+          "url": "https://bel.belfortlabs.com/about",
+          "by": "Belfort",
+          "read": "2026-12-02"
+        },
+        {
+          "title": "Belfort, encrypted computing at practical speed",
+          "url": "https://belfortlabs.com/",
+          "by": "Belfort",
+          "read": "2026-12-02"
+        }
+      ],
+      "review_by": "2027-06-01",
+      "tags": [
+        "fhe",
+        "homomorphic-encryption",
+        "privacy",
+        "encrypted-inference",
+        "llm",
+        "sovereignty"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-belfort-bel0-encrypted-llm.md"
+    },
+    {
       "id": "2026-12-02-laravel-for-rust",
       "date": "2026-12-02",
       "title": "Laravel for Rust: a web framework that turns its safety rules into compile errors, for code agents write",
@@ -549,7 +633,7 @@
         "learner"
       ],
       "notice": {
-        "maintainer": "The bug is a length read from outside and trusted. Softanza's engine is built in Zig's ReleaseSafe mode, which checks bounds and overflow at run time, so this shape of bug in Softanza's own Zig stops with a clean error. Its vendored C libraries that read lengths from outside data, image and font decoders, compression, QR codes, network code and the model-file reader, are where the same class lives; four of them are fuzzed with the sanitiser's traps today.",
+        "maintainer": "The bug is a length read from outside and trusted. Softanza's engine is built in Zig's ReleaseSafe mode, which checks bounds and overflow at run time, so this shape of bug in Softanza's own Zig stops with a clean error. Its vendored C libraries that read lengths from outside data, image and font decoders, compression, QR codes and network code, are where the same class lives; four of them are fuzzed with the sanitiser's traps today, and model files are fuzzed and read through one checked Zig reader.",
         "user": "Update the kernel of every Linux machine and device you run to a fixed version. Where a machine has a USB port strangers can reach and no use for USB storage, keep the storage drivers from loading.",
         "learner": "A length field is a number in incoming data that says how long the next part is. If code trusts it without checking it against the real size, a crafted value makes the code read or write outside its buffer. Here the incoming data came from a USB device, before any user saw it."
       },
@@ -568,7 +652,7 @@
       "actions": [
         {
           "area": "stzlib.security",
-          "do": "list the vendored C libraries in the engine that read lengths from outside data (stb, libwebp, quirc, zlib, harfbuzz, curl, nghttp2, mbedtls, the GGUF reader in ggml), mark which have a fuzz harness and the sanitiser's traps, and give each a fuzz case where the lengths disagree with each other, a total shorter than its own header, the exact shape of this bug; and weigh an AI review pass over those length checks, the way Sashiko found this one first",
+          "do": "list the vendored C libraries in the engine that read lengths from outside data (stb, libwebp, quirc, zlib, harfbuzz, curl, nghttp2, mbedtls), mark which have a fuzz harness and the sanitiser's traps, and give each a fuzz case where the lengths disagree with each other, a total shorter than its own header, the exact shape of this bug; and weigh an AI review pass over those length checks, the way Sashiko found this one first",
           "state": "routed",
           "dates": {
             "proposed": "2026-12-02",

@@ -12,7 +12,7 @@
   "level": "advice",
   "audiences": ["maintainer", "user", "learner"],
   "notice": {
-    "maintainer": "The bug is a length read from outside and trusted. Softanza's engine is built in Zig's ReleaseSafe mode, which checks bounds and overflow at run time, so this shape of bug in Softanza's own Zig stops with a clean error. Its vendored C libraries that read lengths from outside data, image and font decoders, compression, QR codes, network code and the model-file reader, are where the same class lives; four of them are fuzzed with the sanitiser's traps today.",
+    "maintainer": "The bug is a length read from outside and trusted. Softanza's engine is built in Zig's ReleaseSafe mode, which checks bounds and overflow at run time, so this shape of bug in Softanza's own Zig stops with a clean error. Its vendored C libraries that read lengths from outside data, image and font decoders, compression, QR codes and network code, are where the same class lives; four of them are fuzzed with the sanitiser's traps today, and model files are fuzzed and read through one checked Zig reader.",
     "user": "Update the kernel of every Linux machine and device you run to a fixed version. Where a machine has a USB port strangers can reach and no use for USB storage, keep the storage drivers from loading.",
     "learner": "A length field is a number in incoming data that says how long the next part is. If code trusts it without checking it against the real size, a crafted value makes the code read or write outside its buffer. Here the incoming data came from a USB device, before any user saw it."
   },
@@ -20,7 +20,7 @@
   "domains": ["security", "devices"],
   "concerns": ["trust", "correctness"],
   "actions": [
-    {"area": "stzlib.security", "do": "list the vendored C libraries in the engine that read lengths from outside data (stb, libwebp, quirc, zlib, harfbuzz, curl, nghttp2, mbedtls, the GGUF reader in ggml), mark which have a fuzz harness and the sanitiser's traps, and give each a fuzz case where the lengths disagree with each other, a total shorter than its own header, the exact shape of this bug; and weigh an AI review pass over those length checks, the way Sashiko found this one first", "state": "routed", "dates": {"proposed": "2026-12-02", "routed": "2026-12-02"}},
+    {"area": "stzlib.security", "do": "list the vendored C libraries in the engine that read lengths from outside data (stb, libwebp, quirc, zlib, harfbuzz, curl, nghttp2, mbedtls), mark which have a fuzz harness and the sanitiser's traps, and give each a fuzz case where the lengths disagree with each other, a total shorter than its own header, the exact shape of this bug; and weigh an AI review pass over those length checks, the way Sashiko found this one first", "state": "routed", "dates": {"proposed": "2026-12-02", "routed": "2026-12-02"}},
     {"area": "harobanda", "do": "where a declared machine runs a Linux kernel with USB ports, let the machine file declare the USB classes it accepts (storage off unless declared, unknown devices left unauthorised), and check at boot that the kernel carries the fix for CVE-2026-98232", "state": "routed", "dates": {"proposed": "2026-12-02", "routed": "2026-12-02"}}
   ],
   "status": "routed",
@@ -85,7 +85,8 @@ in images, fonts, compressed data, QR codes, network messages, and the model fil
 |---|---|
 | Softanza's own Zig code | built in ReleaseSafe mode, which checks bounds and integer overflow at run time, so a wrapped subtraction or an index past a buffer stops with a clean error |
 | pcre2, utf8proc, sqlite, mbedtls | fuzzed, with the C sanitiser set to trap |
-| stb and libwebp (images), quirc (QR codes), zlib, harfbuzz (fonts), curl and nghttp2 (network), the model-file reader in ggml | C code reading outside lengths, the place to add fuzz cases of this exact shape |
+| model files (GGUF) | fuzzed by rewriting real models case by case, and read through one checked Zig reader |
+| stb and libwebp (images), quirc (QR codes), zlib, harfbuzz (fonts), curl and nghttp2 (network) | C code reading outside lengths, the place to add fuzz cases of this exact shape |
 
 The Android result makes the same point from the other side: compiler bounds checks turned a takeover into a leak.
 
