@@ -46,6 +46,26 @@
       ]
     },
     {
+      "id": "2026-12-02-voxtral-realtime-arabic",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-voxtral-realtime-arabic.md",
+      "title": "Mistral's Voxtral Mini 4B Realtime Arabic: open weights that write Arabic speech while it is spoken, in fifteen dialects",
+      "summary": "Mistral published Voxtral Mini 4B Realtime Arabic, a speech recognition model of about 4.4 billion parameters under the Apache 2.0 licence, made with Morocco's Ministry of Digital Transition and Administrative Reform. It writes the text while the person speaks, with a delay the user sets, and covers Modern Standard Arabic and fourteen dialects, Tunisian, Moroccan, Egyptian, Gulf and Levantine among them, including speech that switches between Arabic and another language. At a delay of 480 milliseconds its average character error rate over seven Arabic benchmarks is 8.82%, against 7.91% for Mistral's model that waits for the whole recording; at 160 milliseconds it is 9.76%. It runs with vLLM or transformers 5.2, and community copies exist in ONNX for the browser and in GGUF for local engines.",
+      "content_text": "Mistral published Voxtral Mini 4B Realtime Arabic, a speech recognition model of about 4.4 billion parameters under the Apache 2.0 licence, made with Morocco's Ministry of Digital Transition and Administrative Reform. It writes the text while the person speaks, with a delay the user sets, and covers Modern Standard Arabic and fourteen dialects, Tunisian, Moroccan, Egyptian, Gulf and Levantine among them, including speech that switches between Arabic and another language. At a delay of 480 milliseconds its average character error rate over seven Arabic benchmarks is 8.82%, against 7.91% for Mistral's model that waits for the whole recording; at 160 milliseconds it is 9.76%. It runs with vLLM or transformers 5.2, and community copies exist in ONNX for the browser and in GGUF for local engines.",
+      "date_published": "2026-12-02T00:00:00Z",
+      "tags": [
+        "release",
+        "adopt",
+        "advice",
+        "speech-recognition",
+        "arabic",
+        "dialects",
+        "streaming",
+        "open-weights",
+        "mistral",
+        "morocco"
+      ]
+    },
+    {
       "id": "2026-12-01-ai-jobs-gulf-december-2026",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-01-ai-jobs-gulf-december-2026.md",
       "title": "AI jobs in the Gulf, December 2026: AI companies hire engineers who work at the customer's site, and sellers; Arabic and on-premises deployment recur in what they ask",

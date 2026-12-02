@@ -2765,6 +2765,37 @@
           "It runs on CUDA and Linux, while Softanza's GPU plane runs on any vendor's card through wgpu."
         ]
       ]
+    },
+    "2026-12-02-voxtral-realtime-arabic": {
+      "lesson": "Mistral's Voxtral Mini 4B Realtime Arabic is an open model that writes Arabic speech while it is spoken, in Modern Standard Arabic and fourteen dialects, including mixed Arabic and other languages. At half a second of delay it makes 8.82% character errors on average, close to models that wait for the whole recording.",
+      "terms": [
+        [
+          "speech recognition",
+          "turning spoken words into written text"
+        ],
+        [
+          "streaming",
+          "writing the text as the sound arrives, instead of after the speaker stops"
+        ],
+        [
+          "character error rate",
+          "the share of characters wrong in the text a recogniser writes"
+        ],
+        [
+          "code-switching",
+          "moving between two languages within one conversation or one sentence"
+        ]
+      ],
+      "quiz": [
+        [
+          "What does a shorter delay cost?",
+          "A few more errors: 9.76% at 160 ms against 8.82% at 480 ms on the seven benchmarks."
+        ],
+        [
+          "Which dialects of the Maghreb does the model list?",
+          "Moroccan, Libyan, Tunisian, Algerian and Hassaniya."
+        ]
+      ]
     }
   }
 }
