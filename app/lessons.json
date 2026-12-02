@@ -2889,6 +2889,37 @@
           "It rejected the buggy one with a possible underflow, and verified the fixed one for every input in the modelled range."
         ]
       ]
+    },
+    "2026-12-02-laravel-for-rust": {
+      "lesson": "Laravel Rust moves a web framework's safety rules into the compiler, for code agents write: a request input must name who may submit it, passwords cannot reach a log or a response, and values inside a raw SQL query always become bound parameters. A rule the compiler checks refuses the mistake before the program runs.",
+      "terms": [
+        [
+          "web framework",
+          "a set of ready parts for a web application: routes, forms, a database layer, background jobs"
+        ],
+        [
+          "compile-time check",
+          "a rule the compiler verifies before the program runs, for every path"
+        ],
+        [
+          "bound parameter",
+          "a value sent to the database apart from the SQL text, so it can never change the query"
+        ],
+        [
+          "mass assignment",
+          "a bug where a client sets database columns the form never meant to accept"
+        ]
+      ],
+      "quiz": [
+        [
+          "What happens in Laravel Rust if a request input does not declare who may submit it?",
+          "The code does not compile."
+        ],
+        [
+          "Why do values inside db::query! not open an SQL injection?",
+          "The macro turns each value into a bound parameter at compile time; it never joins text into the SQL."
+        ]
+      ]
     }
   }
 }
