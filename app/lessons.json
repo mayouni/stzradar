@@ -2858,6 +2858,37 @@
           "Its kernels use compiler bounds checks that keep the write inside the buffer."
         ]
       ]
+    },
+    "2026-12-02-rust-rewrites-and-verus-proofs": {
+      "lesson": "A memory-safe language stops memory errors, which were 17.3% of curl's 2026 vulnerabilities, but not wrong arithmetic. Edge proves selected calculations with Verus contracts, such as subtracting only when enough bytes are buffered, for every input; and curl shows that a rewrite falls behind a living project by every fix made meanwhile.",
+      "terms": [
+        [
+          "memory safety",
+          "a guarantee that a program reads and writes only memory it owns"
+        ],
+        [
+          "formal verification",
+          "a mathematical check that a stated property holds for every input in a stated range"
+        ],
+        [
+          "contract",
+          "the conditions a function requires when called and ensures when it returns"
+        ],
+        [
+          "verification twin",
+          "a small copy of one calculation, written to be checked by a verifier"
+        ]
+      ],
+      "quiz": [
+        [
+          "How many of curl's 81 vulnerabilities in 2026 would Rust most likely have avoided?",
+          "14, or 17.3%; a Rust version would still have had 67."
+        ],
+        [
+          "What did Verus do with the buggy and the fixed Brotli subtraction?",
+          "It rejected the buggy one with a possible underflow, and verified the fixed one for every input in the modelled range."
+        ]
+      ]
     }
   }
 }

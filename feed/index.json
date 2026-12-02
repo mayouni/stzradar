@@ -291,6 +291,97 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-nvidia-curf-radar-simulation.md"
     },
     {
+      "id": "2026-12-02-rust-rewrites-and-verus-proofs",
+      "date": "2026-12-02",
+      "title": "Rewriting curl in Rust with agents, and proving the arithmetic with Verus: what memory safety covers and what it leaves",
+      "kind": "practice",
+      "summary": "Two readings of the same question. Daniel Stenberg, curl's maintainer, reports that AI agents rewrote curl's 185,000 lines of C into 340,000 lines of Rust in about three weeks, one of them for 8,600 dollars; in those same weeks curl merged over 300 commits, a little over 200 of them bug fixes, and of the 81 vulnerabilities confirmed in curl in 2026, 14 (17.3%) came from mistakes a memory-safe language would most likely have avoided. Microsoft Edge's team shows that Rust stops memory errors but leaves arithmetic and logic errors: with the Verus verifier they wrote contracts for three historical Brotli bugs, among them an unsigned subtraction done before checking that enough bytes were buffered, and Verus rejected each buggy version and accepted each fix, for every input of the modelled range. They now build a JPEG 2000 decoder with its contracts in the production code, and use AI to draft proofs that the verifier then checks.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Softanza's engine is Zig built in ReleaseSafe mode, the same level of protection as Rust's checked builds: a wrapped subtraction or an index past a buffer stops at run time. Edge's lesson is the next level, a proof at authoring time that the subtraction happens only when the bytes are there, and Softanza already vendors the Z3 prover. curl's lesson is about time: the vendored curl is 8.22.0, and curl 8.23.0 fixed 21 flaws that affect it.",
+        "learner": "A memory-safe language stops a program from reading or writing memory it does not own, but it does not stop a wrong calculation. A formal proof states a property, such as 'we never subtract more bytes than are available', and a verifier checks that it holds for every input in its stated range, where a test checks only the inputs it runs."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "code",
+        "security"
+      ],
+      "concerns": [
+        "correctness",
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.security",
+          "do": "move the engine's vendored curl from 8.22.0 to 8.23.0, which fixes 21 flaws affecting 8.22.0, one rated High (a use-after-free in HTTP/2 uploads, and the engine builds nghttp2); and check each vendored library's version against its upstream advisories on the weekly security sweep",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-02",
+            "routed": "2026-12-02"
+          }
+        },
+        {
+          "area": "testoor",
+          "do": "add a guard kind that proves a length calculation instead of sampling it: a small verification twin of one length computation from the engine's readers of outside data, with its contract checked by the vendored Z3 through the logic module, rejecting the unchecked form and accepting the guarded one, as Edge did for Brotli",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-02",
+            "routed": "2026-12-02"
+          }
+        },
+        {
+          "area": "stzlib",
+          "do": "Haroport: for each module already moved to Haro, list the commits that changed its original file after the port date and carry each fix into the moved file, since a rewrite stays behind a living project by every fix made during the move",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-02",
+            "routed": "2026-12-02"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Actual curl rewrites in rust",
+          "url": "https://daniel.haxx.se/blog/2026/11/17/actual-curl-rewrites-in-rust/",
+          "by": "Daniel Stenberg",
+          "read": "2026-12-02"
+        },
+        {
+          "title": "From Bug Hunting to Bug Prevention with Rust and Verus",
+          "url": "https://microsoftedge.github.io/edgevr/posts/From-Bug-Hunting-to-Bug-Prevention-with-Rust-and-Verus/",
+          "by": "Microsoft Edge",
+          "read": "2026-12-02"
+        },
+        {
+          "title": "curl vulnerability table (vuln.json)",
+          "url": "https://curl.se/docs/vuln.json",
+          "by": "curl project",
+          "read": "2026-12-02"
+        }
+      ],
+      "review_by": "2027-03-01",
+      "tags": [
+        "rust",
+        "verus",
+        "formal-verification",
+        "curl",
+        "memory-safety",
+        "rewrites",
+        "ai-agents"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-rust-rewrites-and-verus-proofs.md"
+    },
+    {
       "id": "2026-12-02-usb2shell-linux-usb-root",
       "date": "2026-12-02",
       "title": "usb2shell (CVE-2026-98232): a USB device takes root on Linux through lengths the kernel trusted",
