@@ -6,6 +6,83 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2026-12-03-amd-ross-fpga-agent-skills",
+      "date": "2026-12-03",
+      "title": "AMD Ross: fifty agent skills for FPGA and SoC design, with a documentation search that runs air-gapped",
+      "kind": "release",
+      "summary": "AMD published the Ross agentic AI assistant under the MIT licence: about fifty agent skills, in the open Agent Skills format, for designing AMD FPGAs and adaptive SoCs from Claude Code, Codex, Cursor or GitHub Copilot. The skills lint and simulate hardware descriptions (RTL), check timing, configure IP blocks, turn MATLAB or C++ into hardware through high-level synthesis and optimise it against stated performance and resource targets, debug live boards through their logic analysers, and compile and quantise ONNX models for AMD's neural processors. Orchestrator skills call helper skills and worker subagents, most skills come with a worked example, and an MCP server lets the agent drive the Vivado tool itself. Documentation search runs as a hosted service or as a fully air-gapped local retrieval base, with either a cloud model or a local one answering.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Ross is the fifth project this week to give coding agents skills for its technology, and it adds three forms: orchestrator skills that call helper skills, a worked example beside each skill, and a documentation search that runs with no network. Softanza's engine already runs a sentence-embedding model and a reranker locally, the two parts such a search needs. Ross also shows agents doing FPGA work, the step below Harobanda that Softanza's hardware study looks at.",
+        "learner": "An FPGA is a chip whose circuits are configured after manufacture, so a design can be tried in hardware without making a new chip. High-level synthesis turns a program written in C++ into such a circuit description."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "agents",
+        "devices",
+        "code"
+      ],
+      "concerns": [
+        "sovereignty",
+        "clarity"
+      ],
+      "actions": [
+        {
+          "area": "stzlib",
+          "do": "the documentation desk, with RADAR-MSSKILLS-01: take Ross's three forms for Softanza's skills (an orchestrator skill calling helper skills, a worked example beside each skill, and a local documentation search that runs with no network, built on the engine's own embedding model and reranker)",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-03",
+            "routed": "2026-12-03"
+          }
+        },
+        {
+          "area": "softanza",
+          "do": "Compass, for the hardware study: weigh AMD's FPGA flow and Ross's skills as the way agents would carry Softanza's work below Harobanda, to a processor core such as OpenHW's CVA6 tried on an FPGA",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-03",
+            "routed": "2026-12-03"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "AMD Ross agentic AI assistant",
+          "url": "https://github.com/Xilinx/ross-ai-assistant",
+          "by": "AMD",
+          "read": "2026-12-03"
+        },
+        {
+          "title": "AMD Embedded, locally deployable RAG database",
+          "url": "https://github.com/Xilinx/ross-ai-assistant/blob/main/docs/local-kb/README.md",
+          "by": "AMD",
+          "read": "2026-12-03"
+        }
+      ],
+      "review_by": "2027-03-01",
+      "tags": [
+        "agent-skills",
+        "fpga",
+        "hardware-design",
+        "amd",
+        "mcp",
+        "air-gapped",
+        "rag"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-amd-ross-fpga-agent-skills.md"
+    },
+    {
       "id": "2026-12-03-honeypots-and-decoys",
       "date": "2026-12-03",
       "title": "Honeypots: decoy systems that draw attackers in to watch their methods, and decoy secrets that reveal who reads them",

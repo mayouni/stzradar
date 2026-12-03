@@ -7,6 +7,26 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-03-amd-ross-fpga-agent-skills",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-amd-ross-fpga-agent-skills.md",
+      "title": "AMD Ross: fifty agent skills for FPGA and SoC design, with a documentation search that runs air-gapped",
+      "summary": "AMD published the Ross agentic AI assistant under the MIT licence: about fifty agent skills, in the open Agent Skills format, for designing AMD FPGAs and adaptive SoCs from Claude Code, Codex, Cursor or GitHub Copilot. The skills lint and simulate hardware descriptions (RTL), check timing, configure IP blocks, turn MATLAB or C++ into hardware through high-level synthesis and optimise it against stated performance and resource targets, debug live boards through their logic analysers, and compile and quantise ONNX models for AMD's neural processors. Orchestrator skills call helper skills and worker subagents, most skills come with a worked example, and an MCP server lets the agent drive the Vivado tool itself. Documentation search runs as a hosted service or as a fully air-gapped local retrieval base, with either a cloud model or a local one answering.",
+      "content_text": "AMD published the Ross agentic AI assistant under the MIT licence: about fifty agent skills, in the open Agent Skills format, for designing AMD FPGAs and adaptive SoCs from Claude Code, Codex, Cursor or GitHub Copilot. The skills lint and simulate hardware descriptions (RTL), check timing, configure IP blocks, turn MATLAB or C++ into hardware through high-level synthesis and optimise it against stated performance and resource targets, debug live boards through their logic analysers, and compile and quantise ONNX models for AMD's neural processors. Orchestrator skills call helper skills and worker subagents, most skills come with a worked example, and an MCP server lets the agent drive the Vivado tool itself. Documentation search runs as a hosted service or as a fully air-gapped local retrieval base, with either a cloud model or a local one answering.",
+      "date_published": "2026-12-03T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "agent-skills",
+        "fpga",
+        "hardware-design",
+        "amd",
+        "mcp",
+        "air-gapped",
+        "rag"
+      ]
+    },
+    {
       "id": "2026-12-03-honeypots-and-decoys",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-honeypots-and-decoys.md",
       "title": "Honeypots: decoy systems that draw attackers in to watch their methods, and decoy secrets that reveal who reads them",

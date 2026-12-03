@@ -3244,6 +3244,37 @@
           "The text front end: Arabic vowelling with CATT, pronunciation rules, and the English phonemizer."
         ]
       ]
+    },
+    "2026-12-03-amd-ross-fpga-agent-skills": {
+      "lesson": "AMD's Ross gives coding agents about fifty skills for FPGA design: orchestrator skills that call helper skills, a worked example beside each, an MCP server that drives the real design tool, and a documentation search that can run with no network. Skills, examples, live tools and offline knowledge together let an agent do specialist hardware work.",
+      "terms": [
+        [
+          "FPGA",
+          "a chip whose circuits are configured after manufacture, so a hardware design can be tried without making a new chip"
+        ],
+        [
+          "high-level synthesis",
+          "turning a program written in C or C++ into a hardware circuit description"
+        ],
+        [
+          "MCP server",
+          "a program that exposes a tool to an AI agent through the Model Context Protocol, a standard way to call tools"
+        ],
+        [
+          "air-gapped",
+          "running with no connection to any outside network"
+        ]
+      ],
+      "quiz": [
+        [
+          "What does an orchestrator skill do in Ross?",
+          "It handles a task by calling narrower helper skills and worker subagents as needed."
+        ],
+        [
+          "Which two models does a local documentation search need, and does Softanza's engine run them?",
+          "A sentence-embedding model and a reranker; the engine runs both locally."
+        ]
+      ]
     }
   }
 }
