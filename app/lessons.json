@@ -2982,6 +2982,37 @@
           "The time, network address and size of each request, and nothing proves which model it ran."
         ]
       ]
+    },
+    "2026-12-03-languages-for-agent-written-code": {
+      "lesson": "Several new languages are designed for code that agents write and fewer people read: Truss ships a proof beside each package, Declare gives the valid rewrite in every compiler message, AILANG names effects in its types and replays runs, and Lightscale's AIL denies everything not granted. Their shared rule: the checker must catch what human review no longer does.",
+      "terms": [
+        [
+          "contract",
+          "a statement of what a function requires and what it guarantees"
+        ],
+        [
+          "formal verification",
+          "a mechanical check that code keeps its contract for every input"
+        ],
+        [
+          "effect",
+          "anything a function does beyond computing its result, such as reading a file or calling the network"
+        ],
+        [
+          "capability",
+          "a permission a program must be granted before it may perform a kind of effect"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why does Truss ship a proof file beside each provider?",
+          "So that programs using the package replay the proof, which is faster than building it again."
+        ],
+        [
+          "What does AILANG promise about a soundness fix in its 1.x releases?",
+          "It only rejects programs the rules forbid; it never changes what an accepted program computes."
+        ]
+      ]
     }
   }
 }

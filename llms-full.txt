@@ -2,6 +2,33 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Five languages for code that agents write: Truss, Declare, AILANG, Lightscale's AIL and wyrd, read beside Haro
+
+- id: 2026-12-03-languages-for-agent-written-code
+- date: 2026-12-03
+- level: advice
+- kind: idea
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-03-languages-for-agent-written-code.md
+
+Over Thanksgiving Bret Taylor, co-founder of Sierra, published Truss, a prototype language for agent-written software in which every package is a contract with formally verified behaviour, implemented by providers that ship a proof beside their code; the compiler replays the proof instead of rebuilding it. Replies to his post pointed to four kindred projects: Declare, a language for user interfaces whose every compiler message names the broken rule and the valid rewrite; AILANG, near its 1.0, with effects in its types, capabilities granted at run time, contracts checked by Z3 and deterministic replay; Lightscale's AIL, where security and privacy are strict by default and the compiler questions the AI's choices and asks the owner before stored records are deleted; and wyrd, which checks a system's declared requirements while it runs, before each decision. All five share one premise: code is written by agents and read by fewer people, so the language and its checker must catch what review no longer does.
+
+For each reader:
+- maintainer: Haro is a language of the same kind, built for governed agents: nine doors through which every effect passes, outside text kept unjudged until a court accepts it, one form per construct, and a proof design ruled on 2026-11-13 in which every verdict is proved, refuted or checked when it runs. The five projects add four practices to weigh: proofs shipped beside a package and replayed by its users, a valid rewrite in every refusal, a stability promise that a soundness fix only rejects programs, and the owner asked before a change deletes stored data.
+- learner: A contract states what a function requires and what it guarantees; a proof shows mechanically that the code keeps the contract for every input. An effect is anything a function does beyond computing its result, such as reading a file or calling the network; a language that names effects in its types lets a checker refuse a function that does more than it declares.
+
+Proposed:
+- haro: weigh four practices for Haro: (a) a proof certificate kept beside a package and replayed by every program that uses it, as Truss does with package.proof, which fits the proved verdict of Haro's proof design; (b) every refusal of haro check naming the rule and a valid rewrite, as Declare does, measured as the share of refusals that carry one; (c) for Haro's 1.0, AILANG's promise that a soundness fix only rejects programs and never changes what an accepted one computes; (d) a trace per door, so a run can be replayed and a failure located by its effects (routed)
+- zayn: read Declare beside Zayn's interface law: its verifier's six steps from parsing to comparing screenshots, its Inspector that tells an agent why a live value is what it is, and its single-run comparison with React (1,279 against 2,666 lines, all eleven hidden checks passed against six) (routed)
+
+Sources:
+- Truss: a programming language designed for agent-written software: https://github.com/finiteloop/truss
+- Declare, a UI language for you and your AI: https://davidtemkin.github.io/declarelang/
+- AILANG, the AI-first programming language: https://ailang.sunholo.com/
+- wyrd: declare requirements, observe real behaviour, verify outcomes: https://github.com/bohmian-ai/wyrd
+- Why LLMs need their own programming language: https://lightscale.ai/articles/why-llms-need-their-own-programming-language/
+
 ## Usabilis on the ergonomics of AI agents: nine rules for how an agent behaves with its user, and a way to test it with real users
 
 - id: 2026-12-02-agent-ergonomics-usabilis

@@ -1,10 +1,105 @@
 {
   "feed": "radar",
   "version": 1,
-  "updated": "2026-12-02T00:00:00Z",
+  "updated": "2026-12-03T00:00:00Z",
   "home": "https://github.com/mayouni/stzradar",
   "title": "Softanza Radar",
   "items": [
+    {
+      "id": "2026-12-03-languages-for-agent-written-code",
+      "date": "2026-12-03",
+      "title": "Five languages for code that agents write: Truss, Declare, AILANG, Lightscale's AIL and wyrd, read beside Haro",
+      "kind": "idea",
+      "summary": "Over Thanksgiving Bret Taylor, co-founder of Sierra, published Truss, a prototype language for agent-written software in which every package is a contract with formally verified behaviour, implemented by providers that ship a proof beside their code; the compiler replays the proof instead of rebuilding it. Replies to his post pointed to four kindred projects: Declare, a language for user interfaces whose every compiler message names the broken rule and the valid rewrite; AILANG, near its 1.0, with effects in its types, capabilities granted at run time, contracts checked by Z3 and deterministic replay; Lightscale's AIL, where security and privacy are strict by default and the compiler questions the AI's choices and asks the owner before stored records are deleted; and wyrd, which checks a system's declared requirements while it runs, before each decision. All five share one premise: code is written by agents and read by fewer people, so the language and its checker must catch what review no longer does.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Haro is a language of the same kind, built for governed agents: nine doors through which every effect passes, outside text kept unjudged until a court accepts it, one form per construct, and a proof design ruled on 2026-11-13 in which every verdict is proved, refuted or checked when it runs. The five projects add four practices to weigh: proofs shipped beside a package and replayed by its users, a valid rewrite in every refusal, a stability promise that a soundness fix only rejects programs, and the owner asked before a change deletes stored data.",
+        "learner": "A contract states what a function requires and what it guarantees; a proof shows mechanically that the code keeps the contract for every input. An effect is anything a function does beyond computing its result, such as reading a file or calling the network; a language that names effects in its types lets a checker refuse a function that does more than it declares."
+      },
+      "areas": [
+        "haro",
+        "zayn"
+      ],
+      "domains": [
+        "code",
+        "agents"
+      ],
+      "concerns": [
+        "correctness",
+        "trust",
+        "clarity"
+      ],
+      "actions": [
+        {
+          "area": "haro",
+          "do": "weigh four practices for Haro: (a) a proof certificate kept beside a package and replayed by every program that uses it, as Truss does with package.proof, which fits the proved verdict of Haro's proof design; (b) every refusal of haro check naming the rule and a valid rewrite, as Declare does, measured as the share of refusals that carry one; (c) for Haro's 1.0, AILANG's promise that a soundness fix only rejects programs and never changes what an accepted one computes; (d) a trace per door, so a run can be replayed and a failure located by its effects",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-03",
+            "routed": "2026-12-03"
+          }
+        },
+        {
+          "area": "zayn",
+          "do": "read Declare beside Zayn's interface law: its verifier's six steps from parsing to comparing screenshots, its Inspector that tells an agent why a live value is what it is, and its single-run comparison with React (1,279 against 2,666 lines, all eleven hidden checks passed against six)",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-03",
+            "routed": "2026-12-03"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Truss: a programming language designed for agent-written software",
+          "url": "https://github.com/finiteloop/truss",
+          "by": "Bret Taylor",
+          "read": "2026-12-03"
+        },
+        {
+          "title": "Declare, a UI language for you and your AI",
+          "url": "https://davidtemkin.github.io/declarelang/",
+          "by": "David Temkin",
+          "read": "2026-12-03"
+        },
+        {
+          "title": "AILANG, the AI-first programming language",
+          "url": "https://ailang.sunholo.com/",
+          "by": "Sunholo",
+          "read": "2026-12-03"
+        },
+        {
+          "title": "wyrd: declare requirements, observe real behaviour, verify outcomes",
+          "url": "https://github.com/bohmian-ai/wyrd",
+          "by": "Bohmian",
+          "read": "2026-12-03"
+        },
+        {
+          "title": "Why LLMs need their own programming language",
+          "url": "https://lightscale.ai/articles/why-llms-need-their-own-programming-language/",
+          "by": "Luc Bläser, Lightscale AI",
+          "read": "2026-12-03"
+        }
+      ],
+      "review_by": "2027-03-01",
+      "tags": [
+        "programming-languages",
+        "agents",
+        "formal-verification",
+        "contracts",
+        "effects",
+        "haro"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-languages-for-agent-written-code.md"
+    },
     {
       "id": "2026-12-02-agent-ergonomics-usabilis",
       "date": "2026-12-02",

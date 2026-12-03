@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-03-languages-for-agent-written-code",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-languages-for-agent-written-code.md",
+      "title": "Five languages for code that agents write: Truss, Declare, AILANG, Lightscale's AIL and wyrd, read beside Haro",
+      "summary": "Over Thanksgiving Bret Taylor, co-founder of Sierra, published Truss, a prototype language for agent-written software in which every package is a contract with formally verified behaviour, implemented by providers that ship a proof beside their code; the compiler replays the proof instead of rebuilding it. Replies to his post pointed to four kindred projects: Declare, a language for user interfaces whose every compiler message names the broken rule and the valid rewrite; AILANG, near its 1.0, with effects in its types, capabilities granted at run time, contracts checked by Z3 and deterministic replay; Lightscale's AIL, where security and privacy are strict by default and the compiler questions the AI's choices and asks the owner before stored records are deleted; and wyrd, which checks a system's declared requirements while it runs, before each decision. All five share one premise: code is written by agents and read by fewer people, so the language and its checker must catch what review no longer does.",
+      "content_text": "Over Thanksgiving Bret Taylor, co-founder of Sierra, published Truss, a prototype language for agent-written software in which every package is a contract with formally verified behaviour, implemented by providers that ship a proof beside their code; the compiler replays the proof instead of rebuilding it. Replies to his post pointed to four kindred projects: Declare, a language for user interfaces whose every compiler message names the broken rule and the valid rewrite; AILANG, near its 1.0, with effects in its types, capabilities granted at run time, contracts checked by Z3 and deterministic replay; Lightscale's AIL, where security and privacy are strict by default and the compiler questions the AI's choices and asks the owner before stored records are deleted; and wyrd, which checks a system's declared requirements while it runs, before each decision. All five share one premise: code is written by agents and read by fewer people, so the language and its checker must catch what review no longer does.",
+      "date_published": "2026-12-03T00:00:00Z",
+      "tags": [
+        "idea",
+        "learn",
+        "advice",
+        "programming-languages",
+        "agents",
+        "formal-verification",
+        "contracts",
+        "effects",
+        "haro"
+      ]
+    },
+    {
       "id": "2026-12-02-agent-ergonomics-usabilis",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-agent-ergonomics-usabilis.md",
       "title": "Usabilis on the ergonomics of AI agents: nine rules for how an agent behaves with its user, and a way to test it with real users",
