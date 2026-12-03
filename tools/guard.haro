@@ -434,10 +434,34 @@ class Guard
         ConfigCase("a configuration with no project name is refused", SubStr(tReal, "  name: Softanza" + Char(10), ""), "name")
         ConfigCase("a watch with no title for its readers is refused", SubStr(tReal, "  title: " + Char(34) + "{project} Radar" + Char(34) + "          # what readers see: the site's title, the feed's title, the bar's link" + Char(10), ""), "title")
         ConfigCase("a text naming a value the configuration does not have is refused", SubStr(tReal, "what we build in {project}", "what we build in {projet}"), "{projet}")
-        ConfigCase("a fingerprint that is not a SHA256 one is refused", SubStr(tReal, "SHA256:ZUij0xoxJIIEwH3AV5xrDXkJLuEklao7pUVhTxCs49I", "MD5:abc"), "fingerprint")
+        ConfigCase("a fingerprint that is not a SHA256 one is refused", SubStr(tReal, "SHA256:jVLKZb6lhfUfpfa03hE5mcWqOS3lAk97Ez2dvtvh0OM", "MD5:abc"), "fingerprint")
         ConfigCase("a reader the feed does not know is refused", SubStr(tReal, "  - id: user", "  - id: investor"), "investor")
+        KeyCase("the pinned key matches a line of keys/allowed_signers", tReal, "")
+        KeyCase("a pinned key that no line of keys/allowed_signers holds is refused", SubStr(tReal, "BLt6CofJBir1", "BLt6CofJBir2"), "feed.key")
         ConfigCase("a key the configuration does not define is refused", tReal + "colour: teal" + Char(10), "colour")
         ConfigCase("a pages address without its closing slash is refused", SubStr(tReal, "https://mayouni.github.io/stzradar/" + Char(10), "https://mayouni.github.io/stzradar" + Char(10)), "pages")
+    end
+    # The key radar.yaml pins must be a line of keys/allowed_signers, Ed25519 or P-384 (feedlib KeyCheck, which a
+    # full run calls after the configuration loads).
+    def KeyCase(tName, tText, tReason)
+        oRun = new FeedRun
+        oRun.tRoot = tRoot
+        oRun.bQuiet = true
+        oRun.oSchema = new SchemaCheck
+        oRun.oSchema.tDir = tRoot + "/schema"
+        if not oRun.LoadConfigText(tText)
+            Fail(tName, "the configuration did not load: " + Joined(oRun.xProblems))
+            return
+        end
+        oRun.KeyCheck()
+        tSaid = Joined(oRun.xProblems)
+        if tReason = ""
+            if tSaid = "" Pass(tName) else Fail(tName, tSaid) end
+        elseif SubStr(tSaid, tReason) > 0
+            Pass(tName)
+        else
+            Fail(tName, "it was accepted")
+        end
     end
     def ConfigCase(tName, tText, tReason)
         oRun = new FeedRun

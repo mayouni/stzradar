@@ -640,11 +640,20 @@ class FeedRun
             Problem("keys/allowed_signers", "holds the public key the feed is signed with (docs/ADOPT.md, step 4)")
             return
         end
-        tWant = Conf("feed.signer") + " " + 'namespaces="' + Conf("feed.namespace") + '" ssh-ed25519 ' + Conf("feed.key")
+        # A line names the signer and namespace first, may add options (valid-after="..."), and ends with the key's
+        # kind and the key: Ed25519 (ssh-ed25519) or ECDSA on P-384 (ecdsa-sha2-nistp384), the two kinds the bar checks.
+        tHead = Conf("feed.signer") + " " + 'namespaces="' + Conf("feed.namespace") + '"'
+        tWant = tHead + " ssh-ed25519 | ecdsa-sha2-nistp384 " + Conf("feed.key")
+        xEnds = [" ssh-ed25519 " + Conf("feed.key"), " ecdsa-sha2-nistp384 " + Conf("feed.key")]
         xLines = Str2List(StripCR(Read(tPath)))
         nL1 = Len(xLines)
         for i = 1 to nL1
-            if Trim(xLines[i]) = tWant return end
+            tL = Trim(xLines[i])
+            if Left(tL, Len(tHead)) = tHead
+                for j = 1 to 2
+                    if Len(tL) >= Len(xEnds[j]) and Right(tL, Len(xEnds[j])) = xEnds[j] return end
+                end
+            end
         end
         Problem("radar.yaml", "feed.key, feed.signer and feed.namespace must match a line of keys/allowed_signers: " + tWant)
     end

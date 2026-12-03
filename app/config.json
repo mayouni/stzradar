@@ -53,8 +53,8 @@
   "feed": {
     "signer": "feed@radar",
     "namespace": "radar-feed",
-    "fingerprint": "SHA256:ZUij0xoxJIIEwH3AV5xrDXkJLuEklao7pUVhTxCs49I",
-    "key": "AAAAC3NzaC1lZDI1NTE5AAAAIJoTrtZQEdrhJQFEybJGDuZs9DxF/9X/vPE3q2WfEgDK"
+    "fingerprint": "SHA256:jVLKZb6lhfUfpfa03hE5mcWqOS3lAk97Ez2dvtvh0OM",
+    "key": "AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBLt6CofJBir1Vs29s7eMao2WrG6/nWD/hc0Xl+wSilAQRdsT4/Ez+2kU3Ymi1K/lOC9F8ULsIieVqPgbMyDunBf8b2SIz0rGZblX9/WXI3FrsvtRJC6wf4GW6lUBVbMX9g=="
   },
   "map": "map/estate.json",
   "readers": [

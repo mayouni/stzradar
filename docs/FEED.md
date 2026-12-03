@@ -217,8 +217,9 @@ curl -sO https://raw.githubusercontent.com/mayouni/stzradar/main/keys/allowed_si
 ssh-keygen -Y verify -f allowed_signers.p384 -I feed@radar -n radar-feed -s index.json.p384.sig < index.json
 ```
 
-Both keys sign every publication while readers move. The bar and the site check the Ed25519 signature today; when
-they check the P-384 one, the Ed25519 key's last day is announced as an entry and written in `keys/allowed_signers`.
+Both keys sign every publication while readers move. Since bar 2.1.0 (2026-12-03) the bar and the site check the
+P-384 signature, and `radar.yaml` pins the P-384 key. Pages that embed bar 2.0.0 still check the Ed25519 one; when
+they embed 2.1.0, the Ed25519 key's last day is announced as an entry and written in `keys/allowed_signers`.
 When OpenSSH signs with ML-DSA, a post-quantum key follows the same way.
 
 ## What is planned

@@ -68,7 +68,7 @@
       "required": ["signer", "namespace", "fingerprint", "key"],
       "additionalProperties": false,
       "properties": {
-        "key": { "type": "string", "pattern": "^AAAAC3NzaC1lZDI1NTE5AAAAI[A-Za-z0-9+/]{43}$" },
+        "key": { "type": "string", "pattern": "^AAAA[A-Za-z0-9+/]{64,200}={0,2}$" },
         "signer": { "type": "string", "pattern": "^[^ ]+@[^ ]+$" },
         "namespace": { "type": "string", "pattern": "^[a-z0-9-]+$" },
         "fingerprint": { "type": "string", "pattern": "^SHA256:[A-Za-z0-9+/]{43}$" }

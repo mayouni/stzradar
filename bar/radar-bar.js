@@ -1,8 +1,8 @@
-/*! Radar info bar 2.0.0 -- https://github.com/mayouni/stzradar -- MIT
+/*! Radar info bar 2.1.0 -- https://github.com/mayouni/stzradar -- MIT
  *
  * One line on any page: the newest Radar notice written for your readers, checked before it is shown.
  *
- *   <script src="https://mayouni.github.io/stzradar/bar/radar-bar-2.0.0.js"
+ *   <script src="https://mayouni.github.io/stzradar/bar/radar-bar-2.1.0.js"
  *           data-audience="developer" data-projects="haro,zane" data-level="advice" defer></script>
  *
  * Any watch built with Radar (docs/ADOPT.md) uses this same script: data-feed names that watch's site and
@@ -11,7 +11,8 @@
  * Where it goes: inside the first element carrying `data-radar-bar`, or else at the top of <body>, in the
  * page's flow (it never floats over the page). What it does, in the order docs/FEED.md sets:
  *   1. fetches feed/index.json and its signature, at most once a day per browser;
- *   2. checks the SSH signature against the key pinned below, and shows nothing if the check fails;
+ *   2. checks the SSH signature against the key pinned below, and shows nothing if the check fails; the key is
+ *      ECDSA on P-384 (feed/index.json.p384.sig) or Ed25519 (feed/index.json.sig), and its type picks the file;
  *   3. keeps live entries for the chosen audience, level and projects, and drops the ones dismissed;
  *   4. shows one notice as plain text, with one link: the entry's own page.
  * The bar names the watch by data-title when the page gives one, else by the feed's "title", else "Radar".
@@ -22,10 +23,11 @@
  */
 (function () {
   "use strict";
-  var VERSION = "2.0.0";
+  var VERSION = "2.1.0";
   var BASE = "https://mayouni.github.io/stzradar/";
-  /* the feed key, pinned: keys/allowed_signers, fingerprint SHA256:ZUij0xoxJIIEwH3AV5xrDXkJLuEklao7pUVhTxCs49I */
-  var KEY = "AAAAC3NzaC1lZDI1NTE5AAAAIJoTrtZQEdrhJQFEybJGDuZs9DxF/9X/vPE3q2WfEgDK";
+  /* the feed key, pinned: keys/allowed_signers.p384, ECDSA on P-384, fingerprint SHA256:jVLKZb6lhfUfpfa03hE5mcWqOS3lAk97Ez2dvtvh0OM
+     (2.0.0 pinned the Ed25519 key, SHA256:ZUij0xoxJIIEwH3AV5xrDXkJLuEklao7pUVhTxCs49I; docs/FEED.md, "The signature") */
+  var KEY = "AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBLt6CofJBir1Vs29s7eMao2WrG6/nWD/hc0Xl+wSilAQRdsT4/Ez+2kU3Ymi1K/lOC9F8ULsIieVqPgbMyDunBf8b2SIz0rGZblX9/WXI3FrsvtRJC6wf4GW6lUBVbMX9g==";
   var NAMESPACE = "radar-feed";
   var LEVELS = ["info", "advice", "action", "urgent"];
   var AUDIENCES = ["developer", "user", "learner", "maintainer"];
@@ -44,6 +46,12 @@
     var out = new Uint8Array(n), p = 0; for (i = 0; i < parts.length; i++) { out.set(parts[i], p); p += parts[i].length; } return out; }
   function sshString(u) { var l = new Uint8Array(4); var n = u.length; l[0] = n >>> 24; l[1] = (n >>> 16) & 255; l[2] = (n >>> 8) & 255; l[3] = n & 255; return cat([l, u]); }
   var enc = function (s) { return new TextEncoder().encode(s); };
+  /* an SSH mpint (big-endian, a leading zero when the top bit is set) as exactly n bytes */
+  function fixed(u, n) { var i = 0; while (i < u.length - n && u[i] === 0) i++; u = u.subarray(i);
+    if (u.length > n) throw new Error("a number too long for its curve"); var out = new Uint8Array(n); out.set(u, n - u.length); return out; }
+  /* the signature file that goes with a pinned key: the P-384 key signs .p384.sig, the Ed25519 key .sig */
+  function sigFile(keyB64) { try { return text(reader(b64(keyB64)).str()) === "ecdsa-sha2-nistp384" ? "feed/index.json.p384.sig" : "feed/index.json.sig"; }
+    catch (e) { return "feed/index.json.sig"; } }
 
   /* ------------------------------------------------------------ the SSH signature (PROTOCOL.sshsig) */
   async function verify(data, armored, keyB64, namespace) {
@@ -56,31 +64,42 @@
     if (!same(pub, b64(keyB64))) throw new Error("signed by another key");
     if (text(ns) !== namespace) throw new Error("signed for another namespace");
     if (hashAlg !== "sha512" && hashAlg !== "sha256") throw new Error("unknown hash");
-    var pk = reader(pub); if (text(pk.str()) !== "ssh-ed25519") throw new Error("not an Ed25519 key"); var raw = pk.str();
-    var sr = reader(sig); if (text(sr.str()) !== "ssh-ed25519") throw new Error("not an Ed25519 signature"); var s = sr.str();
+    var pk = reader(pub), kind = text(pk.str()), sr = reader(sig), sigKind = text(sr.str());
+    if (sigKind !== kind) throw new Error("the signature and the key are of different kinds");
     var h = new Uint8Array(await crypto.subtle.digest(hashAlg === "sha512" ? "SHA-512" : "SHA-256", data));
     var signed = cat([enc("SSHSIG"), sshString(enc(namespace)), sshString(new Uint8Array(0)), sshString(enc(hashAlg)), sshString(h)]);
-    var key = await crypto.subtle.importKey("raw", raw, { name: "Ed25519" }, false, ["verify"]);
-    if (!(await crypto.subtle.verify({ name: "Ed25519" }, key, s, signed))) throw new Error("the signature does not match the feed");
+    var key, ok;
+    if (kind === "ssh-ed25519") {
+      var raw = pk.str(), s = sr.str();
+      key = await crypto.subtle.importKey("raw", raw, { name: "Ed25519" }, false, ["verify"]);
+      ok = await crypto.subtle.verify({ name: "Ed25519" }, key, s, signed);
+    } else if (kind === "ecdsa-sha2-nistp384") {
+      if (text(pk.str()) !== "nistp384") throw new Error("not a P-384 key");
+      var q = pk.str(); if (q.length !== 97 || q[0] !== 4) throw new Error("not an uncompressed P-384 point");
+      var rs = reader(sr.str()), sigRaw = cat([fixed(rs.str(), 48), fixed(rs.str(), 48)]);   /* SSH: two mpints; Web Crypto: r || s */
+      key = await crypto.subtle.importKey("raw", q, { name: "ECDSA", namedCurve: "P-384" }, false, ["verify"]);
+      ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-384" }, key, sigRaw, signed);
+    } else throw new Error("a key of a kind this reader does not check: " + kind);
+    if (!ok) throw new Error("the signature does not match the feed");
     return true;
   }
 
   /* ------------------------------------------------------------ the feed, checked, at most once a day */
   function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem("radar:" + k)); localStorage.setItem("radar:" + k, JSON.stringify(v)); } catch (e) { return null; } }
-  async function fetchPair(base) {
-    var a = await fetch(base + "feed/index.json", { cache: "no-cache" }), b = await fetch(base + "feed/index.json.sig", { cache: "no-cache" });
+  async function fetchPair(base, sigName) {
+    var a = await fetch(base + "feed/index.json", { cache: "no-cache" }), b = await fetch(base + sigName, { cache: "no-cache" });
     if (!a.ok || !b.ok) throw new Error("the feed could not be fetched (" + a.status + ", " + b.status + ")");
     return { bytes: new Uint8Array(await a.arrayBuffer()), sig: await b.text() };
   }
   async function load(opts) {
-    opts = opts || {}; var base = opts.base || BASE, now = Date.now();
+    opts = opts || {}; var base = opts.base || BASE, now = Date.now(), sigName = sigFile(opts.key || KEY);
     var c = opts.fresh ? null : store("feed");
     var pair;
-    if (c && c.base === base && now - c.at < DAY) pair = { bytes: b64(c.bytes), sig: c.sig };
+    if (c && c.base === base && c.sigName === sigName && now - c.at < DAY) pair = { bytes: b64(c.bytes), sig: c.sig };
     else {
-      pair = await fetchPair(base);
+      pair = await fetchPair(base, sigName);
       var s = ""; for (var i = 0; i < pair.bytes.length; i += 8192) s += String.fromCharCode.apply(null, pair.bytes.subarray(i, i + 8192));
-      store("feed", { base: base, at: now, bytes: btoa(s), sig: pair.sig });
+      store("feed", { base: base, at: now, bytes: btoa(s), sig: pair.sig, sigName: sigName });
     }
     await verify(pair.bytes, pair.sig, opts.key, opts.namespace);   /* every read is checked, the cached copy too */
     var feed = JSON.parse(text(pair.bytes));
@@ -136,7 +155,7 @@
       level: LEVELS.indexOf(a.level || b.level) >= 0 ? (a.level || b.level) : "advice",
       projects: String(a.projects || b.projects || "").split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean),
       feed: a.feed || b.feed || "",                  /* another watch's site, ending in / */
-      key: a.key || b.key || "",                     /* its public key: the base64 after ssh-ed25519 */
+      key: a.key || b.key || "",                     /* its public key: the base64 after ecdsa-sha2-nistp384 or ssh-ed25519 */
       namespace: a.namespace || b.namespace || "",
       title: a.title || b.title || ""                /* the name the bar shows, in the page's own words */
     };

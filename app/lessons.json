@@ -3194,6 +3194,25 @@
           "So that checking the second signature accepts that key and no other."
         ]
       ]
+    },
+    "2026-12-03-radar-bar-2-1-0-p384": {
+      "lesson": "Radar bar 2.1.0 checks the feed's P-384 signature in the browser through Web Crypto, and picks the signature file from the kind of key a page pins. Old pages keep working while the old key still signs.",
+      "terms": [
+        [
+          "subresource integrity",
+          "a hash in the script tag that makes the browser refuse a script whose bytes changed"
+        ],
+        [
+          "Web Crypto",
+          "the browser's built-in cryptography, which checks signatures without any library"
+        ]
+      ],
+      "quiz": [
+        [
+          "How does bar 2.1.0 decide which signature file to fetch?",
+          "From the kind of the key it pins: P-384 reads .p384.sig, Ed25519 reads .sig."
+        ]
+      ]
     }
   }
 }

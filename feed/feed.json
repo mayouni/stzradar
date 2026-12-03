@@ -138,6 +138,24 @@
       ]
     },
     {
+      "id": "2026-12-03-radar-bar-2-1-0-p384",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-radar-bar-2-1-0-p384.md",
+      "title": "Radar bar 2.1.0 and the Radar site check the feed's P-384 signature",
+      "summary": "Radar bar 2.1.0 checks the feed's ECDSA P-384 signature, feed/index.json.p384.sig, against the P-384 key it pins (fingerprint SHA256:jVLKZb6lhfUfpfa03hE5mcWqOS3lAk97Ez2dvtvh0OM), through the browser's Web Crypto. The kind of the pinned key picks the signature file, so a page that pins an Ed25519 key with data-key, such as another watch built with Radar, is still checked against .sig. The Radar site uses the same check, and radar.yaml now pins the P-384 key. Pages that embed bar 2.0.0 keep working while the Ed25519 key still signs; moving them to 2.1.0 is the step before that key's last day is announced.",
+      "content_text": "Radar bar 2.1.0 checks the feed's ECDSA P-384 signature, feed/index.json.p384.sig, against the P-384 key it pins (fingerprint SHA256:jVLKZb6lhfUfpfa03hE5mcWqOS3lAk97Ez2dvtvh0OM), through the browser's Web Crypto. The kind of the pinned key picks the signature file, so a page that pins an Ed25519 key with data-key, such as another watch built with Radar, is still checked against .sig. The Radar site uses the same check, and radar.yaml now pins the P-384 key. Pages that embed bar 2.0.0 keep working while the Ed25519 key still signs; moving them to 2.1.0 is the step before that key's last day is announced.",
+      "date_published": "2026-12-03T00:00:00Z",
+      "tags": [
+        "release",
+        "adopt",
+        "advice",
+        "radar",
+        "bar",
+        "signature",
+        "p-384",
+        "web-crypto"
+      ]
+    },
+    {
       "id": "2026-12-03-radar-feed-second-key-p384",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-radar-feed-second-key-p384.md",
       "title": "Radar's feed gains a second signature, by a P-384 key, beside the Ed25519 one",
