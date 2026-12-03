@@ -174,6 +174,25 @@
       ]
     },
     {
+      "id": "2026-12-03-tiny-voca-arabic-code-switching",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-tiny-voca-arabic-code-switching.md",
+      "title": "tiny-voca-arabic-code-switching: an 18 MB voice that reads Arabic with English words in the same sentence, on a processor",
+      "summary": "Ahmed Wasfy published tiny-voca-arabic-code-switching, a text-to-speech model of 4.54 million parameters, 18 MB, under the Apache 2.0 licence, trained from scratch. It reads Modern Standard Arabic, English, and the two mixed in one sentence as people write about work ('اجتماع الـ team على Zoom'), in a male and a female voice, with no GPU and no network; its author reports more than 90 times faster than real time on one processor thread. Transcribed back by Jais-ASR, its speech has 4.1 to 4.5% of words wrong on held-out test texts, against 3.6 to 4.3% for the recordings it learned from, and 9.8 to 11.3% on new sentences dense with English. It comes as PyTorch weights and as one ONNX graph that takes phonemes and gives 24 kHz audio; the text front end, which adds Arabic vowels with the CATT model and spells English with the dizione phonemizer, stays in Python. Its training speech, 133 hours, is synthetic.",
+      "content_text": "Ahmed Wasfy published tiny-voca-arabic-code-switching, a text-to-speech model of 4.54 million parameters, 18 MB, under the Apache 2.0 licence, trained from scratch. It reads Modern Standard Arabic, English, and the two mixed in one sentence as people write about work ('اجتماع الـ team على Zoom'), in a male and a female voice, with no GPU and no network; its author reports more than 90 times faster than real time on one processor thread. Transcribed back by Jais-ASR, its speech has 4.1 to 4.5% of words wrong on held-out test texts, against 3.6 to 4.3% for the recordings it learned from, and 9.8 to 11.3% on new sentences dense with English. It comes as PyTorch weights and as one ONNX graph that takes phonemes and gives 24 kHz audio; the text front end, which adds Arabic vowels with the CATT model and spells English with the dizione phonemizer, stays in Python. Its training speech, 133 hours, is synthetic.",
+      "date_published": "2026-12-03T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "text-to-speech",
+        "arabic",
+        "code-switching",
+        "small-models",
+        "onnx",
+        "offline"
+      ]
+    },
+    {
       "id": "2026-12-02-agent-ergonomics-usabilis",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-agent-ergonomics-usabilis.md",
       "title": "Usabilis on the ergonomics of AI agents: nine rules for how an agent behaves with its user, and a way to test it with real users",

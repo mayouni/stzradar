@@ -3213,6 +3213,37 @@
           "From the kind of the key it pins: P-384 reads .p384.sig, Ed25519 reads .sig."
         ]
       ]
+    },
+    "2026-12-03-tiny-voca-arabic-code-switching": {
+      "lesson": "A text-to-speech model of 4.5 million parameters and 18 MB reads Modern Standard Arabic and English mixed in one sentence, on a processor with no network, with 4.1 to 4.5% of words wrong when its speech is transcribed back. Small local voices now cover the way people actually speak at work.",
+      "terms": [
+        [
+          "text-to-speech",
+          "turning written text into spoken audio"
+        ],
+        [
+          "phoneme",
+          "one sound of a language, the unit a voice model turns into audio"
+        ],
+        [
+          "code-switching",
+          "moving between two languages within one sentence"
+        ],
+        [
+          "diacritizer",
+          "a model that adds the short vowels Arabic text usually leaves out"
+        ]
+      ],
+      "quiz": [
+        [
+          "How is the voice's accuracy measured?",
+          "Its speech is transcribed back by a speech recogniser and the transcript compared with the text: 4.1 to 4.5% of words wrong on test texts."
+        ],
+        [
+          "Which part of the model stays in Python?",
+          "The text front end: Arabic vowelling with CATT, pronunciation rules, and the English phonemizer."
+        ]
+      ]
     }
   }
 }

@@ -219,6 +219,31 @@ Sources:
 - The signature (Radar's feed contract): https://github.com/mayouni/stzradar/blob/main/docs/FEED.md#the-signature
 - What to make of the NSA advisory: https://words.filippo.io/nsa-advisory/
 
+## tiny-voca-arabic-code-switching: an 18 MB voice that reads Arabic with English words in the same sentence, on a processor
+
+- id: 2026-12-03-tiny-voca-arabic-code-switching
+- date: 2026-12-03
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-03-tiny-voca-arabic-code-switching.md
+
+Ahmed Wasfy published tiny-voca-arabic-code-switching, a text-to-speech model of 4.54 million parameters, 18 MB, under the Apache 2.0 licence, trained from scratch. It reads Modern Standard Arabic, English, and the two mixed in one sentence as people write about work ('اجتماع الـ team على Zoom'), in a male and a female voice, with no GPU and no network; its author reports more than 90 times faster than real time on one processor thread. Transcribed back by Jais-ASR, its speech has 4.1 to 4.5% of words wrong on held-out test texts, against 3.6 to 4.3% for the recordings it learned from, and 9.8 to 11.3% on new sentences dense with English. It comes as PyTorch weights and as one ONNX graph that takes phonemes and gives 24 kHz audio; the text front end, which adds Arabic vowels with the CATT model and spells English with the dizione phonemizer, stays in Python. Its training speech, 133 hours, is synthetic.
+
+For each reader:
+- maintainer: Softanza's engine speaks through each platform's own voice: SAPI on Windows, the system voice on macOS, espeak-ng on Linux. Aicha's voice design reads answers aloud, on the road too, in the language people use at work, where Arabic sentences carry English terms. A local voice of 18 MB that reads both in one sentence is a candidate for that tier; it is judged by ear and by a transcript before it is relied on.
+- user: An assistant can read an Arabic message aloud with its English words, such as 'الـ meeting' or 'الـ email', pronounced in the same voice, on a phone or a laptop with no internet.
+- learner: Text-to-speech turns written text into sound. A small model first turns the text into phonemes, the sounds of the language, then into audio. Code-switching means moving between two languages in one sentence.
+
+Proposed:
+- stzlib: the sound desk: weigh a local neural voice beside the platform voices, starting with this model: run it from a pinned copy, have a person listen to Softanza's own sentences in both voices, and transcribe them with the engine's speech recogniser to count words wrong; then weigh moving its 4.5-million-parameter network and its text front end into the engine (routed)
+- aicha: weigh this voice for Aicha's spoken answers in Arabic with English work terms, the road mode first: one sentence from Aicha Live in each voice, heard by a person, with the result recorded (routed)
+
+Sources:
+- tiny-voca-arabic-code-switching (model card): https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching
+- tiny-voca-arabic-code-switching, demo: https://huggingface.co/spaces/oddadmix/tiny-voca-arabic-code-switching
+
 ## Usabilis on the ergonomics of AI agents: nine rules for how an agent behaves with its user, and a way to test it with real users
 
 - id: 2026-12-02-agent-ergonomics-usabilis
