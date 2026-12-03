@@ -52,6 +52,30 @@ Sources:
 - Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning: https://mbzuai-oryx.github.io/LoopedWSP/
 - LoopedWSP: weights, prompts and runner: https://github.com/mbzuai-oryx/LoopedWSP
 
+## NVIDIA cuGeo: geospatial queries, coordinate transforms and raster processing on the GPU, in developer preview
+
+- id: 2026-12-03-nvidia-cugeo
+- date: 2026-12-03
+- level: advice
+- kind: release
+- stance: watch
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-03-nvidia-cugeo.md
+
+NVIDIA published cuGeo, an Apache 2.0 set of three geospatial libraries for its GPUs, in developer preview. cugeo-geometry runs planar spatial queries, such as which points fall inside which buildings, through spatial SQL or Python dataframes, with a CUDA SDK for other engines. cugeo-proj transforms batches of coordinates between reference systems named by their EPSG codes, for example from longitude and latitude to UTM: PROJ chooses the operation on the host, cugeo-proj checks it against the profiles it supports and runs it on the GPU, or on the processor for NumPy input, and returns a status for every point. cugeo-raster reads and writes GeoTIFF and JPEG 2000 imagery and resamples, reprojects and orthorectifies it. Under the Python interfaces a Rust layer plans and validates each operation over CUDA kernels. The repository ships an onboarding skill for coding agents, keeps a Markdown issue tracker, and takes ideas and bug reports but no outside code.
+
+For each reader:
+- maintainer: Softanza's geo plane runs on the processor: sixteen map projections with their inverses, distances and areas on the ellipsoid, GeoJSON and TopoJSON features, spatial joins and map layers. cuGeo adds two things to weigh: transforms between reference systems named by EPSG code, the form in which field and navigation data arrive, and a pattern for moving such work to the GPU: plan on the host, run only checked profiles on the GPU, fall back to the processor, and give every point a status.
+- learner: A coordinate reference system says what a pair of numbers on the Earth means: degrees of longitude and latitude, or metres east and north in a zone such as UTM. EPSG codes number these systems, so 4326 is longitude and latitude on the WGS 84 datum. A spatial join pairs records by where they are, for example each taxi pickup with the building it falls in.
+
+Proposed:
+- stzlib.gpu: measure first: the processor time of the engine's geo work at scale (projecting one and ten million points, and joining a million points to polygons); if it is large, move it to the vendor-neutral GPU plane in cuGeo's pattern: the operation planned on the host, only checked profiles run on the GPU, the processor as fallback, a status per point (routed)
+- softanza: Compass: weigh transforms between coordinate reference systems by EPSG code, datums and UTM zones for Softanza's geo plane, for field and navigation data, beside the map projections it holds (routed)
+
+Sources:
+- cuGeo documentation: https://nvidia.github.io/cugeo/
+- NVIDIA/cugeo: https://github.com/NVIDIA/cugeo
+
 ## Usabilis on the ergonomics of AI agents: nine rules for how an agent behaves with its user, and a way to test it with real users
 
 - id: 2026-12-02-agent-ergonomics-usabilis

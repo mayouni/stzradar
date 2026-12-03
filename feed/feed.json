@@ -45,6 +45,26 @@
       ]
     },
     {
+      "id": "2026-12-03-nvidia-cugeo",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-nvidia-cugeo.md",
+      "title": "NVIDIA cuGeo: geospatial queries, coordinate transforms and raster processing on the GPU, in developer preview",
+      "summary": "NVIDIA published cuGeo, an Apache 2.0 set of three geospatial libraries for its GPUs, in developer preview. cugeo-geometry runs planar spatial queries, such as which points fall inside which buildings, through spatial SQL or Python dataframes, with a CUDA SDK for other engines. cugeo-proj transforms batches of coordinates between reference systems named by their EPSG codes, for example from longitude and latitude to UTM: PROJ chooses the operation on the host, cugeo-proj checks it against the profiles it supports and runs it on the GPU, or on the processor for NumPy input, and returns a status for every point. cugeo-raster reads and writes GeoTIFF and JPEG 2000 imagery and resamples, reprojects and orthorectifies it. Under the Python interfaces a Rust layer plans and validates each operation over CUDA kernels. The repository ships an onboarding skill for coding agents, keeps a Markdown issue tracker, and takes ideas and bug reports but no outside code.",
+      "content_text": "NVIDIA published cuGeo, an Apache 2.0 set of three geospatial libraries for its GPUs, in developer preview. cugeo-geometry runs planar spatial queries, such as which points fall inside which buildings, through spatial SQL or Python dataframes, with a CUDA SDK for other engines. cugeo-proj transforms batches of coordinates between reference systems named by their EPSG codes, for example from longitude and latitude to UTM: PROJ chooses the operation on the host, cugeo-proj checks it against the profiles it supports and runs it on the GPU, or on the processor for NumPy input, and returns a status for every point. cugeo-raster reads and writes GeoTIFF and JPEG 2000 imagery and resamples, reprojects and orthorectifies it. Under the Python interfaces a Rust layer plans and validates each operation over CUDA kernels. The repository ships an onboarding skill for coding agents, keeps a Markdown issue tracker, and takes ideas and bug reports but no outside code.",
+      "date_published": "2026-12-03T00:00:00Z",
+      "tags": [
+        "release",
+        "watch",
+        "advice",
+        "geospatial",
+        "gis",
+        "gpu",
+        "cuda",
+        "coordinate-systems",
+        "raster",
+        "nvidia"
+      ]
+    },
+    {
       "id": "2026-12-02-agent-ergonomics-usabilis",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-agent-ergonomics-usabilis.md",
       "title": "Usabilis on the ergonomics of AI agents: nine rules for how an agent behaves with its user, and a way to test it with real users",

@@ -3044,6 +3044,37 @@
           "It solved 0% of the test mazes, under the settings the team tested."
         ]
       ]
+    },
+    "2026-12-03-nvidia-cugeo": {
+      "lesson": "NVIDIA's cuGeo runs geospatial work on the GPU: spatial SQL joins, coordinate transforms between reference systems named by EPSG code, and raster processing. Its transform library lets PROJ choose the operation on the host, runs only checked profiles on the GPU with the processor as fallback, and returns a status for every point.",
+      "terms": [
+        [
+          "coordinate reference system",
+          "the definition of what a pair of coordinates means on the Earth, such as longitude and latitude, or metres in a UTM zone"
+        ],
+        [
+          "EPSG code",
+          "a number that names a coordinate reference system, such as 4326 for longitude and latitude on WGS 84"
+        ],
+        [
+          "spatial join",
+          "pairing records by location, such as each point with the polygon it falls in"
+        ],
+        [
+          "orthorectification",
+          "correcting an aerial or satellite image so that it lies exactly on the map"
+        ]
+      ],
+      "quiz": [
+        [
+          "Where does cugeo-proj decide which operation to run?",
+          "On the host, through PROJ; it then checks the operation against its supported profiles before running it on the GPU."
+        ],
+        [
+          "What does a map projection do that a reference-system transform does not?",
+          "It draws the round Earth on a flat page; a transform converts coordinates from one defined system to another, for example GPS degrees to UTM metres."
+        ]
+      ]
     }
   }
 }
