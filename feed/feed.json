@@ -7,6 +7,24 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-03-honeypots-and-decoys",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-honeypots-and-decoys.md",
+      "title": "Honeypots: decoy systems that draw attackers in to watch their methods, and decoy secrets that reveal who reads them",
+      "summary": "MIT Technology Review Arabia explained the honeypot in its series of technical terms: a decoy system built to draw attackers in, so that defenders can observe their methods, detect threats and strengthen their defences. The same idea applies at smaller scale as a decoy credential or file, often called a honeytoken or canary, which no legitimate process ever reads: any use of it is an alarm.",
+      "content_text": "MIT Technology Review Arabia explained the honeypot in its series of technical terms: a decoy system built to draw attackers in, so that defenders can observe their methods, detect threats and strengthen their defences. The same idea applies at smaller scale as a decoy credential or file, often called a honeytoken or canary, which no legitimate process ever reads: any use of it is an alarm.",
+      "date_published": "2026-12-03T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "honeypot",
+        "honeytoken",
+        "deception",
+        "agents",
+        "security"
+      ]
+    },
+    {
       "id": "2026-12-03-languages-for-agent-written-code",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-languages-for-agent-written-code.md",
       "title": "Five languages for code that agents write: Truss, Declare, AILANG, Lightscale's AIL and wyrd, read beside Haro",
@@ -45,6 +63,41 @@
       ]
     },
     {
+      "id": "2026-12-03-magnitude-expert-streaming",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-magnitude-expert-streaming.md",
+      "title": "Magnitude: an open inference engine that streams a sparse model's experts from SSD to RAM to GPU, so models larger than memory run locally",
+      "summary": "Magnitude is an open-source inference engine, in Rust under Apache 2.0, that runs mixture-of-experts models larger than a machine's memory. Only a few experts work on each token, so it keeps the shared layers and the most used experts in GPU memory, the next tier in system RAM and the rest on the SSD, predicts which experts the next tokens need and fetches them ahead, reads the disk directly instead of through the operating system's swap, and tunes its kernels per model on the user's own chip. Its benchmarks (v0.3.7) run Qwen 3.8 Flash Next, 180 billion parameters with 6 billion active per token, quantized to 2 bits (66 GB), at 56 tokens per second on a 48 GB Mac mini M5 Pro and 17 on an RTX 3060 with 12 GB and 32 GB of RAM. It runs on Apple Silicon, NVIDIA, AMD, Intel or a processor alone, and serves coding agents through an OpenAI-compatible interface.",
+      "content_text": "Magnitude is an open-source inference engine, in Rust under Apache 2.0, that runs mixture-of-experts models larger than a machine's memory. Only a few experts work on each token, so it keeps the shared layers and the most used experts in GPU memory, the next tier in system RAM and the rest on the SSD, predicts which experts the next tokens need and fetches them ahead, reads the disk directly instead of through the operating system's swap, and tunes its kernels per model on the user's own chip. Its benchmarks (v0.3.7) run Qwen 3.8 Flash Next, 180 billion parameters with 6 billion active per token, quantized to 2 bits (66 GB), at 56 tokens per second on a 48 GB Mac mini M5 Pro and 17 on an RTX 3060 with 12 GB and 32 GB of RAM. It runs on Apple Silicon, NVIDIA, AMD, Intel or a processor alone, and serves coding agents through an OpenAI-compatible interface.",
+      "date_published": "2026-12-03T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "inference",
+        "mixture-of-experts",
+        "local-ai",
+        "ssd-streaming",
+        "quantization"
+      ]
+    },
+    {
+      "id": "2026-12-03-microsoft-agent-skills",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-microsoft-agent-skills.md",
+      "title": "Microsoft's Agent Skills: documentation turned into skills that coding agents load when a task needs them",
+      "summary": "Microsoft publishes Agent-Skills, a curated set of skills for Azure development under CC BY 4.0, with code under MIT, following the open Agent Skills standard and usable from Claude Code, GitHub Copilot, Gemini CLI, Codex CLI, Cursor and others. Each skill is a folder of Markdown instructions, scripts and resources that an agent loads only when a task needs it. The skills are extracted from Microsoft Learn documentation: task-oriented capabilities, classified by purpose such as limits, troubleshooting, configuration and architecture, instead of letting an agent retrieve and summarise raw pages each time. It is the fourth project this week, after Laravel Rust, Declare and cuGeo, to give coding agents a skill for its own technology.",
+      "content_text": "Microsoft publishes Agent-Skills, a curated set of skills for Azure development under CC BY 4.0, with code under MIT, following the open Agent Skills standard and usable from Claude Code, GitHub Copilot, Gemini CLI, Codex CLI, Cursor and others. Each skill is a folder of Markdown instructions, scripts and resources that an agent loads only when a task needs it. The skills are extracted from Microsoft Learn documentation: task-oriented capabilities, classified by purpose such as limits, troubleshooting, configuration and architecture, instead of letting an agent retrieve and summarise raw pages each time. It is the fourth project this week, after Laravel Rust, Declare and cuGeo, to give coding agents a skill for its own technology.",
+      "date_published": "2026-12-03T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "agent-skills",
+        "documentation",
+        "coding-agents",
+        "microsoft"
+      ]
+    },
+    {
       "id": "2026-12-03-nvidia-cugeo",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-nvidia-cugeo.md",
       "title": "NVIDIA cuGeo: geospatial queries, coordinate transforms and raster processing on the GPU, in developer preview",
@@ -62,6 +115,26 @@
         "coordinate-systems",
         "raster",
         "nvidia"
+      ]
+    },
+    {
+      "id": "2026-12-03-post-quantum-now",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-post-quantum-now.md",
+      "title": "Move to post-quantum cryptography now: the NSA advisory, the joint statement of eight AI and cloud companies, and what it means for 256-bit elliptic curves",
+      "summary": "On 2026-12-02 the NSA told owners, operators and vendors of US national security systems to immediately accelerate the move to post-quantum cryptography, citing discoveries that frontier AI companies disclosed to the government and that affect some cryptography in use today, and warning that adversaries already collect encrypted data to decrypt later. Its advisory asks for an inventory of every algorithm used for key exchange, signatures and certificates, flagging elliptic curves other than P-384 and P-521 and EdDSA, quantum-resistant firmware signatures, CNSA 2.0 in every purchase, and cryptographic agility. A joint statement of the ONCD, NSA and CISA judged the advances no immediate and widespread threat. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly backed the move to NIST's post-quantum standards. The cryptographer Filippo Valsorda reads the advisory as saying that 256-bit elliptic curves, P-256 and X25519 or Ed25519, are likely broken or much weaker than thought, while RSA and P-384 serve as a stopgap and ML-KEM and ML-DSA hold.",
+      "content_text": "On 2026-12-02 the NSA told owners, operators and vendors of US national security systems to immediately accelerate the move to post-quantum cryptography, citing discoveries that frontier AI companies disclosed to the government and that affect some cryptography in use today, and warning that adversaries already collect encrypted data to decrypt later. Its advisory asks for an inventory of every algorithm used for key exchange, signatures and certificates, flagging elliptic curves other than P-384 and P-521 and EdDSA, quantum-resistant firmware signatures, CNSA 2.0 in every purchase, and cryptographic agility. A joint statement of the ONCD, NSA and CISA judged the advances no immediate and widespread threat. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly backed the move to NIST's post-quantum standards. The cryptographer Filippo Valsorda reads the advisory as saying that 256-bit elliptic curves, P-256 and X25519 or Ed25519, are likely broken or much weaker than thought, while RSA and P-384 serve as a stopgap and ML-KEM and ML-DSA hold.",
+      "date_published": "2026-12-03T00:00:00Z",
+      "tags": [
+        "security",
+        "defend",
+        "advice",
+        "post-quantum",
+        "cryptography",
+        "nsa",
+        "ml-kem",
+        "ml-dsa",
+        "elliptic-curves",
+        "signatures"
       ]
     },
     {

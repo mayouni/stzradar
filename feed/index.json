@@ -6,6 +6,63 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2026-12-03-honeypots-and-decoys",
+      "date": "2026-12-03",
+      "title": "Honeypots: decoy systems that draw attackers in to watch their methods, and decoy secrets that reveal who reads them",
+      "kind": "practice",
+      "summary": "MIT Technology Review Arabia explained the honeypot in its series of technical terms: a decoy system built to draw attackers in, so that defenders can observe their methods, detect threats and strengthen their defences. The same idea applies at smaller scale as a decoy credential or file, often called a honeytoken or canary, which no legitimate process ever reads: any use of it is an alarm.",
+      "stance": "learn",
+      "relevance": "low",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Softanza governs agents and keeps secrets out of files and logs. A decoy secret placed where an agent or an intruder might look, and which nothing legitimate reads, turns any read of it into a recorded fact, a cheap alarm beside the existing checks.",
+        "learner": "A honeypot looks like a real target but serves only to be attacked: every visit to it is suspicious by definition, so it gives clear signals with almost no false alarms."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "security"
+      ],
+      "concerns": [
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.security",
+          "do": "weigh decoy secrets for governed agents: a decoy key, named like a real one, placed where an agent's tools could reach it and read by nothing legitimate, so that any read is recorded as a fact in the ledger and raised as an alarm",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-03",
+            "routed": "2026-12-03"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "What if the system an attacker tries to break into were a trap set for them? (honeypot)",
+          "url": "https://www.linkedin.com/company/mittechnologyreviewarabia/",
+          "by": "MIT Technology Review Arabia",
+          "read": "2026-12-03"
+        }
+      ],
+      "review_by": "2027-06-01",
+      "tags": [
+        "honeypot",
+        "honeytoken",
+        "deception",
+        "agents",
+        "security"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-honeypots-and-decoys.md"
+    },
+    {
       "id": "2026-12-03-languages-for-agent-written-code",
       "date": "2026-12-03",
       "title": "Five languages for code that agents write: Truss, Declare, AILANG, Lightscale's AIL and wyrd, read beside Haro",
@@ -167,6 +224,128 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-looped-weight-space-programming.md"
     },
     {
+      "id": "2026-12-03-magnitude-expert-streaming",
+      "date": "2026-12-03",
+      "title": "Magnitude: an open inference engine that streams a sparse model's experts from SSD to RAM to GPU, so models larger than memory run locally",
+      "kind": "release",
+      "summary": "Magnitude is an open-source inference engine, in Rust under Apache 2.0, that runs mixture-of-experts models larger than a machine's memory. Only a few experts work on each token, so it keeps the shared layers and the most used experts in GPU memory, the next tier in system RAM and the rest on the SSD, predicts which experts the next tokens need and fetches them ahead, reads the disk directly instead of through the operating system's swap, and tunes its kernels per model on the user's own chip. Its benchmarks (v0.3.7) run Qwen 3.8 Flash Next, 180 billion parameters with 6 billion active per token, quantized to 2 bits (66 GB), at 56 tokens per second on a 48 GB Mac mini M5 Pro and 17 on an RTX 3060 with 12 GB and 32 GB of RAM. It runs on Apple Silicon, NVIDIA, AMD, Intel or a processor alone, and serves coding agents through an OpenAI-compatible interface.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Softanza's engine loads a model file whole into memory and runs dense small models on the laptop's GPU and processor. Magnitude shows the other road for sparse models: tiered residency of experts across GPU, RAM and SSD, with prediction and prefetch, so a model several times larger than memory runs at usable speed. Its RTX 3060 figures, the hardware closest to Softanza's laptop, give a first expectation.",
+        "learner": "A mixture-of-experts model is split into many small parts called experts, and each token uses only a few of them. The rest can wait on the disk until they are needed, if the engine predicts which ones come next and loads them in time."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "models",
+        "devices"
+      ],
+      "concerns": [
+        "sovereignty",
+        "cost",
+        "speed"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "weigh tiered residency for sparse models in the engine: experts ranked by reuse, the hot ones in GPU memory, the next in RAM, the rest read from the SSD with prediction and prefetch; measure first what share of a mixture-of-experts model's experts a day of Softanza's own tasks touches, on a small sparse model the engine can load",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-03",
+            "routed": "2026-12-03"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Magnitude: run powerful open models on the hardware you already own",
+          "url": "https://github.com/magnitudedev/magnitude",
+          "by": "Magnitude",
+          "read": "2026-12-03"
+        },
+        {
+          "title": "Magnitude benchmarks",
+          "url": "https://magnitude.dev/benchmarks",
+          "by": "Magnitude",
+          "read": "2026-12-03"
+        }
+      ],
+      "review_by": "2027-03-01",
+      "tags": [
+        "inference",
+        "mixture-of-experts",
+        "local-ai",
+        "ssd-streaming",
+        "quantization"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-magnitude-expert-streaming.md"
+    },
+    {
+      "id": "2026-12-03-microsoft-agent-skills",
+      "date": "2026-12-03",
+      "title": "Microsoft's Agent Skills: documentation turned into skills that coding agents load when a task needs them",
+      "kind": "practice",
+      "summary": "Microsoft publishes Agent-Skills, a curated set of skills for Azure development under CC BY 4.0, with code under MIT, following the open Agent Skills standard and usable from Claude Code, GitHub Copilot, Gemini CLI, Codex CLI, Cursor and others. Each skill is a folder of Markdown instructions, scripts and resources that an agent loads only when a task needs it. The skills are extracted from Microsoft Learn documentation: task-oriented capabilities, classified by purpose such as limits, troubleshooting, configuration and architecture, instead of letting an agent retrieve and summarise raw pages each time. It is the fourth project this week, after Laravel Rust, Declare and cuGeo, to give coding agents a skill for its own technology.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "maintainer"
+      ],
+      "notice": {
+        "maintainer": "Softanza's documentation already holds what an agent needs to write Softanza code correctly: the library's forms, the engine helpers to prefer, the traps found the hard way. Microsoft's method turns such documentation into skills classified by purpose, loaded on demand, which agents of any vendor read through one open standard."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "agents",
+        "code"
+      ],
+      "concerns": [
+        "correctness",
+        "clarity"
+      ],
+      "actions": [
+        {
+          "area": "stzlib",
+          "do": "the documentation desk: weigh turning Softanza's reference documentation into agent skills in the open Agent Skills format, classified as Microsoft does (forms and patterns, limits, troubleshooting, security), so that an agent writing Haro with Softanza loads the right rules on demand",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-03",
+            "routed": "2026-12-03"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "MicrosoftDocs/Agent-Skills",
+          "url": "https://github.com/MicrosoftDocs/Agent-Skills",
+          "by": "Microsoft",
+          "read": "2026-12-03"
+        }
+      ],
+      "review_by": "2027-03-01",
+      "tags": [
+        "agent-skills",
+        "documentation",
+        "coding-agents",
+        "microsoft"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-microsoft-agent-skills.md"
+    },
+    {
       "id": "2026-12-03-nvidia-cugeo",
       "date": "2026-12-03",
       "title": "NVIDIA cuGeo: geospatial queries, coordinate transforms and raster processing on the GPU, in developer preview",
@@ -241,6 +420,105 @@
         "nvidia"
       ],
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-nvidia-cugeo.md"
+    },
+    {
+      "id": "2026-12-03-post-quantum-now",
+      "date": "2026-12-03",
+      "title": "Move to post-quantum cryptography now: the NSA advisory, the joint statement of eight AI and cloud companies, and what it means for 256-bit elliptic curves",
+      "kind": "security",
+      "summary": "On 2026-12-02 the NSA told owners, operators and vendors of US national security systems to immediately accelerate the move to post-quantum cryptography, citing discoveries that frontier AI companies disclosed to the government and that affect some cryptography in use today, and warning that adversaries already collect encrypted data to decrypt later. Its advisory asks for an inventory of every algorithm used for key exchange, signatures and certificates, flagging elliptic curves other than P-384 and P-521 and EdDSA, quantum-resistant firmware signatures, CNSA 2.0 in every purchase, and cryptographic agility. A joint statement of the ONCD, NSA and CISA judged the advances no immediate and widespread threat. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly backed the move to NIST's post-quantum standards. The cryptographer Filippo Valsorda reads the advisory as saying that 256-bit elliptic curves, P-256 and X25519 or Ed25519, are likely broken or much weaker than thought, while RSA and P-384 serve as a stopgap and ML-KEM and ML-DSA hold.",
+      "stance": "defend",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "user",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Softanza's engine signs packs and run records with ES256, ECDSA on the P-256 curve, uses the same curve for WebAuthn, and terminates TLS between nodes with mbedTLS; Radar signs its own feed with an Ed25519 key. All sit on the curves the advisory flags. The engine's Zig standard library already holds ML-KEM and P-384, which give a first move for key exchange and a stopgap for signatures.",
+        "user": "Data encrypted today can be stored by an attacker and decrypted later. Keep your systems updatable, prefer connections that already use post-quantum key exchange, and ask your suppliers when their products move.",
+        "learner": "Public-key cryptography rests on problems that are hard to solve. Post-quantum algorithms, such as ML-KEM for agreeing on a key and ML-DSA for signatures, rest on problems believed hard even for quantum computers. A hybrid key exchange combines a classical and a post-quantum method, so the connection is safe if either holds."
+      },
+      "areas": [
+        "softanza",
+        "harobanda"
+      ],
+      "domains": [
+        "security"
+      ],
+      "concerns": [
+        "trust",
+        "sovereignty"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.security",
+          "do": "inventory every public-key algorithm in Softanza: ES256 signatures of packs and run records, WebAuthn, X.509 and XML signatures, mbedTLS key exchange between nodes, commit signing; then move key exchange to ML-KEM hybrids (the Zig standard library ships ML-KEM), move new signatures to P-384 (ES384) as a stopgap until ML-DSA is available, and make the algorithm a named, replaceable part of every signed record",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-03",
+            "routed": "2026-12-03"
+          }
+        },
+        {
+          "area": "radar",
+          "do": "replace the Ed25519 key that signs Radar's feed with a P-384 or RSA 3072 key, publish the new public key beside the old one for a transition period, and sign with ML-DSA when the tools support it",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-03",
+            "routed": "2026-12-03"
+          }
+        },
+        {
+          "area": "harobanda",
+          "do": "where a declared machine checks its boot or firmware with a signature, name the algorithm in the machine file and prefer a post-quantum or P-384 signature for new machines, since firmware roots of trust are the hardest part to update",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-03",
+            "routed": "2026-12-03"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Joint statement on transition to post-quantum cryptography",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+          "by": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle",
+          "read": "2026-12-03"
+        },
+        {
+          "title": "What to make of the NSA advisory",
+          "url": "https://words.filippo.io/nsa-advisory/",
+          "by": "Filippo Valsorda",
+          "read": "2026-12-03"
+        },
+        {
+          "title": "NSA calls for immediate transition to post-quantum cryptography",
+          "url": "https://www.infosecurity-magazine.com/news/nsa-immediate-postquantum/",
+          "by": "Infosecurity Magazine",
+          "read": "2026-12-03"
+        },
+        {
+          "title": "NSA urges immediate post-quantum shift after AI labs report cryptography breakthroughs",
+          "url": "https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html",
+          "by": "CSO Online",
+          "read": "2026-12-03"
+        }
+      ],
+      "review_by": "2027-01-15",
+      "tags": [
+        "post-quantum",
+        "cryptography",
+        "nsa",
+        "ml-kem",
+        "ml-dsa",
+        "elliptic-curves",
+        "signatures"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-post-quantum-now.md"
     },
     {
       "id": "2026-12-02-agent-ergonomics-usabilis",

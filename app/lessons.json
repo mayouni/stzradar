@@ -3075,6 +3075,106 @@
           "It draws the round Earth on a flat page; a transform converts coordinates from one defined system to another, for example GPS degrees to UTM metres."
         ]
       ]
+    },
+    "2026-12-03-post-quantum-now": {
+      "lesson": "On 2026-12-02 the NSA told national security systems to move to post-quantum cryptography immediately, after AI companies disclosed discoveries affecting cryptography in use, and eight AI and cloud companies backed the move. Its inventory list points at 256-bit elliptic curves (P-256, Ed25519); the destination is ML-KEM for key exchange and ML-DSA for signatures, with P-384 or RSA as stopgaps.",
+      "terms": [
+        [
+          "post-quantum cryptography",
+          "public-key methods believed secure even against quantum computers, such as ML-KEM and ML-DSA"
+        ],
+        [
+          "harvest now, decrypt later",
+          "collecting encrypted traffic today in order to decrypt it once a stronger attack exists"
+        ],
+        [
+          "hybrid key exchange",
+          "combining a classical and a post-quantum key exchange, so the connection stays safe if either holds"
+        ],
+        [
+          "cryptographic agility",
+          "the ability to replace an algorithm in a system without rebuilding it"
+        ]
+      ],
+      "quiz": [
+        [
+          "Which elliptic curves does the advisory leave off its approved list, by exclusion?",
+          "Every curve other than P-384 and P-521, which takes in P-256 and, through EdDSA, Ed25519."
+        ],
+        [
+          "What can serve as a stopgap where ML-DSA signatures cannot be used?",
+          "RSA 3072 or the P-384 curve."
+        ]
+      ]
+    },
+    "2026-12-03-magnitude-expert-streaming": {
+      "lesson": "Magnitude runs sparse models larger than memory by keeping the most used experts in GPU memory, the next in RAM and the rest on the SSD, predicting and fetching the next ones ahead. A 180-billion-parameter model with 6 billion active, at 2 bits, reaches 56 tokens per second on a 48 GB Mac mini.",
+      "terms": [
+        [
+          "mixture of experts",
+          "a model split into many parts called experts, of which each token uses only a few"
+        ],
+        [
+          "prefetch",
+          "loading data before it is asked for, so it is ready when needed"
+        ],
+        [
+          "active parameters",
+          "the parameters actually used for one token, a small share of the total in a sparse model"
+        ],
+        [
+          "draft model",
+          "a small model that proposes several tokens which the large model then checks at once"
+        ]
+      ],
+      "quiz": [
+        [
+          "How many of Qwen 3.8 Flash Next's 180 billion parameters work on each token?",
+          "About 6 billion."
+        ],
+        [
+          "Where does Magnitude keep the experts used least?",
+          "On the SSD, reading them directly when its prediction says they are next."
+        ]
+      ]
+    },
+    "2026-12-03-microsoft-agent-skills": {
+      "lesson": "Microsoft turns its documentation into agent skills: folders of instructions and scripts, classified by purpose, that a coding agent loads only when a task needs them, in an open format any vendor's agent reads. Documentation that already states decisions and constraints is most of a skill.",
+      "terms": [
+        [
+          "agent skill",
+          "a folder of instructions, scripts and resources that a coding agent loads when a task needs it"
+        ],
+        [
+          "Agent Skills standard",
+          "an open format for skills, read by agents of several vendors"
+        ]
+      ],
+      "quiz": [
+        [
+          "Where do Microsoft's skills come from?",
+          "From its Learn documentation, extracted and classified by purpose."
+        ]
+      ]
+    },
+    "2026-12-03-honeypots-and-decoys": {
+      "lesson": "A honeypot is a decoy system that draws attackers in to watch their methods; a honeytoken is a decoy secret or file that nothing legitimate reads, so any use of it is an alarm. For governed agents, a decoy key turns a read beyond the task into a recorded fact.",
+      "terms": [
+        [
+          "honeypot",
+          "a decoy system built to be attacked, so that defenders can observe the attack"
+        ],
+        [
+          "honeytoken",
+          "a decoy credential or file that nothing legitimate uses, so any use is an alarm"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why does a honeytoken give almost no false alarms?",
+          "Because nothing legitimate ever reads it, so any read is suspicious."
+        ]
+      ]
     }
   }
 }
