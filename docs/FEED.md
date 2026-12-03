@@ -190,9 +190,36 @@ ssh-keygen -Y verify -f allowed_signers -I feed@radar -n radar-feed -s index.jso
 should carry the fingerprint above in its own code and refuse a key that does not match it. The fingerprint is also
 in this repository's history, which a reader can compare against.
 
-**A new key** would be announced as an entry before it is used, and listed in `keys/allowed_signers` beside the old
-one with the day each stops or starts being valid. The signature adds files and nothing inside the feed, so the
-contract stays at version 1.
+**A new key** is announced as an entry before it is used, and listed in `keys/allowed_signers` beside the old one
+with the day each stops or starts being valid. The signature adds files and nothing inside the feed, so the contract
+stays at version 1.
+
+### The second key, P-384, from 2026-12-03
+
+On 2026-12-02 the NSA asked for an immediate move to post-quantum cryptography, and its list of algorithms to
+inventory leaves out EdDSA, the family of Ed25519 (Radar's entry `2026-12-03-post-quantum-now`). From 2026-12-03 each
+feed file therefore carries a second signature, made by an ECDSA key on the P-384 curve, the curve the advisory keeps
+as a stopgap:
+
+| | first key | second key |
+|---|---|---|
+| algorithm | Ed25519 | ECDSA on P-384 |
+| key fingerprint | `SHA256:ZUij0xoxJIIEwH3AV5xrDXkJLuEklao7pUVhTxCs49I` | `SHA256:jVLKZb6lhfUfpfa03hE5mcWqOS3lAk97Ez2dvtvh0OM` |
+| signature files | `feed/index.json.sig`, `feed/feed.json.sig` | `feed/index.json.p384.sig`, `feed/feed.json.p384.sig` |
+| valid | from 2026-11-08 | from 2026-12-03 |
+| public key | [`keys/allowed_signers`](../keys/allowed_signers) | [`keys/allowed_signers`](../keys/allowed_signers), and alone in [`keys/allowed_signers.p384`](../keys/allowed_signers.p384) |
+
+Check the second signature against the file that holds the P-384 key alone, so that no other key can stand in for it:
+
+```sh
+curl -sO https://raw.githubusercontent.com/mayouni/stzradar/main/feed/index.json.p384.sig
+curl -sO https://raw.githubusercontent.com/mayouni/stzradar/main/keys/allowed_signers.p384
+ssh-keygen -Y verify -f allowed_signers.p384 -I feed@radar -n radar-feed -s index.json.p384.sig < index.json
+```
+
+Both keys sign every publication while readers move. The bar and the site check the Ed25519 signature today; when
+they check the P-384 one, the Ed25519 key's last day is announced as an entry and written in `keys/allowed_signers`.
+When OpenSSH signs with ML-DSA, a post-quantum key follows the same way.
 
 ## What is planned
 

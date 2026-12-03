@@ -3175,6 +3175,25 @@
           "Because nothing legitimate ever reads it, so any read is suspicious."
         ]
       ]
+    },
+    "2026-12-03-radar-feed-second-key-p384": {
+      "lesson": "Rotating a signing key safely means signing with the old and the new key side by side, publishing both public keys, and retiring the old one only after every reader checks the new signature. Radar's feed now carries an Ed25519 and a P-384 signature.",
+      "terms": [
+        [
+          "key rotation",
+          "replacing a signing key while readers move from the old key to the new one"
+        ],
+        [
+          "fingerprint",
+          "a short digest of a public key that a reader pins in its own code to recognise the key"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why is the P-384 key also published alone in keys/allowed_signers.p384?",
+          "So that checking the second signature accepts that key and no other."
+        ]
+      ]
     }
   }
 }

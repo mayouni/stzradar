@@ -76,6 +76,31 @@ func Verify(tSigner, tNamespace)
         FWrite(stdout, "REFUSED feed/feed.json: its signature does not verify; sign it again after any change" + Char(10))
         nBad++
     end
-    FWrite(stdout, "signatures checked " + String(nF) + ", problems " + String(nBad) + Char(10))
+    # The second signature, by the P-384 key (2026-12-03, docs/FEED.md "The signature"): checked against
+    # keys/allowed_signers.p384, which holds that key alone, so a .p384.sig made by any other key is refused.
+    nChecked = nF
+    if FExists("keys/allowed_signers.p384")
+        for i = 1 to nF
+            tF = xFiles[i]
+            if not FExists(tF + ".p384.sig")
+                FWrite(stdout, "REFUSED " + tF + ": it has no P-384 signature, " + tF + ".p384.sig" + Char(10))
+                nBad++
+            end
+        end
+        if FExists("feed/index.json.p384.sig")
+            if System("ssh-keygen -Y verify -f keys/allowed_signers.p384 -I feed@radar -n radar-feed -s feed/index.json.p384.sig < feed/index.json") != 0
+                FWrite(stdout, "REFUSED feed/index.json: its P-384 signature does not verify; sign it again after any change" + Char(10))
+                nBad++
+            end
+        end
+        if FExists("feed/feed.json.p384.sig")
+            if System("ssh-keygen -Y verify -f keys/allowed_signers.p384 -I feed@radar -n radar-feed -s feed/feed.json.p384.sig < feed/feed.json") != 0
+                FWrite(stdout, "REFUSED feed/feed.json: its P-384 signature does not verify; sign it again after any change" + Char(10))
+                nBad++
+            end
+        end
+        nChecked = nF * 2
+    end
+    FWrite(stdout, "signatures checked " + String(nChecked) + ", problems " + String(nBad) + Char(10))
     return nBad
 end

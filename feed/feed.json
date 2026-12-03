@@ -138,6 +138,24 @@
       ]
     },
     {
+      "id": "2026-12-03-radar-feed-second-key-p384",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-radar-feed-second-key-p384.md",
+      "title": "Radar's feed gains a second signature, by a P-384 key, beside the Ed25519 one",
+      "summary": "From 2026-12-03 every Radar feed file carries two SSH signatures: the Ed25519 signature it has carried since 2026-11-08, and a second one by an ECDSA key on the P-384 curve, fingerprint SHA256:jVLKZb6lhfUfpfa03hE5mcWqOS3lAk97Ez2dvtvh0OM, in feed/index.json.p384.sig and feed/feed.json.p384.sig. The new public key is listed in keys/allowed_signers beside the old one, valid from 2026-12-03, and alone in keys/allowed_signers.p384. The change follows the NSA advisory of 2026-12-02, whose inventory leaves out EdDSA and keeps P-384 as a stopgap. Both keys sign every publication while the bar and the site move to the P-384 signature; the Ed25519 key's last day will be announced as an entry.",
+      "content_text": "From 2026-12-03 every Radar feed file carries two SSH signatures: the Ed25519 signature it has carried since 2026-11-08, and a second one by an ECDSA key on the P-384 curve, fingerprint SHA256:jVLKZb6lhfUfpfa03hE5mcWqOS3lAk97Ez2dvtvh0OM, in feed/index.json.p384.sig and feed/feed.json.p384.sig. The new public key is listed in keys/allowed_signers beside the old one, valid from 2026-12-03, and alone in keys/allowed_signers.p384. The change follows the NSA advisory of 2026-12-02, whose inventory leaves out EdDSA and keeps P-384 as a stopgap. Both keys sign every publication while the bar and the site move to the P-384 signature; the Ed25519 key's last day will be announced as an entry.",
+      "date_published": "2026-12-03T00:00:00Z",
+      "tags": [
+        "security",
+        "adopt",
+        "advice",
+        "radar",
+        "signature",
+        "key-rotation",
+        "p-384",
+        "post-quantum"
+      ]
+    },
+    {
       "id": "2026-12-02-agent-ergonomics-usabilis",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-agent-ergonomics-usabilis.md",
       "title": "Usabilis on the ergonomics of AI agents: nine rules for how an agent behaves with its user, and a way to test it with real users",

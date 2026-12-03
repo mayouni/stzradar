@@ -521,6 +521,80 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-post-quantum-now.md"
     },
     {
+      "id": "2026-12-03-radar-feed-second-key-p384",
+      "date": "2026-12-03",
+      "title": "Radar's feed gains a second signature, by a P-384 key, beside the Ed25519 one",
+      "kind": "security",
+      "summary": "From 2026-12-03 every Radar feed file carries two SSH signatures: the Ed25519 signature it has carried since 2026-11-08, and a second one by an ECDSA key on the P-384 curve, fingerprint SHA256:jVLKZb6lhfUfpfa03hE5mcWqOS3lAk97Ez2dvtvh0OM, in feed/index.json.p384.sig and feed/feed.json.p384.sig. The new public key is listed in keys/allowed_signers beside the old one, valid from 2026-12-03, and alone in keys/allowed_signers.p384. The change follows the NSA advisory of 2026-12-02, whose inventory leaves out EdDSA and keeps P-384 as a stopgap. Both keys sign every publication while the bar and the site move to the P-384 signature; the Ed25519 key's last day will be announced as an entry.",
+      "stance": "adopt",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "user",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "A reader that checks Radar's feed keeps working unchanged: the Ed25519 signatures are still published. To check the new one, pin the P-384 fingerprint and verify the .p384.sig files against keys/allowed_signers.p384, which holds that key alone.",
+        "user": "Radar's feed is now signed twice, once with a key on a curve the NSA advisory keeps as a stopgap, so an application can check that the notices came from Radar.",
+        "learner": "Rotating a signing key means signing with the old and the new key side by side for a while, publishing both public keys, and retiring the old one only after every reader checks the new signature."
+      },
+      "areas": [
+        "radar"
+      ],
+      "domains": [
+        "security"
+      ],
+      "concerns": [
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "radar",
+          "do": "sign every feed file with a second key, ECDSA on P-384, beside the Ed25519 key; publish the public key beside the old one and alone in its own file; check both signatures before every push",
+          "state": "done",
+          "dates": {
+            "proposed": "2026-12-03",
+            "done": "2026-12-03"
+          }
+        },
+        {
+          "area": "radar",
+          "do": "move the bar and the site to check the P-384 signature through the browser's Web Crypto, then announce the Ed25519 key's last day as an entry and write it in keys/allowed_signers",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-03",
+            "routed": "2026-12-03"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "The signature (Radar's feed contract)",
+          "url": "https://github.com/mayouni/stzradar/blob/main/docs/FEED.md#the-signature",
+          "by": "Radar",
+          "read": "2026-12-03"
+        },
+        {
+          "title": "What to make of the NSA advisory",
+          "url": "https://words.filippo.io/nsa-advisory/",
+          "by": "Filippo Valsorda",
+          "read": "2026-12-03"
+        }
+      ],
+      "review_by": "2027-03-01",
+      "tags": [
+        "radar",
+        "signature",
+        "key-rotation",
+        "p-384",
+        "post-quantum"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-radar-feed-second-key-p384.md"
+    },
+    {
       "id": "2026-12-02-agent-ergonomics-usabilis",
       "date": "2026-12-02",
       "title": "Usabilis on the ergonomics of AI agents: nine rules for how an agent behaves with its user, and a way to test it with real users",
