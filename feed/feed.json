@@ -26,6 +26,25 @@
       ]
     },
     {
+      "id": "2026-12-03-looped-weight-space-programming",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-03-looped-weight-space-programming.md",
+      "title": "Looped weight-space programming: Claude writes the weights of small transformers that run an algorithm one step per loop, from mazes to chess",
+      "summary": "A team at MBZUAI asked Claude Opus 5.5 to write, with no training, the weights of a small transformer whose single block runs in a loop, one step of an algorithm per pass. Asked to solve hard 30 by 30 mazes itself, Claude solved 26%; the 19,936-weight transformer it wrote in 39 minutes, for about 19 dollars, solves 100%, and the same weights solved a 100,000 by 100,000 maze of 10 billion cells, where the released HRM, TRM and EBR models solve none from 60 by 60 up. Under a cap, a second session wrote a maze transformer of 928 weights. Trained from random weights on the same mazes, the same architecture solved 0%. A chess transformer runs one step of an alpha-beta search per loop with hand-written evaluation tables: about 470 million weights, 160,878 of them nonzero, rated about 2,970 at 1.5 seconds a move and just over 3,000 at a billion loops against Stockfish 17.1, games played by a C program that runs the same search loop for loop. The weights of ten transformers, the prompts and a numpy runner are published under MIT.",
+      "content_text": "A team at MBZUAI asked Claude Opus 5.5 to write, with no training, the weights of a small transformer whose single block runs in a loop, one step of an algorithm per pass. Asked to solve hard 30 by 30 mazes itself, Claude solved 26%; the 19,936-weight transformer it wrote in 39 minutes, for about 19 dollars, solves 100%, and the same weights solved a 100,000 by 100,000 maze of 10 billion cells, where the released HRM, TRM and EBR models solve none from 60 by 60 up. Under a cap, a second session wrote a maze transformer of 928 weights. Trained from random weights on the same mazes, the same architecture solved 0%. A chess transformer runs one step of an alpha-beta search per loop with hand-written evaluation tables: about 470 million weights, 160,878 of them nonzero, rated about 2,970 at 1.5 seconds a move and just over 3,000 at a billion loops against Stockfish 17.1, games played by a C program that runs the same search loop for loop. The weights of ten transformers, the prompts and a numpy runner are published under MIT.",
+      "date_published": "2026-12-03T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "advice",
+        "weight-space-programming",
+        "looped-transformer",
+        "algorithmic-reasoning",
+        "chess",
+        "mazes",
+        "claude"
+      ]
+    },
+    {
       "id": "2026-12-02-agent-ergonomics-usabilis",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-02-agent-ergonomics-usabilis.md",
       "title": "Usabilis on the ergonomics of AI agents: nine rules for how an agent behaves with its user, and a way to test it with real users",

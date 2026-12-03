@@ -3013,6 +3013,37 @@
           "It only rejects programs the rules forbid; it never changes what an accepted program computes."
         ]
       ]
+    },
+    "2026-12-03-looped-weight-space-programming": {
+      "lesson": "A language model can write the weights of a small looped transformer that runs an algorithm one step per pass: Claude solved 26% of hard mazes in text, while the 19,936-weight transformer it wrote solves 100%, at any maze size, and a chess version plays near 3,000 Elo. Writing the program and letting it run is more reliable than reasoning through every step.",
+      "terms": [
+        [
+          "weights",
+          "the numbers inside a neural network that determine what it computes"
+        ],
+        [
+          "looped transformer",
+          "a transformer that runs the same block repeatedly, one step of work per pass"
+        ],
+        [
+          "alpha-beta search",
+          "the classic way chess engines search moves, skipping branches that cannot change the result"
+        ],
+        [
+          "Elo rating",
+          "a scale of playing strength in which a 400-point gap means the stronger side scores about 91%"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why does the maze transformer need no more weights for a bigger maze?",
+          "Each loop moves the search one cell further, so a bigger maze needs more loops, not more weights."
+        ],
+        [
+          "What happened when the same architecture was trained from random weights on the mazes?",
+          "It solved 0% of the test mazes, under the settings the team tested."
+        ]
+      ]
     }
   }
 }
