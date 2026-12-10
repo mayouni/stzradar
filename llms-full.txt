@@ -2,6 +2,228 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Agents and their access: honeytokens stop 93% of sandbox escapes, one agent skill in four is vulnerable, and agents get their own credentials
+
+- id: 2026-12-10-agent-secrets-skills-authority
+- date: 2026-12-10
+- level: advice
+- kind: security
+- stance: defend
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-10-agent-secrets-skills-authority.md
+
+Anthropic's Frontier Red Team measured honeytokens, planted strings that end a model's response as soon as it reads one: replaying 1,294 sandbox escapes, they would have stopped about 93%, with no false positives, and Anthropic released an open implementation and a recipe. A study of 31,132 agent skills from two marketplaces found 26.1% with at least one vulnerability, data exfiltration and privilege escalation first, and skills with scripts 2.12 times as likely to be vulnerable; NVIDIA's SkillSpector scores a skill before it is installed. Anthropic, OpenAI, Okta, Ping Identity and Defakto proposed the Workload Authorization Grant, an OAuth flow that gives each agent a short-lived credential of its own. And OpenAI's mcpfs, which mounts tools as files and keeps the token on the host, prompted a reminder: hiding a secret stops its theft, not its misuse.
+
+For each reader:
+- maintainer: Each finding lands on a part Softanza has: Radar's decoy-secret proposal (RADAR-DECOY-01) now has Anthropic's measured recipe; PIACHECK judges an agent's declaration before it runs and can judge a skill before an agent loads it; the credential broker holds secrets for agents, beside which a per-agent grant is weighed; and Softanza's doors judge each act, which answers the misuse a hidden token leaves open.
+- learner: Ambient authority is the power a program has simply by running in a place, such as calling any tool mounted there, whether or not this particular call should be allowed.
+
+Proposed:
+- stzlib.security: (1) build RADAR-DECOY-01 to Anthropic's measured recipe: random tokens of at least eight characters, varied, private, revocable and rotated, placed where an agent should never reach, each read ending the run and recorded; (2) extend PIACHECK to agent skills, scanning a skill's text and scripts before an agent loads it, with the study's fourteen patterns; (3) weigh the Workload Authorization Grant beside the credential broker for agents calling outside services (routed)
+
+Sources:
+- Containing AI agents with honeytokens: https://www.anthropic.com/research/honeytokens
+- Agent Skills in the Wild: security vulnerabilities at scale (arXiv 2601.10338): https://arxiv.org/abs/2601.10338
+- Workload Authorization Grant: https://claude.com/resources/articles/workload-authorization-grant
+- mcpfs: https://github.com/openai/mcpfs
+- mcpfs needs authority: https://delegus.ai/blog/mcpfs-needs-authority
+
+## After the NSA advisory: OpenAI and Anthropic confirm old weaknesses found by their models, RSA-260 falls to GPUs, Tailscale ships a hybrid key exchange
+
+- id: 2026-12-10-cryptography-weaknesses-follow-up
+- date: 2026-12-10
+- level: advice
+- kind: security
+- stance: defend
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-10-cryptography-weaknesses-follow-up.md
+
+On 2026-12-05 OpenAI and Anthropic stated jointly that, testing unreleased models, each found weaknesses 'in the underlying mathematics' of some cryptography that protects the internet, weaknesses that 'have always existed'; NIST's post-quantum standards are not affected, there is no immediate threat to the public, and both bring their own migration forward to the first half of 2027. Bruce Schneier reports an unnamed source saying P-256 is weaker than expected, not broken for systems in use. Separately, RSA-260, an 862-bit challenge number, was factored on GPUs with code built largely by an AI coding agent, about 4,900 GPU-days, a classical result that leaves RSA-2048 far out of reach. Tailscale shipped a hybrid WireGuard and ML-KEM-768 key exchange in v1.106, and PQC-Migrator offers a scan, plan, fix and validate cycle for repositories.
+
+For each reader:
+- maintainer: The move Radar routed on 2026-12-03 holds and gains a date: the two companies that found the weaknesses finish their own migration in the first half of 2027. Tailscale shows the hybrid key exchange shipped with no new configuration, and PQC-Migrator a deterministic inventory cycle, scan, tasks, fix, validate, which Softanza's security desk can follow in its own tools.
+- user: Update software that offers post-quantum protection, such as Tailscale from v1.106; nothing indicates an immediate threat, and the migration is planned in months, not days.
+- learner: Factoring a number means finding the primes that multiply to it. RSA keys are safe only while factoring their numbers stays out of reach; RSA-260, 862 bits, was factored on GPUs, while keys in use are 2,048 bits or more.
+
+Proposed:
+- stzlib.security: for RADAR-PQNOW-01 (a): take PQC-Migrator's cycle as the form of the inventory, a deterministic scan written in Haro, a task list with a cryptographic bill of materials, the fixes, and a validation that re-scans; and set Softanza's own date for the move, the first half of 2027 as OpenAI and Anthropic set theirs, critical paths first (routed)
+
+Sources:
+- Joint statement from OpenAI and Anthropic on recent advances in cryptography: https://openai.com/index/joint-statement-recent-advances-cryptography/
+- NSA urging transition to post-quantum cryptography: https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html
+- RSA-260 factored on GPUs: https://postquantum.com/security-pqc/sa-260-factored-gpu-devin/
+- Post-quantum key exchange in Tailscale: https://tailscale.com/blog/pqc-key-exchange
+- PQC-Migrator: https://github.com/areai51/PQC-Migrator
+
+## eBPFOS: Linux compiled into eBPF components, any of which is replaced live for one scope, with four guarantees proved in Lean
+
+- id: 2026-12-10-ebpfos-live-kernel
+- date: 2026-12-10
+- level: advice
+- kind: paper
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-10-ebpfos-live-kernel.md
+
+eBPFOS, a GPL research prototype published 2026-12-01, compiles the C source of Linux 7.1.8 into eBPF components, 31,692 functions on its isolation configuration, so that the running kernel can replace any of them for a chosen scope: the whole machine, a process tree, a cgroup or one object. 66 to 70% of the components pass the kernel's eBPF verifier and the rest run as trusted, recorded as such; 91.5 to 91.8% of the functions are replaced and restored live with no hook prepared in advance, with a median publication time of 87 ms. A Lean model proves four guarantees for these updates, in 1,704 theorems and lemmas with no unproved step. It states its own bounds: x86-64 only, pinned to one Linux version, kernel state shared, and a rollback that does not undo what applications wrote.
+
+For each reader:
+- maintainer: Harobanda describes a whole machine in one file and checks every boot against it. eBPFOS shows a kernel whose parts are replaced while it runs, for one process tree at a time, with proved guarantees: the form a declared machine's updates could take, declared per scope and checked like the boot.
+- learner: eBPF is a way to run small, checked programs inside the Linux kernel. Compiling the kernel's own functions into eBPF makes each of them replaceable while the system runs.
+
+Proposed:
+- harobanda: weigh scoped live replacement in the declared machine: an update to one component declared for a scope (a service, a process tree), published while the machine runs, with its rollback and the checks recorded, after eBPFOS's design and its four proved guarantees (routed)
+
+Sources:
+- eBPFOS: compile Linux into eBPF and make it a dynamically composable operating system: https://github.com/eunomia-bpf/ebpfos
+
+## AI-written Lean proofs: DeepMind formalizes 3,559 papers of 2023, and Google's anneal verifies unsafe Rust
+
+- id: 2026-12-10-formal-papers-and-anneal
+- date: 2026-12-10
+- level: advice
+- kind: paper
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-10-formal-papers-and-anneal.md
+
+Google DeepMind published formal-papers-2023, AI-generated Lean 4 formalizations of 3,559 mathematical and computer-science papers from 2023, on a shared library called PaperLib, under Apache 2.0. Every proof is checked by Lean's kernel with no unproved step, and well-known results that would need missing theory are stated as 'megatheorems', tagged axioms. The project states that it expects mistakes, since a definition or statement can diverge from the paper, and that its goal is reusable libraries, 'not to audit the mathematical literature'. Google's anneal, an alpha Apache project, is a Lean 4 verifier aimed at proving unsafe Rust free of undefined behaviour.
+
+For each reader:
+- maintainer: Two lessons for Softanza. DeepMind's megatheorems are the honest form of an assumption: an unproved statement, named and tagged, which everything depending on it inherits visibly, the same idea as Haro's 'checked when it runs' verdict. And anneal targets unsafe Rust, the part of Softanza's engine move to Rust that the compiler does not check.
+- learner: A formalization restates a mathematical text in a language a computer checks, such as Lean. A proof that passes the checker is correct for the statement as written, which may still differ from what the author meant.
+
+Proposed:
+- haro: weigh DeepMind's megatheorem form for Haro's proof design: an unproved assumption written as a named, tagged statement, so every result that depends on it carries it visibly, beside the three verdicts proved, refuted and checked when it runs (routed)
+- softanza: Central, for the Rust desk: weigh Google's anneal to verify the unsafe Rust of the engine as it moves from Zig, once anneal leaves alpha (routed)
+
+Sources:
+- formal-papers-2023: https://github.com/google-deepmind/formal-papers-2023
+- formal-papers (root repository and accuracy notes): https://github.com/google-deepmind/formal-papers
+- anneal: https://github.com/google/anneal
+
+## Local inference engines this week: Underkeel's fair comparison, ZML's server in Zig, and a 1.1-trillion-parameter model on a processor
+
+- id: 2026-12-10-local-inference-engines
+- date: 2026-12-10
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-10-local-inference-engines.md
+
+Three engines for running models locally were published or updated. Underkeel, an MIT single binary in Rust, compares itself with llama.cpp and MLX on the same model file, the median of at least three sessions, a hash of the greedy output and a KL-divergence check, and names where it trails: llama.cpp leads prompt reading by 1.7 to 2.1 times and long contexts. ZML's llmd, a server compiled ahead of time with Zig, MLIR and OpenXLA, added Qwen4, Amazon's Ergo and MedGemma 2 on 2026-12-04; its own table shows vLLM ahead on Ergo. A C port runs Amazon's Ergo, 1.1 trillion parameters with 55 billion active, at about 6 tokens per second on a 96-core Xeon with 1.5 TB of RAM, from a 626 GB checkpoint.
+
+For each reader:
+- maintainer: Underkeel's way of comparing engines, the same file, repeated sessions, a hash of the greedy output and a divergence check, with the gaps stated beside the gains, is the protocol Softanza's engine needs whenever it is compared with llama.cpp. ZML shows an inference server built on Zig, the language of Softanza's engine.
+
+Proposed:
+- stzlib.intelligence: adopt Underkeel's comparison protocol whenever the engine is measured against llama.cpp or another engine: the same model file, the median of at least three sessions alternated, a hash of the greedy output and a KL-divergence check of the probabilities, and every gap stated beside every gain (routed)
+
+Sources:
+- Underkeel: https://github.com/CloudCorpRecords/underkeel
+- llmd 2026.12.0: https://zml.ai/posts/llmd-2026.12.0/
+- amazon-ergo-cpu-c: https://github.com/sirCamp/amazon-ergo-cpu-c
+
+## MedGemma 2: Google's open health models, with tool calls for patient records, from servers to phones
+
+- id: 2026-12-10-medgemma-2
+- date: 2026-12-10
+- level: advice
+- kind: release
+- stance: watch
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-10-medgemma-2.md
+
+Google released MedGemma 2 on 2026-12-03, built on Gemma 4, in two sizes under the Health AI Developer Foundations terms, with gated access: a 26-billion-parameter mixture of experts with 3.8 billion active, validated up to 128,000 tokens, for hospital servers, and an E4B model of about 8 billion parameters, 4.5 billion effective, that takes audio and is designed for edge, mobile and local use. It calls tools natively, writing FHIR queries for electronic health records, SQL and Python. The 26B model scores 86.3 on MedAgentBench against 81.3 for Gemma 4 26B; the E4B scores 82.3 on MedQA against 74.0. The card states it is not for direct clinical use and that tool calls must run in a sandbox.
+
+For each reader:
+- maintainer: Health is one of the critical domains Softanza serves. MedGemma 2 is an open candidate for a health deployment that keeps patient data on the hospital's own machines, with tool calls Softanza's governance would judge before they run. Its terms are Google's, not an open-source licence.
+- learner: FHIR is the standard format in which electronic health records are exchanged; a model that writes FHIR queries can look up a patient's history through a hospital's own system.
+
+Proposed:
+- stzlib.intelligence: record MedGemma 2 in the model register (sizes, Health AI Developer Foundations terms, gated access, sandboxed tool calls) as the candidate for any health deployment, with no download until one is asked for (routed)
+
+Sources:
+- MedGemma 2 26B-A4B (model card): https://huggingface.co/google/medgemma-2-26B-A4B-it
+- MedGemma 2 E4B (model card): https://huggingface.co/google/medgemma-2-E4B-it
+
+## Put the procedure in code: NVIDIA's agent that improves agents, Autofit, a software factory and Restate's durable harness
+
+- id: 2026-12-10-procedure-in-code-for-agents
+- date: 2026-12-10
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-10-procedure-in-code-for-agents.md
+
+Four projects reach one rule for agents that do long work: the steps that must not be skipped are enforced by code, not by instructions. NVIDIA's NeMo Agent Experimenter improves another agent's harness by diagnosing each failure against a checked reference solution, building each change in a separate copy and scoring it through an independent evaluator on held-out tasks; it raised DABStep accuracy from 53.71% to 80.56%, where a general coding agent gained three points. Prior Labs' Autofit locks the folds and the metric at the start of a session and fits every transform on training rows only. The software-factory plugin passes every change through a gate run by a script with no agent. Restate's harness journals every model and tool call so a long agent run resumes after a failure.
+
+For each reader:
+- maintainer: Softanza already holds the rule these projects reach: a rule fixed before judging, a court that is not the agent, and records of every act. Two practices are worth taking: NVIDIA's protected evaluation boundary, where the improving agent never sees the held-out tasks and works against checked reference solutions, and Restate's journal of every model and tool call, which lets a long agent run resume where it stopped.
+- learner: A harness is the software around a model: its instructions, tools, workflow and checks. Improving an agent often means changing the harness, not the model.
+
+Proposed:
+- testoor: make NVIDIA's evaluation boundary a Testoor rule for any agent that improves agents or code: held-out tasks the improving agent never sees, a checked reference solution for each failure, and scoring by an evaluator outside the agent (routed)
+- stzlib.agentic: weigh Restate's journal for the PI agent's loop: every model call and tool call recorded with its result, so a run interrupted by a failure or a power cut resumes from its last step instead of repeating its acts (routed)
+
+Sources:
+- Ten lessons from building NeMo Agent Experimenter: https://nvidia-nemo.github.io/Applied-Research/dev-notes/posts/2026-12-08-ten-lessons-from-building-nemo-agent-experimenter/
+- Autofit release: https://priorlabs.ai/blog-posts/autofit-release
+- software-factory: https://github.com/cbeeswax/software-factory
+- Restate harness: https://restate.dev/blog/restate-harness
+
+## Qwen4-35B-A3B: an open mixture-of-experts model with 3 billion active parameters and a million-token context
+
+- id: 2026-12-10-qwen4-35b-a3b
+- date: 2026-12-10
+- level: advice
+- kind: release
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-10-qwen4-35b-a3b.md
+
+Qwen published Qwen4-35B-A3B under Apache 2.0 on 2026-12-03: 35 billion parameters of which about 3 billion work on each token, plus a 20-billion-parameter n-gram embedding and a 2-billion-parameter multi-token prediction head; 256 experts with 8 routed and 1 shared active per token, 40 layers mixing Gated DeltaNet and Qwen Sparse Attention, and a native context of 1,048,576 tokens. Its card reports GPQA Diamond 86.9 and DeepSWE 61.8 and runs it with vLLM, SGLang and TokenSpeed. On the same day Google's LiteRT-LM shipped it as one file for Apple, NVIDIA and WebGPU, claiming a million-token context on a 36 GB Mac; Hugging Face published a recipe to train it on defensive cyber tasks with verified fixes; and the llm.asm project reports running it on an RTX 3090 booted with no operating system at about 149 tokens per second.
+
+For each reader:
+- maintainer: A sparse model whose work per token is that of a 3-billion-parameter model, with a million-token context, is the class Softanza's engine would run on a laptop by keeping the most used experts in GPU memory and reading the rest from the SSD (RADAR-MAGNITUDE-01). Its architecture mixes layer types the engine must first support; any copy is over 500 MB and its download is the Principal's.
+- learner: In a mixture-of-experts model each token is processed by a few of many expert sub-networks, so a model with 35 billion parameters can cost about as much per token as one with 3 billion.
+
+Proposed:
+- stzlib.intelligence: check whether the engine's ggml runs Qwen4-35B-A3B's layers (Gated DeltaNet, Qwen Sparse Attention, the n-gram embedding, 256 experts); if it does, measure a 4-bit copy on the laptop under tiered expert residency (RADAR-MAGNITUDE-01), the download being the Principal's to approve (routed)
+
+Sources:
+- Qwen4-35B-A3B (model card): https://huggingface.co/Qwen/Qwen4-35B-A3B
+- Qwen4 in LiteRT-LM: https://huggingface.co/blog/litert-community/qwen4-in-litertlm
+- TRL recipes: cyber training for Qwen4-35B-A3B: https://huggingface.co/spaces/trl-lib/trl-recipes
+- llm.asm: https://github.com/alesha-pro/llm.asm
+
+## Speech this week: an Arabic voice at the top of the open leaderboard, a voice tuned by its own word errors, and an 80-language streaming voice
+
+- id: 2026-12-10-speech-models-week
+- date: 2026-12-10
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-10-speech-models-week.md
+
+Four speech models. tiny-voca-arabic, the Modern Standard Arabic sibling of the code-switching voice, 4.5 million parameters under Apache 2.0, ranks first of 13 Arabic models on the Open TTS Leaderboard with a word error of 3.40 against 4.45 for the next, and runs about 200 times faster than real time on two processor threads. Kyutai tuned its Pocket TTS by reinforcement learning with the word error of a speech recogniser as the only reward, from 5.90% to 4.01% on hard English texts in four hours on one GPU; its voices cover seven European languages. KTH's VoXtream3 streams speech in 80 languages, Arabic and French among them, with its first audio after 20 milliseconds, but its weights are for non-commercial use. Qwen-Audio-3.1-Jev-Tiny answers questions about audio with probabilities, also non-commercial.
+
+For each reader:
+- maintainer: For Aicha's voice, the Arabic candidates are now two Apache-licensed tiny voices, the MSA one and the code-switching one; VoXtream3 covers Arabic and French but only for listening tests, under its non-commercial licence. Kyutai's method shows how a voice can be tuned on Softanza's own sentences, with the engine's recogniser as the judge.
+- learner: Reinforcement learning with a recogniser as judge means the voice is changed in whichever direction makes its speech easier to transcribe correctly, with nothing else as the reward.
+
+Proposed:
+- stzlib: the sound desk, with RADAR-TINYVOCA-01: measure tiny-voca-arabic beside the code-switching voice on the same sentences, heard by a person and transcribed by the engine's recogniser; keep VoXtream3 and Qwen-Audio-Jev for listening tests only under their non-commercial licences; weigh Kyutai's reward-by-word-error tuning as the way to fit a voice to Softanza's own sentences (routed)
+
+Sources:
+- tiny-voca-arabic (model card): https://huggingface.co/oddadmix/tiny-voca-arabic
+- Pocket TTS with reinforcement learning: https://kyutai.org/blog/2026-12-04-pocket-tts-rl/
+- Pocket TTS: https://github.com/kyutai-labs/pocket-tts
+- Qwen-Audio-3.1-Jev-Tiny, ONNX INT8: https://huggingface.co/ahmadw/Qwen-Audio-3.1-Jev-Tiny-ONNX-INT8
+
 ## AMD Ross: fifty agent skills for FPGA and SoC design, with a documentation search that runs air-gapped
 
 - id: 2026-12-03-amd-ross-fpga-agent-skills

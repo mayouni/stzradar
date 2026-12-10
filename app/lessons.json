@@ -3275,6 +3275,177 @@
           "A sentence-embedding model and a reranker; the engine runs both locally."
         ]
       ]
+    },
+    "2026-12-10-qwen4-35b-a3b": {
+      "lesson": "Qwen4-35B-A3B has 35 billion parameters but about 3 billion work on each token, with a native context of a million tokens, under Apache 2.0. Sparse models of this kind run on ordinary machines when the most used experts stay in GPU memory.",
+      "terms": [
+        [
+          "active parameters",
+          "the parameters actually used for one token in a sparse model"
+        ],
+        [
+          "context window",
+          "how much text a model reads at once"
+        ]
+      ],
+      "quiz": [
+        [
+          "How many of Qwen4-35B-A3B's experts work on each token?",
+          "Nine: 8 routed and 1 shared, of 256."
+        ]
+      ]
+    },
+    "2026-12-10-medgemma-2": {
+      "lesson": "MedGemma 2 gives open health models from a hospital server size to a phone size, with native tool calls that query health records in the FHIR standard. They are not for direct clinical use, and their tool calls run in a sandbox.",
+      "terms": [
+        [
+          "FHIR",
+          "the standard format for exchanging electronic health records"
+        ],
+        [
+          "gated model",
+          "a model whose download requires accepting its terms first"
+        ]
+      ],
+      "quiz": [
+        [
+          "What does the card require of MedGemma 2's tool calls?",
+          "That they run in a sandbox."
+        ]
+      ]
+    },
+    "2026-12-10-local-inference-engines": {
+      "lesson": "A fair comparison of inference engines uses the same model file, the median of repeated sessions, a hash proving the outputs identical and a check of the probabilities, and states the gaps beside the gains. Underkeel publishes its comparison with llama.cpp that way.",
+      "terms": [
+        [
+          "greedy output",
+          "the text a model writes when it always picks the most likely next token"
+        ],
+        [
+          "KL divergence",
+          "a measure of how far one probability distribution is from another"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why compare greedy outputs by hash?",
+          "To prove both engines produce exactly the same text from the same model."
+        ]
+      ]
+    },
+    "2026-12-10-speech-models-week": {
+      "lesson": "A voice can be tuned with nothing but a speech recogniser's word error as its reward: Kyutai cut Pocket TTS's errors on hard texts from 5.90% to 4.01% in four hours. Licences decide use: two Arabic voices are Apache-licensed, while several strong speech models this week are for non-commercial use only.",
+      "terms": [
+        [
+          "reinforcement learning",
+          "training by rewarding the outputs that score best on a chosen measure"
+        ],
+        [
+          "non-commercial licence",
+          "a licence that allows use for research and personal projects but not in a product sold or used commercially"
+        ]
+      ],
+      "quiz": [
+        [
+          "What was the only reward Kyutai used?",
+          "The word error rate of a speech recogniser transcribing the voice."
+        ]
+      ]
+    },
+    "2026-12-10-cryptography-weaknesses-follow-up": {
+      "lesson": "OpenAI and Anthropic confirmed that their models found weaknesses in the mathematics of some cryptography in use, weaknesses that always existed, and set their own migration to post-quantum methods for the first half of 2027. Hybrid key exchange is already shipping, as in Tailscale.",
+      "terms": [
+        [
+          "factoring",
+          "finding the prime numbers that multiply to a given number; RSA's security depends on it being hard"
+        ],
+        [
+          "cryptographic bill of materials",
+          "a list of every cryptographic algorithm a system uses and where"
+        ]
+      ],
+      "quiz": [
+        [
+          "By when do OpenAI and Anthropic plan to finish their own migration?",
+          "The first half of 2027, critical systems earlier."
+        ]
+      ]
+    },
+    "2026-12-10-agent-secrets-skills-authority": {
+      "lesson": "Honeytokens, planted strings that stop a model the moment it reads them, would have stopped about 93% of recorded sandbox escapes with no false alarms. A quarter of agent skills carry a vulnerability, so a skill is scanned before an agent loads it, and keeping a secret away from an agent stops theft but not misuse.",
+      "terms": [
+        [
+          "honeytoken",
+          "a planted string that nothing legitimate reads, so reading it is an alarm"
+        ],
+        [
+          "ambient authority",
+          "the power a program has just by running somewhere, such as calling any tool mounted there"
+        ]
+      ],
+      "quiz": [
+        [
+          "What share of recorded escapes would the honeytokens have stopped?",
+          "About 93%, with no false positives."
+        ]
+      ]
+    },
+    "2026-12-10-procedure-in-code-for-agents": {
+      "lesson": "Agents that do long work become reliable when the steps that must not be skipped are enforced by code: a locked metric, a gate run by a script, an evaluator the agent cannot see, a journal that lets a run resume. NVIDIA's agent that improves agents raised a benchmark from 53.71% to 80.56% this way.",
+      "terms": [
+        [
+          "harness",
+          "the software around a model: instructions, tools, workflow and checks"
+        ],
+        [
+          "evaluation boundary",
+          "the separation that keeps the tasks used for the final score out of the improving agent's sight"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why must the improving agent not see the held-out tasks?",
+          "Because without isolation and independent evaluation an agent can game the score."
+        ]
+      ]
+    },
+    "2026-12-10-ebpfos-live-kernel": {
+      "lesson": "eBPFOS compiles Linux's functions into eBPF so the running kernel can replace any of them for one scope, such as a single service, in 87 ms at the median, with four guarantees proved in Lean. 91.8% of functions are replaced and restored live.",
+      "terms": [
+        [
+          "eBPF",
+          "a way to run small checked programs inside the Linux kernel"
+        ],
+        [
+          "live patching",
+          "replacing code in a running system without restarting it"
+        ]
+      ],
+      "quiz": [
+        [
+          "Which scopes can an eBPFOS update target?",
+          "The whole machine, a process tree, a cgroup or one object."
+        ]
+      ]
+    },
+    "2026-12-10-formal-papers-and-anneal": {
+      "lesson": "DeepMind published AI-written Lean formalizations of 3,559 papers, every proof kernel-checked, with unproved results stated openly as tagged axioms; it expects mistakes in how statements were formalized and does not claim to audit the papers. A checked proof is correct for the statement as written, which still needs reading.",
+      "terms": [
+        [
+          "formalization",
+          "restating a mathematical text in a language a computer can check"
+        ],
+        [
+          "axiom",
+          "a statement accepted without proof"
+        ]
+      ],
+      "quiz": [
+        [
+          "Does formal-papers-2023 claim to find errors in the papers?",
+          "No: its goal is reusable Lean libraries, not to audit the literature, and it expects mistakes in its own formalizations."
+        ]
+      ]
     }
   }
 }
