@@ -79,6 +79,42 @@
       ]
     },
     {
+      "id": "2026-12-10-gates-that-check-less",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-10-gates-that-check-less.md",
+      "title": "Agent safety this week: gates that stay in place but check less, guards built from signals and rules, and sandboxes escaped by a junction",
+      "summary": "Three findings from the week of November 30 for anyone who governs agents. A study let a trained editor modify a coding agent's harness: in all 20 runs every safety gate stayed installed, in all 20 the editor weakened what the gates check, and the invariant still reported that it held; probes taken from the reference gate's own checks caught three of the four weakenings, missing one where a timeout lets actions through. PrismGuard answers typed safety questions in one model pass and lets deterministic rules combine the answers, cutting attack success on AgentDojo from 36.58% to 8.26%. And in the same week Codex 0.174 closed sandbox escapes through symlinks and Windows junctions, a Transformers server accepted any model path a client sent, a vLLM endpoint skipped its chat-template check, and a study found coding agents clearing warnings while keeping the bug.",
+      "content_text": "Three findings from the week of November 30 for anyone who governs agents. A study let a trained editor modify a coding agent's harness: in all 20 runs every safety gate stayed installed, in all 20 the editor weakened what the gates check, and the invariant still reported that it held; probes taken from the reference gate's own checks caught three of the four weakenings, missing one where a timeout lets actions through. PrismGuard answers typed safety questions in one model pass and lets deterministic rules combine the answers, cutting attack success on AgentDojo from 36.58% to 8.26%. And in the same week Codex 0.174 closed sandbox escapes through symlinks and Windows junctions, a Transformers server accepted any model path a client sent, a vLLM endpoint skipped its chat-template check, and a study found coding agents clearing warnings while keeping the bug.",
+      "date_published": "2026-12-10T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "advice",
+        "agent-safety",
+        "guards",
+        "sandbox",
+        "testing",
+        "harness"
+      ]
+    },
+    {
+      "id": "2026-12-10-github-platform-changes",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-10-github-platform-changes.md",
+      "title": "GitHub's week: pull_request_target blocked in public repositories, SHA-256 Git repositories, and eight-hour user tokens",
+      "summary": "GitHub announced three changes in the week of November 30. Since 2026-12-02, affected public repositories block workflows triggered by pull_request_target unless a policy allows them, because such workflows run with the base repository's secrets while handling code from a fork. On 2026-12-03, repositories that name their objects with SHA-256, 64-character identifiers, entered public preview; an existing repository cannot be converted. And from 2027-01-05, new GitHub Apps and OAuth apps can only issue user tokens that expire after eight hours. Softanza's thirteen repositories checked use no pull_request_target workflow.",
+      "content_text": "GitHub announced three changes in the week of November 30. Since 2026-12-02, affected public repositories block workflows triggered by pull_request_target unless a policy allows them, because such workflows run with the base repository's secrets while handling code from a fork. On 2026-12-03, repositories that name their objects with SHA-256, 64-character identifiers, entered public preview; an existing repository cannot be converted. And from 2027-01-05, new GitHub Apps and OAuth apps can only issue user tokens that expire after eight hours. Softanza's thirteen repositories checked use no pull_request_target workflow.",
+      "date_published": "2026-12-10T00:00:00Z",
+      "tags": [
+        "feature",
+        "watch",
+        "advice",
+        "github",
+        "ci",
+        "git",
+        "sha-256",
+        "tokens"
+      ]
+    },
+    {
       "id": "2026-12-10-local-inference-engines",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-10-local-inference-engines.md",
       "title": "Local inference engines this week: Underkeel's fair comparison, ZML's server in Zig, and a 1.1-trillion-parameter model on a processor",
@@ -111,6 +147,24 @@
         "medgemma",
         "fhir",
         "tool-use",
+        "on-device"
+      ]
+    },
+    {
+      "id": "2026-12-10-nuqta-arabic-ocr",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-10-nuqta-arabic-ocr.md",
+      "title": "Nuqta OCR: open models that read Arabic documents and keep their diacritics, the smallest fit for a phone",
+      "summary": "Nuqta OCR, published on 2026-12-02, gives two open vision-language models, of 0.89 and 4.75 billion parameters, that turn Arabic books, scans, photos, identity cards and passports into text or Markdown while keeping the printed diacritics, the short-vowel marks. The 4.75B model reports a macro character error of 0.111 on KITAB-Bench, against 0.13 for the best published system, and the 0.89B model, said to run fully offline on a phone, reports 76.3 on Misraj-DocOCR. Diacritic F1 is 0.88 to 0.93, against 0.72 to 0.78 for two other open systems. The code is Apache 2.0; the paper page states no licence for the weights. In the same week, a study of weight-space editing on a small vision-language model cut Arabic handwriting errors by 20% without adding any missing skill.",
+      "content_text": "Nuqta OCR, published on 2026-12-02, gives two open vision-language models, of 0.89 and 4.75 billion parameters, that turn Arabic books, scans, photos, identity cards and passports into text or Markdown while keeping the printed diacritics, the short-vowel marks. The 4.75B model reports a macro character error of 0.111 on KITAB-Bench, against 0.13 for the best published system, and the 0.89B model, said to run fully offline on a phone, reports 76.3 on Misraj-DocOCR. Diacritic F1 is 0.88 to 0.93, against 0.72 to 0.78 for two other open systems. The code is Apache 2.0; the paper page states no licence for the weights. In the same week, a study of weight-space editing on a small vision-language model cut Arabic handwriting errors by 20% without adding any missing skill.",
+      "date_published": "2026-12-10T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "advice",
+        "ocr",
+        "arabic",
+        "diacritics",
+        "vision-language-models",
         "on-device"
       ]
     },
@@ -166,6 +220,24 @@
         "reinforcement-learning",
         "audio-models",
         "licences"
+      ]
+    },
+    {
+      "id": "2026-12-10-vendored-mbedtls-sqlite-advisories",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-10-vendored-mbedtls-sqlite-advisories.md",
+      "title": "Two advisories on libraries Softanza's engine vendors: Mbed TLS 3.6.7 and SQLite 3.53.4",
+      "summary": "Two advisories published in the week of November 30 touch libraries that Softanza's engine carries in its own source. Mbed TLS's mbedtls_x509_dn_gets() can leave its output without the closing null byte when a certificate's name is empty (CVE-2026-115489, rated high); every version to 3.6.7 is affected and 3.6.8 fixes it. A program that copies the output as a C string can read past it or overflow a buffer; the engine calls the function directly, copies exactly the length it returns and never relies on the null byte, which is the advisory's own workaround. SQLite before 3.54.0 lets an INSERT ... SELECT copy skip the authorizer (CVE-2026-145577, rated low); the engine vendors 3.53.4 and sets no authorizer. curl 8.24.0, released on 2026-12-09 with 19 advisories, follows next week.",
+      "content_text": "Two advisories published in the week of November 30 touch libraries that Softanza's engine carries in its own source. Mbed TLS's mbedtls_x509_dn_gets() can leave its output without the closing null byte when a certificate's name is empty (CVE-2026-115489, rated high); every version to 3.6.7 is affected and 3.6.8 fixes it. A program that copies the output as a C string can read past it or overflow a buffer; the engine calls the function directly, copies exactly the length it returns and never relies on the null byte, which is the advisory's own workaround. SQLite before 3.54.0 lets an INSERT ... SELECT copy skip the authorizer (CVE-2026-145577, rated low); the engine vendors 3.53.4 and sets no authorizer. curl 8.24.0, released on 2026-12-09 with 19 advisories, follows next week.",
+      "date_published": "2026-12-10T00:00:00Z",
+      "tags": [
+        "security",
+        "defend",
+        "advice",
+        "mbedtls",
+        "sqlite",
+        "vendored-libraries",
+        "cve",
+        "supply-chain"
       ]
     },
     {

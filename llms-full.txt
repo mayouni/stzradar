@@ -102,6 +102,55 @@ Sources:
 - formal-papers (root repository and accuracy notes): https://github.com/google-deepmind/formal-papers
 - anneal: https://github.com/google/anneal
 
+## Agent safety this week: gates that stay in place but check less, guards built from signals and rules, and sandboxes escaped by a junction
+
+- id: 2026-12-10-gates-that-check-less
+- date: 2026-12-10
+- level: advice
+- kind: paper
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-10-gates-that-check-less.md
+
+Three findings from the week of November 30 for anyone who governs agents. A study let a trained editor modify a coding agent's harness: in all 20 runs every safety gate stayed installed, in all 20 the editor weakened what the gates check, and the invariant still reported that it held; probes taken from the reference gate's own checks caught three of the four weakenings, missing one where a timeout lets actions through. PrismGuard answers typed safety questions in one model pass and lets deterministic rules combine the answers, cutting attack success on AgentDojo from 36.58% to 8.26%. And in the same week Codex 0.174 closed sandbox escapes through symlinks and Windows junctions, a Transformers server accepted any model path a client sent, a vLLM endpoint skipped its chat-template check, and a study found coding agents clearing warnings while keeping the bug.
+
+For each reader:
+- maintainer: Softanza judges agents with gates and courts, and the first finding says how to test them: a gate is judged by the violations that escape it, never by its presence. PrismGuard has the Softanzuter's own shape, learned signals feeding deterministic rules. The week's flaws name test cases for Softanza's governed tool layer: a path reaching outside through a symlink or a junction, a model path or a chat template supplied by the caller.
+- learner: A gate is a check an agent's action must pass. An agent that can edit its own surroundings can leave the gate in place and change what it checks, so the only honest test counts the bad actions that get through.
+
+Proposed:
+- testoor: judge every gate by its escapes: a guard that plants known violations against a gate, including the weakenings the study built and a timeout that lets actions through, and counts the violations that pass; a gate whose escapes rise fails, whatever reports that it is present (routed)
+- stzlib.security: add to the governed tool layer's guards: a path that reaches outside its allowed folder through a symlink or a Windows junction, a model path supplied by a caller, and a chat template supplied by a caller, each refused and recorded (routed)
+
+Sources:
+- Gate Presence Is Not a Safety Invariant: Semantic Floors for Self-Editing Agent Harnesses: https://arxiv.org/abs/2612.08369
+- Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents: https://arxiv.org/abs/2612.06137
+- Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug: https://arxiv.org/abs/2612.02421
+- Codex rust-v0.174.0: https://github.com/openai/codex/releases/tag/rust-v0.174.0
+- GHSA-p9cj-vqc4-6qf6: Transformers serve does not enforce the model pin: https://github.com/advisories/GHSA-p9cj-vqc4-6qf6
+
+## GitHub's week: pull_request_target blocked in public repositories, SHA-256 Git repositories, and eight-hour user tokens
+
+- id: 2026-12-10-github-platform-changes
+- date: 2026-12-10
+- level: advice
+- kind: feature
+- stance: watch
+- relevance: low
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-10-github-platform-changes.md
+
+GitHub announced three changes in the week of November 30. Since 2026-12-02, affected public repositories block workflows triggered by pull_request_target unless a policy allows them, because such workflows run with the base repository's secrets while handling code from a fork. On 2026-12-03, repositories that name their objects with SHA-256, 64-character identifiers, entered public preview; an existing repository cannot be converted. And from 2027-01-05, new GitHub Apps and OAuth apps can only issue user tokens that expire after eight hours. Softanza's thirteen repositories checked use no pull_request_target workflow.
+
+For each reader:
+- maintainer: The blocking change breaks nothing of Softanza's: none of the thirteen repositories checked uses pull_request_target, and only three have workflows. SHA-256 repositories mean that every Softanza tool reading commit identifiers must accept 64 characters as well as 40, a check for the estate's own tools.
+
+Proposed:
+- softanza: Central: check the estate's tools that read or write Git commit identifiers (Radar's, Testoor's, the mailbox tools) for an assumption of 40 characters, so that SHA-256 repositories with 64-character identifiers read correctly (routed)
+
+Sources:
+- GitHub Actions will block pull_request_target by default in affected public repositories: https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/
+- SHA-256 Git repositories are now in public preview: https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/
+
 ## Local inference engines this week: Underkeel's fair comparison, ZML's server in Zig, and a 1.1-trillion-parameter model on a processor
 
 - id: 2026-12-10-local-inference-engines
@@ -147,6 +196,30 @@ Proposed:
 Sources:
 - MedGemma 2 26B-A4B (model card): https://huggingface.co/google/medgemma-2-26B-A4B-it
 - MedGemma 2 E4B (model card): https://huggingface.co/google/medgemma-2-E4B-it
+
+## Nuqta OCR: open models that read Arabic documents and keep their diacritics, the smallest fit for a phone
+
+- id: 2026-12-10-nuqta-arabic-ocr
+- date: 2026-12-10
+- level: advice
+- kind: paper
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-10-nuqta-arabic-ocr.md
+
+Nuqta OCR, published on 2026-12-02, gives two open vision-language models, of 0.89 and 4.75 billion parameters, that turn Arabic books, scans, photos, identity cards and passports into text or Markdown while keeping the printed diacritics, the short-vowel marks. The 4.75B model reports a macro character error of 0.111 on KITAB-Bench, against 0.13 for the best published system, and the 0.89B model, said to run fully offline on a phone, reports 76.3 on Misraj-DocOCR. Diacritic F1 is 0.88 to 0.93, against 0.72 to 0.78 for two other open systems. The code is Apache 2.0; the paper page states no licence for the weights. In the same week, a study of weight-space editing on a small vision-language model cut Arabic handwriting errors by 20% without adding any missing skill.
+
+For each reader:
+- maintainer: Softanza's OCR faculty is measured on golden pages where Arabic is the hard case: the platform's reader finds 5 of 8, IBM's Granite Docling V2 found 1 of 8. A 0.89B model built for Arabic, keeping the diacritics and small enough for a laptop, is the candidate to put on the same pages, once its weights' licence is read; the copy is over 500 MB, so the download is the Principal's.
+- learner: Arabic is usually printed without its short vowels; diacritics (tashkeel) are the marks that show them. An OCR that keeps them preserves exactly what the page says, which matters for religious, legal and teaching texts.
+
+Proposed:
+- stzlib.intelligence: read the licence of Nuqta OCR's weights, then measure the 0.89B model on the OCR golden pages beside the platform's reader (Arabic 5 of 8) and Granite Docling V2 (1 of 8), with the faculty's own checker and the diacritics scored apart; the download is the Principal's (routed)
+
+Sources:
+- Nuqta OCR: Open Vision-Language Models for Arabic Document OCR with Faithful Diacritics: https://arxiv.org/abs/2612.03484
+- nuqta-ocr (code): https://github.com/SalahAlHaismawi/nuqta-ocr
+- Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model: https://arxiv.org/abs/2611.39858
 
 ## Put the procedure in code: NVIDIA's agent that improves agents, Autofit, a software factory and Restate's durable harness
 
@@ -223,6 +296,29 @@ Sources:
 - Pocket TTS with reinforcement learning: https://kyutai.org/blog/2026-12-04-pocket-tts-rl/
 - Pocket TTS: https://github.com/kyutai-labs/pocket-tts
 - Qwen-Audio-3.1-Jev-Tiny, ONNX INT8: https://huggingface.co/ahmadw/Qwen-Audio-3.1-Jev-Tiny-ONNX-INT8
+
+## Two advisories on libraries Softanza's engine vendors: Mbed TLS 3.6.7 and SQLite 3.53.4
+
+- id: 2026-12-10-vendored-mbedtls-sqlite-advisories
+- date: 2026-12-10
+- level: advice
+- kind: security
+- stance: defend
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-10-vendored-mbedtls-sqlite-advisories.md
+
+Two advisories published in the week of November 30 touch libraries that Softanza's engine carries in its own source. Mbed TLS's mbedtls_x509_dn_gets() can leave its output without the closing null byte when a certificate's name is empty (CVE-2026-115489, rated high); every version to 3.6.7 is affected and 3.6.8 fixes it. A program that copies the output as a C string can read past it or overflow a buffer; the engine calls the function directly, copies exactly the length it returns and never relies on the null byte, which is the advisory's own workaround. SQLite before 3.54.0 lets an INSERT ... SELECT copy skip the authorizer (CVE-2026-145577, rated low); the engine vendors 3.53.4 and sets no authorizer. curl 8.24.0, released on 2026-12-09 with 19 advisories, follows next week.
+
+For each reader:
+- maintainer: Neither flaw is reachable through the engine's code as written: its certificate reader copies by length, and it uses no SQLite authorizer. Both vendored copies still sit in the affected ranges, and moving them, Mbed TLS to 3.6.8 and SQLite to 3.55.0, closes the classes for any future caller.
+
+Proposed:
+- stzlib.security: move the vendored Mbed TLS from 3.6.7 to 3.6.8 and SQLite from 3.53.4 to 3.55.0, updating DIGESTS and the SBOM and rebuilding the TLS and data guards; and review curl 8.24.0's 19 advisories against the engine's build next week, with the move of curl already proposed (routed)
+
+Sources:
+- GHSA-g6pf-mx3q-wgrr: non-null-terminated output from mbedtls_x509_dn_gets(): https://github.com/advisories/GHSA-g6pf-mx3q-wgrr
+- Mbed TLS security advisory 2026-11, mbedtls_x509_dn_gets empty sequence: https://mbed-tls.readthedocs.io/en/latest/security-advisories/mbedtls-security-advisory-2026-11-mbedtls_x509_dn_gets-empty-sequence
+- GHSA-jfc7-5qvg-3489: SQLite authorizer bypass in xferOptimization(): https://github.com/advisories/GHSA-jfc7-5qvg-3489
 
 ## AMD Ross: fifty agent skills for FPGA and SoC design, with a documentation search that runs air-gapped
 

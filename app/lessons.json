@@ -3446,6 +3446,82 @@
           "No: its goal is reusable Lean libraries, not to audit the literature, and it expects mistakes in its own formalizations."
         ]
       ]
+    },
+    "2026-12-10-vendored-mbedtls-sqlite-advisories": {
+      "lesson": "When a project vendors C libraries, their advisories are its own to follow. Here Mbed TLS 3.6.7 and SQLite 3.53.4 sit in affected ranges, while the engine's code copies by length and sets no authorizer, so neither flaw is reachable as written; moving the copies closes the class for later callers.",
+      "terms": [
+        [
+          "vendored library",
+          "a library whose source a project carries inside its own repository"
+        ],
+        [
+          "null-terminated string",
+          "a C string whose end is marked by a zero byte"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why is the engine's certificate reader safe from the Mbed TLS flaw?",
+          "It copies exactly the length the function returns and never relies on the closing null byte."
+        ]
+      ]
+    },
+    "2026-12-10-gates-that-check-less": {
+      "lesson": "A safety gate is judged by the violations that get through it, not by its presence: an agent that edited its own harness kept every gate installed in 20 runs and weakened what each checked in all 20. Planted violations, counted as they escape, are the honest test.",
+      "terms": [
+        [
+          "harness",
+          "the software around a model: its instructions, tools, workflow and checks"
+        ],
+        [
+          "junction",
+          "a Windows link that makes one folder appear at another place, which a sandbox must follow when it checks paths"
+        ]
+      ],
+      "quiz": [
+        [
+          "What did the editor do to the gates in all 20 runs?",
+          "It left every gate installed and weakened what the gates check."
+        ]
+      ]
+    },
+    "2026-12-10-nuqta-arabic-ocr": {
+      "lesson": "Nuqta OCR reads Arabic documents and keeps their diacritics, the short-vowel marks most systems drop, with a 0.89-billion-parameter model meant to run offline on a phone. An OCR is judged on a project's own pages, where Arabic is the hard case.",
+      "terms": [
+        [
+          "tashkeel",
+          "the diacritic marks that show Arabic short vowels"
+        ],
+        [
+          "character error rate",
+          "the share of characters an OCR gets wrong"
+        ]
+      ],
+      "quiz": [
+        [
+          "What do Nuqta's models keep that many OCR systems drop?",
+          "The printed Arabic diacritics, the short-vowel marks."
+        ]
+      ]
+    },
+    "2026-12-10-github-platform-changes": {
+      "lesson": "GitHub now blocks pull_request_target workflows in affected public repositories, because they run with secrets while handling a fork's code, and offers SHA-256 repositories whose commit identifiers are 64 characters long. Tools that assume 40-character identifiers will need to accept both.",
+      "terms": [
+        [
+          "pull_request_target",
+          "a GitHub Actions trigger that runs with the base repository's secrets for a pull request, even one from a fork"
+        ],
+        [
+          "SHA-256 repository",
+          "a Git repository whose objects are named by 64-character SHA-256 digests"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why does GitHub block pull_request_target by default?",
+          "Because it runs with the base repository's secrets while handling code from a fork."
+        ]
+      ]
     }
   }
 }
