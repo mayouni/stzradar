@@ -132,6 +132,24 @@
       ]
     },
     {
+      "id": "2026-12-15-formalgen-verified-mechanisms",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-formalgen-verified-mechanisms.md",
+      "title": "FormalGen: agents turn mechanisms read in papers into typed laws that Lean checks before they are combined",
+      "summary": "Lee Marom and Markus Buehler of MIT describe FormalGen (arXiv 2611.41809, 2026-11-30; code under Apache 2.0). Agents read 2,225 papers on materials, record each physical mechanism as laws between typed interfaces, each interface a set of quantities with their units and allowed values, and accept a combination of laws only when Lean proves that every allowed input gives an allowed output and that the units agree. From 32 mechanisms, 59,653 chains of two to four mechanisms are proved by reusing the proofs already made. A link proposed because two quantities share a name passes these checks in 3.0% of cases (1,013 of 33,631 pairs); ranking by the typed interfaces finds 100 of the 220 valid links within 455 candidates, against 15,166 for ranking by name links alone, 97% fewer. A design combining a sunflower and a bamboo mechanism was predicted 2.46 times as stiff, and a finite-element simulation gave 2.45. The authors bound it: Lean checks the model against its stated assumptions, not the physics against reality, and the design is tested by simulation, with a physical part as the authors' next step.",
+      "content_text": "Lee Marom and Markus Buehler of MIT describe FormalGen (arXiv 2611.41809, 2026-11-30; code under Apache 2.0). Agents read 2,225 papers on materials, record each physical mechanism as laws between typed interfaces, each interface a set of quantities with their units and allowed values, and accept a combination of laws only when Lean proves that every allowed input gives an allowed output and that the units agree. From 32 mechanisms, 59,653 chains of two to four mechanisms are proved by reusing the proofs already made. A link proposed because two quantities share a name passes these checks in 3.0% of cases (1,013 of 33,631 pairs); ranking by the typed interfaces finds 100 of the 220 valid links within 455 candidates, against 15,166 for ranking by name links alone, 97% fewer. A design combining a sunflower and a bamboo mechanism was predicted 2.46 times as stiff, and a finite-element simulation gave 2.45. The authors bound it: Lean checks the model against its stated assumptions, not the physics against reality, and the design is tested by simulation, with a physical part as the authors' next step.",
+      "date_published": "2026-12-15T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "advice",
+        "formal-verification",
+        "lean",
+        "composition",
+        "knowledge-graph",
+        "agents"
+      ]
+    },
+    {
       "id": "2026-12-15-gpt-6-3-astra",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-gpt-6-3-astra.md",
       "title": "GPT-6.3 Astra: OpenAI's new flagship, rated critical for cybersecurity by its own system card",
