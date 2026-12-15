@@ -150,6 +150,23 @@
       ]
     },
     {
+      "id": "2026-12-15-harness-minus-minus",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-harness-minus-minus.md",
+      "title": "HarnessMinusMinus: an agent harness that runs an action already decided without asking the model again",
+      "summary": "Researchers of Tsinghua University and Microsoft Research Asia describe HarnessMinusMinus (arXiv 2610.32813, version 3 of 2026-11-28, code under Apache 2.0). A coding agent's harness normally calls the model again after every tool result, even when the next action is already decided. HarnessMinusMinus keeps each decided action with its literal arguments and the conditions under which it still holds, and runs it through the normal tool interface when those conditions are met, without a model call; any new decision goes back to the model. On HumanEval, DeepSeek Harness rose from 71.43% to 85.71% of tasks solved while its tokens per task fell from 96,280 to 11,620 (87.93% fewer); Codex kept 90.82% with 29.54% fewer tokens. The authors bound it: the rules are written per task, and preparing them can cost more than the calls they save.",
+      "content_text": "Researchers of Tsinghua University and Microsoft Research Asia describe HarnessMinusMinus (arXiv 2610.32813, version 3 of 2026-11-28, code under Apache 2.0). A coding agent's harness normally calls the model again after every tool result, even when the next action is already decided. HarnessMinusMinus keeps each decided action with its literal arguments and the conditions under which it still holds, and runs it through the normal tool interface when those conditions are met, without a model call; any new decision goes back to the model. On HumanEval, DeepSeek Harness rose from 71.43% to 85.71% of tasks solved while its tokens per task fell from 96,280 to 11,620 (87.93% fewer); Codex kept 90.82% with 29.54% fewer tokens. The authors bound it: the rules are written per task, and preparing them can cost more than the calls they save.",
+      "date_published": "2026-12-15T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "advice",
+        "agent-harness",
+        "token-cost",
+        "coding-agents",
+        "decision-reuse"
+      ]
+    },
+    {
       "id": "2026-12-15-local-servers-reached-from-a-web-page",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-local-servers-reached-from-a-web-page.md",
       "title": "MCP servers reached from a web page: CircleCI's DNS rebinding and command injection, and FrontMCP's token check",
