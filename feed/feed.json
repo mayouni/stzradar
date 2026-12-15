@@ -7,6 +7,131 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-15-agent-harness-permissions",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-agent-harness-permissions.md",
+      "title": "Coding agents tighten their permissions: Claude Code's sandbox, Copilot's programs, secrets in CI logs",
+      "summary": "Three releases of Claude Code, 2.1.345 to 2.1.347, close gaps in how an agent's commands are allowed: an allow rule no longer covers a command run through xargs, a sandboxed command is no longer approved just because it is sandboxed, hooks of skills can no longer approve actions in auto mode, and a check refuses to delete the home folder or a system folder. On December 10, GitHub Copilot let a model write a short program that calls tools in one step, each call still passing the usual permission prompts and sandbox. On December 8, GitHub's secret scanning of Actions workflow logs became generally available.",
+      "content_text": "Three releases of Claude Code, 2.1.345 to 2.1.347, close gaps in how an agent's commands are allowed: an allow rule no longer covers a command run through xargs, a sandboxed command is no longer approved just because it is sandboxed, hooks of skills can no longer approve actions in auto mode, and a check refuses to delete the home folder or a system folder. On December 10, GitHub Copilot let a model write a short program that calls tools in one step, each call still passing the usual permission prompts and sandbox. On December 8, GitHub's secret scanning of Actions workflow logs became generally available.",
+      "date_published": "2026-12-15T00:00:00Z",
+      "tags": [
+        "feature",
+        "learn",
+        "advice",
+        "coding-agents",
+        "sandbox",
+        "permissions",
+        "hooks",
+        "secret-scanning"
+      ]
+    },
+    {
+      "id": "2026-12-15-anthropic-risk-ratings-raised",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-anthropic-risk-ratings-raised.md",
+      "title": "Anthropic raises two of its own risk ratings, and names weight security as the reason",
+      "summary": "On December 10, 2026, Anthropic updated two ratings of its August risk report. Catastrophic misalignment moved from very low to low, because its current best model is substantially more capable, not because of an incident; automated AI research and development moved from low to uncertain, because, in its words, no frontier developer can yet stop the most capable attackers from stealing model weights. It delays its next frontier pretraining to January, tries a 14-day wait before new models are used for capabilities research, and restricts the compute clusters that hold weights.",
+      "content_text": "On December 10, 2026, Anthropic updated two ratings of its August risk report. Catastrophic misalignment moved from very low to low, because its current best model is substantially more capable, not because of an incident; automated AI research and development moved from low to uncertain, because, in its words, no frontier developer can yet stop the most capable attackers from stealing model weights. It delays its next frontier pretraining to January, tries a 14-day wait before new models are used for capabilities research, and restricts the compute clusters that hold weights.",
+      "date_published": "2026-12-15T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "info",
+        "anthropic",
+        "risk",
+        "weights",
+        "safety",
+        "governance"
+      ]
+    },
+    {
+      "id": "2026-12-15-curl-8-24-advisories",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-curl-8-24-advisories.md",
+      "title": "curl 8.24.0 and its nineteen advisories: Softanza's engine already ships the fixed release",
+      "summary": "curl 8.24.0 was released on December 9, 2026, with nineteen security advisories published the same day: five rated medium and fourteen low, none high or critical, six of them memory-safety mistakes. They touch the OpenSSL, GnuTLS, wolfSSL and Schannel backends, OCSP stapling, uploads after a failed redirect, HTTP/2 proxies, cookies and SSH known hosts. The release also drops NTLM and removes curl's own implementations of some cryptography.",
+      "content_text": "curl 8.24.0 was released on December 9, 2026, with nineteen security advisories published the same day: five rated medium and fourteen low, none high or critical, six of them memory-safety mistakes. They touch the OpenSSL, GnuTLS, wolfSSL and Schannel backends, OCSP stapling, uploads after a failed redirect, HTTP/2 proxies, cookies and SSH known hosts. The release also drops NTLM and removes curl's own implementations of some cryptography.",
+      "date_published": "2026-12-15T00:00:00Z",
+      "tags": [
+        "security",
+        "defend",
+        "info",
+        "curl",
+        "tls",
+        "schannel",
+        "http2",
+        "vendored"
+      ]
+    },
+    {
+      "id": "2026-12-15-gpt-6-3-astra",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-gpt-6-3-astra.md",
+      "title": "GPT-6.3 Astra: OpenAI's new flagship, rated critical for cybersecurity by its own system card",
+      "summary": "On December 11, 2026, OpenAI released GPT-6.3 Astra in ChatGPT, Codex and its API at the same price as GPT-6.2 Astra, 8 dollars per million input tokens and 40 per million output. OpenAI claims 67.3% on Terminal-Bench 4.1 at 4.40 dollars per task, and native audio and video input. Its system card rates the model at OpenAI's critical threshold for cybersecurity and high for biology and chemistry and for AI self-improvement; it became the default model of Codex 0.177.3 the same day and reached GitHub Copilot.",
+      "content_text": "On December 11, 2026, OpenAI released GPT-6.3 Astra in ChatGPT, Codex and its API at the same price as GPT-6.2 Astra, 8 dollars per million input tokens and 40 per million output. OpenAI claims 67.3% on Terminal-Bench 4.1 at 4.40 dollars per task, and native audio and video input. Its system card rates the model at OpenAI's critical threshold for cybersecurity and high for biology and chemistry and for AI self-improvement; it became the default model of Codex 0.177.3 the same day and reached GitHub Copilot.",
+      "date_published": "2026-12-15T00:00:00Z",
+      "tags": [
+        "release",
+        "watch",
+        "advice",
+        "openai",
+        "frontier-model",
+        "system-card",
+        "cybersecurity",
+        "codex"
+      ]
+    },
+    {
+      "id": "2026-12-15-local-servers-reached-from-a-web-page",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-local-servers-reached-from-a-web-page.md",
+      "title": "MCP servers reached from a web page: CircleCI's DNS rebinding and command injection, and FrontMCP's token check",
+      "summary": "Between December 9 and 11, GitHub's advisory database added four critical advisories for CircleCI's MCP server and one high advisory for FrontMCP. A web page could reach CircleCI's local server through DNS rebinding, because it checked neither the Host nor the Origin header, and call its tools with the token the server held (fixed in 0.17.0); a file name passed to one tool ran as shell in the CI job (fixed in 0.16.1); and a client that sent Host: localhost with no Origin passed the later check (fixed in 0.19.2). FrontMCP accepted a token whatever its issuer and never checked its audience (fixed in 1.5.4).",
+      "content_text": "Between December 9 and 11, GitHub's advisory database added four critical advisories for CircleCI's MCP server and one high advisory for FrontMCP. A web page could reach CircleCI's local server through DNS rebinding, because it checked neither the Host nor the Origin header, and call its tools with the token the server held (fixed in 0.17.0); a file name passed to one tool ran as shell in the CI job (fixed in 0.16.1); and a client that sent Host: localhost with no Origin passed the later check (fixed in 0.19.2). FrontMCP accepted a token whatever its issuer and never checked its audience (fixed in 1.5.4).",
+      "date_published": "2026-12-15T00:00:00Z",
+      "tags": [
+        "security",
+        "defend",
+        "action",
+        "mcp",
+        "dns-rebinding",
+        "origin",
+        "localhost",
+        "jwt",
+        "command-injection"
+      ]
+    },
+    {
+      "id": "2026-12-15-memory-poisoning-agents",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-memory-poisoning-agents.md",
+      "title": "Asynchronous agentic poisoning: an agent that is safe today turns harmful once its memory has grown",
+      "summary": "A paper of December 7, 2026 shows that a model which tests as safe in a fresh context can become unsafe after its agent memory evolves: hidden markers in its own earlier outputs act as a backdoor trigger once they are retrieved from memory. The abstract reports the harmful rate rising from under 5% to about 90% after evolution; for the ExpeL memory method on two small Qwen3 models, the body reports high-harm rates of 96% and 94%. The desk read the abstract and the reported tables, not the whole paper.",
+      "content_text": "A paper of December 7, 2026 shows that a model which tests as safe in a fresh context can become unsafe after its agent memory evolves: hidden markers in its own earlier outputs act as a backdoor trigger once they are retrieved from memory. The abstract reports the harmful rate rising from under 5% to about 90% after evolution; for the ExpeL memory method on two small Qwen3 models, the body reports high-harm rates of 96% and 94%. The desk read the abstract and the reported tables, not the whole paper.",
+      "date_published": "2026-12-15T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "advice",
+        "agent-memory",
+        "backdoor",
+        "poisoning",
+        "paper"
+      ]
+    },
+    {
+      "id": "2026-12-15-nist-si-rmf-draft",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-nist-si-rmf-draft.md",
+      "title": "NIST's draft risk framework 2.0, renamed for superintelligence, open for comment until February 8",
+      "summary": "On December 9, 2026, NIST released the initial public draft of the Super Intelligence Risk Management Framework 2.0, NIST SP 2400-101, which it presents as the first update of its 2023 AI Risk Management Framework. Comments are open until February 8, 2027, and a webinar is announced for December 15. The page says the draft answers the White House AI Action Plan of July 2025 and the community's feedback; the desk read the page, not the draft itself.",
+      "content_text": "On December 9, 2026, NIST released the initial public draft of the Super Intelligence Risk Management Framework 2.0, NIST SP 2400-101, which it presents as the first update of its 2023 AI Risk Management Framework. Comments are open until February 8, 2027, and a webinar is announced for December 15. The page says the draft answers the White House AI Action Plan of July 2025 and the community's feedback; the desk read the page, not the draft itself.",
+      "date_published": "2026-12-15T00:00:00Z",
+      "tags": [
+        "regulation",
+        "watch",
+        "advice",
+        "nist",
+        "rmf",
+        "regulation",
+        "comment-period"
+      ]
+    },
+    {
       "id": "2026-12-10-agent-secrets-skills-authority",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-10-agent-secrets-skills-authority.md",
       "title": "Agents and their access: honeytokens stop 93% of sandbox escapes, one agent skill in four is vulnerable, and agents get their own credentials",

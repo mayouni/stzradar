@@ -3522,6 +3522,161 @@
           "Because it runs with the base repository's secrets while handling code from a fork."
         ]
       ]
+    },
+    "2026-12-15-local-servers-reached-from-a-web-page": {
+      "build": [
+        {
+          "why": "Does your local server answer a WebSocket handshake from a foreign web page? It should refuse with 403.",
+          "cmd": "curl -si -H \"Connection: Upgrade\" -H \"Upgrade: websocket\" -H \"Sec-WebSocket-Version: 13\" -H \"Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\" -H \"Origin: http://evil.example\" http://127.0.0.1:PORT/ | head -1"
+        },
+        {
+          "why": "Does it accept a request whose Host header names another site, the mark of DNS rebinding?",
+          "cmd": "curl -si -H \"Host: attacker.example\" http://127.0.0.1:PORT/ | head -1"
+        }
+      ],
+      "lesson": "A server listening on 127.0.0.1 can still be reached from any web page the user opens, through DNS rebinding or a cross-site WebSocket. It checks the Origin header against a list, checks the Host header, and asks for a token. An identity token is checked for who issued it and who it was made for, not only for its signature.",
+      "terms": [
+        [
+          "DNS rebinding",
+          "a trick where a web page's domain is made to point at 127.0.0.1, so the browser lets the page talk to a server on the user's own machine"
+        ],
+        [
+          "Origin header",
+          "the header a browser adds to say which site a request comes from; a browser always sends it and a page cannot forge it"
+        ],
+        [
+          "audience",
+          "the aud field of a token, naming the service the token was made for"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why is binding to 127.0.0.1 not enough to keep web pages out?",
+          "Because the user's own browser runs on the same machine, and DNS rebinding lets a page send it requests."
+        ]
+      ]
+    },
+    "2026-12-15-curl-8-24-advisories": {
+      "build": [
+        {
+          "why": "Which libcurl version does your program link?",
+          "cmd": "curl --version | head -1"
+        }
+      ],
+      "lesson": "curl 8.24.0 fixes nineteen advisories, none above medium. Which ones reach a program depends on how curl was built: Softanza's engine uses Schannel for TLS and only HTTP and HTTPS, so four applied to it, and it already ships the fixed release.",
+      "terms": [
+        [
+          "TLS backend",
+          "the library curl uses to encrypt connections, such as OpenSSL, GnuTLS, wolfSSL or Windows' Schannel"
+        ],
+        [
+          "OCSP stapling",
+          "a server attaching a fresh proof that its certificate has not been revoked"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why did only four of curl's nineteen advisories reach Softanza's engine?",
+          "Because the engine builds curl with Schannel and HTTP(S) only, and the others concern other backends or protocols."
+        ]
+      ]
+    },
+    "2026-12-15-gpt-6-3-astra": {
+      "lesson": "OpenAI's GPT-6.3 Astra keeps its predecessor's price and, by OpenAI's own figures, scores higher on coding tasks for less per task. Its system card rates it critical for cybersecurity. A vendor's figure is checked on your own task before you switch.",
+      "terms": [
+        [
+          "system card",
+          "a document in which a model's maker reports its tests of the model's risks and abilities"
+        ],
+        [
+          "cost per task",
+          "what a model costs to finish one task, which depends on how many tokens it spends, not only on its price per token"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why measure cost per solved task rather than price per token?",
+          "Because two models at the same price can spend very different numbers of tokens on the same task."
+        ]
+      ]
+    },
+    "2026-12-15-anthropic-risk-ratings-raised": {
+      "lesson": "Anthropic raised two of its own risk ratings and said why: its newest model is more capable, and no lab can yet fully protect model weights from the strongest attackers. It also said what it does in answer. A rating is most useful with its reason and its measures.",
+      "terms": [
+        [
+          "model weights",
+          "the numbers learned in training that make up a model; whoever holds them can run the model"
+        ]
+      ],
+      "quiz": [
+        [
+          "What reason did Anthropic give for rating AI research risk as uncertain?",
+          "That no frontier developer can yet stop the most capable attackers from stealing model weights."
+        ]
+      ]
+    },
+    "2026-12-15-nist-si-rmf-draft": {
+      "lesson": "NIST published a draft of version 2.0 of its AI risk framework, renamed for superintelligence, and takes comments until February 8, 2027. Buyers cite this framework, so its new words matter to anyone selling AI to regulated sectors.",
+      "terms": [
+        [
+          "NIST",
+          "the United States' National Institute of Standards and Technology, which publishes voluntary standards and frameworks"
+        ],
+        [
+          "comment period",
+          "the time during which anyone may send remarks on a draft before it is finalised"
+        ]
+      ],
+      "quiz": [
+        [
+          "Until when can comments on the draft be sent?",
+          "February 8, 2027."
+        ]
+      ]
+    },
+    "2026-12-15-agent-harness-permissions": {
+      "build": [
+        {
+          "why": "Do your agent's allow rules name a runner that executes other commands? Each one is a way around the rule.",
+          "cmd": "grep -n -E \"xargs|find .*-exec|sh -c|bash -c|env \" .claude/settings*.json"
+        }
+      ],
+      "lesson": "A coding agent asks permission before acting, and its rules can be bypassed in quiet ways: a command run through another command, approval taken from a sandbox, or approval given by the package that is running. This week's releases close those paths, and each one is a test to write.",
+      "terms": [
+        [
+          "allow rule",
+          "a setting that lets an agent run a command without asking each time"
+        ],
+        [
+          "hook",
+          "a script the agent's harness runs before or after an action, which may approve or refuse it"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why is a sandbox not a reason to approve a command?",
+          "Because a sandbox limits what a command can reach, not whether the command should run."
+        ]
+      ]
+    },
+    "2026-12-15-memory-poisoning-agents": {
+      "lesson": "An agent's memory is part of its input. A paper shows a model that is safe on an empty memory turning harmful once marked items from its own past outputs are retrieved, from under 5% to about 90% harmful. Test agents on a grown memory, and know where each memory came from.",
+      "terms": [
+        [
+          "agent memory",
+          "what an agent stores between sessions and retrieves later to guide its work"
+        ],
+        [
+          "backdoor trigger",
+          "a hidden pattern that switches a model to behaviour its makers did not intend"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why does a safety test on an empty memory miss this attack?",
+          "Because the trigger only appears once earlier outputs are stored and retrieved from memory."
+        ]
+      ]
     }
   }
 }

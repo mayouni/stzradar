@@ -2,6 +2,163 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Coding agents tighten their permissions: Claude Code's sandbox, Copilot's programs, secrets in CI logs
+
+- id: 2026-12-15-agent-harness-permissions
+- date: 2026-12-15
+- level: advice
+- kind: feature
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-15-agent-harness-permissions.md
+
+Three releases of Claude Code, 2.1.345 to 2.1.347, close gaps in how an agent's commands are allowed: an allow rule no longer covers a command run through xargs, a sandboxed command is no longer approved just because it is sandboxed, hooks of skills can no longer approve actions in auto mode, and a check refuses to delete the home folder or a system folder. On December 10, GitHub Copilot let a model write a short program that calls tools in one step, each call still passing the usual permission prompts and sandbox. On December 8, GitHub's secret scanning of Actions workflow logs became generally available.
+
+For each reader:
+- developer: An allow rule written for one command can be reached through another, such as xargs; write rules for what runs, and let a sandbox contain a command without approving it.
+- maintainer: Each gap closed here is a case Softanza's tool layer can test: a command reached through another, approval taken from a sandbox, and approval given by a skill's own hook.
+
+Proposed:
+- testoor: Add three cases to the agent tool layer's tests: an allowed command reached through xargs or a similar runner, a sandboxed command that must still be approved, and an approval given by a skill's own hook that must be ignored (proposed)
+
+Sources:
+- Claude Code changelog, 2.1.345 to 2.1.347: https://raw.githubusercontent.com/anthropics/claude-code/refs/heads/main/CHANGELOG.md
+- Programmatic tool calling in GitHub Copilot: https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/
+- Secret scanning for GitHub Actions workflow logs is generally available: https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/
+
+## Anthropic raises two of its own risk ratings, and names weight security as the reason
+
+- id: 2026-12-15-anthropic-risk-ratings-raised
+- date: 2026-12-15
+- level: info
+- kind: practice
+- stance: learn
+- relevance: low
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-15-anthropic-risk-ratings-raised.md
+
+On December 10, 2026, Anthropic updated two ratings of its August risk report. Catastrophic misalignment moved from very low to low, because its current best model is substantially more capable, not because of an incident; automated AI research and development moved from low to uncertain, because, in its words, no frontier developer can yet stop the most capable attackers from stealing model weights. It delays its next frontier pretraining to January, tries a 14-day wait before new models are used for capabilities research, and restricts the compute clusters that hold weights.
+
+For each reader:
+- maintainer: A frontier lab publishes a qualitative rating, says what moved it and what it does in answer; Softanza's security desk can state its own posture the same way, rating, reason and measure.
+- learner: A risk rating is useful when it says what changed it and what is done about it, and this update does both.
+
+Sources:
+- Updating the alignment and AI R&D risk assessments from our August Risk Report: https://www.anthropic.com/news/risk-report-updates
+
+## curl 8.24.0 and its nineteen advisories: Softanza's engine already ships the fixed release
+
+- id: 2026-12-15-curl-8-24-advisories
+- date: 2026-12-15
+- level: info
+- kind: security
+- stance: defend
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-15-curl-8-24-advisories.md
+
+curl 8.24.0 was released on December 9, 2026, with nineteen security advisories published the same day: five rated medium and fourteen low, none high or critical, six of them memory-safety mistakes. They touch the OpenSSL, GnuTLS, wolfSSL and Schannel backends, OCSP stapling, uploads after a failed redirect, HTTP/2 proxies, cookies and SSH known hosts. The release also drops NTLM and removes curl's own implementations of some cryptography.
+
+For each reader:
+- developer: If your program links libcurl, move to 8.24.0; Softanza's engine already carries it, so a program using Softanza's HTTP client needs nothing more.
+- maintainer: Softanza's engine builds curl with Schannel and nghttp2 for HTTP and HTTPS only, so four advisories applied to it, and the vendored copy moved to 8.24.0 on 2026-12-10.
+
+Sources:
+- curl security vulnerabilities table: https://curl.se/docs/security.html
+- curl changelog, fixed in 8.24.0: https://curl.se/changes.html
+
+## GPT-6.3 Astra: OpenAI's new flagship, rated critical for cybersecurity by its own system card
+
+- id: 2026-12-15-gpt-6-3-astra
+- date: 2026-12-15
+- level: advice
+- kind: release
+- stance: watch
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-15-gpt-6-3-astra.md
+
+On December 11, 2026, OpenAI released GPT-6.3 Astra in ChatGPT, Codex and its API at the same price as GPT-6.2 Astra, 8 dollars per million input tokens and 40 per million output. OpenAI claims 67.3% on Terminal-Bench 4.1 at 4.40 dollars per task, and native audio and video input. Its system card rates the model at OpenAI's critical threshold for cybersecurity and high for biology and chemistry and for AI self-improvement; it became the default model of Codex 0.177.3 the same day and reached GitHub Copilot.
+
+For each reader:
+- developer: The figures are OpenAI's own; if you call it from Softanza, measure it on your own task before you switch, as the price per task varies more than the score.
+- maintainer: A frontier model rated critical for cybersecurity by its maker is now the default in a common coding agent, so the attacks on Softanza's servers and supply chain the security desk plans for are written with tools of this level.
+
+Proposed:
+- aicha: Run Softanza's coding benchmark on GPT-6.3 Astra beside the models already measured, and record the cost per solved task rather than the score alone (proposed)
+
+Sources:
+- Introducing GPT-6.3 Astra: https://openai.com/index/introducing-gpt-6-3-astra/
+- GPT-6.3 Astra System Card: https://deploymentsafety.openai.com/gpt-6-3-astra
+- Codex 0.177.3 release notes: https://github.com/openai/codex/releases
+
+## MCP servers reached from a web page: CircleCI's DNS rebinding and command injection, and FrontMCP's token check
+
+- id: 2026-12-15-local-servers-reached-from-a-web-page
+- date: 2026-12-15
+- level: action
+- kind: security
+- stance: defend
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-15-local-servers-reached-from-a-web-page.md
+
+Between December 9 and 11, GitHub's advisory database added four critical advisories for CircleCI's MCP server and one high advisory for FrontMCP. A web page could reach CircleCI's local server through DNS rebinding, because it checked neither the Host nor the Origin header, and call its tools with the token the server held (fixed in 0.17.0); a file name passed to one tool ran as shell in the CI job (fixed in 0.16.1); and a client that sent Host: localhost with no Origin passed the later check (fixed in 0.19.2). FrontMCP accepted a token whatever its issuer and never checked its audience (fixed in 1.5.4).
+
+For each reader:
+- developer: A server on 127.0.0.1 is reachable from any web page the user opens: check the Origin header against a list, check the Host header, and require a token, even on loopback.
+- maintainer: Softanza's WebSocket server binds 127.0.0.1 by default and refuses an Origin outside its list, but accepts every Origin while the list is empty and does not check Host; the proposal makes refusal the default.
+
+Proposed:
+- stzlib: Make the engine's WebSocket server refuse a browser handshake whose Origin is not listed when no list is set, check the Host header against the bound address, and add both cases to its tests (proposed)
+- security: Add a DNS-rebinding case and a missing-Origin case to the security desk's checks for every local server the estate ships, including any future MCP server (proposed)
+
+Sources:
+- CircleCI MCP Server: DNS rebinding allows invocation of MCP tools using the server-held PAT (GHSA-jwj7-74jh-p5c4): https://github.com/advisories/GHSA-jwj7-74jh-p5c4
+- CircleCI MCP Server: unauthenticated command injection in run_evaluation_tests (GHSA-m9x7-h9px-p447): https://github.com/advisories/GHSA-m9x7-h9px-p447
+- CircleCI MCP Server: remote transport serves unauthenticated non-browser clients (GHSA-xv5j-cwgj-22r4): https://github.com/advisories/GHSA-xv5j-cwgj-22r4
+- FrontMCP: transparent JWT issuer and audience validation bypass (GHSA-hvvp-67p3-j379): https://github.com/advisories/GHSA-hvvp-67p3-j379
+
+## Asynchronous agentic poisoning: an agent that is safe today turns harmful once its memory has grown
+
+- id: 2026-12-15-memory-poisoning-agents
+- date: 2026-12-15
+- level: advice
+- kind: paper
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-15-memory-poisoning-agents.md
+
+A paper of December 7, 2026 shows that a model which tests as safe in a fresh context can become unsafe after its agent memory evolves: hidden markers in its own earlier outputs act as a backdoor trigger once they are retrieved from memory. The abstract reports the harmful rate rising from under 5% to about 90% after evolution; for the ExpeL memory method on two small Qwen3 models, the body reports high-harm rates of 96% and 94%. The desk read the abstract and the reported tables, not the whole paper.
+
+For each reader:
+- maintainer: A safety test of an agent on an empty memory does not test the agent that runs for weeks; Softanza's agents need a test on a memory that has grown, and a record of where each memory item came from.
+- learner: An agent's memory is part of its input, so what it wrote earlier can steer what it does later.
+
+Proposed:
+- agents: Record where every item of an agent's long-term memory came from, and let a guard filter retrieved items as it filters outside input (proposed)
+- testoor: Add an agent safety case that runs after a memory has grown over many sessions, not only on an empty memory (proposed)
+
+Sources:
+- Asynchronous Agentic Poisoning (arXiv 2612.06851): https://huggingface.co/papers/2612.06851
+
+## NIST's draft risk framework 2.0, renamed for superintelligence, open for comment until February 8
+
+- id: 2026-12-15-nist-si-rmf-draft
+- date: 2026-12-15
+- level: advice
+- kind: regulation
+- stance: watch
+- relevance: low
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-15-nist-si-rmf-draft.md
+
+On December 9, 2026, NIST released the initial public draft of the Super Intelligence Risk Management Framework 2.0, NIST SP 2400-101, which it presents as the first update of its 2023 AI Risk Management Framework. Comments are open until February 8, 2027, and a webinar is announced for December 15. The page says the draft answers the White House AI Action Plan of July 2025 and the community's feedback; the desk read the page, not the draft itself.
+
+For each reader:
+- maintainer: The framework that many buyers cite is being rewritten; the security desk reads the draft before the February 8 deadline and decides whether Softanza comments and which of its controls map to it.
+
+Proposed:
+- security: Read the draft SP 2400-101 before 2027-02-08, list where Softanza's declared controls already answer it, and decide whether to send a comment (proposed)
+
+Sources:
+- AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework
+
 ## Agents and their access: honeytokens stop 93% of sandbox escapes, one agent skill in four is vulnerable, and agents get their own credentials
 
 - id: 2026-12-10-agent-secrets-skills-authority
