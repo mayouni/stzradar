@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-16-eidic-intents-and-andlang",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-16-eidic-intents-and-andlang.md",
+      "title": "Eidic and andlang: a comment that states a rule is tied to the code it covers, and the build names it when that code changes",
+      "summary": "Keith Ballinger, formerly of GitHub and Google Cloud, announced Eidic on 2026-12-15, a systems language for code that agents write and review, which he will open-source and offers in early builds. Its compiler checks ownership with no garbage collector, proves contracts with Z3 and shows the input of each counterexample, translates a core subset to Lean, and gives agents diagnostics as text or JSON with fixes they can apply. Its intents tie a comment that states a rule, such as never calling a function while a lock is held, to a fingerprint of the code it covers: when that code changes, the build names the intent to review again. Ballinger reports that agents porting parts of widely used C libraries to Eidic found real bugs in the originals. The same day, the andlang language (github.com/acoliver/andlang, pre-alpha) opened an issue to add the same case to its protected intent, a hashed set of a package's contracts judged at the merge base, where a change cannot edit it; its lead accepted it as advice only, after its version 0.2.",
+      "content_text": "Keith Ballinger, formerly of GitHub and Google Cloud, announced Eidic on 2026-12-15, a systems language for code that agents write and review, which he will open-source and offers in early builds. Its compiler checks ownership with no garbage collector, proves contracts with Z3 and shows the input of each counterexample, translates a core subset to Lean, and gives agents diagnostics as text or JSON with fixes they can apply. Its intents tie a comment that states a rule, such as never calling a function while a lock is held, to a fingerprint of the code it covers: when that code changes, the build names the intent to review again. Ballinger reports that agents porting parts of widely used C libraries to Eidic found real bugs in the originals. The same day, the andlang language (github.com/acoliver/andlang, pre-alpha) opened an issue to add the same case to its protected intent, a hashed set of a package's contracts judged at the merge base, where a change cannot edit it; its lead accepted it as advice only, after its version 0.2.",
+      "date_published": "2026-12-16T00:00:00Z",
+      "tags": [
+        "idea",
+        "learn",
+        "advice",
+        "agent-written-code",
+        "contracts",
+        "z3",
+        "lean",
+        "intents",
+        "languages"
+      ]
+    },
+    {
       "id": "2026-12-15-agent-harness-permissions",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-agent-harness-permissions.md",
       "title": "Coding agents tighten their permissions: Claude Code's sandbox, Copilot's programs, secrets in CI logs",
