@@ -97,14 +97,17 @@ Sources:
 - date: 2026-12-15
 - level: advice
 - kind: release
-- stance: watch
-- relevance: low
+- stance: learn
+- relevance: high
 - page: https://mayouni.github.io/stzradar/items/2026/2026-12-15-congatec-ryzen-ai-module.md
 
 congatec announced on 2026-07-23 the conga-HPC/cRX1, a COM-HPC Client Size C computer module (120 by 160 mm) built on AMD's Ryzen AI Embedded X100 series: up to 16 Zen 5 cores, a Radeon graphics processor of up to 59 TOPS at INT8, an XDNA 2 NPU of up to 50 TOPS, and up to 128 GB of soldered LPDDR5X memory. The "i" models run from -40 to +85 degrees Celsius. It was developed to IEC 62443-4-1, carries a TPM 2.0, runs Windows and Linux with AMD's ROCm stack, and targets robots, autonomous farm and logistics vehicles, medical devices and factories.
 
 For each reader:
-- maintainer: A rugged board with 128 GB of memory shared by processor, graphics and NPU holds models of the size Softanza runs locally, at temperatures an office laptop never sees. It is a target for the hardware study, read when that study opens.
+- maintainer: A rugged board with 128 GB of memory shared by processor, graphics and NPU holds models of the size Softanza runs locally, at temperatures an office laptop never sees. The Principal named it on 2026-12-15 as an option for Maqeen, Softanza's appliance: it fits Maqeen's rugged tier, on a carrier board of Maqeen's own design.
+
+Proposed:
+- maqeen: consider the conga-HPC/cRX1 for Maqeen's rugged tier (R), on a carrier board of Maqeen's design: confirm that its Ryzen AI X100 is the embedded form of the chip the middle tier (M) favours, so one software image serves both tiers; ask congatec for the price, the date it ships and a carrier board for evaluation; check mainline Linux and the TPM with Harobanda's signed boot; and measure its tokens per second on the models Maqeen allows (routed)
 
 Sources:
 - High-performance module for physical AI applications at the rugged edge: https://www.congatec.com/en/congatec/press-releases/article/high-performance-module-for-physical-ai-applications-at-the-rugged-edge/
