@@ -6,6 +6,90 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2026-12-16-autofa-failure-analysis",
+      "date": "2026-12-16",
+      "title": "AutoFA: reading why an agent failed, and whether the model, the harness or the grader is at fault",
+      "kind": "release",
+      "summary": "NVIDIA published AutoFA, a research preview (v0.1.0, 2026-11-26) that reads finished evaluation runs of models and agents and explains their failures. It works two ways on the same runs: a coding agent (Claude Code or Codex) mines the traces for recurring failure mechanisms and writes each as a Python detector, which AutoFA scores; and an LLM judge gives each failed run one failure mode from a fixed taxonomy, separating faults of the model from faults of the harness. A first check looks for runs that cheated, such as reading the reference fix or editing the tests, and reviews passed runs as well as failed ones. In its bundled examples the same diagnosis, a valid answer rejected, appears for two different models (17 and 22 runs), which points to the benchmark grader rather than to the models. Code under Apache 2.0, documents and prompts under CC BY 4.0.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "developer"
+      ],
+      "notice": {
+        "maintainer": "A score says that a run failed, not why. Softanza's benches can record, for each failure, whether the model, the harness or the grader is at fault, and check passed runs for answers they should not have seen.",
+        "developer": "When two different models fail the same item the same way, read the grader before blaming the models. A detector's precision is fairer across test sets when it is stated at one fixed failure rate."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "agents",
+        "models"
+      ],
+      "concerns": [
+        "correctness",
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "give the results of Softanza's benches (CODEBENCH, CLUSTERBENCH, name the line) a fault side for each failure, model, harness or grader, with the cited lines of the run; read the grader first when two models fail one item the same way; check passed runs for answers taken from the test itself; and state each detector's precision at one fixed failure rate, with \"unavailable\" when the set holds no failures or no passes",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-16",
+            "routed": "2026-12-16"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "NVIDIA/AutoFA",
+          "url": "https://github.com/NVIDIA/AutoFA",
+          "by": "NVIDIA",
+          "read": "2026-12-16"
+        },
+        {
+          "title": "Detectors and reusable helpers",
+          "url": "https://github.com/NVIDIA/AutoFA/blob/main/docs/detectors.md",
+          "by": "NVIDIA",
+          "read": "2026-12-16"
+        },
+        {
+          "title": "Preflight: cheating",
+          "url": "https://github.com/NVIDIA/AutoFA/blob/main/docs/cheating-check.md",
+          "by": "NVIDIA",
+          "read": "2026-12-16"
+        },
+        {
+          "title": "Taxonomy classification",
+          "url": "https://github.com/NVIDIA/AutoFA/blob/main/docs/taxonomy-classification.md",
+          "by": "NVIDIA",
+          "read": "2026-12-16"
+        },
+        {
+          "title": "Tutorial: explore and run AutoFA on bundled rollouts",
+          "url": "https://github.com/NVIDIA/AutoFA/blob/main/eval_data/README.md",
+          "by": "NVIDIA",
+          "read": "2026-12-16"
+        }
+      ],
+      "review_by": "2027-03-16",
+      "tags": [
+        "agent-evaluation",
+        "failure-analysis",
+        "traces",
+        "llm-judge",
+        "reward-hacking",
+        "nvidia"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-16-autofa-failure-analysis.md"
+    },
+    {
       "id": "2026-12-16-eidic-intents-and-andlang",
       "date": "2026-12-16",
       "title": "Eidic and andlang: a comment that states a rule is tied to the code it covers, and the build names it when that code changes",
