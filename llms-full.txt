@@ -124,6 +124,29 @@ Sources:
 - Oracle24Shell (CVE-2026-127507): frequently asked questions: https://www.tenable.com/blog/oracle24shell-cve-2026-127507-frequently-asked-questions-about-remote-code-execution
 - Oracle Critical Security Patch Update Advisory, December 2026: https://www.oracle.com/security-alerts/cspudec2026.html
 
+## Sandlock 0.9.3: an ordinary Linux process confined well enough to build the kernel, with no container, no VM and no root
+
+- id: 2026-12-16-sandlock-0-9-3-process-sandbox
+- date: 2026-12-16
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-16-sandlock-0-9-3-process-sandbox.md
+
+Sandlock, from Multikernel Technologies (Rust, Apache 2.0), confines a single Linux process with three kernel features: Landlock for files, network and inter-process communication, seccomp-bpf to filter system calls, and seccomp user notification, where a supervisor answers the calls it must judge (resource limits, allowed addresses, a virtual /proc). It needs no root, no cgroups and no image, and starts in about 5 ms against about 200 ms for a container. Version 0.9.3, of 2026-12-16, remaps UDP ports as well as TCP, shows the sandbox a default-deny /sys (only its own CPUs, the NUMA layout, loopback and the GPUs handed to it), lists directories after a copy-on-write at native speed again (100,000 entries in 0.2 s, against 2.9 s), leaves fork to the kernel so that parallel make no longer fails at random, and runs on kernels without process_vm_readv and on riscv64. It needs Linux 6.12 or later for all its rules.
+
+For each reader:
+- maintainer: Softanza's OS boundary confines a node on Windows with an AppContainer and a job object, enforcing six grants: read, write, network, children, memory and processor. Sandlock enforces the same six on Linux as a plain process, which is the shape the boundary's Linux side can take.
+- developer: An agent that runs code needs a boundary the code cannot talk its way out of. Sandlock adds what a file rule cannot express: an allowlist of HTTP method, host and path, and a dry run that shows which files a command would change before any is kept.
+
+Proposed:
+- stzlib.security: map each grant of the engine's OS boundary (read, write, network, children, memory, processor) to Landlock and seccomp rules on Linux, with Sandlock 0.9.3 as the reference implementation, and decide between calling its C library (libsandlock_ffi, Apache 2.0) and writing the rules in the engine; give the Linux side the same guards as the Windows side (routed)
+
+Sources:
+- multikernel/sandlock: https://github.com/multikernel/sandlock
+- Sandlock v0.9.3 release notes: https://github.com/multikernel/sandlock/releases/tag/v0.9.3
+
 ## Waraqa: a 24 MB Arabic OCR for printed books that runs on an ordinary processor, and what a full benchmark changes in its comparison
 
 - id: 2026-12-16-waraqa-arabic-ocr-on-cpu
