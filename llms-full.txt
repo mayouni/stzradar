@@ -47,6 +47,32 @@ Sources:
 - MOSS (checkpoints): https://huggingface.co/gatienc/MOSS
 - You don't need high-resolution images to predict high-resolution maps (post): https://www.linkedin.com/posts/loic-landrieu-235b8533_you-dont-need-high-resolution-images-ugcPost-7538907138111242240-5vax
 
+## Oracle24Shell: one byte written past a buffer, before any login, in a database feature most installations never use
+
+- id: 2026-12-16-oracle24shell-xdb-preauth
+- date: 2026-12-16
+- level: advice
+- kind: security
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-16-oracle24shell-xdb-preauth.md
+
+Oracle fixed CVE-2026-127507, rated 9.8 of 10, in its patch update of 2026-12-15. The flaw sits in XML DB, a feature built into Oracle Database, and is reached through the database's normal network port (TCP 1521) with no login: the parser of the HTTP Authorization header subtracts one for a closing quote it never checked, an empty user name gives a length of -1, stored as 65,535, and the parser writes one zero byte about 64 KiB past its buffer. Xint, an AI security company, turned that byte into commands run as the database's system account. Affected: 19.3 to 19.32, 21.3 to 21.24, 23.4.0 to 23.26.3; fixed in 19.33, 23.26.4 and the December update for 21c. The code dates from version 9.2.0.1 of 2002. Taisic Yun of Xint found it while using Xint's platform and reported it through the Zero Day Initiative; no attack in the wild is known.
+
+For each reader:
+- maintainer: Every parser that reads a request before the login check is part of the attack surface, used or not. Softanza's app server and its OpenID Connect code read the same Authorization header before they know who is calling.
+- developer: A length computed by subtracting one for a delimiter that may be absent is this bug's whole cause. Check the delimiter first, and keep lengths in a type wide enough that -1 cannot become 65,535.
+
+Proposed:
+- stzlib.security: add to the guards of the app server and the OpenID Connect code the cases that broke XML DB: an Authorization header with an empty user name, a quoted value with no closing quote, a header that ends at its separator, and a value longer than any buffer; and list every parser that reads a request before the login check, with the features that are on by default and used by no route (routed)
+
+Sources:
+- Oracle24Shell: remote code execution in Oracle Database: https://xint.io/blog/oracle24shell-remote-code-execution
+- ZDI-26-1268: Oracle Database XML DB Authorization Parsing Integer Underflow Remote Code Execution: https://www.zerodayinitiative.com/advisories/ZDI-26-1268/
+- CVE-2026-127507: https://nvd.nist.gov/vuln/detail/CVE-2026-127507
+- Oracle24Shell (CVE-2026-127507): frequently asked questions: https://www.tenable.com/blog/oracle24shell-cve-2026-127507-frequently-asked-questions-about-remote-code-execution
+- Oracle Critical Security Patch Update Advisory, December 2026: https://www.oracle.com/security-alerts/cspudec2026.html
+
 ## Coding agents tighten their permissions: Claude Code's sandbox, Copilot's programs, secrets in CI logs
 
 - id: 2026-12-15-agent-harness-permissions

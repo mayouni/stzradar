@@ -44,6 +44,24 @@
       ]
     },
     {
+      "id": "2026-12-16-oracle24shell-xdb-preauth",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-16-oracle24shell-xdb-preauth.md",
+      "title": "Oracle24Shell: one byte written past a buffer, before any login, in a database feature most installations never use",
+      "summary": "Oracle fixed CVE-2026-127507, rated 9.8 of 10, in its patch update of 2026-12-15. The flaw sits in XML DB, a feature built into Oracle Database, and is reached through the database's normal network port (TCP 1521) with no login: the parser of the HTTP Authorization header subtracts one for a closing quote it never checked, an empty user name gives a length of -1, stored as 65,535, and the parser writes one zero byte about 64 KiB past its buffer. Xint, an AI security company, turned that byte into commands run as the database's system account. Affected: 19.3 to 19.32, 21.3 to 21.24, 23.4.0 to 23.26.3; fixed in 19.33, 23.26.4 and the December update for 21c. The code dates from version 9.2.0.1 of 2002. Taisic Yun of Xint found it while using Xint's platform and reported it through the Zero Day Initiative; no attack in the wild is known.",
+      "content_text": "Oracle fixed CVE-2026-127507, rated 9.8 of 10, in its patch update of 2026-12-15. The flaw sits in XML DB, a feature built into Oracle Database, and is reached through the database's normal network port (TCP 1521) with no login: the parser of the HTTP Authorization header subtracts one for a closing quote it never checked, an empty user name gives a length of -1, stored as 65,535, and the parser writes one zero byte about 64 KiB past its buffer. Xint, an AI security company, turned that byte into commands run as the database's system account. Affected: 19.3 to 19.32, 21.3 to 21.24, 23.4.0 to 23.26.3; fixed in 19.33, 23.26.4 and the December update for 21c. The code dates from version 9.2.0.1 of 2002. Taisic Yun of Xint found it while using Xint's platform and reported it through the Zero Day Initiative; no attack in the wild is known.",
+      "date_published": "2026-12-16T00:00:00Z",
+      "tags": [
+        "security",
+        "learn",
+        "advice",
+        "oracle",
+        "pre-authentication",
+        "integer-underflow",
+        "parsers",
+        "ai-vulnerability-research"
+      ]
+    },
+    {
       "id": "2026-12-15-agent-harness-permissions",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-agent-harness-permissions.md",
       "title": "Coding agents tighten their permissions: Claude Code's sandbox, Copilot's programs, secrets in CI logs",
