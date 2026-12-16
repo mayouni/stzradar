@@ -51,6 +51,31 @@ Sources:
 - andlang: https://github.com/acoliver/andlang
 - [RFC] Should informal design intents go stale when the code they cover changes?: https://github.com/acoliver/andlang/issues/223
 
+## git-bolt: a second hash beside Git's, so that a release name proves its own contents
+
+- id: 2026-12-16-git-bolt-blake3-beside-git
+- date: 2026-12-16
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-16-git-bolt-blake3-beside-git.md
+
+git-bolt, from Servil Software Factory (v3.0.1, 2026-12-16; MIT, Apache 2.0 or TGPPL), adds a 256-bit BLAKE3 digest beside every Git ID. Git names each file, folder and commit by a SHA-1 hash, and protects it with SHA1DC, a SHA-1 that detects the known collision techniques; git-bolt removes the need to trust that no undetected technique exists. A read-only Git hook keeps, on each machine, a record of the BLAKE3 digest of every object seen, and stops a fetch when a known Git ID arrives with different contents. A release can be tagged `v1.4.0+blake3-<64 hex digits>`: the digest covers every file, folder and commit in its history, so anyone who has the name can check the release with no key. The same digests can pin GitHub Actions in a lockfile, and, as an option, be written into each new commit. Its README lists Lean 4 proofs of the hashing rules, 194 tests, 67 planted faults, and two pre-registered audits by AI models with every prompt, transcript and cost published. Shared by Jean-Philippe Aumasson, a co-designer of BLAKE3.
+
+For each reader:
+- maintainer: Every Softanza repository is a SHA-1 Git repository, and Radar already signs its feed with two keys. A release name that carries a BLAKE3 digest of the whole history lets a reader check a release with no key at all; Softanza's engine already computes BLAKE3.
+- developer: A digest built from the digests of a folder's contents, and of a commit's tree and parents, covers the whole history in 64 hex digits. git-bolt records a digest on first sight and compares from then on, so a bad first copy needs an anchor from elsewhere: a tag name, a lockfile, a colleague.
+
+Proposed:
+- stzlib.security: read git-bolt's digest rules (SPEC.md) and decide whether Softanza's releases and Radar's feed carry a BLAKE3 digest of the released history in their tag name or notes, computed with the engine's own BLAKE3 or checked against git-bolt; and record the vendored sources (curl, mbedTLS, SQLite) by a BLAKE3 tree digest beside their SHA-256 (routed)
+
+Sources:
+- servil-software-factory/git-bolt: https://github.com/servil-software-factory/git-bolt
+- git-bolt security notes: https://github.com/servil-software-factory/git-bolt/blob/main/SECURITY.md
+- git-bolt specification: https://github.com/servil-software-factory/git-bolt/blob/main/SPEC.md
+- Pre-registered audit report, v3.0.0 round 2: https://github.com/servil-software-factory/git-bolt/blob/main/audits/v3.0.0-r2/REPORT.md
+
 ## MOSS: maps at 0.2 to 1 metre drawn from 10-metre satellite images taken many times
 
 - id: 2026-12-16-moss-maps-from-satellite-time-series

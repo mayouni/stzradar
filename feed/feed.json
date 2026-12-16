@@ -45,6 +45,25 @@
       ]
     },
     {
+      "id": "2026-12-16-git-bolt-blake3-beside-git",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-16-git-bolt-blake3-beside-git.md",
+      "title": "git-bolt: a second hash beside Git's, so that a release name proves its own contents",
+      "summary": "git-bolt, from Servil Software Factory (v3.0.1, 2026-12-16; MIT, Apache 2.0 or TGPPL), adds a 256-bit BLAKE3 digest beside every Git ID. Git names each file, folder and commit by a SHA-1 hash, and protects it with SHA1DC, a SHA-1 that detects the known collision techniques; git-bolt removes the need to trust that no undetected technique exists. A read-only Git hook keeps, on each machine, a record of the BLAKE3 digest of every object seen, and stops a fetch when a known Git ID arrives with different contents. A release can be tagged `v1.4.0+blake3-<64 hex digits>`: the digest covers every file, folder and commit in its history, so anyone who has the name can check the release with no key. The same digests can pin GitHub Actions in a lockfile, and, as an option, be written into each new commit. Its README lists Lean 4 proofs of the hashing rules, 194 tests, 67 planted faults, and two pre-registered audits by AI models with every prompt, transcript and cost published. Shared by Jean-Philippe Aumasson, a co-designer of BLAKE3.",
+      "content_text": "git-bolt, from Servil Software Factory (v3.0.1, 2026-12-16; MIT, Apache 2.0 or TGPPL), adds a 256-bit BLAKE3 digest beside every Git ID. Git names each file, folder and commit by a SHA-1 hash, and protects it with SHA1DC, a SHA-1 that detects the known collision techniques; git-bolt removes the need to trust that no undetected technique exists. A read-only Git hook keeps, on each machine, a record of the BLAKE3 digest of every object seen, and stops a fetch when a known Git ID arrives with different contents. A release can be tagged `v1.4.0+blake3-<64 hex digits>`: the digest covers every file, folder and commit in its history, so anyone who has the name can check the release with no key. The same digests can pin GitHub Actions in a lockfile, and, as an option, be written into each new commit. Its README lists Lean 4 proofs of the hashing rules, 194 tests, 67 planted faults, and two pre-registered audits by AI models with every prompt, transcript and cost published. Shared by Jean-Philippe Aumasson, a co-designer of BLAKE3.",
+      "date_published": "2026-12-16T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "git",
+        "blake3",
+        "sha-1",
+        "supply-chain",
+        "release-integrity",
+        "merkle"
+      ]
+    },
+    {
       "id": "2026-12-16-moss-maps-from-satellite-time-series",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-16-moss-maps-from-satellite-time-series.md",
       "title": "MOSS: maps at 0.2 to 1 metre drawn from 10-metre satellite images taken many times",
