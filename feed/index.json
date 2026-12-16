@@ -306,6 +306,91 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-16-oracle24shell-xdb-preauth.md"
     },
     {
+      "id": "2026-12-16-waraqa-arabic-ocr-on-cpu",
+      "date": "2026-12-16",
+      "title": "Waraqa: a 24 MB Arabic OCR for printed books that runs on an ordinary processor, and what a full benchmark changes in its comparison",
+      "kind": "release",
+      "summary": "Waraqa, from ieasybooks and released on 2026-12-12 under Apache 2.0, reads printed Arabic books, modern and classical, with a line reader of 11.78 million parameters (24 MB as ONNX, 14 MB in an 8-bit version) on an ordinary processor, at about 80 ms a line, and turns scanned PDFs into EPUB, Word, Markdown, HTML and searchable PDF; a layout model of 172 MB and a table model are added for whole books. On clean printed text it leads: across five printed sets of KITAB-Bench its average error is 2.2 per cent against 3.0 for Nuqta-0.8B and 2.6 for Nuqta-4B. Over all thirteen KITAB-Bench sets, run by Nuqta's author on GitHub, its average is 0.280 against 0.117 and 0.106, and on all 400 pages of Misraj-DocOCR 19.29 per cent against 9.20: handwriting, mixed documents, tables and manuscripts are outside what it was trained on. The same review found one Nuqta result in Waraqa's table cut short by the evaluation tool, which Waraqa's author confirmed and will fix.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "developer"
+      ],
+      "notice": {
+        "maintainer": "Softanza's OCR faculty reads its golden Arabic pages with a floor reader (5 of 8) and found all 8 with Nuqta 0.89B at 42 to 45 seconds a page. Waraqa is a printed-book reader of 24 MB on the processor, at 2 to 3 seconds a page in its authors' figures: a candidate between the two.",
+        "developer": "A comparison on 15 pages a set can reverse on the full set: Waraqa's own Misraj figure is 5.35 per cent on pages 0 to 14 and 19.23 on pages 15 to 49. Run the whole set, show the count, and check that the scoring tool did not stop a model early."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "models",
+        "data"
+      ],
+      "concerns": [
+        "correctness",
+        "sovereignty",
+        "speed"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "measure Waraqa v1 (24 MB line reader, one pinned revision, SHA-256 and Apache 2.0 recorded) on the OCR golden pages beside the floor reader, Nuqta 0.89B and OCRia-nano 1.5, Arabic first, with seconds per page on this machine's processor; score every reader on the whole golden set with the count shown, and record any run the scoring stopped early as a fault of the scoring, not of the model",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-16",
+            "routed": "2026-12-16"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "ieasybooks/waraqa",
+          "url": "https://github.com/ieasybooks/waraqa",
+          "by": "ieasybooks",
+          "read": "2026-12-16"
+        },
+        {
+          "title": "ieasybooks/waraqa-rs",
+          "url": "https://github.com/ieasybooks/waraqa-rs",
+          "by": "ieasybooks",
+          "read": "2026-12-16"
+        },
+        {
+          "title": "ieasybooks-org/waraqa (model card)",
+          "url": "https://huggingface.co/ieasybooks-org/waraqa",
+          "by": "Hugging Face",
+          "read": "2026-12-16"
+        },
+        {
+          "title": "Comparison should use the full datasets: our full-set results (issue 9)",
+          "url": "https://github.com/ieasybooks/waraqa/issues/9",
+          "by": "GitHub",
+          "read": "2026-12-16"
+        },
+        {
+          "title": "Arabic OCR benchmark predictions",
+          "url": "https://huggingface.co/datasets/SalahALHaismawi/Arabic-OCR-benchmark-predictions",
+          "by": "Hugging Face",
+          "read": "2026-12-16"
+        }
+      ],
+      "review_by": "2027-03-16",
+      "tags": [
+        "ocr",
+        "arabic",
+        "onnx",
+        "cpu",
+        "benchmarks",
+        "turath"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-16-waraqa-arabic-ocr-on-cpu.md"
+    },
+    {
       "id": "2026-12-15-agent-harness-permissions",
       "date": "2026-12-15",
       "title": "Coding agents tighten their permissions: Claude Code's sandbox, Copilot's programs, secrets in CI logs",

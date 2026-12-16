@@ -81,6 +81,25 @@
       ]
     },
     {
+      "id": "2026-12-16-waraqa-arabic-ocr-on-cpu",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-16-waraqa-arabic-ocr-on-cpu.md",
+      "title": "Waraqa: a 24 MB Arabic OCR for printed books that runs on an ordinary processor, and what a full benchmark changes in its comparison",
+      "summary": "Waraqa, from ieasybooks and released on 2026-12-12 under Apache 2.0, reads printed Arabic books, modern and classical, with a line reader of 11.78 million parameters (24 MB as ONNX, 14 MB in an 8-bit version) on an ordinary processor, at about 80 ms a line, and turns scanned PDFs into EPUB, Word, Markdown, HTML and searchable PDF; a layout model of 172 MB and a table model are added for whole books. On clean printed text it leads: across five printed sets of KITAB-Bench its average error is 2.2 per cent against 3.0 for Nuqta-0.8B and 2.6 for Nuqta-4B. Over all thirteen KITAB-Bench sets, run by Nuqta's author on GitHub, its average is 0.280 against 0.117 and 0.106, and on all 400 pages of Misraj-DocOCR 19.29 per cent against 9.20: handwriting, mixed documents, tables and manuscripts are outside what it was trained on. The same review found one Nuqta result in Waraqa's table cut short by the evaluation tool, which Waraqa's author confirmed and will fix.",
+      "content_text": "Waraqa, from ieasybooks and released on 2026-12-12 under Apache 2.0, reads printed Arabic books, modern and classical, with a line reader of 11.78 million parameters (24 MB as ONNX, 14 MB in an 8-bit version) on an ordinary processor, at about 80 ms a line, and turns scanned PDFs into EPUB, Word, Markdown, HTML and searchable PDF; a layout model of 172 MB and a table model are added for whole books. On clean printed text it leads: across five printed sets of KITAB-Bench its average error is 2.2 per cent against 3.0 for Nuqta-0.8B and 2.6 for Nuqta-4B. Over all thirteen KITAB-Bench sets, run by Nuqta's author on GitHub, its average is 0.280 against 0.117 and 0.106, and on all 400 pages of Misraj-DocOCR 19.29 per cent against 9.20: handwriting, mixed documents, tables and manuscripts are outside what it was trained on. The same review found one Nuqta result in Waraqa's table cut short by the evaluation tool, which Waraqa's author confirmed and will fix.",
+      "date_published": "2026-12-16T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "ocr",
+        "arabic",
+        "onnx",
+        "cpu",
+        "benchmarks",
+        "turath"
+      ]
+    },
+    {
       "id": "2026-12-15-agent-harness-permissions",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-15-agent-harness-permissions.md",
       "title": "Coding agents tighten their permissions: Claude Code's sandbox, Copilot's programs, secrets in CI logs",
