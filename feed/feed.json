@@ -7,6 +7,78 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-17-alien-language-stack",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-17-alien-language-stack.md",
+      "title": "Alien: one S-expression language for systems, web, mobile, databases and machine learning, with proofs extracted to Lean",
+      "summary": "Yariv Sadan opened Alien (MIT, created on GitHub 2026-12-02) as a language and a whole software stack written in it, compiler included. Alien source is S-expressions (`.aln` files), compiled without libc through its own intermediate form to ten targets (x86-64, AArch64, wasm32). From pure code the compiler extracts Lean 4 contracts, and the repository adds hand-written Lean models of protocols and state machines, kept at zero unproved steps. For human review, any source file can be rendered in nine familiar syntaxes. Around the language sit a standard library, an ML stack, a web stack, a database, a column warehouse, a mobile UI engine, a game kit, an operating system and a browser. Its README claims each part beats a common baseline, for example compiles 19 times faster than C and 1.21 to 1.32 times GCC's speed on 11 of 14 benchmarks; these are its author's measurements.",
+      "content_text": "Yariv Sadan opened Alien (MIT, created on GitHub 2026-12-02) as a language and a whole software stack written in it, compiler included. Alien source is S-expressions (`.aln` files), compiled without libc through its own intermediate form to ten targets (x86-64, AArch64, wasm32). From pure code the compiler extracts Lean 4 contracts, and the repository adds hand-written Lean models of protocols and state machines, kept at zero unproved steps. For human review, any source file can be rendered in nine familiar syntaxes. Around the language sit a standard library, an ML stack, a web stack, a database, a column warehouse, a mobile UI engine, a game kit, an operating system and a browser. Its README claims each part beats a common baseline, for example compiles 19 times faster than C and 1.21 to 1.32 times GCC's speed on 11 of 14 benchmarks; these are its author's measurements.",
+      "date_published": "2026-12-17T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "programming-languages",
+        "lean4",
+        "formal-verification",
+        "agents",
+        "s-expressions"
+      ]
+    },
+    {
+      "id": "2026-12-17-cokv-kv-page-ownership",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-17-cokv-kv-page-ownership.md",
+      "title": "CoKV: the GPUs of one serving instance share the cache of coding agents, each page kept by one owner",
+      "summary": "CoKV, by Zezhou Wang, Chenxingyu Zhao, Xiangyu Gao and Arvind Krishnamurthy (arXiv 2612.23532, 2026-12-15), serves coding agents, whose long contexts grow by short additions and whose model calls reuse most of their cached attention state (the KV cache). In a serving instance that splits attention across GPUs, each GPU usually keeps a private cache, so loading a prefix from host memory goes through one PCIe link and can stall all the GPUs, which run in step. CoKV keeps one prefix directory on every GPU and gives each cached page one owner, which stores it across memory tiers and sends it to the others over NVLink. Loads then use every GPU's PCIe link, each shared prefix is stored once, and requests can go to the least loaded GPU. On eight B200 GPUs serving GLM-5.3 with real coding-agent traces it reports up to 37 per cent more prefill throughput and a 95th-percentile time to first token 5 times lower than SGLang HiCache and an emulation of LMCache.",
+      "content_text": "CoKV, by Zezhou Wang, Chenxingyu Zhao, Xiangyu Gao and Arvind Krishnamurthy (arXiv 2612.23532, 2026-12-15), serves coding agents, whose long contexts grow by short additions and whose model calls reuse most of their cached attention state (the KV cache). In a serving instance that splits attention across GPUs, each GPU usually keeps a private cache, so loading a prefix from host memory goes through one PCIe link and can stall all the GPUs, which run in step. CoKV keeps one prefix directory on every GPU and gives each cached page one owner, which stores it across memory tiers and sends it to the others over NVLink. Loads then use every GPU's PCIe link, each shared prefix is stored once, and requests can go to the least loaded GPU. On eight B200 GPUs serving GLM-5.3 with real coding-agent traces it reports up to 37 per cent more prefill throughput and a 95th-percentile time to first token 5 times lower than SGLang HiCache and an emulation of LMCache.",
+      "date_published": "2026-12-17T00:00:00Z",
+      "tags": [
+        "paper",
+        "watch",
+        "advice",
+        "kv-cache",
+        "llm-serving",
+        "coding-agents",
+        "prefill",
+        "multi-gpu"
+      ]
+    },
+    {
+      "id": "2026-12-17-mmapq-memory-mapped-queue",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-17-mmapq-memory-mapped-queue.md",
+      "title": "mmapq: many processes append to one ordered history through memory-mapped files, with no broker",
+      "summary": "mmapq, from Algoteq Labs (C, BSD 3-Clause, with Rust and Python bindings), is a queue between processes on one Linux host made only of memory-mapped files: up to 256 writers append to one ordered, indexed history with no broker and no daemon, and any reader can replay it from any index. Its one rule is \"write first, claim last\": a message is written whole, then published by one atomic compare-and-swap of its header, so a writer killed at any instruction leaves no partial message and recovery is a scan, not a repair. Its author reports a median round trip of about 280 ns between two processes, and on 2026-12-16 30.9 million 64-byte messages a second from one writer on a laptop, 20.9 million from three writers, with all 606 million messages read back and checked. Messages are not synchronised to disk one by one.",
+      "content_text": "mmapq, from Algoteq Labs (C, BSD 3-Clause, with Rust and Python bindings), is a queue between processes on one Linux host made only of memory-mapped files: up to 256 writers append to one ordered, indexed history with no broker and no daemon, and any reader can replay it from any index. Its one rule is \"write first, claim last\": a message is written whole, then published by one atomic compare-and-swap of its header, so a writer killed at any instruction leaves no partial message and recovery is a scan, not a repair. Its author reports a median round trip of about 280 ns between two processes, and on 2026-12-16 30.9 million 64-byte messages a second from one writer on a laptop, 20.9 million from three writers, with all 606 million messages read back and checked. Messages are not synchronised to disk one by one.",
+      "date_published": "2026-12-17T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "ipc",
+        "memory-mapped-files",
+        "queues",
+        "event-sourcing",
+        "lock-free"
+      ]
+    },
+    {
+      "id": "2026-12-17-nigercodex-open-niger-directory",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-17-nigercodex-open-niger-directory.md",
+      "title": "NigerCodex: 7,133 structures of Niger, dated economic figures and an open API, under CC BY 4.0 and ODbL",
+      "summary": "NigerCodex, built by Ahmed Acha H. in Niamey, gathers in one free site, with no sign-up, a directory of 7,133 companies, schools, pharmacies, institutions and services across Niger's eight regions (3,736 in Niamey), with telephone, WhatsApp and directions; a page for each region; an economic observatory where every figure carries its source and year (population 27.9 million, World Bank 2025; growth forecast 7.0 per cent for 2026, IMF); and practical guides such as creating a company. The same data is served as JSON by an API that needs no key. The site states its licence: CC BY 4.0 for its data, ODbL for the directory records filled automatically from OpenStreetMap and Overture Maps. Records checked by hand are marked as verified.",
+      "content_text": "NigerCodex, built by Ahmed Acha H. in Niamey, gathers in one free site, with no sign-up, a directory of 7,133 companies, schools, pharmacies, institutions and services across Niger's eight regions (3,736 in Niamey), with telephone, WhatsApp and directions; a page for each region; an economic observatory where every figure carries its source and year (population 27.9 million, World Bank 2025; growth forecast 7.0 per cent for 2026, IMF); and practical guides such as creating a company. The same data is served as JSON by an API that needs no key. The site states its licence: CC BY 4.0 for its data, ODbL for the directory records filled automatically from OpenStreetMap and Overture Maps. Records checked by hand are marked as verified.",
+      "date_published": "2026-12-17T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "niger",
+        "open-data",
+        "directory",
+        "api",
+        "west-africa"
+      ]
+    },
+    {
       "id": "2026-12-16-autofa-failure-analysis",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-16-autofa-failure-analysis.md",
       "title": "AutoFA: reading why an agent failed, and whether the model, the harness or the grader is at fault",
