@@ -2,6 +2,31 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Rattle: a Rust-like language whose programs are proved correct down to the bytes the processor runs
+
+- id: 2026-12-19-rattle-verified-rust-like-language
+- date: 2026-12-19
+- level: advice
+- kind: release
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-19-rattle-verified-rust-like-language.md
+
+Anthropic published Rattle on 2026-12-17 (Apache 2.0) as a research preview: a Rust-like, dependently typed language in which each function carries `requires` and `ensures` contracts, lifted into proof obligations over the compiler's intermediate form (MIR) and checked by AnTT, a new proof assistant shipped with it. The compiler's backends are themselves proved to preserve each program's meaning down to an x86-64 Linux executable, against a formal model of the x86 processor and of Linux that boots Linux on four processors and runs GCC, Python, nginx and Doom. Its demonstrations include a verified compiler whose theorem is one line, a verified zlib whose decompression runs about 1.5 times as fast as libdeflate in a first benchmark, a ray tracer proved from the physics down to floating point, and nearly all of Lean's Mathlib translated into AnTT. Its threat model lists what is trusted (the AnTT kernel, the front end, the machine model, the build) and its known holes. It is written to be worked on with AI models, with two Agent Skills included.
+
+For each reader:
+- maintainer: Haro aims at programs written by agents and proved (HARO-PROOF-01), and Testoor's evidence ladder has formal proof as its top rung. Rattle is a complete worked case of that top rung: contracts in the code, proofs checked by a small kernel, and a page that names every trusted part.
+- developer: A function whose caller must prove `index < length` needs no bounds check, and the proof costs nothing at run time. The rest of what Rattle guarantees is bounded by its threat model: no undefined behaviour and the contract of main, assuming the trusted base and the machine model are right.
+- learner: A proof of a program says nothing beyond its trusted base. Rattle lists that base by name, and that list is the first thing to read about any verified system.
+
+Proposed:
+- haro: read Rattle as the reference for HARO-PROOF-01: how requires and ensures contracts become proof obligations over an intermediate form, how its threat model names the trusted base and the known holes, and how its two Agent Skills guide a model through proofs; take what Haro can use, with no change to Haro's own syntax (routed)
+
+Sources:
+- anthropics/rattle: https://github.com/anthropics/rattle
+- Rattle threat model: https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md
+- A verified zlib in Rattle: https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/README.md
+
 ## Alien: one S-expression language for systems, web, mobile, databases and machine learning, with proofs extracted to Lean
 
 - id: 2026-12-17-alien-language-stack

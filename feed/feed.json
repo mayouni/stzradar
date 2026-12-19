@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-19-rattle-verified-rust-like-language",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-19-rattle-verified-rust-like-language.md",
+      "title": "Rattle: a Rust-like language whose programs are proved correct down to the bytes the processor runs",
+      "summary": "Anthropic published Rattle on 2026-12-17 (Apache 2.0) as a research preview: a Rust-like, dependently typed language in which each function carries `requires` and `ensures` contracts, lifted into proof obligations over the compiler's intermediate form (MIR) and checked by AnTT, a new proof assistant shipped with it. The compiler's backends are themselves proved to preserve each program's meaning down to an x86-64 Linux executable, against a formal model of the x86 processor and of Linux that boots Linux on four processors and runs GCC, Python, nginx and Doom. Its demonstrations include a verified compiler whose theorem is one line, a verified zlib whose decompression runs about 1.5 times as fast as libdeflate in a first benchmark, a ray tracer proved from the physics down to floating point, and nearly all of Lean's Mathlib translated into AnTT. Its threat model lists what is trusted (the AnTT kernel, the front end, the machine model, the build) and its known holes. It is written to be worked on with AI models, with two Agent Skills included.",
+      "content_text": "Anthropic published Rattle on 2026-12-17 (Apache 2.0) as a research preview: a Rust-like, dependently typed language in which each function carries `requires` and `ensures` contracts, lifted into proof obligations over the compiler's intermediate form (MIR) and checked by AnTT, a new proof assistant shipped with it. The compiler's backends are themselves proved to preserve each program's meaning down to an x86-64 Linux executable, against a formal model of the x86 processor and of Linux that boots Linux on four processors and runs GCC, Python, nginx and Doom. Its demonstrations include a verified compiler whose theorem is one line, a verified zlib whose decompression runs about 1.5 times as fast as libdeflate in a first benchmark, a ray tracer proved from the physics down to floating point, and nearly all of Lean's Mathlib translated into AnTT. Its threat model lists what is trusted (the AnTT kernel, the front end, the machine model, the build) and its known holes. It is written to be worked on with AI models, with two Agent Skills included.",
+      "date_published": "2026-12-19T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "formal-verification",
+        "programming-languages",
+        "proof-assistant",
+        "verified-compiler",
+        "x86-model",
+        "agents"
+      ]
+    },
+    {
       "id": "2026-12-17-alien-language-stack",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-17-alien-language-stack.md",
       "title": "Alien: one S-expression language for systems, web, mobile, databases and machine learning, with proofs extracted to Lean",
