@@ -7,6 +7,24 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-19-microsoft-hybrid-cryptography-2027",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-19-microsoft-hybrid-cryptography-2027.md",
+      "title": "Microsoft brings its move to hybrid cryptography forward to the end of 2027, and joins an effort to change algorithms by configuration",
+      "summary": "On 2026-12-18 Mark Russinovich, CTO of Microsoft Azure, wrote that discoveries by frontier AI labs show AI can find new attacks on the mathematics behind today's cryptography, and that Microsoft moves its target for its critical products and services to hybrid cryptography, classical and post-quantum algorithms used together, from 2029 to the end of 2027, with a plan and roadmap in late January 2027. Microsoft joined the Post-Quantum Cryptography Alliance of the Linux Foundation, to set an industry standard for cryptographic agility: changing an algorithm through a configuration update instead of rewriting each application. In early 2027 its security products will add a cryptographic inventory of certificates, algorithms, libraries and dependencies across applications, infrastructure and source code. Its advice for today: build a living inventory, move to hybrid cryptography on post-quantum standards, use TLS 1.3 everywhere, and isolate what cannot be upgraded in time.",
+      "content_text": "On 2026-12-18 Mark Russinovich, CTO of Microsoft Azure, wrote that discoveries by frontier AI labs show AI can find new attacks on the mathematics behind today's cryptography, and that Microsoft moves its target for its critical products and services to hybrid cryptography, classical and post-quantum algorithms used together, from 2029 to the end of 2027, with a plan and roadmap in late January 2027. Microsoft joined the Post-Quantum Cryptography Alliance of the Linux Foundation, to set an industry standard for cryptographic agility: changing an algorithm through a configuration update instead of rewriting each application. In early 2027 its security products will add a cryptographic inventory of certificates, algorithms, libraries and dependencies across applications, infrastructure and source code. Its advice for today: build a living inventory, move to hybrid cryptography on post-quantum standards, use TLS 1.3 everywhere, and isolate what cannot be upgraded in time.",
+      "date_published": "2026-12-19T00:00:00Z",
+      "tags": [
+        "security",
+        "learn",
+        "advice",
+        "post-quantum",
+        "hybrid-cryptography",
+        "crypto-agility",
+        "ml-kem",
+        "tls"
+      ]
+    },
+    {
       "id": "2026-12-19-rattle-verified-rust-like-language",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-19-rattle-verified-rust-like-language.md",
       "title": "Rattle: a Rust-like language whose programs are proved correct down to the bytes the processor runs",

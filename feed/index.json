@@ -6,6 +6,70 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2026-12-19-microsoft-hybrid-cryptography-2027",
+      "date": "2026-12-19",
+      "title": "Microsoft brings its move to hybrid cryptography forward to the end of 2027, and joins an effort to change algorithms by configuration",
+      "kind": "security",
+      "summary": "On 2026-12-18 Mark Russinovich, CTO of Microsoft Azure, wrote that discoveries by frontier AI labs show AI can find new attacks on the mathematics behind today's cryptography, and that Microsoft moves its target for its critical products and services to hybrid cryptography, classical and post-quantum algorithms used together, from 2029 to the end of 2027, with a plan and roadmap in late January 2027. Microsoft joined the Post-Quantum Cryptography Alliance of the Linux Foundation, to set an industry standard for cryptographic agility: changing an algorithm through a configuration update instead of rewriting each application. In early 2027 its security products will add a cryptographic inventory of certificates, algorithms, libraries and dependencies across applications, infrastructure and source code. Its advice for today: build a living inventory, move to hybrid cryptography on post-quantum standards, use TLS 1.3 everywhere, and isolate what cannot be upgraded in time.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "developer"
+      ],
+      "notice": {
+        "maintainer": "Softanza's security desk decided on 2026-12-10 to take a cryptographic inventory first, then move key exchange to ML-KEM hybrids and signatures to P-384, by the first half of 2027. Microsoft's plan has the same order and a later date; what it adds is the aim that an algorithm changes by configuration, with no rewrite.",
+        "developer": "Hybrid key exchange combines a classical and a post-quantum algorithm, so the connection stays safe if either one is broken. Writing the algorithm as a named setting, read in one place, is what lets the next change be a configuration update."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "security"
+      ],
+      "concerns": [
+        "trust",
+        "sovereignty"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.security",
+          "do": "for the inventory decided under RADAR-CRYPTOW50-01, record beside each finding the one setting that would change its algorithm, and count the findings that need a code change instead; and read the Post-Quantum Cryptography Alliance's agility effort and Microsoft's roadmap when they are published, announced for late January 2027",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-19",
+            "routed": "2026-12-19"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Accelerating the transition to stronger cryptography",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+          "by": "Mark Russinovich, Microsoft",
+          "read": "2026-12-19"
+        },
+        {
+          "title": "Joint statement on transition to post-quantum cryptography",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+          "by": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, Oracle",
+          "read": "2026-12-19"
+        }
+      ],
+      "review_by": "2027-02-15",
+      "tags": [
+        "post-quantum",
+        "hybrid-cryptography",
+        "crypto-agility",
+        "ml-kem",
+        "tls"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-19-microsoft-hybrid-cryptography-2027.md"
+    },
+    {
       "id": "2026-12-19-rattle-verified-rust-like-language",
       "date": "2026-12-19",
       "title": "Rattle: a Rust-like language whose programs are proved correct down to the bytes the processor runs",
