@@ -6,6 +6,79 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2026-12-19-llm-wasm-browser-inference",
+      "date": "2026-12-19",
+      "title": "llm.wasm: language models in a web page from a 24 KB WebAssembly module, within about 6 per cent of native llama.cpp",
+      "kind": "release",
+      "summary": "llm.wasm, by Siavash Fathi (MIT, created 2026-12-08), runs Qwen3, Qwen3.5 and Qwen4 models from GGUF files in the browser, with an engine written directly in WebAssembly text (WAT) for the processor and in WGSL for WebGPU, and no C, Rust or Emscripten beneath; the code was written by AI coding agents under its author's direction. A Qwen3 model needs a 24 KB module. On an AMD Ryzen AI 7 laptop, Qwen3-0.6B decodes at 64.4 tokens a second on four threads against 68.4 for native llama.cpp, and at 108 on WebGPU against 102 for llama.cpp's Vulkan backend; on an Apple M4 Max, the 35-billion-parameter Qwen4-35B-A3B runs in Chrome at about 73 tokens a second, as native llama.cpp on Metal. Greedy output matches llama.cpp, and every figure links to its raw data. The page also chats with images and tools, and has a code mode where the model writes a small web app, runs it in a sandbox and fixes it from the errors.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "developer"
+      ],
+      "notice": {
+        "maintainer": "Softanza runs a model in Aïcha's page through its engine built for wasm32-wasi: 7.5 MB, one thread, about 100 ms a line for the encoder. llm.wasm shows what a browser engine reaches with Web Workers in lockstep over shared memory, relaxed SIMD and WebGPU: within a few per cent of native.",
+        "developer": "Threads in WebAssembly need a page served with cross-origin isolation (COOP and COEP headers); without them the engine falls back to one thread. Its workers run the same forward pass in step and meet at atomic barriers on one shared memory."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "models",
+        "web",
+        "devices"
+      ],
+      "concerns": [
+        "speed",
+        "sovereignty"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "measure llm.wasm beside the engine's own wasm build on the name-the-line sets in Chrome (Qwen3-0.6B, same quantisation, same lines), in milliseconds per line and in answers matching native; and take for the engine's wasm build what lets llm.wasm run near native: workers in lockstep over one shared memory with atomic barriers, relaxed SIMD with fallbacks, and a WebGPU path",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-19",
+            "routed": "2026-12-19"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "siaf/llm-wasm",
+          "url": "https://github.com/siaf/llm-wasm",
+          "by": "Siavash Fathi",
+          "read": "2026-12-19"
+        },
+        {
+          "title": "llm.wasm white paper",
+          "url": "https://github.com/siaf/llm-wasm/blob/main/docs/white-paper.md",
+          "by": "Siavash Fathi",
+          "read": "2026-12-19"
+        },
+        {
+          "title": "llm.asm",
+          "url": "https://github.com/alesha-pro/llm.asm",
+          "by": "alesha-pro",
+          "read": "2026-12-19"
+        }
+      ],
+      "review_by": "2027-03-19",
+      "tags": [
+        "webassembly",
+        "webgpu",
+        "local-inference",
+        "browser",
+        "gguf",
+        "agent-written-code"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-19-llm-wasm-browser-inference.md"
+    },
+    {
       "id": "2026-12-19-microsoft-hybrid-cryptography-2027",
       "date": "2026-12-19",
       "title": "Microsoft brings its move to hybrid cryptography forward to the end of 2027, and joins an effort to change algorithms by configuration",
