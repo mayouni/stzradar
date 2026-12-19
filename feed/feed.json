@@ -44,6 +44,24 @@
       ]
     },
     {
+      "id": "2026-12-19-switchyard-model-handoff",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-19-switchyard-model-handoff.md",
+      "title": "NeMo Switchyard and Nemotron 3.5 Decision: a capable model starts a coding task, and a small decision model chooses when a cheaper one takes over",
+      "summary": "NVIDIA's NeMo Switchyard (Apache 2.0, v0.5.0 on 2026-12-18) sits between an application and its model providers, keeps their OpenAI and Anthropic interfaces, and routes each call to a model by a policy. Its policies include Stage, which starts on one model and switches after a tool error or a context compaction, and Composite, which asks a decision model at the start of each session how to run it. Nemotron 3.5 Decision (8.49 billion parameters, OpenMDW 1.1) is that decision model: it reads the evidence and answers with choices, probabilities or scores, and can be fine-tuned on one's own labelled decisions. Switchyard's published DeepSWE results, three runs of 113 tasks: Composite solved 245 of 339 attempts like the strong model alone, at 28.7 per cent lower model cost; with open models, 252 of 339 at about 75 dollars a run against 259 at about 110. An NVIDIA post of 2026-12-18 reports a fine-tuned handoff policy cutting coding-model spend by 44.2 per cent on Terminal-Bench 2.1 at a similar solve rate, and by 39 per cent on DeepSWE 1.1 at 2.95 points lower.",
+      "content_text": "NVIDIA's NeMo Switchyard (Apache 2.0, v0.5.0 on 2026-12-18) sits between an application and its model providers, keeps their OpenAI and Anthropic interfaces, and routes each call to a model by a policy. Its policies include Stage, which starts on one model and switches after a tool error or a context compaction, and Composite, which asks a decision model at the start of each session how to run it. Nemotron 3.5 Decision (8.49 billion parameters, OpenMDW 1.1) is that decision model: it reads the evidence and answers with choices, probabilities or scores, and can be fine-tuned on one's own labelled decisions. Switchyard's published DeepSWE results, three runs of 113 tasks: Composite solved 245 of 339 attempts like the strong model alone, at 28.7 per cent lower model cost; with open models, 252 of 339 at about 75 dollars a run against 259 at about 110. An NVIDIA post of 2026-12-18 reports a fine-tuned handoff policy cutting coding-model spend by 44.2 per cent on Terminal-Bench 2.1 at a similar solve rate, and by 39 per cent on DeepSWE 1.1 at 2.95 points lower.",
+      "date_published": "2026-12-19T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "model-routing",
+        "coding-agents",
+        "cost",
+        "nemotron",
+        "handoff"
+      ]
+    },
+    {
       "id": "2026-12-17-alien-language-stack",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-17-alien-language-stack.md",
       "title": "Alien: one S-expression language for systems, web, mobile, databases and machine learning, with proofs extracted to Lean",

@@ -144,6 +144,83 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-19-rattle-verified-rust-like-language.md"
     },
     {
+      "id": "2026-12-19-switchyard-model-handoff",
+      "date": "2026-12-19",
+      "title": "NeMo Switchyard and Nemotron 3.5 Decision: a capable model starts a coding task, and a small decision model chooses when a cheaper one takes over",
+      "kind": "release",
+      "summary": "NVIDIA's NeMo Switchyard (Apache 2.0, v0.5.0 on 2026-12-18) sits between an application and its model providers, keeps their OpenAI and Anthropic interfaces, and routes each call to a model by a policy. Its policies include Stage, which starts on one model and switches after a tool error or a context compaction, and Composite, which asks a decision model at the start of each session how to run it. Nemotron 3.5 Decision (8.49 billion parameters, OpenMDW 1.1) is that decision model: it reads the evidence and answers with choices, probabilities or scores, and can be fine-tuned on one's own labelled decisions. Switchyard's published DeepSWE results, three runs of 113 tasks: Composite solved 245 of 339 attempts like the strong model alone, at 28.7 per cent lower model cost; with open models, 252 of 339 at about 75 dollars a run against 259 at about 110. An NVIDIA post of 2026-12-18 reports a fine-tuned handoff policy cutting coding-model spend by 44.2 per cent on Terminal-Bench 2.1 at a similar solve rate, and by 39 per cent on DeepSWE 1.1 at 2.95 points lower.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "developer"
+      ],
+      "notice": {
+        "maintainer": "Softanza places each task on a model (model placement, MP4 and MP5 still open) and journals every model call. Switchyard measures the same choice made during a task: which model starts, which events move the work to another, and the cost counted with the decision calls and the cache lost by switching.",
+        "developer": "Switching models mid-task breaks the reuse of the cached prefix; Switchyard's own notes say so and add cache-aware switching in 0.5.0. A cost figure for routing that omits the router's calls and the lost cache is too low."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "models",
+        "agents"
+      ],
+      "concerns": [
+        "cost",
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "for model placement (MP4, MP5), measure a handoff policy on CODEBENCH: a capable model starts, a small local model takes over on a decision, with the switch events named (tool error, context compaction), three repeats per policy, and the cost counted with the decision calls and the prefix cache lost by each switch, from the model-call journal",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-19",
+            "routed": "2026-12-19"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "NVIDIA-NeMo/Switchyard",
+          "url": "https://github.com/NVIDIA-NeMo/Switchyard",
+          "by": "NVIDIA",
+          "read": "2026-12-19"
+        },
+        {
+          "title": "Switchyard benchmarks",
+          "url": "https://github.com/NVIDIA-NeMo/Switchyard/blob/main/docs/benchmarks.md",
+          "by": "NVIDIA",
+          "read": "2026-12-19"
+        },
+        {
+          "title": "NVIDIA-Nemotron-3.5-Decision-8B-BF16 (model card)",
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+          "by": "NVIDIA",
+          "read": "2026-12-19"
+        },
+        {
+          "title": "Nemotron 3.5 Decision fine-tuning recipe",
+          "url": "https://docs.nvidia.com/nemo/automodel/recipes-e2e-examples/nemotron-3-5-decision",
+          "by": "NVIDIA",
+          "read": "2026-12-19"
+        }
+      ],
+      "review_by": "2027-03-19",
+      "tags": [
+        "model-routing",
+        "coding-agents",
+        "cost",
+        "nemotron",
+        "handoff"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-19-switchyard-model-handoff.md"
+    },
+    {
       "id": "2026-12-17-alien-language-stack",
       "date": "2026-12-17",
       "title": "Alien: one S-expression language for systems, web, mobile, databases and machine learning, with proofs extracted to Lean",
