@@ -6,7 +6,7 @@
   "date": "2026-12-19",
   "title": "Sirocco-ASR-v1: open-weights Arabic speech recognition, first on the Open Universal Arabic ASR Leaderboard, with word timestamps and a confidence score",
   "kind": "release",
-  "summary": "ai71 released Sirocco-ASR-v1 on 2026-12-07: a 2.1-billion-parameter model for Modern Standard Arabic and its dialects, fine-tuned from Cohere's cohere-transcribe-arabic (Apache 2.0) on about 36,000 hours of speech weighted toward dialects, with a second decoding branch added: a 34-million-parameter CTC head that checks every candidate transcript against the audio, stops transcripts that outrun the speech, and gives word timestamps (median 52 ms from a forced aligner on FLEURS) and a confidence score. The leaderboard's maintainers scored the released files at 19.34 per cent average word error over six test sets, first of 43 models; in ai71's own run of 13 systems it is the lowest open model on Gulf, Yemeni and Maghrebi speech, while Maghrebi stays above 57 per cent for every open model. Its write-up gives the failures by kind: loops fell from 35 to none against the base model, transcripts running past the speech from 38 to 13, and empty transcripts of very short clips rose from 8 to 46. The weights are under CC BY-NC 4.0, for research and other non-commercial use.",
+  "summary": "ai71 released Sirocco-ASR-v1 on 2026-12-07: a 2.1-billion-parameter model for Modern Standard Arabic and its dialects, fine-tuned from Cohere's cohere-transcribe-arabic (Apache 2.0) on about 36,000 hours of speech weighted toward dialects, with a second decoding branch added: a 34-million-parameter CTC head that checks every candidate transcript against the audio, stops transcripts that outrun the speech, and gives word timestamps (median 52 ms from a forced aligner on FLEURS) and a confidence score. The leaderboard's maintainers scored the released files at 19.34 per cent average word error over six test sets, first of 43 models; in ai71's own run of 13 systems it is the lowest open model on Gulf, Yemeni and Maghrebi speech, while Maghrebi stays above 57 per cent for every open model. Its write-up gives the failures by kind: loops fell from 35 to none against the base model, transcripts running past the speech from 38 to 13, and empty transcripts of very short clips rose from 8 to 46. The weights are under CC BY-NC 4.0, for research and other non-commercial use. Softanza measured it the same day on its 15 FLEURS Arabic recordings beside Voxtral: with numbers written as digits, 3.4 per cent character error and 13.2 per cent word error, against Voxtral's 3.7 and 13.9.",
   "stance": "learn",
   "relevance": "medium",
   "level": "advice",
@@ -15,7 +15,7 @@
     "developer"
   ],
   "notice": {
-    "maintainer": "Softanza's phone voice tier measured Voxtral on Arabic at 3.7 per cent character error. Sirocco is listed first for Arabic and its dialects, under a non-commercial licence; its base model, under Apache 2.0, is the one Softanza could ship.",
+    "maintainer": "On Softanza's 15 FLEURS Arabic recordings, Sirocco with numbers written as digits makes 3.4 per cent character error against Voxtral's 3.7, at 11.6 GB of memory against 3.2. Its licence is non-commercial, so Voxtral, under Apache 2.0, stays the Arabic hearer Softanza ships.",
     "developer": "An average error rate hides the failures that matter most in speech: loops, transcripts that continue after the speech ends, empty answers to short clips. Sirocco's write-up counts each kind separately, and a CTC head gives the timestamps and confidence a voice interface needs."
   },
   "areas": [
@@ -32,15 +32,26 @@
   "actions": [
     {
       "area": "stzlib.intelligence",
-      "do": "measure Sirocco-ASR-v1 for research and its Apache 2.0 base, cohere-transcribe-arabic, beside Voxtral on the phone voice tier's Arabic clips, scored with the leaderboard's normalisation; count loops, transcripts past the speech and empty transcripts apart from the average; and keep the Principal's two questions apart: the 4.27 GB download, and any commercial use of Sirocco's weights",
-      "state": "routed",
+      "do": "measure Sirocco-ASR-v1 for research beside Voxtral on the phone voice tier's 15 FLEURS Arabic recordings, with the scorer of Voxtral's figures, and count loops, transcripts past the speech and empty transcripts apart from the average",
+      "state": "done",
       "dates": {
         "proposed": "2026-12-19",
-        "routed": "2026-12-19"
+        "routed": "2026-12-19",
+        "done": "2026-12-19"
+      }
+    },
+    {
+      "area": "stzlib.intelligence",
+      "do": "measure Sirocco's Apache 2.0 base, cohere-transcribe-arabic, beside it; its download sits behind a Hugging Face account, which is the Principal's",
+      "state": "declined",
+      "dates": {
+        "proposed": "2026-12-19",
+        "routed": "2026-12-19",
+        "declined": "2026-12-19"
       }
     }
   ],
-  "status": "routed",
+  "status": "done",
   "confidence": "read",
   "sources": [
     {
@@ -74,7 +85,8 @@
     "arabic",
     "dialects",
     "ctc",
-    "open-weights"
+    "open-weights",
+    "measured"
   ]
 }
 ```
@@ -136,11 +148,36 @@ listed first for Arabic and its dialects, and its write-up teaches how to measur
 kind, as the AutoFA and Waraqa entries of this week also ask, and the confidence and timestamps a voice interface uses
 to ask again or to highlight a word. For a product, its Apache 2.0 base model is the one Softanza can ship as is.
 
+## What we measured
+
+The Principal approved the 4.27 GB download, and Softanza ran Sirocco on the 15 FLEURS Arabic recordings (Modern
+Standard Arabic read aloud, 179 seconds) that Voxtral heard on 2026-12-02, with the same scorer. "Marks set aside"
+reads the hamza, the madda, the final alef maqsura, the ta marbuta and the short-vowel marks as the same letter on
+both sides, since writers and models put them in or leave them out freely.
+
+| model | character errors | marks set aside | word errors | marks set aside |
+|---|---|---|---|---|
+| Voxtral Arabic, 4-bit | 3.7% | 1.7% | 13.9% | 6.1% |
+| Sirocco, numbers as words (its default) | 5.3% | 3.4% | 13.2% | 4.8% |
+| Sirocco, numbers as digits | **3.4%** | **1.2%** | **13.2%** | **4.5%** |
+
+- **With numbers written as digits, as FLEURS writes them, Sirocco leads on all four counts.** Its default writes
+  numbers as words ("ألف وتسعمائة تمانية وثمانين" for "1988"); two recordings with numbers hold 49 of its 51
+  character errors, and on the other 13 it makes 2 where Voxtral makes 16.
+- **Both mishear the same time of day**: the reference reads "06:30 و 07:30", and both write "36 و 37".
+- **The 30 transcripts are free of loops, of text past the speech and of empty answers.**
+- **It costs memory**: 11.6 GB at its peak in float32 on a CPU, against Voxtral's 3.2 GB file, and 236 seconds for
+  the 179 seconds of audio on four threads. Voxtral writes while it listens; Sirocco hears the whole recording first.
+
+The model's own Python file was read in full and run from a folder of its own. The transcripts, the run script and
+the scorer are in stzlib, `base/test/clusterbench` (commit ee2a601a4).
+
 ## What we do
 
-- Send to the intelligence desk: measure Sirocco for research and its Apache 2.0 base beside Voxtral on Arabic clips,
-  with failures counted by kind; the 4.27 GB download and any commercial use are the Principal's.
-- Look again by 2027-03-19.
+- Keep Voxtral, under Apache 2.0, as the Arabic hearer Softanza ships; Sirocco serves as the measure of what a
+  dialect-trained hearer reaches, for research.
+- Commercial use of Sirocco's weights is a request to ai71, which is the Principal's.
+- Measure both again on dialect recordings when the court holds them, and look again by 2027-03-19.
 
 ## Sources
 
