@@ -4,6 +4,7 @@
 {
   "id": "2026-12-19-nvidia-noca-computer-use-controls",
   "date": "2026-12-19",
+  "updated": "2026-12-20",
   "title": "NVIDIA NOCA keeps a computer-use agent within its task by five controls that run outside the model",
   "kind": "release",
   "summary": "NVIDIA Research published on 2026-12-18 how NOCA, NVIDIA-Labs Open Computer Agent (Apache 2.0), keeps an agent that operates a desktop, a browser and a terminal within the task it was given. The model only proposes; code outside it decides. Five controls do this: credentials stay on the host and never enter the agent's sandbox (OpenShell); each action carries the identity and version of the screen it was chosen from, and is refused if the screen changed; an action whose outcome is unknown after an interruption is resolved from a fresh look at the machine, never replayed; a person's approval is bound to the exact call and its arguments and is used once; and a task counts as done only when each requirement cites an observation recorded during the run. With these controls on, Claude Opus 5.5 reaches 88.1 per cent on OSWorld 1.0 and 76.4 per cent on WebArena-Verified, one attempt per task. The post states where the boundary ends: the agent holds the full rights of the account it acts through.",
@@ -28,7 +29,8 @@
   "confidence": "read",
   "sources": [
     { "title": "Five Controls That Help Keep Computer-Use Agents Within Scope", "url": "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope", "by": "NVIDIA Research (Joe Li, Abhishek Pillai, Samir Kumar Nayak, Yuan Chen, Samyak Shrimali)", "read": "2026-12-19" },
-    { "title": "NVIDIA/NOCA", "url": "https://github.com/NVIDIA/NOCA", "by": "NVIDIA", "read": "2026-12-19" }
+    { "title": "NVIDIA/NOCA", "url": "https://github.com/NVIDIA/NOCA", "by": "NVIDIA", "read": "2026-12-19" },
+    { "title": "NOCA CLI guide (docs/cli/README.md)", "url": "https://github.com/NVIDIA/NOCA/blob/main/docs/cli/README.md", "by": "NVIDIA", "read": "2026-12-20" }
   ],
   "review_by": "2027-02-19",
   "tags": ["nvidia", "noca", "openshell", "agents", "computer-use", "approvals", "sandbox"]
@@ -76,6 +78,20 @@ With the controls on, one attempt per task, graded by each benchmark's own evalu
 cent on OSWorld 1.0 (360 tasks), 44.4 per cent on OSWorld 2.1 and 76.4 per cent on WebArena-Verified. The white paper
 gives the configuration of each run.
 
+## How it runs
+
+NOCA's first release, v0.0.1, is dated 2026-12-16. Its README and command-line guide describe how it is set up:
+
+- The operator runs a command-line tool, published for Linux and macOS on Intel and Arm processors.
+- The target machine is a virtual machine the tool creates (Ubuntu 24.04 under Multipass) or a machine the operator
+  provides over SSH. The desktop, browser and terminal services install on Windows, Linux and macOS targets.
+- The agent is a Python package built on Pydantic AI. A planner proposes steps, executors act through the three
+  services, and an assessor judges the result against the task's requirements.
+- Planning and execution can each use a different model behind any OpenAI-compatible endpoint; no model weights are
+  included. A router outside the sandbox holds the providers' keys.
+- OpenAI's Codex can drive the same services through a harness in the repository, and a Lite mode sends requests to
+  the services with no model at all. Both get the sandbox and the services' own checks (controls 1 and 2).
+
 ## Why it matters to Softanza
 
 Softanza already holds the first control. Its agents run under rules written in code that name the functions and the
@@ -107,4 +123,10 @@ and a citation per requirement makes an agent's own report checkable the same wa
 
 - NVIDIA Research, [Five Controls That Help Keep Computer-Use Agents Within Scope](https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope),
   2026-12-18, read 2026-12-19.
-- NVIDIA, [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) (Apache 2.0, main at ccf20b80fa86), read 2026-12-19.
+- NVIDIA, [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) (Apache 2.0, main at ccf20b80fa86), read 2026-12-19, and its
+  [command-line guide](https://github.com/NVIDIA/NOCA/blob/main/docs/cli/README.md), read 2026-12-20.
+
+## Corrections
+
+- 2026-12-20: a section "How it runs" adds the platforms, the agent's roles, the model endpoints and the Codex
+  harness, from the repository; the five controls and the proposals are unchanged.

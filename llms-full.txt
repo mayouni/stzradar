@@ -240,6 +240,7 @@ Proposed:
 Sources:
 - Five Controls That Help Keep Computer-Use Agents Within Scope: https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope
 - NVIDIA/NOCA: https://github.com/NVIDIA/NOCA
+- NOCA CLI guide (docs/cli/README.md): https://github.com/NVIDIA/NOCA/blob/main/docs/cli/README.md
 
 ## Rattle: a Rust-like language whose programs are proved correct down to the bytes the processor runs
 
