@@ -47,6 +47,28 @@
       ]
     },
     {
+      "id": "2026-12-21-pdd-kit-proof-driven-development",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-21-pdd-kit-proof-driven-development.md",
+      "title": "PDD Kit: coding agents write a specification with the user, test it, prove the code against it, and keep the proof in the build",
+      "summary": "Microsoft Research and GitHub Next published the Proof-Driven Development Kit (PDD Kit), MIT licence, at release 0.0.14 on 2026-12-20. It gives a coding agent (Claude Code, Codex, Copilot, Gemini and others) the skills and tools to verify code formally. The agent asks the user plain questions about intent, writes the specification (spec) in the proof language that matches the code, and tests the spec itself: that it is neither too strict nor too loose and agrees with the existing tests. Two reviewer agents check the spec before the user approves it; two adversary agents look for counterexamples during the proof, and a spec that turns out wrong is revised for the user's approval, never weakened. The proof runs on the code in place: Lean, Verus for Rust, LemmaScript for TypeScript, Pulse for C and C#, and TLA+ models for protocols. It lists the external functions the proof relies on (the trusted code base), suggests specs for them and tests them. The proof check goes into the build and CI, and a report labels each property Proven, Tested, Trusted or Not applicable.",
+      "content_text": "Microsoft Research and GitHub Next published the Proof-Driven Development Kit (PDD Kit), MIT licence, at release 0.0.14 on 2026-12-20. It gives a coding agent (Claude Code, Codex, Copilot, Gemini and others) the skills and tools to verify code formally. The agent asks the user plain questions about intent, writes the specification (spec) in the proof language that matches the code, and tests the spec itself: that it is neither too strict nor too loose and agrees with the existing tests. Two reviewer agents check the spec before the user approves it; two adversary agents look for counterexamples during the proof, and a spec that turns out wrong is revised for the user's approval, never weakened. The proof runs on the code in place: Lean, Verus for Rust, LemmaScript for TypeScript, Pulse for C and C#, and TLA+ models for protocols. It lists the external functions the proof relies on (the trusted code base), suggests specs for them and tests them. The proof check goes into the build and CI, and a report labels each property Proven, Tested, Trusted or Not applicable.",
+      "date_published": "2026-12-21T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "formal-verification",
+        "agents",
+        "lean",
+        "verus",
+        "lemmascript",
+        "pulse",
+        "tla-plus",
+        "github-next",
+        "microsoft-research"
+      ]
+    },
+    {
       "id": "2026-12-20-coding-agent-sandbox-retries-and-aliases",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-coding-agent-sandbox-retries-and-aliases.md",
       "title": "Coding agents close two more sandbox gaps: a retry outside the sandbox, and a folder reached through a symlink",

@@ -47,6 +47,29 @@ Sources:
 - SDM 0.4.0 release notes: https://github.com/NVIDIA/structured-data-models/releases/tag/v0.4.0
 - NVIDIA/structured-data-models (README): https://github.com/NVIDIA/structured-data-models
 
+## PDD Kit: coding agents write a specification with the user, test it, prove the code against it, and keep the proof in the build
+
+- id: 2026-12-21-pdd-kit-proof-driven-development
+- date: 2026-12-21
+- level: advice
+- kind: release
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-21-pdd-kit-proof-driven-development.md
+
+Microsoft Research and GitHub Next published the Proof-Driven Development Kit (PDD Kit), MIT licence, at release 0.0.14 on 2026-12-20. It gives a coding agent (Claude Code, Codex, Copilot, Gemini and others) the skills and tools to verify code formally. The agent asks the user plain questions about intent, writes the specification (spec) in the proof language that matches the code, and tests the spec itself: that it is neither too strict nor too loose and agrees with the existing tests. Two reviewer agents check the spec before the user approves it; two adversary agents look for counterexamples during the proof, and a spec that turns out wrong is revised for the user's approval, never weakened. The proof runs on the code in place: Lean, Verus for Rust, LemmaScript for TypeScript, Pulse for C and C#, and TLA+ models for protocols. It lists the external functions the proof relies on (the trusted code base), suggests specs for them and tests them. The proof check goes into the build and CI, and a report labels each property Proven, Tested, Trusted or Not applicable.
+
+For each reader:
+- maintainer: PDD Kit puts the person's only job in the spec and gives three checks on it: tested against examples to be neither too strict nor too loose, reviewed by two agents, attacked by two adversaries, and never weakened without the person's approval. Haro's proof work and Testoor's ladder can take all three.
+- developer: A proof covers only what the spec says. In PDD Kit's own example, tests at $49.99 and $50.01 passed while $50 was charged shipping, and a correct shipping function was still fed the total before the coupon: both were found by checking the spec, not the code.
+
+Proposed:
+- haro: take PDD Kit's spec checks into HARO-PROOF-01: test each contract against example inputs so that it is neither too strict nor too loose and agrees with the existing tests, have the contract reviewed before a proof starts, and let a failed proof revise the contract only with the person's approval, never weaken it (routed)
+- testoor: add PDD Kit's four labels to Testoor's report (Proven, Tested, Trusted, Not applicable), and for each Trusted item, an external function a proof relies on, record its assumed behaviour and run tests that check it (routed)
+
+Sources:
+- githubnext/pdd-kit (README): https://github.com/githubnext/pdd-kit
+
 ## Coding agents close two more sandbox gaps: a retry outside the sandbox, and a folder reached through a symlink
 
 - id: 2026-12-20-coding-agent-sandbox-retries-and-aliases
