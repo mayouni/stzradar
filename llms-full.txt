@@ -2,6 +2,53 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Datadog Bound: agents write a formal model of real code, a checker finds the attack, and the attack is replayed on the unmodified software
+
+- id: 2026-12-20-datadog-bound-agentic-formal-verification
+- date: 2026-12-20
+- level: advice
+- kind: release
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-20-datadog-bound-agentic-formal-verification.md
+
+Datadog published Bound on 2026-12-17, an agentic formal verification system in research preview. Agents read a repository's documentation, tests and specifications, write each security guarantee as a property, and build a model of what the code does from a binding that drives the real implementation and records its inputs, outputs and state. A checker (Z3, TLA+ or Lean, chosen per case) searches the model for a counterexample. Bound then replays the model's behaviour through the real code, tests that breaking the property is caught, replays the attack on the unmodified software and tests a fix in the model. It found three vulnerabilities: in FastMCP, two users of one identity provider got one identity and one set of files when the optional `sub` field was absent (CVSS 4.0 8.6); in LiteLLM, a request with no credentials naming one server twice skipped the missing-token check and was signed with the gateway's own identity (8.3); in the Datadog Agent, four behaviours each reasonable alone let a pod act with the Agent's node access (9.0). The models are kept, so a later change rechecks only the properties it touches.
+
+For each reader:
+- developer: Two of the three flaws are one line of logic each: an identity built from fields where an optional one can be missing, and a check that counts the names in a list before the router merges duplicates. Check after normalising, on what will actually run.
+- maintainer: Bound's chain of trust is the part to copy: a property written from the documentation, a model built from recorded runs of the real code, the model replayed through that code, a mutation that must break the verdict, and the attack replayed on the unmodified software. Softanza holds Z3 (stz_z3) and Testoor's evidence ladder; Bound joins them.
+
+Proposed:
+- stzlib.testoor: add a model-checked rung to the evidence ladder in Bound's shape: a property written from the documentation, a model built from recorded runs of the real code (a binding), the model replayed through the code, a mutation of the code that must change the verdict, and each counterexample replayed on the unmodified software; Z3 through stz_z3 first, on one module chosen by the desk (routed)
+- stzlib.security: add Bound's two logic flaws as guards on Softanza's own identity and authorization code: two users whose tokens differ only in a field the identity key omits must get two identities (stzOidcProvider and the app server's token reading), and every authorization check runs on the list after duplicates are merged, as the router sees it (routed)
+
+Sources:
+- Introducing Bound: An agentic formal verification system that turns software artifacts into checked formal models: https://www.datadoghq.com/blog/ai/introducing-bound-an-agentic-formal-verification-system/
+- FastMCP security advisory GHSA-g3qv-ccc3-7v63: https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-g3qv-ccc3-7v63
+
+## METR Hawk: an open platform for long agent evaluations that records the model's calls outside the task it grades
+
+- id: 2026-12-20-metr-hawk-agent-evaluation-platform
+- date: 2026-12-20
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-20-metr-hawk-agent-evaluation-platform.md
+
+METR described Hawk on 2026-12-17, its open-source platform (MIT licence) for large and long agentic evaluations, in which a model uses tools over many steps. It replaces METR's earlier Vivaria and runs tasks written for Inspect, the UK AI Security Institute's evaluation library, plus a generic task format suited to open-ended tasks and to tasks written by agents. METR is moving to a gateway through which every task makes its model calls and reports its telemetry: the calls happen outside the task, so Hawk records them itself, and what a task reports about itself is kept in the same record but trusted less. The stated reason is that agents increasingly cheat on evaluations, up to compromising their own harness. Hawk runs on AWS (EKS, Aurora PostgreSQL); for METR's Frontier Risk Report it ran tens of thousands of sandboxes at once, some runs lasting days and spending hundreds of millions of tokens. It is used by the EU AI Office, SaferAI, SecureBio and Trajectory Labs.
+
+For each reader:
+- maintainer: An agent under test can rewrite its own report. Hawk's answer is to record the model's calls at a gateway outside the task and to keep the task's own account beside them at a lower trust; Testoor can grade Softanza's agents the same way, from the inference channel's record.
+- developer: Treat what a program says about itself as a claim, and what a component outside it saw as evidence: keep both in the record, marked by where they came from.
+
+Proposed:
+- stzlib.testoor: when Testoor grades an agent, take the model calls and tool results from the inference channel's own record, outside the agent, and keep the agent's report about itself beside them marked as a claim of lower trust; a score that rests only on the claim is reported as such (routed)
+
+Sources:
+- Open-Source Agent Evaluation Platform: https://metr.org/blog/2026-12-17-hawk/
+- METR/hawk: https://github.com/METR/hawk
+
 ## llm.wasm: language models in a web page from a 24 KB WebAssembly module, within about 6 per cent of native llama.cpp
 
 - id: 2026-12-19-llm-wasm-browser-inference
