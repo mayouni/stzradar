@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-20-coding-agent-sandbox-retries-and-aliases",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-coding-agent-sandbox-retries-and-aliases.md",
+      "title": "Coding agents close two more sandbox gaps: a retry outside the sandbox, and a folder reached through a symlink",
+      "summary": "OpenAI's Codex 0.179.0, released on 2026-12-17, asks a fresh approval before it retries a command outside the sandbox: approval to run it inside no longer covers running it without restrictions, and a late answer to the first prompt can no longer approve the retry. It also keeps read-only paths read-only when a writable folder is a symlink to them, on Linux and macOS. Codex 0.178.0, on 2026-12-15, kept each chat's permissions when a chat is switched, resumed or forked. Claude Code's two newest releases, 2.1.352 and 2.1.353, allow deny and ask rules on one parameter of an MCP tool, refuse find commands that combine -prune and -delete, let SubagentStop hooks block a subagent's report, and block a guarded action when a hook's server connection is lost.",
+      "content_text": "OpenAI's Codex 0.179.0, released on 2026-12-17, asks a fresh approval before it retries a command outside the sandbox: approval to run it inside no longer covers running it without restrictions, and a late answer to the first prompt can no longer approve the retry. It also keeps read-only paths read-only when a writable folder is a symlink to them, on Linux and macOS. Codex 0.178.0, on 2026-12-15, kept each chat's permissions when a chat is switched, resumed or forked. Claude Code's two newest releases, 2.1.352 and 2.1.353, allow deny and ask rules on one parameter of an MCP tool, refuse find commands that combine -prune and -delete, let SubagentStop hooks block a subagent's report, and block a guarded action when a hook's server connection is lost.",
+      "date_published": "2026-12-20T00:00:00Z",
+      "tags": [
+        "feature",
+        "learn",
+        "advice",
+        "codex",
+        "claude-code",
+        "sandbox",
+        "approvals",
+        "symlinks",
+        "permissions"
+      ]
+    },
+    {
       "id": "2026-12-20-datadog-bound-agentic-formal-verification",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-datadog-bound-agentic-formal-verification.md",
       "title": "Datadog Bound: agents write a formal model of real code, a checker finds the attack, and the attack is replayed on the unmodified software",
@@ -44,6 +63,63 @@
         "evaluation",
         "agents",
         "gateway"
+      ]
+    },
+    {
+      "id": "2026-12-20-mistral-5-nano-and-flash",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-mistral-5-nano-and-flash.md",
+      "title": "Mistral 5 Nano and Flash: two open-weight previews, built with NVIDIA, under a licence that charges large users",
+      "summary": "On 2026-12-17 Mistral released previews of two open-weight mixture-of-experts models made with NVIDIA and the Nemotron Coalition: Mistral 5 Nano, 95B parameters with 7B active, and Mistral 5 Flash, 422B with 24B active. Their licence, the Mistral Ecosystem Open-Weight 5 licence, is a modified MIT licence that is free unless the user is a model host or a large company; testing and benchmarking are allowed. By Mistral's own figures Flash solves 77% of 200 held-out pull requests from Mistral's code base against 60% for Mistral Large 4, and Nano runs on a single Hopper GPU. API prices are $0.21 and $0.60 per million input and output tokens for Flash, half that for Nano. The post states no context length and names no supported languages.",
+      "content_text": "On 2026-12-17 Mistral released previews of two open-weight mixture-of-experts models made with NVIDIA and the Nemotron Coalition: Mistral 5 Nano, 95B parameters with 7B active, and Mistral 5 Flash, 422B with 24B active. Their licence, the Mistral Ecosystem Open-Weight 5 licence, is a modified MIT licence that is free unless the user is a model host or a large company; testing and benchmarking are allowed. By Mistral's own figures Flash solves 77% of 200 held-out pull requests from Mistral's code base against 60% for Mistral Large 4, and Nano runs on a single Hopper GPU. API prices are $0.21 and $0.60 per million input and output tokens for Flash, half that for Nano. The post states no context length and names no supported languages.",
+      "date_published": "2026-12-20T00:00:00Z",
+      "tags": [
+        "release",
+        "watch",
+        "info",
+        "mistral",
+        "nvidia",
+        "open-weights",
+        "moe",
+        "licence",
+        "coding"
+      ]
+    },
+    {
+      "id": "2026-12-20-model-hardware-standard-arm",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-model-hardware-standard-arm.md",
+      "title": "The Model Hardware Standard reaches Arm: one interface for agents to operate devices, each with its own safety limits",
+      "summary": "On 2026-12-16 Anthropic announced that Arm is joining it and HHMI's Janelia Research Campus in developing the Model Hardware Standard, a specification in research preview that lets AI agents operate physical devices through one interface, with safety limits set for each device. Arm helped build its networking features. Infineon is making its chips compatible and NXP is exploring it; Universal Robots has used it so agents can program its arms within each robot's own limits; AWS is adding it to its open-source Strands Agents toolkit and Oracle is exploring it. The three partners are preparing to publish the standard as open source; the post names no licence, no date and no specification repository, and does not describe how an agent is authorised.",
+      "content_text": "On 2026-12-16 Anthropic announced that Arm is joining it and HHMI's Janelia Research Campus in developing the Model Hardware Standard, a specification in research preview that lets AI agents operate physical devices through one interface, with safety limits set for each device. Arm helped build its networking features. Infineon is making its chips compatible and NXP is exploring it; Universal Robots has used it so agents can program its arms within each robot's own limits; AWS is adding it to its open-source Strands Agents toolkit and Oracle is exploring it. The three partners are preparing to publish the standard as open source; the post names no licence, no date and no specification repository, and does not describe how an agent is authorised.",
+      "date_published": "2026-12-20T00:00:00Z",
+      "tags": [
+        "release",
+        "watch",
+        "info",
+        "anthropic",
+        "arm",
+        "model-hardware-standard",
+        "devices",
+        "robots",
+        "agents"
+      ]
+    },
+    {
+      "id": "2026-12-20-unbounded-protocol-decoders",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-unbounded-protocol-decoders.md",
+      "title": "Four protocol decoders trusted a declared length: WebSocket, HTTP/1 chunks, HPACK integers and images",
+      "summary": "Between 2026-12-15 and 2026-12-16 GitHub's reviewed advisory database added four high-severity flaws of one shape: a decoder that trusts a length the peer declares. http4s (Scala) buffered WebSocket fragments without a limit and accepted any frame length up to 2^31; the fix caps frames and messages at 64 MiB. Mint (Elixir) buffered an HTTP/1 chunk until its declared size arrived, so a server could announce a huge chunk and dribble bytes; the fix hands data on as it arrives. hpax (Elixir) decoded HPACK integers with no cap on value or length, costing quadratic time; the fix caps the value at 2^32-1. vLLM decoded an uploaded image before checking its declared pixel count; the fix checks it first, against about 179 million pixels by default.",
+      "content_text": "Between 2026-12-15 and 2026-12-16 GitHub's reviewed advisory database added four high-severity flaws of one shape: a decoder that trusts a length the peer declares. http4s (Scala) buffered WebSocket fragments without a limit and accepted any frame length up to 2^31; the fix caps frames and messages at 64 MiB. Mint (Elixir) buffered an HTTP/1 chunk until its declared size arrived, so a server could announce a huge chunk and dribble bytes; the fix hands data on as it arrives. hpax (Elixir) decoded HPACK integers with no cap on value or length, costing quadratic time; the fix caps the value at 2^32-1. vLLM decoded an uploaded image before checking its declared pixel count; the fix checks it first, against about 179 million pixels by default.",
+      "date_published": "2026-12-20T00:00:00Z",
+      "tags": [
+        "security",
+        "defend",
+        "advice",
+        "websocket",
+        "http",
+        "hpack",
+        "vllm",
+        "denial-of-service",
+        "limits"
       ]
     },
     {

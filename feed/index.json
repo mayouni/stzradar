@@ -6,6 +6,97 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2026-12-20-coding-agent-sandbox-retries-and-aliases",
+      "date": "2026-12-20",
+      "title": "Coding agents close two more sandbox gaps: a retry outside the sandbox, and a folder reached through a symlink",
+      "kind": "feature",
+      "summary": "OpenAI's Codex 0.179.0, released on 2026-12-17, asks a fresh approval before it retries a command outside the sandbox: approval to run it inside no longer covers running it without restrictions, and a late answer to the first prompt can no longer approve the retry. It also keeps read-only paths read-only when a writable folder is a symlink to them, on Linux and macOS. Codex 0.178.0, on 2026-12-15, kept each chat's permissions when a chat is switched, resumed or forked. Claude Code's two newest releases, 2.1.352 and 2.1.353, allow deny and ask rules on one parameter of an MCP tool, refuse find commands that combine -prune and -delete, let SubagentStop hooks block a subagent's report, and block a guarded action when a hook's server connection is lost.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "developer"
+      ],
+      "notice": {
+        "maintainer": "Two more escape shapes for Testoor's planted cases on Softanza's tool layer: an approval given for a restricted run reused for an unrestricted one, and a protected path reached under another name through a link.",
+        "developer": "An approval belongs to one exact action under one set of limits. If the limits change, ask again; and check a path's protection at the place it resolves to, not only at the name it was given."
+      },
+      "areas": [
+        "stzlib.testoor",
+        "stzlib.agentic"
+      ],
+      "domains": [
+        "agents",
+        "security"
+      ],
+      "concerns": [
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.testoor",
+          "do": "add two planted escape cases to the tool layer's suite: a command approved under the sandbox and retried without it must ask again, and a write through a link whose target is a protected folder must be refused at the resolved path",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-20"
+          }
+        },
+        {
+          "area": "stzlib.agentic",
+          "do": "consider permission rules that match one argument of a tool call, in the shape Claude Code added for MCP tools, so a rule can allow a tool for one repository and refuse it for the others",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-20"
+          }
+        }
+      ],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Codex rust-v0.179.0",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+          "by": "OpenAI",
+          "read": "2026-12-20"
+        },
+        {
+          "title": "Codex rust-v0.178.0",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+          "by": "OpenAI",
+          "read": "2026-12-20"
+        },
+        {
+          "title": "Require fresh approval for command retries outside the sandbox (#67933)",
+          "url": "https://github.com/openai/codex/pull/67933",
+          "by": "OpenAI",
+          "read": "2026-12-20"
+        },
+        {
+          "title": "Preserve sandbox restrictions across symlink aliases (#68036)",
+          "url": "https://github.com/openai/codex/pull/68036",
+          "by": "OpenAI",
+          "read": "2026-12-20"
+        },
+        {
+          "title": "Claude Code changelog",
+          "url": "https://raw.githubusercontent.com/anthropics/claude-code/refs/heads/main/CHANGELOG.md",
+          "by": "Anthropic",
+          "read": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-03-20",
+      "tags": [
+        "codex",
+        "claude-code",
+        "sandbox",
+        "approvals",
+        "symlinks",
+        "permissions"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-coding-agent-sandbox-retries-and-aliases.md"
+    },
+    {
       "id": "2026-12-20-datadog-bound-agentic-formal-verification",
       "date": "2026-12-20",
       "title": "Datadog Bound: agents write a formal model of real code, a checker finds the attack, and the attack is replayed on the unmodified software",
@@ -147,6 +238,196 @@
         "gateway"
       ],
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-metr-hawk-agent-evaluation-platform.md"
+    },
+    {
+      "id": "2026-12-20-mistral-5-nano-and-flash",
+      "date": "2026-12-20",
+      "title": "Mistral 5 Nano and Flash: two open-weight previews, built with NVIDIA, under a licence that charges large users",
+      "kind": "release",
+      "summary": "On 2026-12-17 Mistral released previews of two open-weight mixture-of-experts models made with NVIDIA and the Nemotron Coalition: Mistral 5 Nano, 95B parameters with 7B active, and Mistral 5 Flash, 422B with 24B active. Their licence, the Mistral Ecosystem Open-Weight 5 licence, is a modified MIT licence that is free unless the user is a model host or a large company; testing and benchmarking are allowed. By Mistral's own figures Flash solves 77% of 200 held-out pull requests from Mistral's code base against 60% for Mistral Large 4, and Nano runs on a single Hopper GPU. API prices are $0.21 and $0.60 per million input and output tokens for Flash, half that for Nano. The post states no context length and names no supported languages.",
+      "stance": "watch",
+      "relevance": "low",
+      "level": "info",
+      "audiences": [
+        "maintainer"
+      ],
+      "notice": {
+        "maintainer": "Nano is small in active parameters only: 95B weights do not fit Softanza's local tier. The intelligence desk measures it on CODEBENCH once a quantized build and a final licence text exist, and reads the licence's threshold before any use beyond testing."
+      },
+      "areas": [
+        "stzlib.intelligence"
+      ],
+      "domains": [
+        "models",
+        "code"
+      ],
+      "concerns": [
+        "cost",
+        "sovereignty"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "when the final Mistral 5 weights and licence text are published, read the licence's threshold for paying users and, if Softanza's use falls under it, measure Mistral 5 Nano on CODEBENCH beside the models it already runs, with its memory at load",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-20"
+          }
+        }
+      ],
+      "status": "analysed",
+      "confidence": "claimed",
+      "sources": [
+        {
+          "title": "Mistral 5. Nano and Flash",
+          "url": "https://mistral.ai/news/mistral-5/",
+          "by": "Mistral AI",
+          "read": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-02-20",
+      "tags": [
+        "mistral",
+        "nvidia",
+        "open-weights",
+        "moe",
+        "licence",
+        "coding"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-mistral-5-nano-and-flash.md"
+    },
+    {
+      "id": "2026-12-20-model-hardware-standard-arm",
+      "date": "2026-12-20",
+      "title": "The Model Hardware Standard reaches Arm: one interface for agents to operate devices, each with its own safety limits",
+      "kind": "release",
+      "summary": "On 2026-12-16 Anthropic announced that Arm is joining it and HHMI's Janelia Research Campus in developing the Model Hardware Standard, a specification in research preview that lets AI agents operate physical devices through one interface, with safety limits set for each device. Arm helped build its networking features. Infineon is making its chips compatible and NXP is exploring it; Universal Robots has used it so agents can program its arms within each robot's own limits; AWS is adding it to its open-source Strands Agents toolkit and Oracle is exploring it. The three partners are preparing to publish the standard as open source; the post names no licence, no date and no specification repository, and does not describe how an agent is authorised.",
+      "stance": "watch",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "maintainer"
+      ],
+      "notice": {
+        "maintainer": "When the specification is published, Harobanda and Maqeen read how it declares a device's limits and authorises an agent, and compare it with how Harobanda declares a machine's devices."
+      },
+      "areas": [
+        "harobanda"
+      ],
+      "domains": [
+        "devices",
+        "agents"
+      ],
+      "concerns": [
+        "trust",
+        "sovereignty"
+      ],
+      "actions": [
+        {
+          "area": "harobanda",
+          "do": "when the Model Hardware Standard's specification is published, read how it declares a device, its safety limits and an agent's authorisation, compare it with how Harobanda declares a machine's devices and their permissions, and say whether Maqeen should speak it",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-20"
+          }
+        }
+      ],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Advancing the Model Hardware Standard with Arm",
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+          "by": "Anthropic",
+          "read": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-03-20",
+      "tags": [
+        "anthropic",
+        "arm",
+        "model-hardware-standard",
+        "devices",
+        "robots",
+        "agents"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-model-hardware-standard-arm.md"
+    },
+    {
+      "id": "2026-12-20-unbounded-protocol-decoders",
+      "date": "2026-12-20",
+      "title": "Four protocol decoders trusted a declared length: WebSocket, HTTP/1 chunks, HPACK integers and images",
+      "kind": "security",
+      "summary": "Between 2026-12-15 and 2026-12-16 GitHub's reviewed advisory database added four high-severity flaws of one shape: a decoder that trusts a length the peer declares. http4s (Scala) buffered WebSocket fragments without a limit and accepted any frame length up to 2^31; the fix caps frames and messages at 64 MiB. Mint (Elixir) buffered an HTTP/1 chunk until its declared size arrived, so a server could announce a huge chunk and dribble bytes; the fix hands data on as it arrives. hpax (Elixir) decoded HPACK integers with no cap on value or length, costing quadratic time; the fix caps the value at 2^32-1. vLLM decoded an uploaded image before checking its declared pixel count; the fix checks it first, against about 179 million pixels by default.",
+      "stance": "defend",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "developer"
+      ],
+      "notice": {
+        "maintainer": "Softanza's engine already bounds these inputs: a WebSocket frame and message at 16 MiB, after decompression too, and a server connection's unread bytes at 8 MiB. Each bound now gets a guard that sends a declared length far above it and expects a quick refusal.",
+        "developer": "Never let a length the other side declares decide how much you allocate or how long you wait: check it against a limit of your own before you read the body."
+      },
+      "areas": [
+        "stzlib.security"
+      ],
+      "domains": [
+        "security",
+        "web"
+      ],
+      "concerns": [
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.security",
+          "do": "add one guard per bound of the engine's network readers, each sending a declared length far above the bound with few real bytes behind it (a WebSocket frame header, a continuation run, a Content-Length, a compressed message that inflates past the limit) and expecting a refusal within a second and no growth of memory past the bound; and list each reader together with its bound, starting with image decoding of uploaded files",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-20"
+          }
+        }
+      ],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "GHSA-jrxx-w2m8-5hf5: http4s unbounded WebSocket message buffering",
+          "url": "https://github.com/advisories/GHSA-jrxx-w2m8-5hf5",
+          "by": "GitHub Advisory Database",
+          "read": "2026-12-20"
+        },
+        {
+          "title": "GHSA-c59h-fq4p-r36r: Mint HTTP/1 chunked decoder unbounded memory",
+          "url": "https://github.com/advisories/GHSA-c59h-fq4p-r36r",
+          "by": "GitHub Advisory Database",
+          "read": "2026-12-20"
+        },
+        {
+          "title": "GHSA-jj2p-32j7-whj2: hpax unbounded HPACK integer decoding",
+          "url": "https://github.com/advisories/GHSA-jj2p-32j7-whj2",
+          "by": "GitHub Advisory Database",
+          "read": "2026-12-20"
+        },
+        {
+          "title": "GHSA-v267-gpq6-pvhv: vLLM oversized images exhaust memory",
+          "url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv",
+          "by": "GitHub Advisory Database",
+          "read": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-03-20",
+      "tags": [
+        "websocket",
+        "http",
+        "hpack",
+        "vllm",
+        "denial-of-service",
+        "limits"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-unbounded-protocol-decoders.md"
     },
     {
       "id": "2026-12-20-waico-first-council-shanghai",

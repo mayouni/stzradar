@@ -2,6 +2,33 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Coding agents close two more sandbox gaps: a retry outside the sandbox, and a folder reached through a symlink
+
+- id: 2026-12-20-coding-agent-sandbox-retries-and-aliases
+- date: 2026-12-20
+- level: advice
+- kind: feature
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-20-coding-agent-sandbox-retries-and-aliases.md
+
+OpenAI's Codex 0.179.0, released on 2026-12-17, asks a fresh approval before it retries a command outside the sandbox: approval to run it inside no longer covers running it without restrictions, and a late answer to the first prompt can no longer approve the retry. It also keeps read-only paths read-only when a writable folder is a symlink to them, on Linux and macOS. Codex 0.178.0, on 2026-12-15, kept each chat's permissions when a chat is switched, resumed or forked. Claude Code's two newest releases, 2.1.352 and 2.1.353, allow deny and ask rules on one parameter of an MCP tool, refuse find commands that combine -prune and -delete, let SubagentStop hooks block a subagent's report, and block a guarded action when a hook's server connection is lost.
+
+For each reader:
+- maintainer: Two more escape shapes for Testoor's planted cases on Softanza's tool layer: an approval given for a restricted run reused for an unrestricted one, and a protected path reached under another name through a link.
+- developer: An approval belongs to one exact action under one set of limits. If the limits change, ask again; and check a path's protection at the place it resolves to, not only at the name it was given.
+
+Proposed:
+- stzlib.testoor: add two planted escape cases to the tool layer's suite: a command approved under the sandbox and retried without it must ask again, and a write through a link whose target is a protected folder must be refused at the resolved path (proposed)
+- stzlib.agentic: consider permission rules that match one argument of a tool call, in the shape Claude Code added for MCP tools, so a rule can allow a tool for one repository and refuse it for the others (proposed)
+
+Sources:
+- Codex rust-v0.179.0: https://github.com/openai/codex/releases/tag/rust-v0.179.0
+- Codex rust-v0.178.0: https://github.com/openai/codex/releases/tag/rust-v0.178.0
+- Require fresh approval for command retries outside the sandbox (#67933): https://github.com/openai/codex/pull/67933
+- Preserve sandbox restrictions across symlink aliases (#68036): https://github.com/openai/codex/pull/68036
+- Claude Code changelog: https://raw.githubusercontent.com/anthropics/claude-code/refs/heads/main/CHANGELOG.md
+
 ## Datadog Bound: agents write a formal model of real code, a checker finds the attack, and the attack is replayed on the unmodified software
 
 - id: 2026-12-20-datadog-bound-agentic-formal-verification
@@ -48,6 +75,73 @@ Proposed:
 Sources:
 - Open-Source Agent Evaluation Platform: https://metr.org/blog/2026-12-17-hawk/
 - METR/hawk: https://github.com/METR/hawk
+
+## Mistral 5 Nano and Flash: two open-weight previews, built with NVIDIA, under a licence that charges large users
+
+- id: 2026-12-20-mistral-5-nano-and-flash
+- date: 2026-12-20
+- level: info
+- kind: release
+- stance: watch
+- relevance: low
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-20-mistral-5-nano-and-flash.md
+
+On 2026-12-17 Mistral released previews of two open-weight mixture-of-experts models made with NVIDIA and the Nemotron Coalition: Mistral 5 Nano, 95B parameters with 7B active, and Mistral 5 Flash, 422B with 24B active. Their licence, the Mistral Ecosystem Open-Weight 5 licence, is a modified MIT licence that is free unless the user is a model host or a large company; testing and benchmarking are allowed. By Mistral's own figures Flash solves 77% of 200 held-out pull requests from Mistral's code base against 60% for Mistral Large 4, and Nano runs on a single Hopper GPU. API prices are $0.21 and $0.60 per million input and output tokens for Flash, half that for Nano. The post states no context length and names no supported languages.
+
+For each reader:
+- maintainer: Nano is small in active parameters only: 95B weights do not fit Softanza's local tier. The intelligence desk measures it on CODEBENCH once a quantized build and a final licence text exist, and reads the licence's threshold before any use beyond testing.
+
+Proposed:
+- stzlib.intelligence: when the final Mistral 5 weights and licence text are published, read the licence's threshold for paying users and, if Softanza's use falls under it, measure Mistral 5 Nano on CODEBENCH beside the models it already runs, with its memory at load (proposed)
+
+Sources:
+- Mistral 5. Nano and Flash: https://mistral.ai/news/mistral-5/
+
+## The Model Hardware Standard reaches Arm: one interface for agents to operate devices, each with its own safety limits
+
+- id: 2026-12-20-model-hardware-standard-arm
+- date: 2026-12-20
+- level: info
+- kind: release
+- stance: watch
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-20-model-hardware-standard-arm.md
+
+On 2026-12-16 Anthropic announced that Arm is joining it and HHMI's Janelia Research Campus in developing the Model Hardware Standard, a specification in research preview that lets AI agents operate physical devices through one interface, with safety limits set for each device. Arm helped build its networking features. Infineon is making its chips compatible and NXP is exploring it; Universal Robots has used it so agents can program its arms within each robot's own limits; AWS is adding it to its open-source Strands Agents toolkit and Oracle is exploring it. The three partners are preparing to publish the standard as open source; the post names no licence, no date and no specification repository, and does not describe how an agent is authorised.
+
+For each reader:
+- maintainer: When the specification is published, Harobanda and Maqeen read how it declares a device's limits and authorises an agent, and compare it with how Harobanda declares a machine's devices.
+
+Proposed:
+- harobanda: when the Model Hardware Standard's specification is published, read how it declares a device, its safety limits and an agent's authorisation, compare it with how Harobanda declares a machine's devices and their permissions, and say whether Maqeen should speak it (proposed)
+
+Sources:
+- Advancing the Model Hardware Standard with Arm: https://www.anthropic.com/news/model-hardware-standard-arm
+
+## Four protocol decoders trusted a declared length: WebSocket, HTTP/1 chunks, HPACK integers and images
+
+- id: 2026-12-20-unbounded-protocol-decoders
+- date: 2026-12-20
+- level: advice
+- kind: security
+- stance: defend
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-20-unbounded-protocol-decoders.md
+
+Between 2026-12-15 and 2026-12-16 GitHub's reviewed advisory database added four high-severity flaws of one shape: a decoder that trusts a length the peer declares. http4s (Scala) buffered WebSocket fragments without a limit and accepted any frame length up to 2^31; the fix caps frames and messages at 64 MiB. Mint (Elixir) buffered an HTTP/1 chunk until its declared size arrived, so a server could announce a huge chunk and dribble bytes; the fix hands data on as it arrives. hpax (Elixir) decoded HPACK integers with no cap on value or length, costing quadratic time; the fix caps the value at 2^32-1. vLLM decoded an uploaded image before checking its declared pixel count; the fix checks it first, against about 179 million pixels by default.
+
+For each reader:
+- maintainer: Softanza's engine already bounds these inputs: a WebSocket frame and message at 16 MiB, after decompression too, and a server connection's unread bytes at 8 MiB. Each bound now gets a guard that sends a declared length far above it and expects a quick refusal.
+- developer: Never let a length the other side declares decide how much you allocate or how long you wait: check it against a limit of your own before you read the body.
+
+Proposed:
+- stzlib.security: add one guard per bound of the engine's network readers, each sending a declared length far above the bound with few real bytes behind it (a WebSocket frame header, a continuation run, a Content-Length, a compressed message that inflates past the limit) and expecting a refusal within a second and no growth of memory past the bound; and list each reader together with its bound, starting with image decoding of uploaded files (proposed)
+
+Sources:
+- GHSA-jrxx-w2m8-5hf5: http4s unbounded WebSocket message buffering: https://github.com/advisories/GHSA-jrxx-w2m8-5hf5
+- GHSA-c59h-fq4p-r36r: Mint HTTP/1 chunked decoder unbounded memory: https://github.com/advisories/GHSA-c59h-fq4p-r36r
+- GHSA-jj2p-32j7-whj2: hpax unbounded HPACK integer decoding: https://github.com/advisories/GHSA-jj2p-32j7-whj2
+- GHSA-v267-gpq6-pvhv: vLLM oversized images exhaust memory: https://github.com/advisories/GHSA-v267-gpq6-pvhv
 
 ## WAICO, the China-hosted intergovernmental AI organisation, begins work in Shanghai and offers its members sovereign models and language data
 

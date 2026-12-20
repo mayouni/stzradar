@@ -3677,6 +3677,88 @@
           "Because the trigger only appears once earlier outputs are stored and retrieved from memory."
         ]
       ]
+    },
+    "2026-12-20-unbounded-protocol-decoders": {
+      "build": [
+        {
+          "why": "Find where your code reads a length the other side declares, so each one can be checked against a limit of yours.",
+          "cmd": "git grep -nE \"Content-Length|payload_len|chunk_size|parseInt\\(.*16\\)\""
+        },
+        {
+          "why": "Send a request that declares a huge body and sends almost nothing; your server should refuse or close quickly, not wait with a growing buffer.",
+          "cmd": "printf 'POST / HTTP/1.1\\r\\nHost: localhost\\r\\nContent-Length: 99999999999\\r\\n\\r\\nx' | nc -w 5 localhost 8080"
+        }
+      ],
+      "lesson": "A decoder that believes a length declared by the other side lets that side decide how much memory you spend and how long you wait. Four advisories this week had that one shape, in WebSocket, HTTP/1 chunks, HTTP/2 header integers and images. Check every declared length against a limit of your own before reading the body.",
+      "terms": [
+        [
+          "declared length",
+          "a size the sender states before the data, such as a Content-Length header or a WebSocket frame header"
+        ],
+        [
+          "decompression bomb",
+          "a small compressed file that expands to a huge size when decoded"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why does capping the bytes a connection may hold protect against a huge Content-Length?",
+          "Because the server stops reading once the cap is passed, instead of buffering until the declared size arrives."
+        ]
+      ]
+    },
+    "2026-12-20-coding-agent-sandbox-retries-and-aliases": {
+      "lesson": "A permission check often holds on the direct path and fails on a side one. Two this week: an approval given for a command inside a sandbox reused to run it without the sandbox, and a protected folder reached through a symlink under another name. An approval belongs to one action under one set of limits.",
+      "terms": [
+        [
+          "sandbox",
+          "a set of limits on what a program may read, write or reach while it runs"
+        ],
+        [
+          "symlink",
+          "a file-system entry that points to another path, so one folder can be reached under two names"
+        ]
+      ],
+      "quiz": [
+        [
+          "Why must a retry without the sandbox ask for approval again?",
+          "Because the first approval was given for the command under the sandbox's limits, and the retry runs without them."
+        ]
+      ]
+    },
+    "2026-12-20-mistral-5-nano-and-flash": {
+      "lesson": "In a mixture-of-experts model the active parameters set the speed and the total parameters set the memory. Mistral 5 Nano runs 7B parameters per token but stores 95B, so it is small in speed and large in memory. Read both numbers, and read the licence, before planning to run a model.",
+      "terms": [
+        [
+          "mixture of experts",
+          "a model made of many sub-networks of which only a few run for each token"
+        ],
+        [
+          "open-weight",
+          "a model whose trained parameters are published for download, under a licence that may limit their use"
+        ]
+      ],
+      "quiz": [
+        [
+          "Which number tells you whether a model fits in your machine's memory, total or active parameters?",
+          "The total parameters: every expert must be loaded, even though only a few run for each token."
+        ]
+      ]
+    },
+    "2026-12-20-model-hardware-standard-arm": {
+      "lesson": "Agents are beginning to operate physical devices, and a shared interface is forming for it, with safety limits declared per device. The question to ask of any such standard is how a device states its limits and how an agent is authorised to act within them.",
+      "terms": [
+        [
+          "research preview",
+          "an early release offered for trial and feedback, which may change before it is final"
+        ]
+      ],
+      "quiz": [
+        [
+          "What two things should a standard for agents operating devices define, before anything else?",
+          "How each device declares its safety limits, and how an agent is authorised to act on it."
+        ]
+      ]
     }
   }
 }
