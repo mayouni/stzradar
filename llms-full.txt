@@ -49,6 +49,31 @@ Sources:
 - Open-Source Agent Evaluation Platform: https://metr.org/blog/2026-12-17-hawk/
 - METR/hawk: https://github.com/METR/hawk
 
+## WAICO, the China-hosted intergovernmental AI organisation, begins work in Shanghai and offers its members sovereign models and language data
+
+- id: 2026-12-20-waico-first-council-shanghai
+- date: 2026-12-20
+- level: info
+- kind: regulation
+- stance: watch
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-20-waico-first-council-shanghai.md
+
+The World Artificial Intelligence Cooperation Organization (WAICO) held the first plenary session of its Council in Shanghai on 2026-12-19 and began operating from its headquarters there. The session adopted the Council's rules of procedure and the secretariat's working rules, appointed Chen Jie as first secretary-general and discussed priorities for 2027. Twenty-nine countries signed its founding agreement on 2026-07-16; reports name among them Russia, Brazil, South Africa, Pakistan, Indonesia, Malaysia, Kazakhstan and Senegal, and no G7 country. China's foreign minister Wang Yi called it the first intergovernmental organisation dedicated to AI, asked members to oppose the use of AI to build a 'silicon curtain', to work toward a UN-led system of rules, and to build monitoring, risk warning and emergency response for AI. China, as host, offers members six forms of support: sharing of AI strategies and laws; help deploying and training sovereign large models and building high-quality text collections (corpora) in an open-source ecosystem; financing; priority training; priority access to MAZU, its AI weather warning system; and help with AI security risks.
+
+For each reader:
+- maintainer: Several WAICO members are countries where Softanza works on local languages, in Africa and the Arabic-speaking world. China's offer to build members' language collections and sovereign models under an open-source ecosystem may produce models and corpora Softanza can measure; the licences decide whether it can use them.
+- learner: An intergovernmental organisation sets no rule by itself: what binds members is what its Council adopts and what each state signs. The first session adopted only internal rules.
+
+Proposed:
+- radar: watch for the first models, corpora and licences published under WAICO's support to members, in Arabic and in African languages first, and measure any with an open licence on Softanza's language benches as they appear (proposed)
+
+Sources:
+- Working Relentlessly for Our Shared Cause (remarks by Wang Yi at the Plenary Session of the WAICO Council): https://www.fmprc.gov.cn/mfa_eng/wjbzhd/202612/t20261219_12082985.html
+- Wang Yi calls for joint AI guard rails as China-led body holds first plenary session: https://www.scmp.com/news/china/diplomacy/article/3378722/wang-yi-calls-joint-ai-guard-rails-china-led-body-holds-first-plenary-session
+- China Launches Global AI Organization With 29 Countries as West Stays Out: https://www.eweek.com/news/china-waico-global-ai-governance-organization/
+- China's Xi Jinping launches new AI alliance: What is it?: https://www.aljazeera.com/economy/2026/7/17/chinas-xi-jinping-launches-new-ai-alliance-what-is-it
+
 ## llm.wasm: language models in a web page from a 24 KB WebAssembly module, within about 6 per cent of native llama.cpp
 
 - id: 2026-12-19-llm-wasm-browser-inference

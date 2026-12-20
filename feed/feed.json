@@ -47,6 +47,25 @@
       ]
     },
     {
+      "id": "2026-12-20-waico-first-council-shanghai",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-waico-first-council-shanghai.md",
+      "title": "WAICO, the China-hosted intergovernmental AI organisation, begins work in Shanghai and offers its members sovereign models and language data",
+      "summary": "The World Artificial Intelligence Cooperation Organization (WAICO) held the first plenary session of its Council in Shanghai on 2026-12-19 and began operating from its headquarters there. The session adopted the Council's rules of procedure and the secretariat's working rules, appointed Chen Jie as first secretary-general and discussed priorities for 2027. Twenty-nine countries signed its founding agreement on 2026-07-16; reports name among them Russia, Brazil, South Africa, Pakistan, Indonesia, Malaysia, Kazakhstan and Senegal, and no G7 country. China's foreign minister Wang Yi called it the first intergovernmental organisation dedicated to AI, asked members to oppose the use of AI to build a 'silicon curtain', to work toward a UN-led system of rules, and to build monitoring, risk warning and emergency response for AI. China, as host, offers members six forms of support: sharing of AI strategies and laws; help deploying and training sovereign large models and building high-quality text collections (corpora) in an open-source ecosystem; financing; priority training; priority access to MAZU, its AI weather warning system; and help with AI security risks.",
+      "content_text": "The World Artificial Intelligence Cooperation Organization (WAICO) held the first plenary session of its Council in Shanghai on 2026-12-19 and began operating from its headquarters there. The session adopted the Council's rules of procedure and the secretariat's working rules, appointed Chen Jie as first secretary-general and discussed priorities for 2027. Twenty-nine countries signed its founding agreement on 2026-07-16; reports name among them Russia, Brazil, South Africa, Pakistan, Indonesia, Malaysia, Kazakhstan and Senegal, and no G7 country. China's foreign minister Wang Yi called it the first intergovernmental organisation dedicated to AI, asked members to oppose the use of AI to build a 'silicon curtain', to work toward a UN-led system of rules, and to build monitoring, risk warning and emergency response for AI. China, as host, offers members six forms of support: sharing of AI strategies and laws; help deploying and training sovereign large models and building high-quality text collections (corpora) in an open-source ecosystem; financing; priority training; priority access to MAZU, its AI weather warning system; and help with AI security risks.",
+      "date_published": "2026-12-20T00:00:00Z",
+      "tags": [
+        "regulation",
+        "watch",
+        "info",
+        "waico",
+        "china",
+        "governance",
+        "sovereign-models",
+        "corpora",
+        "global-south"
+      ]
+    },
+    {
       "id": "2026-12-19-llm-wasm-browser-inference",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-19-llm-wasm-browser-inference.md",
       "title": "llm.wasm: language models in a web page from a 24 KB WebAssembly module, within about 6 per cent of native llama.cpp",
