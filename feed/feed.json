@@ -104,6 +104,24 @@
       ]
     },
     {
+      "id": "2026-12-20-pilno-physics-informed-laplace-neural-operator",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-pilno-physics-informed-laplace-neural-operator.md",
+      "title": "PILNO: a neural operator that learns a differential equation from 27 examples by also being graded on the equation itself",
+      "summary": "Kim, Cao, Shin, Lee, Karniadakis and Choi published the Physics-Informed Laplace Neural Operator (PILNO) in the Journal of Computational Physics, volume 566 (December 2026), first posted on arXiv on 2026-02-13. A neural operator is a network that maps one function to another, used as a fast stand-in for a solver of partial differential equations (PDEs). PILNO trains it on two signals: the solved examples, and how far its answers break the equation, its boundary conditions and its initial conditions (the residuals). It adds unlabelled 'virtual inputs' over a wide range of frequencies, which need no solved answer, and weights early times more for equations that change in time. On Burgers' equation, Darcy flow, a reaction-diffusion system and a forced KdV equation, it is more accurate than purely data-trained models with 27 or fewer solved examples, varies less from run to run, and holds better on inputs unlike its training data.",
+      "content_text": "Kim, Cao, Shin, Lee, Karniadakis and Choi published the Physics-Informed Laplace Neural Operator (PILNO) in the Journal of Computational Physics, volume 566 (December 2026), first posted on arXiv on 2026-02-13. A neural operator is a network that maps one function to another, used as a fast stand-in for a solver of partial differential equations (PDEs). PILNO trains it on two signals: the solved examples, and how far its answers break the equation, its boundary conditions and its initial conditions (the residuals). It adds unlabelled 'virtual inputs' over a wide range of frequencies, which need no solved answer, and weights early times more for equations that change in time. On Burgers' equation, Darcy flow, a reaction-diffusion system and a forced KdV equation, it is more accurate than purely data-trained models with 27 or fewer solved examples, varies less from run to run, and holds better on inputs unlike its training data.",
+      "date_published": "2026-12-20T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "info",
+        "neural-operator",
+        "physics-informed",
+        "pde",
+        "scientific-ml",
+        "residual"
+      ]
+    },
+    {
       "id": "2026-12-20-unbounded-protocol-decoders",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-unbounded-protocol-decoders.md",
       "title": "Four protocol decoders trusted a declared length: WebSocket, HTTP/1 chunks, HPACK integers and images",

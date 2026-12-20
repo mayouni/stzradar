@@ -354,6 +354,70 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-model-hardware-standard-arm.md"
     },
     {
+      "id": "2026-12-20-pilno-physics-informed-laplace-neural-operator",
+      "date": "2026-12-20",
+      "title": "PILNO: a neural operator that learns a differential equation from 27 examples by also being graded on the equation itself",
+      "kind": "paper",
+      "summary": "Kim, Cao, Shin, Lee, Karniadakis and Choi published the Physics-Informed Laplace Neural Operator (PILNO) in the Journal of Computational Physics, volume 566 (December 2026), first posted on arXiv on 2026-02-13. A neural operator is a network that maps one function to another, used as a fast stand-in for a solver of partial differential equations (PDEs). PILNO trains it on two signals: the solved examples, and how far its answers break the equation, its boundary conditions and its initial conditions (the residuals). It adds unlabelled 'virtual inputs' over a wide range of frequencies, which need no solved answer, and weights early times more for equations that change in time. On Burgers' equation, Darcy flow, a reaction-diffusion system and a forced KdV equation, it is more accurate than purely data-trained models with 27 or fewer solved examples, varies less from run to run, and holds better on inputs unlike its training data.",
+      "stance": "learn",
+      "relevance": "low",
+      "level": "info",
+      "audiences": [
+        "learner",
+        "maintainer"
+      ],
+      "notice": {
+        "learner": "A solution of an equation can be checked by putting it back into the equation: what is left over, the residual, should be zero. PILNO trains on that residual, so the equation supervises where no solved example exists.",
+        "maintainer": "Softanza's mathematics plane compares its numerical results with reference answers. The residual is a second, independent check that needs no reference: put the answer back into the equation and measure what is left."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "models",
+        "code"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.math",
+          "do": "give each differential-equation solver the mathematics plane builds (RK45 first) a residual check beside its reference comparison: put the computed solution back into the equation and report the largest residual, an independent measure that needs no reference answer",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-20",
+            "routed": "2026-12-20"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Physics-Informed Laplace Neural Operator for Solving Partial Differential Equations (arXiv 2602.12706)",
+          "url": "https://arxiv.org/abs/2602.12706",
+          "by": "Heechang Kim, Qianying Cao, Hyomin Shin, Seungchul Lee, George Em Karniadakis, Minseok Choi",
+          "read": "2026-12-20"
+        },
+        {
+          "title": "Journal of Computational Physics 566 (2026) 115291",
+          "url": "https://doi.org/10.1016/j.jcp.2026.115291",
+          "by": "Elsevier",
+          "read": "2026-12-20"
+        }
+      ],
+      "review_by": "2027-06-20",
+      "tags": [
+        "neural-operator",
+        "physics-informed",
+        "pde",
+        "scientific-ml",
+        "residual"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-20-pilno-physics-informed-laplace-neural-operator.md"
+    },
+    {
       "id": "2026-12-20-unbounded-protocol-decoders",
       "date": "2026-12-20",
       "title": "Four protocol decoders trusted a declared length: WebSocket, HTTP/1 chunks, HPACK integers and images",

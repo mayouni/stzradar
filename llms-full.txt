@@ -118,6 +118,29 @@ Proposed:
 Sources:
 - Advancing the Model Hardware Standard with Arm: https://www.anthropic.com/news/model-hardware-standard-arm
 
+## PILNO: a neural operator that learns a differential equation from 27 examples by also being graded on the equation itself
+
+- id: 2026-12-20-pilno-physics-informed-laplace-neural-operator
+- date: 2026-12-20
+- level: info
+- kind: paper
+- stance: learn
+- relevance: low
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-20-pilno-physics-informed-laplace-neural-operator.md
+
+Kim, Cao, Shin, Lee, Karniadakis and Choi published the Physics-Informed Laplace Neural Operator (PILNO) in the Journal of Computational Physics, volume 566 (December 2026), first posted on arXiv on 2026-02-13. A neural operator is a network that maps one function to another, used as a fast stand-in for a solver of partial differential equations (PDEs). PILNO trains it on two signals: the solved examples, and how far its answers break the equation, its boundary conditions and its initial conditions (the residuals). It adds unlabelled 'virtual inputs' over a wide range of frequencies, which need no solved answer, and weights early times more for equations that change in time. On Burgers' equation, Darcy flow, a reaction-diffusion system and a forced KdV equation, it is more accurate than purely data-trained models with 27 or fewer solved examples, varies less from run to run, and holds better on inputs unlike its training data.
+
+For each reader:
+- learner: A solution of an equation can be checked by putting it back into the equation: what is left over, the residual, should be zero. PILNO trains on that residual, so the equation supervises where no solved example exists.
+- maintainer: Softanza's mathematics plane compares its numerical results with reference answers. The residual is a second, independent check that needs no reference: put the answer back into the equation and measure what is left.
+
+Proposed:
+- stzlib.math: give each differential-equation solver the mathematics plane builds (RK45 first) a residual check beside its reference comparison: put the computed solution back into the equation and report the largest residual, an independent measure that needs no reference answer (routed)
+
+Sources:
+- Physics-Informed Laplace Neural Operator for Solving Partial Differential Equations (arXiv 2602.12706): https://arxiv.org/abs/2602.12706
+- Journal of Computational Physics 566 (2026) 115291: https://doi.org/10.1016/j.jcp.2026.115291
+
 ## Four protocol decoders trusted a declared length: WebSocket, HTTP/1 chunks, HPACK integers and images
 
 - id: 2026-12-20-unbounded-protocol-decoders
