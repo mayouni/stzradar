@@ -44,6 +44,26 @@
       ]
     },
     {
+      "id": "2026-12-19-nvidia-noca-computer-use-controls",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-19-nvidia-noca-computer-use-controls.md",
+      "title": "NVIDIA NOCA keeps a computer-use agent within its task by five controls that run outside the model",
+      "summary": "NVIDIA Research published on 2026-12-18 how NOCA, NVIDIA-Labs Open Computer Agent (Apache 2.0), keeps an agent that operates a desktop, a browser and a terminal within the task it was given. The model only proposes; code outside it decides. Five controls do this: credentials stay on the host and never enter the agent's sandbox (OpenShell); each action carries the identity and version of the screen it was chosen from, and is refused if the screen changed; an action whose outcome is unknown after an interruption is resolved from a fresh look at the machine, never replayed; a person's approval is bound to the exact call and its arguments and is used once; and a task counts as done only when each requirement cites an observation recorded during the run. With these controls on, Claude Opus 5.5 reaches 88.1 per cent on OSWorld 1.0 and 76.4 per cent on WebArena-Verified, one attempt per task. The post states where the boundary ends: the agent holds the full rights of the account it acts through.",
+      "content_text": "NVIDIA Research published on 2026-12-18 how NOCA, NVIDIA-Labs Open Computer Agent (Apache 2.0), keeps an agent that operates a desktop, a browser and a terminal within the task it was given. The model only proposes; code outside it decides. Five controls do this: credentials stay on the host and never enter the agent's sandbox (OpenShell); each action carries the identity and version of the screen it was chosen from, and is refused if the screen changed; an action whose outcome is unknown after an interruption is resolved from a fresh look at the machine, never replayed; a person's approval is bound to the exact call and its arguments and is used once; and a task counts as done only when each requirement cites an observation recorded during the run. With these controls on, Claude Opus 5.5 reaches 88.1 per cent on OSWorld 1.0 and 76.4 per cent on WebArena-Verified, one attempt per task. The post states where the boundary ends: the agent holds the full rights of the account it acts through.",
+      "date_published": "2026-12-19T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "nvidia",
+        "noca",
+        "openshell",
+        "agents",
+        "computer-use",
+        "approvals",
+        "sandbox"
+      ]
+    },
+    {
       "id": "2026-12-19-rattle-verified-rust-like-language",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-19-rattle-verified-rust-like-language.md",
       "title": "Rattle: a Rust-like language whose programs are proved correct down to the bytes the processor runs",

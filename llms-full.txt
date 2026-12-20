@@ -49,6 +49,32 @@ Sources:
 - Accelerating the transition to stronger cryptography: https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/
 - Joint statement on transition to post-quantum cryptography: https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
 
+## NVIDIA NOCA keeps a computer-use agent within its task by five controls that run outside the model
+
+- id: 2026-12-19-nvidia-noca-computer-use-controls
+- date: 2026-12-19
+- level: advice
+- kind: release
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-19-nvidia-noca-computer-use-controls.md
+
+NVIDIA Research published on 2026-12-18 how NOCA, NVIDIA-Labs Open Computer Agent (Apache 2.0), keeps an agent that operates a desktop, a browser and a terminal within the task it was given. The model only proposes; code outside it decides. Five controls do this: credentials stay on the host and never enter the agent's sandbox (OpenShell); each action carries the identity and version of the screen it was chosen from, and is refused if the screen changed; an action whose outcome is unknown after an interruption is resolved from a fresh look at the machine, never replayed; a person's approval is bound to the exact call and its arguments and is used once; and a task counts as done only when each requirement cites an observation recorded during the run. With these controls on, Claude Opus 5.5 reaches 88.1 per cent on OSWorld 1.0 and 76.4 per cent on WebArena-Verified, one attempt per task. The post states where the boundary ends: the agent holds the full rights of the account it acts through.
+
+For each reader:
+- developer: Treat an agent's action like a database write under optimistic concurrency: it names the version of the state it was chosen from, and it is refused when that state has moved. The same rule keeps an approval attached to what the person actually saw.
+- maintainer: Softanza's agents rehearse in a workbench and a deterministic actor commits the update plan under scope, capability and governance. NOCA shows three checks that commit step takes next: each operation names the version of the file it was rehearsed against, an approval is bound to the exact plan and used once, and an interrupted commit is resolved from the real files, never replayed.
+
+Proposed:
+- stzlib.intelligence: make the update plan's commit observation-bound: each operation records a digest of the real file (or its absence) as the rehearsal read it, and the committing actor refuses an operation whose file changed since, sending the agent back to look again (routed)
+- stzlib.intelligence: record each operation of a commit before it runs; after an interruption, mark the ones with no recorded end as uncertain and resolve each from the real files, or ask a person, and never run it a second time (routed)
+- stzlib.security: bind a person's approval to a digest of the exact plan it covers (operations, arguments and the file digests they were chosen from), allow it once, and drop it when the plan or a file it names changes (routed)
+- stzlib.testoor: accept an agent's claim that a task is done only when each requirement of the task cites a record written during the run (a ledger row, a file digest, a command's output), and report a requirement with no citation as open (routed)
+
+Sources:
+- Five Controls That Help Keep Computer-Use Agents Within Scope: https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope
+- NVIDIA/NOCA: https://github.com/NVIDIA/NOCA
+
 ## Rattle: a Rust-like language whose programs are proved correct down to the bytes the processor runs
 
 - id: 2026-12-19-rattle-verified-rust-like-language
