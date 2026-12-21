@@ -2,6 +2,30 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Verus: contracts on Rust functions, proved by the Z3 solver for every input, now that Softanza's engine is moving to Rust
+
+- id: 2026-12-22-verus-verified-rust
+- date: 2026-12-22
+- level: action
+- kind: release
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-22-verus-verified-rust.md
+
+Verus, from the verus-lang project (MIT, started in 2021, about 4,400 GitHub stars), verifies Rust code: a function carries a specification, what holds when it is called and what holds when it returns, and Verus proves with an SMT solver, Z3, that the code meets it on every possible execution, with no check added at run time. It covers a subset of Rust, can also check code that handles raw pointers, has a guide for concurrent code, a browser playground and a formatter, and ships weekly releases for Windows, macOS and Linux (latest 0.2026.12.20, 2026-12-21; the Windows x86 build is 29.8 MB), each pinned to its own Rust toolchain (1.100.1). It is the tool Microsoft Edge used to reject three historical Brotli bugs and accept their fixes (Radar, 2026-12-02), and one of the five proof languages of PDD Kit (Radar, 2026-12-21). Softanza's engine is moving from Zig to Rust, with two of its switch waves passed, so a Verus contract can now sit beside the code it proves.
+
+For each reader:
+- maintainer: The engine's move to Rust makes Verus usable on the engine's own code. Start with a verification twin of one length calculation in a reader of outside data, proved by Verus, as Edge did for Brotli; Google's anneal, already weighed for the unsafe parts, stays the choice for undefined behaviour once it leaves alpha.
+- developer: A Verus contract is written beside the Rust function: `requires` says what the caller guarantees, `ensures` what the function guarantees back, and Verus refuses the build of the proof until every path meets it.
+
+Proposed:
+- softanza: Central, for the Rust desk: once the engine group that reads outside data has switched to Rust, prove one of its length calculations with Verus in a verification twin (a small crate holding a copy of that one calculation and its contract, built with Verus's own pinned toolchain), showing Verus rejecting the unchecked form and accepting the guarded one; keep anneal (RADAR-FORMALPAPERS-01 b) for the unsafe parts (routed)
+
+Sources:
+- verus-lang/verus (README): https://github.com/verus-lang/verus
+- Verus installation instructions: https://github.com/verus-lang/verus/blob/main/INSTALL.md
+- Release 0.2026.12.20.7c69201: https://github.com/verus-lang/verus/releases/tag/release/0.2026.12.20.7c69201
+
 ## Actor Federation Protocol: agent nodes as actors with inboxes, a receipt kept apart from acceptance, and leases with fencing tokens in place of exactly-once
 
 - id: 2026-12-21-actor-federation-protocol

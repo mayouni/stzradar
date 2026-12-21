@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-22-verus-verified-rust",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-22-verus-verified-rust.md",
+      "title": "Verus: contracts on Rust functions, proved by the Z3 solver for every input, now that Softanza's engine is moving to Rust",
+      "summary": "Verus, from the verus-lang project (MIT, started in 2021, about 4,400 GitHub stars), verifies Rust code: a function carries a specification, what holds when it is called and what holds when it returns, and Verus proves with an SMT solver, Z3, that the code meets it on every possible execution, with no check added at run time. It covers a subset of Rust, can also check code that handles raw pointers, has a guide for concurrent code, a browser playground and a formatter, and ships weekly releases for Windows, macOS and Linux (latest 0.2026.12.20, 2026-12-21; the Windows x86 build is 29.8 MB), each pinned to its own Rust toolchain (1.100.1). It is the tool Microsoft Edge used to reject three historical Brotli bugs and accept their fixes (Radar, 2026-12-02), and one of the five proof languages of PDD Kit (Radar, 2026-12-21). Softanza's engine is moving from Zig to Rust, with two of its switch waves passed, so a Verus contract can now sit beside the code it proves.",
+      "content_text": "Verus, from the verus-lang project (MIT, started in 2021, about 4,400 GitHub stars), verifies Rust code: a function carries a specification, what holds when it is called and what holds when it returns, and Verus proves with an SMT solver, Z3, that the code meets it on every possible execution, with no check added at run time. It covers a subset of Rust, can also check code that handles raw pointers, has a guide for concurrent code, a browser playground and a formatter, and ships weekly releases for Windows, macOS and Linux (latest 0.2026.12.20, 2026-12-21; the Windows x86 build is 29.8 MB), each pinned to its own Rust toolchain (1.100.1). It is the tool Microsoft Edge used to reject three historical Brotli bugs and accept their fixes (Radar, 2026-12-02), and one of the five proof languages of PDD Kit (Radar, 2026-12-21). Softanza's engine is moving from Zig to Rust, with two of its switch waves passed, so a Verus contract can now sit beside the code it proves.",
+      "date_published": "2026-12-22T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "action",
+        "verus",
+        "rust",
+        "formal-verification",
+        "z3",
+        "smt",
+        "specification"
+      ]
+    },
+    {
       "id": "2026-12-21-actor-federation-protocol",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-21-actor-federation-protocol.md",
       "title": "Actor Federation Protocol: agent nodes as actors with inboxes, a receipt kept apart from acceptance, and leases with fencing tokens in place of exactly-once",
