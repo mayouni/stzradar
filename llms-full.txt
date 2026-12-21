@@ -2,6 +2,29 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Actor Federation Protocol: agent nodes as actors with inboxes, a receipt kept apart from acceptance, and leases with fencing tokens in place of exactly-once
+
+- id: 2026-12-21-actor-federation-protocol
+- date: 2026-12-21
+- level: action
+- kind: idea
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-21-actor-federation-protocol.md
+
+Christian Koch (GearFlow) published on 2026-12-18 the Actor Federation Protocol (AFP), a draft protocol for agent nodes run by different owners. Each node is an actor: it is reached only through its inbox and decides for itself whether to accept, queue or refuse work. Every message is a signed envelope (Ed25519 over canonical JSON, RFC 8785) carrying an idempotency key. A receipt only says the message arrived; acceptance is a separate message. After acceptance the requester grants a lease with a fencing token, a number that rises with each new lease, so a slow worker on an old lease cannot overwrite the result of a new one; a worker that returns after its lease expired reconciles and is told accepted_late or superseded. Authority passes as narrowed UCAN capability tokens, and events are published with sequence numbers for replay. The repository holds the specification, JSON schemas, conformance cases and two local reference clusters, in Elixir/OTP and Python; it names no licence. Softanza's compute federation makes one governed, signed call per request, and these mechanics are what a call between hosts needs when a host disappears after it took the work.
+
+For each reader:
+- maintainer: stzComputeFederation discovers a host, clears the caller by bond and governance, signs and sends one call. AFP shows what to add for a host that vanishes after accepting: an idempotency key on every request, a receipt kept apart from acceptance, and a lease with a fencing token.
+- developer: Exactly-once delivery is not available between machines. Idempotency keys, leases, fencing tokens and a reconcile step give the same result for the requester, and the idempotency key must reach the outside effect (a payment, a deployment) to stop it happening twice.
+
+Proposed:
+- stzlib.intelligence: give stzComputeFederation's federated call (a) an idempotency key on every request, passed on to any outside effect, (b) a receipt kept apart from the host's acceptance, and (c) a lease with a fencing token granted after acceptance, with a reconcile answer (accepted late, or superseded) for a host that returns after its lease expired; prove each with a narrated guard where a host is stopped after accepting (routed)
+
+Sources:
+- What if every agent node were an actor?: https://gearflow.com/blog/what-if-every-agent-node-were-an-actor
+- GearFlowDev/desk-actor-protocol (README): https://github.com/GearFlowDev/desk-actor-protocol
+
 ## AI Music and Vocal Detection: a 35-million-parameter model that scores which of four sources made a recording, and a model card that says what a score can establish
 
 - id: 2026-12-21-ai-music-and-vocal-detection

@@ -7,6 +7,30 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-21-actor-federation-protocol",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-21-actor-federation-protocol.md",
+      "title": "Actor Federation Protocol: agent nodes as actors with inboxes, a receipt kept apart from acceptance, and leases with fencing tokens in place of exactly-once",
+      "summary": "Christian Koch (GearFlow) published on 2026-12-18 the Actor Federation Protocol (AFP), a draft protocol for agent nodes run by different owners. Each node is an actor: it is reached only through its inbox and decides for itself whether to accept, queue or refuse work. Every message is a signed envelope (Ed25519 over canonical JSON, RFC 8785) carrying an idempotency key. A receipt only says the message arrived; acceptance is a separate message. After acceptance the requester grants a lease with a fencing token, a number that rises with each new lease, so a slow worker on an old lease cannot overwrite the result of a new one; a worker that returns after its lease expired reconciles and is told accepted_late or superseded. Authority passes as narrowed UCAN capability tokens, and events are published with sequence numbers for replay. The repository holds the specification, JSON schemas, conformance cases and two local reference clusters, in Elixir/OTP and Python; it names no licence. Softanza's compute federation makes one governed, signed call per request, and these mechanics are what a call between hosts needs when a host disappears after it took the work.",
+      "content_text": "Christian Koch (GearFlow) published on 2026-12-18 the Actor Federation Protocol (AFP), a draft protocol for agent nodes run by different owners. Each node is an actor: it is reached only through its inbox and decides for itself whether to accept, queue or refuse work. Every message is a signed envelope (Ed25519 over canonical JSON, RFC 8785) carrying an idempotency key. A receipt only says the message arrived; acceptance is a separate message. After acceptance the requester grants a lease with a fencing token, a number that rises with each new lease, so a slow worker on an old lease cannot overwrite the result of a new one; a worker that returns after its lease expired reconciles and is told accepted_late or superseded. Authority passes as narrowed UCAN capability tokens, and events are published with sequence numbers for replay. The repository holds the specification, JSON schemas, conformance cases and two local reference clusters, in Elixir/OTP and Python; it names no licence. Softanza's compute federation makes one governed, signed call per request, and these mechanics are what a call between hosts needs when a host disappears after it took the work.",
+      "date_published": "2026-12-21T00:00:00Z",
+      "tags": [
+        "idea",
+        "learn",
+        "action",
+        "agents",
+        "actor-model",
+        "erlang",
+        "otp",
+        "orleans",
+        "federation",
+        "idempotency",
+        "lease",
+        "fencing-token",
+        "ucan",
+        "a2a"
+      ]
+    },
+    {
       "id": "2026-12-21-ai-music-and-vocal-detection",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-21-ai-music-and-vocal-detection.md",
       "title": "AI Music and Vocal Detection: a 35-million-parameter model that scores which of four sources made a recording, and a model card that says what a score can establish",
