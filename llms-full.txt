@@ -2,6 +2,26 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## AI Music and Vocal Detection: a 35-million-parameter model that scores which of four sources made a recording, and a model card that says what a score can establish
+
+- id: 2026-12-21-ai-music-and-vocal-detection
+- date: 2026-12-21
+- level: info
+- kind: release
+- stance: watch
+- relevance: low
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-21-ai-music-and-vocal-detection.md
+
+Sabian Hibbs (Tesseract3D) published on Hugging Face on 2026-12-20 a 35-million-parameter audio classifier (a ResNet-RS-50 image backbone over mel spectrograms) that scores a recording against four sources, a human recording, Suno, Udio and Riff, with a matching vocal score for each, and marks the passages where each source leads, in six-second windows. It was trained on 16 million audio files; the owner reports 96 per cent accuracy over 5,157,514 labelled examples and, measured on one hour of audio, 3.33 seconds on an RTX 5090 and 61 seconds on a 16-core CPU. The weights are in Safetensors with a Python runner; the training code is in a GitHub repository under the MIT licence. The model card states what a score can establish: the model always chooses among the four sources, even for an unknown generator, an edited track or silence, so a high score does not prove who made a recording.
+
+For each reader:
+- maintainer: A source detector for generated music, small enough for a CPU. Its model card is a good pattern for any classifier Softanza publishes: it says the model must pick one of four labels and that a score is an estimate, not proof of origin.
+- developer: A classifier with a fixed set of labels always answers with one of them. Report its score as an estimate and test it on your own labelled examples before relying on it.
+
+Sources:
+- Tesseract3D/AI-Music-and-Vocal-Detection (model card): https://huggingface.co/Tesseract3D/AI-Music-and-Vocal-Detection
+- TtesseractT/AI_AUDIO_TOOLS, AIMD/Development (training code): https://github.com/TtesseractT/AI_AUDIO_TOOLS/tree/main/AIMD/Development
+
 ## NoModem: a $5 ESP32-S3 joins an LTE network in software, with no modem chip and no SIM card
 
 - id: 2026-12-21-nomodem-lte-on-esp32-s3

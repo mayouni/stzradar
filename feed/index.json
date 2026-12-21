@@ -6,6 +6,62 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2026-12-21-ai-music-and-vocal-detection",
+      "date": "2026-12-21",
+      "title": "AI Music and Vocal Detection: a 35-million-parameter model that scores which of four sources made a recording, and a model card that says what a score can establish",
+      "kind": "release",
+      "summary": "Sabian Hibbs (Tesseract3D) published on Hugging Face on 2026-12-20 a 35-million-parameter audio classifier (a ResNet-RS-50 image backbone over mel spectrograms) that scores a recording against four sources, a human recording, Suno, Udio and Riff, with a matching vocal score for each, and marks the passages where each source leads, in six-second windows. It was trained on 16 million audio files; the owner reports 96 per cent accuracy over 5,157,514 labelled examples and, measured on one hour of audio, 3.33 seconds on an RTX 5090 and 61 seconds on a 16-core CPU. The weights are in Safetensors with a Python runner; the training code is in a GitHub repository under the MIT licence. The model card states what a score can establish: the model always chooses among the four sources, even for an unknown generator, an edited track or silence, so a high score does not prove who made a recording.",
+      "stance": "watch",
+      "relevance": "low",
+      "level": "info",
+      "audiences": [
+        "maintainer",
+        "developer"
+      ],
+      "notice": {
+        "maintainer": "A source detector for generated music, small enough for a CPU. Its model card is a good pattern for any classifier Softanza publishes: it says the model must pick one of four labels and that a score is an estimate, not proof of origin.",
+        "developer": "A classifier with a fixed set of labels always answers with one of them. Report its score as an estimate and test it on your own labelled examples before relying on it."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "models",
+        "society"
+      ],
+      "concerns": [
+        "clarity"
+      ],
+      "actions": [],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Tesseract3D/AI-Music-and-Vocal-Detection (model card)",
+          "url": "https://huggingface.co/Tesseract3D/AI-Music-and-Vocal-Detection",
+          "by": "Sabian Hibbs",
+          "read": "2026-12-21"
+        },
+        {
+          "title": "TtesseractT/AI_AUDIO_TOOLS, AIMD/Development (training code)",
+          "url": "https://github.com/TtesseractT/AI_AUDIO_TOOLS/tree/main/AIMD/Development",
+          "by": "Sabian Hibbs",
+          "read": "2026-12-21"
+        }
+      ],
+      "review_by": "2027-03-21",
+      "tags": [
+        "audio",
+        "music",
+        "deepfake-detection",
+        "suno",
+        "udio",
+        "provenance",
+        "model-card"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-21-ai-music-and-vocal-detection.md"
+    },
+    {
       "id": "2026-12-21-nomodem-lte-on-esp32-s3",
       "date": "2026-12-21",
       "title": "NoModem: a $5 ESP32-S3 joins an LTE network in software, with no modem chip and no SIM card",
