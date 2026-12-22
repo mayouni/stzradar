@@ -2,6 +2,25 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## AMDA: unmodified CUDA programs on AMD GPUs from a 16 MiB Rust runtime, with no ROCm installed
+
+- id: 2026-12-22-amda-cuda-on-amd-without-rocm
+- date: 2026-12-22
+- level: info
+- kind: release
+- stance: watch
+- relevance: low
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-22-amda-cuda-on-amd-without-rocm.md
+
+Chang Wook Lee's AMDA (Apache 2.0, started 2026-11-20) is a clean-room GPU runtime and compiler in Rust with no outside crates. It replaces the CUDA libraries (libcuda, cudart, cuBLAS, cuBLASLt, NCCL, NVML, cuDNN and others) with shims that talk to AMD's Linux kernel driver directly, so unmodified CUDA binaries and wheels (llama.cpp, PyTorch 2.16, Triton 3.9, vLLM 0.35) run on AMD GPUs with no ROCm libraries loaded. The runtime is a 16 MiB archive, against a 10 to 25 GB ROCm install. On one MI300X it beats stock ROCm 10.2 on all eight llama.cpp benchmarks of Qwen4-35B-A3B, by 9 to 18 per cent on prompt reading and 0 to 2 per cent on generation, by the author's figures; eight-GPU AllReduce of small messages is 7 to 9.5 times faster. It is verified by the author on CDNA3 (MI300X, MI325X) and by community testers on CDNA4, RDNA2, RDNA3, RDNA4 and the Ryzen AI Max APU (gfx1151). It runs on Linux only. Softanza's GPU plane uses Vulkan and needs no CUDA compatibility; AMDA matters to Softanza's edge machines, where an AMD Ryzen AI board would otherwise carry a ROCm install many times larger than the rest of the system.
+
+For each reader:
+- maintainer: Softanza's engine reaches the GPU through Vulkan, which runs on AMD, NVIDIA and Intel alike, so AMDA is no dependency. For a Ryzen AI edge board it shows that the GPU stack can be a 16 MiB runtime instead of a 10 to 25 GB ROCm install.
+- developer: AMDA puts libraries with CUDA's names on the library path; a program built for CUDA loads them and runs on an AMD GPU through the Linux kernel driver, with no recompilation.
+
+Sources:
+- cleett/amda (README): https://github.com/cleett/amda
+
 ## Verus: contracts on Rust functions, proved by the Z3 solver for every input, now that Softanza's engine is moving to Rust
 
 - id: 2026-12-22-verus-verified-rust
