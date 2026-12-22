@@ -1761,7 +1761,7 @@
       "date": "2026-12-16",
       "title": "Eidic and andlang: a comment that states a rule is tied to the code it covers, and the build names it when that code changes",
       "kind": "idea",
-      "summary": "Keith Ballinger, formerly of GitHub and Google Cloud, announced Eidic on 2026-12-15, a systems language for code that agents write and review, which he will open-source and offers in early builds. Its compiler checks ownership with no garbage collector, proves contracts with Z3 and shows the input of each counterexample, translates a core subset to Lean, and gives agents diagnostics as text or JSON with fixes they can apply. Its intents tie a comment that states a rule, such as never calling a function while a lock is held, to a fingerprint of the code it covers: when that code changes, the build names the intent to review again. Ballinger reports that agents porting parts of widely used C libraries to Eidic found real bugs in the originals. The same day, the andlang language (github.com/acoliver/andlang, pre-alpha) opened an issue to add the same case to its protected intent, a hashed set of a package's contracts judged at the merge base, where a change cannot edit it; its lead accepted it as advice only, after its version 0.2.",
+      "summary": "Keith Ballinger, formerly of GitHub and Google Cloud, announced Eidic on 2026-12-15, a systems language for code that agents write and review, which he will open-source and offers in early builds. Its compiler checks ownership with no garbage collector, proves contracts with Z3 and shows the input of each counterexample, translates a core subset to Lean, and gives agents diagnostics as text or JSON with fixes they can apply. Its intents tie a comment that states a rule, such as never calling a function while a lock is held, to a fingerprint of the code it covers: when that code changes, the build names the intent to review again. Ballinger reports that agents porting parts of widely used C libraries to Eidic found real bugs in the originals. The same day, the andlang language (github.com/acoliver/andlang, pre-alpha) opened an issue to add the same case to its protected intent, a hashed set of a package's contracts judged at the merge base, where a change cannot edit it; its lead accepted it as advice only, after its version 0.2. Eidic's launch article (2026-12-21) and its public documentation add the figures: a port of a parser of untrusted input found 13 bugs that years of fuzzing had missed; ports of nine C libraries found 78 confirmed defects, about half caught by the solver before any fuzzing; an Eidic sds library passes all 200 Redis test files behind sds's own C header; an Eidic WebP decoder beat libwebp on 8 of 9 workloads with every check left on, its Huffman table builder proved in Lean 4. Against proofs that only look strong, Eidic extracts Lean from the compiled source, tests every safety check against planted broken copies, counts and caps axioms in CI, and writes a proof card in plain English for each proved module.",
       "stance": "learn",
       "relevance": "medium",
       "level": "advice",
@@ -1793,11 +1793,38 @@
             "proposed": "2026-12-16",
             "routed": "2026-12-16"
           }
+        },
+        {
+          "area": "haro",
+          "do": "add to the proof design two of Eidic's guards against proofs that only look strong: count the assumptions a proof rests on (DeepMind's megatheorems, RADAR-FORMALPAPERS-01 a) and cap that count in the check, so it cannot rise unseen; and give each proved module a proof card that says in plain words what was proved",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-22",
+            "routed": "2026-12-22"
+          }
         }
       ],
       "status": "routed",
-      "confidence": "claimed",
+      "confidence": "read",
       "sources": [
+        {
+          "title": "A language optimized for agents: introducing Eidic",
+          "url": "https://blog.eidic.com/introducing-eidic/",
+          "by": "Keith Ballinger",
+          "read": "2026-12-22"
+        },
+        {
+          "title": "Eidic docs: contracts and annotations",
+          "url": "https://developer.eidic.com/contracts/",
+          "by": "Impossible Computing",
+          "read": "2026-12-22"
+        },
+        {
+          "title": "Eidic docs: verify a component",
+          "url": "https://developer.eidic.com/verification/",
+          "by": "Impossible Computing",
+          "read": "2026-12-22"
+        },
         {
           "title": "andlang",
           "url": "https://github.com/acoliver/andlang",
@@ -1818,8 +1845,12 @@
         "z3",
         "lean",
         "intents",
-        "languages"
+        "languages",
+        "formal-methods-theater",
+        "mutation",
+        "proof-cards"
       ],
+      "updated": "2026-12-22",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-16-eidic-intents-and-andlang.md"
     },
     {
