@@ -65,6 +65,25 @@
       ]
     },
     {
+      "id": "2026-12-23-voxtral-3-1",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-23-voxtral-3-1.md",
+      "title": "Voxtral 3.1: Mistral's speech models make 53% fewer errors in Arabic than the version before, and take a shortlist of the languages a caller may speak",
+      "summary": "On 2026-12-21 Mistral released Voxtral 3.1 in public preview: two models that transcribe recordings (Small and Mini, 54 languages), one that transcribes while a person speaks (46 languages and dialects), and one that speaks (39 languages, 43 ready voices, voice cloning). Mistral reports that Small Transcribe makes 45% fewer errors than Voxtral 3.0, 53% fewer in Arabic, and 37% fewer than ElevenLabs Scribe v3. The models can be told which few languages to expect. They are sold through Mistral's service in Europe and the United States, or by contract on a customer's own servers, under its commercial licence, at the prices of version 3. The open model for local use stays Voxtral Mini 4B Realtime Arabic, which Softanza measured on 2026-12-02. The language shortlist is the idea to keep for a voice interface used by people who mix Arabic and French.",
+      "content_text": "On 2026-12-21 Mistral released Voxtral 3.1 in public preview: two models that transcribe recordings (Small and Mini, 54 languages), one that transcribes while a person speaks (46 languages and dialects), and one that speaks (39 languages, 43 ready voices, voice cloning). Mistral reports that Small Transcribe makes 45% fewer errors than Voxtral 3.0, 53% fewer in Arabic, and 37% fewer than ElevenLabs Scribe v3. The models can be told which few languages to expect. They are sold through Mistral's service in Europe and the United States, or by contract on a customer's own servers, under its commercial licence, at the prices of version 3. The open model for local use stays Voxtral Mini 4B Realtime Arabic, which Softanza measured on 2026-12-02. The language shortlist is the idea to keep for a voice interface used by people who mix Arabic and French.",
+      "date_published": "2026-12-23T00:00:00Z",
+      "tags": [
+        "release",
+        "watch",
+        "info",
+        "speech-recognition",
+        "text-to-speech",
+        "arabic",
+        "mistral",
+        "voice-agents",
+        "code-switching"
+      ]
+    },
+    {
       "id": "2026-12-22-amda-cuda-on-amd-without-rocm",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-22-amda-cuda-on-amd-without-rocm.md",
       "title": "AMDA: unmodified CUDA programs on AMD GPUs from a 16 MiB Rust runtime, with no ROCm installed",
