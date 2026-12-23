@@ -2,6 +2,57 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## CakeML and Standard ML: a language with a written definition, and a compiler proved correct that compiled itself
+
+- id: 2026-12-23-cakeml-and-standard-ml
+- date: 2026-12-23
+- level: action
+- kind: practice
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-23-cakeml-and-standard-ml.md
+
+Standard ML is a programming language whose meaning was published as a formal definition in 1990 and revised in 1997; the SML Family site keeps both editions, the papers that list their mistakes, and HaMLet, an interpreter written as a direct translation of the definition. CakeML (BSD 3-Clause, version v3757 of 2026-12-10) takes a large part of that language and gives it a semantics in the HOL logic, with a parser, a type inferencer and a compiler proved correct against it, down to machine code for six kinds of processor. The compiler has compiled itself inside the logic, so the resulting program is proved to implement the compiler. Its founding paper received the Most Influential POPL Paper Award in 2024. Tools built on it include Candle, a verified version of the HOL Light prover, and cake_lpr and cake_lsr (updated 2026-12-15), which check the proofs that SAT solvers write. For Haro, the lessons are to write the meaning of its condition language once, before the encoder that depends on it, and to let a verified checker re-check a solver's answer.
+
+For each reader:
+- maintainer: Haro's proof design needs one meaning of the condition language, used by the encoder and by the VM. Standard ML shows the form: a short written definition that others can test, correct and turn directly into an interpreter.
+- developer: A solver that says a formula can never be satisfied can also write out why. A small separate program checks that text; cake_lsr is such a program, proved correct down to its machine code.
+
+Proposed:
+- haro: in the proof design: (d) write the meaning of the provable part of the condition language once, as numbered clauses, before the encoder is built, and let the encoder, the enumerator and their fixtures cite the clause each one implements; (e) weigh cake_lsr as the independent checker of an obligation that reduces to true-or-false variables, with a SAT solver that writes its proof in the LRAT form, after confirming that it builds on Windows (routed)
+
+Sources:
+- CakeML: https://cakeml.org/
+- CakeML/cakeml (releases, licence): https://github.com/CakeML/cakeml
+- Standard ML Family GitHub Project: https://smlfamily.github.io/
+- tanyongkiam/cake_lpr (README, licence): https://github.com/tanyongkiam/cake_lpr
+
+## How to believe a machine-checked proof: a false proof passed two independent checkers, and what a person still has to read
+
+- id: 2026-12-23-how-to-believe-a-machine-checked-proof
+- date: 2026-12-23
+- level: action
+- kind: idea
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-23-how-to-believe-a-machine-checked-proof.md
+
+Adam Chlipala (MIT) asks on 2026-12-22 how much confidence a proof too long for a person to read deserves, and returns to Robert Pollack's 1997 paper, which splits the question in two: is it a proof (a small checker answers) and is it a proof of what is claimed (a person answers, by reading the statement, its assumptions and the definitions it uses). The case behind the article is Lean bug 14576 of July 2026: an AI-assisted false disproof of the Collatz conjecture was accepted by Lean's kernel and by a week-old version of nanoda, an independent checker written in Rust, through two unrelated bugs. Chlipala names three risks that several checkers can share: being proved in the logic they check, resting on the same assumed theory, and long proofs about compilers in which an error can hide. He proposes bounties and contests in which people plant faults in checkers and others find them. His article of May 2026 adds that when all the layers of a system are proved together in one proof system, only the top and bottom specifications have to be trusted. Haro's proof design already asks two solvers of different make to agree; these readings say what the two still share.
+
+For each reader:
+- maintainer: Two judges that agree protect against a fault in one judge. They do not protect against a fault in what both are given: in Haro's design, the encoder that writes the obligation. Name what the judges share, and plant faults there to measure what is caught.
+- learner: A proof checker answers whether each step follows from the rules. Whether the statement proved is the one you care about stays a person's question, and it takes far less reading than the proof: the statement, its assumptions and the definitions it uses.
+
+Proposed:
+- haro: in the proof design: (a) let doc/THREAT.md name what the two solvers share (the encoder, the meaning given to the condition language, the SMT-LIB form), since their agreement says nothing about a fault there; (b) keep a set of false obligations that every judge must refuse, plant faults in the encoder and count those caught, and withdraw a certificate whose solver version is later found unsound; (c) let the proof card print what a person has to read: the clause, the definitions it uses all the way down, and the unproved clauses it rests on (routed)
+
+Sources:
+- How to Believe Formal Proofs (Productive Signaling): https://stng.substack.com/p/how-to-believe-formal-proofs-productive
+- How to Believe a Machine-Checked Proof (BRICS RS-97-18): https://www.brics.dk/RS/97/18/BRICS-RS-97-18.pdf
+- Simplifying Alignment by Expanding Scope: https://stng.substack.com/p/simplifying-alignment-by-expanding
+- Postmortem for Kernel Soundness Bug #14576: https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/
+- The Lean Kernel Arena: https://arena.lean-lang.org/
+
 ## AMDA: unmodified CUDA programs on AMD GPUs from a 16 MiB Rust runtime, with no ROCm installed
 
 - id: 2026-12-22-amda-cuda-on-amd-without-rocm

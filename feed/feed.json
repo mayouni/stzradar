@@ -7,6 +7,45 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-23-cakeml-and-standard-ml",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-23-cakeml-and-standard-ml.md",
+      "title": "CakeML and Standard ML: a language with a written definition, and a compiler proved correct that compiled itself",
+      "summary": "Standard ML is a programming language whose meaning was published as a formal definition in 1990 and revised in 1997; the SML Family site keeps both editions, the papers that list their mistakes, and HaMLet, an interpreter written as a direct translation of the definition. CakeML (BSD 3-Clause, version v3757 of 2026-12-10) takes a large part of that language and gives it a semantics in the HOL logic, with a parser, a type inferencer and a compiler proved correct against it, down to machine code for six kinds of processor. The compiler has compiled itself inside the logic, so the resulting program is proved to implement the compiler. Its founding paper received the Most Influential POPL Paper Award in 2024. Tools built on it include Candle, a verified version of the HOL Light prover, and cake_lpr and cake_lsr (updated 2026-12-15), which check the proofs that SAT solvers write. For Haro, the lessons are to write the meaning of its condition language once, before the encoder that depends on it, and to let a verified checker re-check a solver's answer.",
+      "content_text": "Standard ML is a programming language whose meaning was published as a formal definition in 1990 and revised in 1997; the SML Family site keeps both editions, the papers that list their mistakes, and HaMLet, an interpreter written as a direct translation of the definition. CakeML (BSD 3-Clause, version v3757 of 2026-12-10) takes a large part of that language and gives it a semantics in the HOL logic, with a parser, a type inferencer and a compiler proved correct against it, down to machine code for six kinds of processor. The compiler has compiled itself inside the logic, so the resulting program is proved to implement the compiler. Its founding paper received the Most Influential POPL Paper Award in 2024. Tools built on it include Candle, a verified version of the HOL Light prover, and cake_lpr and cake_lsr (updated 2026-12-15), which check the proofs that SAT solvers write. For Haro, the lessons are to write the meaning of its condition language once, before the encoder that depends on it, and to let a verified checker re-check a solver's answer.",
+      "date_published": "2026-12-23T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "action",
+        "cakeml",
+        "standard-ml",
+        "compilers",
+        "formal-verification",
+        "language-definition",
+        "sat",
+        "hol"
+      ]
+    },
+    {
+      "id": "2026-12-23-how-to-believe-a-machine-checked-proof",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-23-how-to-believe-a-machine-checked-proof.md",
+      "title": "How to believe a machine-checked proof: a false proof passed two independent checkers, and what a person still has to read",
+      "summary": "Adam Chlipala (MIT) asks on 2026-12-22 how much confidence a proof too long for a person to read deserves, and returns to Robert Pollack's 1997 paper, which splits the question in two: is it a proof (a small checker answers) and is it a proof of what is claimed (a person answers, by reading the statement, its assumptions and the definitions it uses). The case behind the article is Lean bug 14576 of July 2026: an AI-assisted false disproof of the Collatz conjecture was accepted by Lean's kernel and by a week-old version of nanoda, an independent checker written in Rust, through two unrelated bugs. Chlipala names three risks that several checkers can share: being proved in the logic they check, resting on the same assumed theory, and long proofs about compilers in which an error can hide. He proposes bounties and contests in which people plant faults in checkers and others find them. His article of May 2026 adds that when all the layers of a system are proved together in one proof system, only the top and bottom specifications have to be trusted. Haro's proof design already asks two solvers of different make to agree; these readings say what the two still share.",
+      "content_text": "Adam Chlipala (MIT) asks on 2026-12-22 how much confidence a proof too long for a person to read deserves, and returns to Robert Pollack's 1997 paper, which splits the question in two: is it a proof (a small checker answers) and is it a proof of what is claimed (a person answers, by reading the statement, its assumptions and the definitions it uses). The case behind the article is Lean bug 14576 of July 2026: an AI-assisted false disproof of the Collatz conjecture was accepted by Lean's kernel and by a week-old version of nanoda, an independent checker written in Rust, through two unrelated bugs. Chlipala names three risks that several checkers can share: being proved in the logic they check, resting on the same assumed theory, and long proofs about compilers in which an error can hide. He proposes bounties and contests in which people plant faults in checkers and others find them. His article of May 2026 adds that when all the layers of a system are proved together in one proof system, only the top and bottom specifications have to be trusted. Haro's proof design already asks two solvers of different make to agree; these readings say what the two still share.",
+      "date_published": "2026-12-23T00:00:00Z",
+      "tags": [
+        "idea",
+        "learn",
+        "action",
+        "formal-verification",
+        "proof-checkers",
+        "lean",
+        "soundness",
+        "specification",
+        "mutation"
+      ]
+    },
+    {
       "id": "2026-12-22-amda-cuda-on-amd-without-rocm",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-22-amda-cuda-on-amd-without-rocm.md",
       "title": "AMDA: unmodified CUDA programs on AMD GPUs from a 16 MiB Rust runtime, with no ROCm installed",
