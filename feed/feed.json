@@ -46,6 +46,24 @@
       ]
     },
     {
+      "id": "2026-12-23-kalpqc-crypto-scanner",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-23-kalpqc-crypto-scanner.md",
+      "title": "KalPQC scans for the cryptography a system uses, and a reader shows what its scan leaves unread",
+      "summary": "Kalmantic AI Labs published KalPQC, an MIT command-line scanner in Rust that lists the cryptography a system uses and marks what is weak today and what a quantum computer could break. It reads TLS and SSH servers, certificate and key files, and source code, sends no telemetry, and writes a cryptographic bill of materials in the CycloneDX 1.6 format. In its makers' own lab it found 20 of 21 planted weaknesses and flagged none of 6 sound cases. A reader who tested version 0.4.5 listed algorithms and languages its source search passes over; the code Radar read agrees on the main points. The lesson for any inventory: print what was read, what was passed over and what could not be reached, beside the findings.",
+      "content_text": "Kalmantic AI Labs published KalPQC, an MIT command-line scanner in Rust that lists the cryptography a system uses and marks what is weak today and what a quantum computer could break. It reads TLS and SSH servers, certificate and key files, and source code, sends no telemetry, and writes a cryptographic bill of materials in the CycloneDX 1.6 format. In its makers' own lab it found 20 of 21 planted weaknesses and flagged none of 6 sound cases. A reader who tested version 0.4.5 listed algorithms and languages its source search passes over; the code Radar read agrees on the main points. The lesson for any inventory: print what was read, what was passed over and what could not be reached, beside the findings.",
+      "date_published": "2026-12-23T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "post-quantum",
+        "cryptography",
+        "inventory",
+        "cbom",
+        "scanner"
+      ]
+    },
+    {
       "id": "2026-12-23-north-code-cohere",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-23-north-code-cohere.md",
       "title": "North Code: Cohere's coding agents for companies, with rules that a team can make stricter and never looser",

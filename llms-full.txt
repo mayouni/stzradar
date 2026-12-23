@@ -53,6 +53,30 @@ Sources:
 - Postmortem for Kernel Soundness Bug #14576: https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/
 - The Lean Kernel Arena: https://arena.lean-lang.org/
 
+## KalPQC scans for the cryptography a system uses, and a reader shows what its scan leaves unread
+
+- id: 2026-12-23-kalpqc-crypto-scanner
+- date: 2026-12-23
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-23-kalpqc-crypto-scanner.md
+
+Kalmantic AI Labs published KalPQC, an MIT command-line scanner in Rust that lists the cryptography a system uses and marks what is weak today and what a quantum computer could break. It reads TLS and SSH servers, certificate and key files, and source code, sends no telemetry, and writes a cryptographic bill of materials in the CycloneDX 1.6 format. In its makers' own lab it found 20 of 21 planted weaknesses and flagged none of 6 sound cases. A reader who tested version 0.4.5 listed algorithms and languages its source search passes over; the code Radar read agrees on the main points. The lesson for any inventory: print what was read, what was passed over and what could not be reached, beside the findings.
+
+For each reader:
+- maintainer: Softanza's security desk builds its own cryptographic inventory next. KalPQC gives it a model for the output, one finding per use with a standard bill of materials, and three rules to keep: every file type is listed as read or passed over, every use on a line is reported, and a server that did not answer is shown apart from the score.
+- developer: A search for algorithm names finds the spellings it knows. Before trusting a clean result, check which file types the tool opens and which algorithms it looks for.
+- learner: A cryptographic inventory is the list of every place a system uses cryptography: its servers, its certificates and keys, its code. It comes first in any move to post-quantum cryptography, because only what is listed can be replaced.
+
+Proposed:
+- stzlib.security: for the inventory decided under RADAR-CRYPTOW50-01: print the file types read and passed over, with counts, .haro, .rs and .zig among those read; report every algorithm on a line; show a target that did not answer as not assessed, apart from any figure; test it on planted uses written by someone other than the scanner's author, with sound cases beside them; and weigh CycloneDX 1.6 as the output format (routed)
+
+Sources:
+- KalPQC: https://github.com/Kalmantic/kalpqc
+- KalPQC announcement, and a reader's tests in the comments: https://www.linkedin.com/posts/kashiks_opensource-postquantumcryptography-cybersecurity-share-7541119984626966528-YExC/
+
 ## North Code: Cohere's coding agents for companies, with rules that a team can make stricter and never looser
 
 - id: 2026-12-23-north-code-cohere
