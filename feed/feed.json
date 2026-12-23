@@ -500,9 +500,10 @@
       "id": "2026-12-17-alien-language-stack",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-17-alien-language-stack.md",
       "title": "Alien: one S-expression language for systems, web, mobile, databases and machine learning, with proofs extracted to Lean",
-      "summary": "Yariv Sadan opened Alien (MIT, created on GitHub 2026-12-02) as a language and a whole software stack written in it, compiler included. Alien source is S-expressions (`.aln` files), compiled without libc through its own intermediate form to ten targets (x86-64, AArch64, wasm32). From pure code the compiler extracts Lean 4 contracts, and the repository adds hand-written Lean models of protocols and state machines, kept at zero unproved steps. For human review, any source file can be rendered in nine familiar syntaxes. Around the language sit a standard library, an ML stack, a web stack, a database, a column warehouse, a mobile UI engine, a game kit, an operating system and a browser. Its README claims each part beats a common baseline, for example compiles 19 times faster than C and 1.21 to 1.32 times GCC's speed on 11 of 14 benchmarks; these are its author's measurements.",
-      "content_text": "Yariv Sadan opened Alien (MIT, created on GitHub 2026-12-02) as a language and a whole software stack written in it, compiler included. Alien source is S-expressions (`.aln` files), compiled without libc through its own intermediate form to ten targets (x86-64, AArch64, wasm32). From pure code the compiler extracts Lean 4 contracts, and the repository adds hand-written Lean models of protocols and state machines, kept at zero unproved steps. For human review, any source file can be rendered in nine familiar syntaxes. Around the language sit a standard library, an ML stack, a web stack, a database, a column warehouse, a mobile UI engine, a game kit, an operating system and a browser. Its README claims each part beats a common baseline, for example compiles 19 times faster than C and 1.21 to 1.32 times GCC's speed on 11 of 14 benchmarks; these are its author's measurements.",
+      "summary": "Yariv Sadan opened Alien (MIT or Apache 2.0, created on GitHub 2026-12-02) as a language and a whole software stack written in it, compiler included. Alien source is S-expressions (`.aln` files), compiled without libc through its own intermediate form to ten targets (x86-64, AArch64, wasm32). From pure code the compiler extracts Lean 4 contracts, and the repository adds hand-written Lean models of protocols and state machines, kept at zero unproved steps. For human review, any source file can be rendered in nine familiar syntaxes. Around the language sit a standard library, an ML stack, a web stack, a database, a column warehouse, a mobile UI engine, a game kit, an operating system and a browser. Its README claims each part beats a common baseline, for example compiles 19 times faster than C and 1.21 to 1.32 times GCC's speed on 11 of 14 benchmarks; these are its author's measurements. On 2026-12-21 its author published a comparison with Anthropic's Rattle on 63 measures: Alien leads on 39, ties on 2 and trails on 22, each trailing row shown with its cause. The project also credits Rattle by name for ten ideas.",
+      "content_text": "Yariv Sadan opened Alien (MIT or Apache 2.0, created on GitHub 2026-12-02) as a language and a whole software stack written in it, compiler included. Alien source is S-expressions (`.aln` files), compiled without libc through its own intermediate form to ten targets (x86-64, AArch64, wasm32). From pure code the compiler extracts Lean 4 contracts, and the repository adds hand-written Lean models of protocols and state machines, kept at zero unproved steps. For human review, any source file can be rendered in nine familiar syntaxes. Around the language sit a standard library, an ML stack, a web stack, a database, a column warehouse, a mobile UI engine, a game kit, an operating system and a browser. Its README claims each part beats a common baseline, for example compiles 19 times faster than C and 1.21 to 1.32 times GCC's speed on 11 of 14 benchmarks; these are its author's measurements. On 2026-12-21 its author published a comparison with Anthropic's Rattle on 63 measures: Alien leads on 39, ties on 2 and trails on 22, each trailing row shown with its cause. The project also credits Rattle by name for ten ideas.",
       "date_published": "2026-12-17T00:00:00Z",
+      "date_modified": "2026-12-23T00:00:00Z",
       "tags": [
         "release",
         "learn",
@@ -511,7 +512,9 @@
         "lean4",
         "formal-verification",
         "agents",
-        "s-expressions"
+        "s-expressions",
+        "benchmarks",
+        "rattle"
       ]
     },
     {

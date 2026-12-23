@@ -604,18 +604,21 @@ Sources:
 - relevance: medium
 - page: https://mayouni.github.io/stzradar/items/2026/2026-12-17-alien-language-stack.md
 
-Yariv Sadan opened Alien (MIT, created on GitHub 2026-12-02) as a language and a whole software stack written in it, compiler included. Alien source is S-expressions (`.aln` files), compiled without libc through its own intermediate form to ten targets (x86-64, AArch64, wasm32). From pure code the compiler extracts Lean 4 contracts, and the repository adds hand-written Lean models of protocols and state machines, kept at zero unproved steps. For human review, any source file can be rendered in nine familiar syntaxes. Around the language sit a standard library, an ML stack, a web stack, a database, a column warehouse, a mobile UI engine, a game kit, an operating system and a browser. Its README claims each part beats a common baseline, for example compiles 19 times faster than C and 1.21 to 1.32 times GCC's speed on 11 of 14 benchmarks; these are its author's measurements.
+Yariv Sadan opened Alien (MIT or Apache 2.0, created on GitHub 2026-12-02) as a language and a whole software stack written in it, compiler included. Alien source is S-expressions (`.aln` files), compiled without libc through its own intermediate form to ten targets (x86-64, AArch64, wasm32). From pure code the compiler extracts Lean 4 contracts, and the repository adds hand-written Lean models of protocols and state machines, kept at zero unproved steps. For human review, any source file can be rendered in nine familiar syntaxes. Around the language sit a standard library, an ML stack, a web stack, a database, a column warehouse, a mobile UI engine, a game kit, an operating system and a browser. Its README claims each part beats a common baseline, for example compiles 19 times faster than C and 1.21 to 1.32 times GCC's speed on 11 of 14 benchmarks; these are its author's measurements. On 2026-12-21 its author published a comparison with Anthropic's Rattle on 63 measures: Alien leads on 39, ties on 2 and trails on 22, each trailing row shown with its cause. The project also credits Rattle by name for ten ideas.
 
 For each reader:
 - maintainer: Alien makes the bets Haro makes, from the other side: a language meant for agents to write, with proofs drawn from the code. Two of its mechanisms are worth reading for Haro: Lean contracts extracted by the compiler from pure code, and one source shown to reviewers in the syntax they read best.
 - developer: A language can keep one internal form, here S-expressions, and still meet each reader in the syntax that reader knows: Alien renders the same file in nine syntaxes. The claim that each of nine products beats its baseline rests on the author's own benchmarks.
 
 Proposed:
-- haro: read how Alien extracts Lean 4 contracts from pure code (alien --verify, alien-lean) and how it renders one source in nine syntaxes for review, against HARO-PROOF-01 and Haro's readers; take what Haro can use, with no change to Haro's own syntax (routed)
+- haro: read how Alien extracts Lean 4 contracts from pure code (alien --verify, alien-lean) and how it renders one source in nine syntaxes for review, against HARO-PROOF-01 and Haro's readers; take what Haro can use, with no change to Haro's own syntax (done)
 
 Sources:
 - alienlang/alien: https://github.com/alienlang/alien
 - Why formal verification, and real bugs caught: https://github.com/alienlang/alien/blob/main/docs/verification-and-security.md
+- Alien vs. Rattle Benchmark Suite: https://github.com/alienlang/alien/blob/main/bench/rattle/README.md
+- Alien Translation Validation: https://github.com/alienlang/alien/blob/main/docs/translation-validation.md
+- Dual-Body Verified Hardware Leaves: https://github.com/alienlang/alien/blob/main/docs/verified-hardware-leaves.md
 
 ## CoKV: the GPUs of one serving instance share the cache of coding agents, each page kept by one owner
 
