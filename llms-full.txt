@@ -53,6 +53,30 @@ Sources:
 - Postmortem for Kernel Soundness Bug #14576: https://leodemoura.github.io/blog/2026-8-1-postmortem-for-kernel-soundness-bug-14576/
 - The Lean Kernel Arena: https://arena.lean-lang.org/
 
+## North Code: Cohere's coding agents for companies, with rules that a team can make stricter and never looser
+
+- id: 2026-12-23-north-code-cohere
+- date: 2026-12-23
+- level: action
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-23-north-code-cohere.md
+
+On 2026-12-17 Cohere announced North Code, a paid platform of coding agents for companies: agents that write code, review pull requests and run scheduled work, with one administration point for models, tools, commands, approvals, budgets and an audit log of every model call. It works with models from any provider and builds on the open-source projects OpenCode and T3 Code, and on the review company cubic, which Cohere acquired in November 2026. It runs today on Cohere infrastructure reserved for the customer; the customer's own cloud account and own premises are planned for 2027. The lesson for Softanza is its rule on layers: administrators set the policy, and a team or a repository can make a rule stricter, never looser. Softanza's agent files already declare guards; a folder of agents could carry guards that every agent in it inherits and none can remove. All figures are Cohere's own.
+
+For each reader:
+- maintainer: An agent file declares its own guards today. A shared file above it, whose guards an agent can add to and never remove, lets one person set the rules for a whole folder of agents.
+- developer: When rules come from several levels, let each level only tighten the one above. The result is then the same whatever the order of reading, and a project file cannot open what the organisation closed.
+- user: When a product is called sovereign, ask where it runs today, who operates the machines and which model endpoints receive your code. The answers can differ by date and by contract.
+
+Proposed:
+- stzlib.intelligence: weigh a rules file for a folder of agents: its guards, refused tools, approvals and token budget apply to every agent in the folder; an agent file may add to them or lower a budget, and one that removes or loosens a rule is refused when it is loaded, with both lines named; a refused act names the level whose rule refused it (routed)
+
+Sources:
+- Introducing North Code: The sovereign AI coding platform, built for enterprise control: https://cohere.com/blog/introducing-north-code
+- North Code (product page): https://cohere.com/north-code
+
 ## AMDA: unmodified CUDA programs on AMD GPUs from a 16 MiB Rust runtime, with no ROCm installed
 
 - id: 2026-12-22-amda-cuda-on-amd-without-rocm

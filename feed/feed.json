@@ -46,6 +46,25 @@
       ]
     },
     {
+      "id": "2026-12-23-north-code-cohere",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-23-north-code-cohere.md",
+      "title": "North Code: Cohere's coding agents for companies, with rules that a team can make stricter and never looser",
+      "summary": "On 2026-12-17 Cohere announced North Code, a paid platform of coding agents for companies: agents that write code, review pull requests and run scheduled work, with one administration point for models, tools, commands, approvals, budgets and an audit log of every model call. It works with models from any provider and builds on the open-source projects OpenCode and T3 Code, and on the review company cubic, which Cohere acquired in November 2026. It runs today on Cohere infrastructure reserved for the customer; the customer's own cloud account and own premises are planned for 2027. The lesson for Softanza is its rule on layers: administrators set the policy, and a team or a repository can make a rule stricter, never looser. Softanza's agent files already declare guards; a folder of agents could carry guards that every agent in it inherits and none can remove. All figures are Cohere's own.",
+      "content_text": "On 2026-12-17 Cohere announced North Code, a paid platform of coding agents for companies: agents that write code, review pull requests and run scheduled work, with one administration point for models, tools, commands, approvals, budgets and an audit log of every model call. It works with models from any provider and builds on the open-source projects OpenCode and T3 Code, and on the review company cubic, which Cohere acquired in November 2026. It runs today on Cohere infrastructure reserved for the customer; the customer's own cloud account and own premises are planned for 2027. The lesson for Softanza is its rule on layers: administrators set the policy, and a team or a repository can make a rule stricter, never looser. Softanza's agent files already declare guards; a folder of agents could carry guards that every agent in it inherits and none can remove. All figures are Cohere's own.",
+      "date_published": "2026-12-23T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "action",
+        "coding-agents",
+        "governance",
+        "policy",
+        "sovereignty",
+        "cohere",
+        "code-review"
+      ]
+    },
+    {
       "id": "2026-12-22-amda-cuda-on-amd-without-rocm",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-22-amda-cuda-on-amd-without-rocm.md",
       "title": "AMDA: unmodified CUDA programs on AMD GPUs from a 16 MiB Rust runtime, with no ROCm installed",
