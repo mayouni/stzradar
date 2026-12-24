@@ -25,6 +25,25 @@
       ]
     },
     {
+      "id": "2026-12-24-nvidia-aerial-5g-simulators",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-24-nvidia-aerial-5g-simulators.md",
+      "title": "NVIDIA puts its 5G simulators on PyPI, with a model of a base station that senses drones",
+      "summary": "On 2026-12-22 NVIDIA published the first full versions of two 5G simulators as Python packages, beside a library of radio channels already there. aerial-lls simulates one radio link, aerial-sls a network of many cells and users, and gpu3gppchan computes how radio waves travel between them, following the models of 3GPP, the body that writes mobile network standards. The source is under Apache 2.0. The channel library also models a base station used as a radar, on selected cases with a drone as the target, and that part runs on an ordinary processor. NVIDIA publishes how its results compare with reference curves, with the gaps named case by case.",
+      "content_text": "On 2026-12-22 NVIDIA published the first full versions of two 5G simulators as Python packages, beside a library of radio channels already there. aerial-lls simulates one radio link, aerial-sls a network of many cells and users, and gpu3gppchan computes how radio waves travel between them, following the models of 3GPP, the body that writes mobile network standards. The source is under Apache 2.0. The channel library also models a base station used as a radar, on selected cases with a drone as the target, and that part runs on an ordinary processor. NVIDIA publishes how its results compare with reference curves, with the gaps named case by case.",
+      "date_published": "2026-12-24T00:00:00Z",
+      "tags": [
+        "release",
+        "watch",
+        "info",
+        "nvidia",
+        "5g",
+        "simulation",
+        "radar",
+        "sensing",
+        "test-vectors"
+      ]
+    },
+    {
       "id": "2026-12-23-cakeml-and-standard-ml",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-23-cakeml-and-standard-ml.md",
       "title": "CakeML and Standard ML: a language with a written definition, and a compiler proved correct that compiled itself",

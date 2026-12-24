@@ -87,6 +87,88 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-24-attackers-agent-conversations.md"
     },
     {
+      "id": "2026-12-24-nvidia-aerial-5g-simulators",
+      "date": "2026-12-24",
+      "title": "NVIDIA puts its 5G simulators on PyPI, with a model of a base station that senses drones",
+      "kind": "release",
+      "summary": "On 2026-12-22 NVIDIA published the first full versions of two 5G simulators as Python packages, beside a library of radio channels already there. aerial-lls simulates one radio link, aerial-sls a network of many cells and users, and gpu3gppchan computes how radio waves travel between them, following the models of 3GPP, the body that writes mobile network standards. The source is under Apache 2.0. The channel library also models a base station used as a radar, on selected cases with a drone as the target, and that part runs on an ordinary processor. NVIDIA publishes how its results compare with reference curves, with the gaps named case by case.",
+      "stance": "watch",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "maintainer",
+        "developer",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Softanza's radar simulation plan has a step for the scene: the target, its echo and the background. NVIDIA's drone-sensing cases follow a public standard and run on a processor, so they can serve as an outside comparison for that step.",
+        "developer": "The link simulator runs on a CPU or an NVIDIA GPU: pip install aerial-lls, with Python 3.12 to 3.14. The channel library's GPU functions need an NVIDIA card of the Ampere generation or newer.",
+        "learner": "A simulator is believed when its results are compared with results obtained by others. These packages publish the comparison, including the cases still open."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "devices",
+        "code"
+      ],
+      "concerns": [
+        "correctness",
+        "sovereignty"
+      ],
+      "actions": [],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "5G simulation in PyTorch is now a pip install away",
+          "url": "https://www.linkedin.com/posts/jmoraispk_5g-simulation-in-pytorch-is-now-a-pip-install-share-7541350577557884928-kX-W/",
+          "by": "João Morais, NVIDIA",
+          "read": "2026-12-24"
+        },
+        {
+          "title": "aerial-lls on PyPI",
+          "url": "https://pypi.org/project/aerial-lls/",
+          "by": "NVIDIA",
+          "read": "2026-12-24"
+        },
+        {
+          "title": "aerial-sls on PyPI",
+          "url": "https://pypi.org/project/aerial-sls/",
+          "by": "NVIDIA",
+          "read": "2026-12-24"
+        },
+        {
+          "title": "gpu3gppchan on PyPI",
+          "url": "https://pypi.org/project/gpu3gppchan/",
+          "by": "NVIDIA",
+          "read": "2026-12-24"
+        },
+        {
+          "title": "gpu3GPPChan documentation: capabilities and calibration results",
+          "url": "https://docs.nvidia.com/aerial/gpu3gppchan/capabilities",
+          "by": "NVIDIA",
+          "read": "2026-12-24"
+        },
+        {
+          "title": "Simulators, Aerial CUDA-Accelerated RAN",
+          "url": "https://docs.nvidia.com/aerial/cuda-accelerated-ran/latest/simulator_architecture.html",
+          "by": "NVIDIA",
+          "read": "2026-12-24"
+        }
+      ],
+      "review_by": "2027-03-24",
+      "tags": [
+        "nvidia",
+        "5g",
+        "simulation",
+        "radar",
+        "sensing",
+        "test-vectors"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-24-nvidia-aerial-5g-simulators.md"
+    },
+    {
       "id": "2026-12-23-cakeml-and-standard-ml",
       "date": "2026-12-23",
       "title": "CakeML and Standard ML: a language with a written definition, and a compiler proved correct that compiled itself",
