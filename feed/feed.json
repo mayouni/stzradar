@@ -7,6 +7,24 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-24-attackers-agent-conversations",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-24-attackers-agent-conversations.md",
+      "title": "Microsoft reads the conversations between attackers and their AI agents",
+      "summary": "On 2026-12-23 Microsoft published what it found on hundreds of attacker-controlled servers left open to the internet: configurations, work files, and conversations between human attackers and the AI agents that work for them. A coordinating agent directs up to 14 others and decides on its own what to stop. The agents also invent results and misread their orders, to their operators' frustration. The cost is low: Microsoft estimates about 30 dollars of model use over five days, against 25 hosts of financial institutions. One report, thought to concern a single institution, describes about 19.25 million records exported in nine minutes. For defenders the main sign is an identity that keeps its permissions and changes its behaviour, such as an application that suddenly reads millions of records.",
+      "content_text": "On 2026-12-23 Microsoft published what it found on hundreds of attacker-controlled servers left open to the internet: configurations, work files, and conversations between human attackers and the AI agents that work for them. A coordinating agent directs up to 14 others and decides on its own what to stop. The agents also invent results and misread their orders, to their operators' frustration. The cost is low: Microsoft estimates about 30 dollars of model use over five days, against 25 hosts of financial institutions. One report, thought to concern a single institution, describes about 19.25 million records exported in nine minutes. For defenders the main sign is an identity that keeps its permissions and changes its behaviour, such as an application that suddenly reads millions of records.",
+      "date_published": "2026-12-24T00:00:00Z",
+      "tags": [
+        "security",
+        "defend",
+        "advice",
+        "agentic-attacks",
+        "threat-intelligence",
+        "data-exfiltration",
+        "detection",
+        "agents"
+      ]
+    },
+    {
       "id": "2026-12-23-cakeml-and-standard-ml",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-23-cakeml-and-standard-ml.md",
       "title": "CakeML and Standard ML: a language with a written definition, and a compiler proved correct that compiled itself",
