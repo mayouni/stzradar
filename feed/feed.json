@@ -61,6 +61,26 @@
       ]
     },
     {
+      "id": "2026-12-24-vision-cascade-camera-frames",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-24-vision-cascade-camera-frames.md",
+      "title": "A cascade of vision models: small models look at every camera frame, a large one only at the doubtful few",
+      "summary": "Narendra Kumar Vadapalli explains how to watch cameras without sending every picture to a large vision-language model. A fast detector drops empty frames, a second model compares what remains with known items, and the large model answers only for the doubtful cases. A small program gives 716 dollars a month in place of 22,500, for 100,000 frames an hour. That factor of 31 comes from the program's assumed values, above all that 3% of the frames reach the large model: at 10%, the same program gives a factor of about 10. The method is sound, and its gain has to be measured on one's own pictures, together with what the small models let through unseen.",
+      "content_text": "Narendra Kumar Vadapalli explains how to watch cameras without sending every picture to a large vision-language model. A fast detector drops empty frames, a second model compares what remains with known items, and the large model answers only for the doubtful cases. A small program gives 716 dollars a month in place of 22,500, for 100,000 frames an hour. That factor of 31 comes from the program's assumed values, above all that 3% of the frames reach the large model: at 10%, the same program gives a factor of about 10. The method is sound, and its gain has to be measured on one's own pictures, together with what the small models let through unseen.",
+      "date_published": "2026-12-24T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "vision",
+        "cascade",
+        "camera",
+        "cost",
+        "edge",
+        "yolo",
+        "clip"
+      ]
+    },
+    {
       "id": "2026-12-23-cakeml-and-standard-ml",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-23-cakeml-and-standard-ml.md",
       "title": "CakeML and Standard ML: a language with a written definition, and a compiler proved correct that compiled itself",

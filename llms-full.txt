@@ -73,6 +73,30 @@ Sources:
 - Daily Python for Wireless Communications: https://github.com/alipourkarimi/python-wireless-communications
 - Announcement of Python for Wireless Communications: https://www.linkedin.com/posts/ali-pourkarimi-1a056a151_im-starting-a-new-github-project-called-share-7541057489929203712-Gk90/
 
+## A cascade of vision models: small models look at every camera frame, a large one only at the doubtful few
+
+- id: 2026-12-24-vision-cascade-camera-frames
+- date: 2026-12-24
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-24-vision-cascade-camera-frames.md
+
+Narendra Kumar Vadapalli explains how to watch cameras without sending every picture to a large vision-language model. A fast detector drops empty frames, a second model compares what remains with known items, and the large model answers only for the doubtful cases. A small program gives 716 dollars a month in place of 22,500, for 100,000 frames an hour. That factor of 31 comes from the program's assumed values, above all that 3% of the frames reach the large model: at 10%, the same program gives a factor of about 10. The method is sound, and its gain has to be measured on one's own pictures, together with what the small models let through unseen.
+
+For each reader:
+- maintainer: Softanza already holds each step: camera frames, a difference picture, an object detector, a comparison of pictures with words, and a description by a small vision-language model. A declared ladder that joins them, records where each frame stopped and samples the dropped ones, would let a camera run all day on an ordinary computer.
+- developer: Compare each frame with the last one before running any model; a still scene needs none. Then send to a model only what changed, and check a random sample of the frames you dropped: a miss is silent, so it has to be looked for.
+- learner: A cascade puts a cheap test first and an expensive one last. It saves money only when the cheap test settles most cases, and it is safe only when someone measures what the cheap test missed.
+
+Proposed:
+- stzlib.intelligence: weigh a declared ladder for camera frames that joins parts already in the library: the difference picture, the object detector, the comparison with words, and the description by a vision-language model; record for each frame the step that settled it, give a random sample of the dropped frames to the last step to estimate what is missed, and report the saving from the measured shares (routed)
+
+Sources:
+- Vision Models in Action: Real-World Pipelines with CLIP, YOLO, and VQA: https://www.narenvadapalli.com/blog/vision-models-in-action-clip-yolo-vqa-pipelines/
+- Ultralytics YOLO, licence: https://github.com/ultralytics/ultralytics
+
 ## CakeML and Standard ML: a language with a written definition, and a compiler proved correct that compiled itself
 
 - id: 2026-12-23-cakeml-and-standard-ml
