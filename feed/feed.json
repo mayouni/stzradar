@@ -44,6 +44,23 @@
       ]
     },
     {
+      "id": "2026-12-24-python-for-wireless-lessons",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-24-python-for-wireless-lessons.md",
+      "title": "Python for wireless communications: programming taught through one engineering subject",
+      "summary": "On 2026-12-22 Ali Pourkarimi opened a free course that teaches Python through wireless communications. Six beginner lessons are available, each made for 20 to 30 minutes: the mathematics, a task, a hint, a solution that runs, the expected output, and a short check. The same example, a few phone users and the strength of their signal, grows from one lesson to the next, so a new programming idea always arrives with a reason. The plan continues to antennas, radar sensing and AI for networks. The project is a few days old, and its lesson form is what Radar keeps.",
+      "content_text": "On 2026-12-22 Ali Pourkarimi opened a free course that teaches Python through wireless communications. Six beginner lessons are available, each made for 20 to 30 minutes: the mathematics, a task, a hint, a solution that runs, the expected output, and a short check. The same example, a few phone users and the strength of their signal, grows from one lesson to the next, so a new programming idea always arrives with a reason. The plan continues to antennas, radar sensing and AI for networks. The project is a few days old, and its lesson form is what Radar keeps.",
+      "date_published": "2026-12-24T00:00:00Z",
+      "tags": [
+        "practice",
+        "watch",
+        "info",
+        "python",
+        "learning",
+        "wireless",
+        "notebooks"
+      ]
+    },
+    {
       "id": "2026-12-23-cakeml-and-standard-ml",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-23-cakeml-and-standard-ml.md",
       "title": "CakeML and Standard ML: a language with a written definition, and a compiler proved correct that compiled itself",

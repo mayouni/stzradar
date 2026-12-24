@@ -169,6 +169,58 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-24-nvidia-aerial-5g-simulators.md"
     },
     {
+      "id": "2026-12-24-python-for-wireless-lessons",
+      "date": "2026-12-24",
+      "title": "Python for wireless communications: programming taught through one engineering subject",
+      "kind": "practice",
+      "summary": "On 2026-12-22 Ali Pourkarimi opened a free course that teaches Python through wireless communications. Six beginner lessons are available, each made for 20 to 30 minutes: the mathematics, a task, a hint, a solution that runs, the expected output, and a short check. The same example, a few phone users and the strength of their signal, grows from one lesson to the next, so a new programming idea always arrives with a reason. The plan continues to antennas, radar sensing and AI for networks. The project is a few days old, and its lesson form is what Radar keeps.",
+      "stance": "watch",
+      "relevance": "low",
+      "level": "info",
+      "audiences": [
+        "learner",
+        "maintainer"
+      ],
+      "notice": {
+        "learner": "If you know some engineering and little programming, a course built on a subject you know is a gentle start. Try each task before reading its solution: the solution is printed just below it.",
+        "maintainer": "The form is a useful comparison for Zindara and for Softanza's mathematics lessons: one example carried through the whole course, one new idea at a time, and a check the learner runs."
+      },
+      "areas": [
+        "zindara"
+      ],
+      "domains": [
+        "learning"
+      ],
+      "concerns": [
+        "clarity"
+      ],
+      "actions": [],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Daily Python for Wireless Communications",
+          "url": "https://github.com/alipourkarimi/python-wireless-communications",
+          "by": "Ali Pourkarimi",
+          "read": "2026-12-24"
+        },
+        {
+          "title": "Announcement of Python for Wireless Communications",
+          "url": "https://www.linkedin.com/posts/ali-pourkarimi-1a056a151_im-starting-a-new-github-project-called-share-7541057489929203712-Gk90/",
+          "by": "Ali Pourkarimi",
+          "read": "2026-12-24"
+        }
+      ],
+      "review_by": "2027-06-24",
+      "tags": [
+        "python",
+        "learning",
+        "wireless",
+        "notebooks"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-24-python-for-wireless-lessons.md"
+    },
+    {
       "id": "2026-12-23-cakeml-and-standard-ml",
       "date": "2026-12-23",
       "title": "CakeML and Standard ML: a language with a written definition, and a compiler proved correct that compiled itself",
