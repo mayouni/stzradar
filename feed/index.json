@@ -10554,10 +10554,10 @@
     {
       "id": "2026-11-11-speculative-decoding-dflash",
       "date": "2026-11-11",
-      "updated": "2026-11-30",
+      "updated": "2026-12-24",
       "title": "NVIDIA ships a small drafter model with each new model and speeds up llama.cpp; Softanza builds the same method into its own decoder",
       "kind": "practice",
-      "summary": "On September 3, 2026 NVIDIA said its work with llama.cpp and vLLM, two open-source programs that run language models, gives up to 1.9 times higher local throughput (text written per second) on a GeForce RTX 5090. It credits GPU kernel work, better speculative decoding and faster prefill. In speculative decoding, a small drafter model guesses the next words and the large model checks them. Since then NVIDIA's new models ship with a small DFlash drafter, which llama.cpp's official server runs, and its open-source C++ runtime TensorRT Edge-LLM (0.11.1, October 28) added the Bolt E4B drafter and TensorRT for RTX on Windows. Most of the speed comes from CUDA code, written in NVIDIA's own programming system for its newest GPUs; the speculative-decoding method itself works on any hardware.",
+      "summary": "On September 3, 2026 NVIDIA said its work with llama.cpp and vLLM, two open-source programs that run language models, gives up to 1.9 times higher local throughput (text written per second) on a GeForce RTX 5090. It credits GPU kernel work, better speculative decoding and faster prefill. In speculative decoding, a small drafter model guesses the next words and the large model checks them. Since then NVIDIA's new models ship with a small DFlash drafter, which llama.cpp's official server runs, and its open-source C++ runtime TensorRT Edge-LLM (0.11.1, October 28) added the Bolt E4B drafter and TensorRT for RTX on Windows. Most of the speed comes from CUDA code, written in NVIDIA's own programming system for its newest GPUs; the speculative-decoding method itself works on any hardware, and its gain depends on the machine: Softanza measured it slower with a drafter model on one CPU, and on 2026-12-23 the owner of a 2012 workstation reported two models running faster with it turned off.",
       "stance": "correct",
       "relevance": "high",
       "level": "advice",
@@ -10565,7 +10565,7 @@
         "maintainer"
       ],
       "notice": {
-        "maintainer": "Softanza's decoder, the part of its engine that writes a model's text, keeps its two paths: the CPU, and wgpu, a library that reaches any graphics card. It measures speculative decoding with a small drafter that cuts text into the same pieces as the main model (the same tokenizer), against its recorded decode speed of 17.6 tokens per second."
+        "maintainer": "Softanza's decoder, the part of its engine that writes a model's text, keeps its two paths: the CPU, and wgpu, a library that reaches any graphics card. It measures speculative decoding with a small drafter that cuts text into the same pieces as the main model (the same tokenizer), against its recorded decode speed of 17.6 tokens per second. Measured on 2026-11-11, a drafter model made that CPU slower, at 0.72 to 0.97 times the speed; drafts copied from the text already read, measured on 2026-11-23, made it 1.13 to 1.37 times faster."
       },
       "areas": [
         "softanza"
@@ -10583,19 +10583,30 @@
         {
           "area": "stzlib",
           "do": "measure speculative decoding in the engine's decoder, written in the Zig programming language (a small drafter proposes several tokens, the main model checks them in one pass), with a drafter that shares the main model's tokenizer, the rule that cuts text into tokens, against the recorded Qwen2.5-Coder-1.5B decode of 17.6 tokens per second on the CPU",
-          "state": "routed",
+          "state": "done",
           "dates": {
             "proposed": "2026-11-11",
-            "routed": "2026-11-11"
+            "routed": "2026-11-11",
+            "done": "2026-11-11"
           }
         },
         {
           "area": "stzlib",
           "do": "record the exact upstream ggml commit, the point in ggml's own history, from which Softanza's vendored copy (the copy of ggml kept inside Softanza's own source) was taken, so each later ggml improvement can be judged against it",
-          "state": "routed",
+          "state": "done",
           "dates": {
             "proposed": "2026-11-11",
-            "routed": "2026-11-11"
+            "routed": "2026-11-11",
+            "done": "2026-11-11"
+          }
+        },
+        {
+          "area": "stzlib.intelligence",
+          "do": "for the model doctor, rung MP4 of model placement: run a short trial on the user's own machine that changes one setting at a time (drafting off or on, the number of layers on the graphics card, the length of context), count the drafter in the memory needed, keep the fastest setting that gives the same text, and record the figures",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-24",
+            "routed": "2026-12-24"
           }
         }
       ],
@@ -10619,15 +10630,35 @@
           "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
           "by": "NVIDIA",
           "read": "2026-11-11"
+        },
+        {
+          "title": "Running LLMs locally need not cost the earth",
+          "url": "https://www.linkedin.com/posts/tom-herbison-125665375_localllm-edgeai-ollama-share-7541604127982682112-GTnZ/",
+          "by": "Tom Herbison",
+          "read": "2026-12-24"
+        },
+        {
+          "title": "inkling-2-mini fails to load on 16 GB GPU: memory fitting ignores the draft model (issue 20166)",
+          "url": "https://github.com/ollama/ollama/issues/20166",
+          "by": "an Ollama user",
+          "read": "2026-12-24"
+        },
+        {
+          "title": "Modelfile reference (draft_num_predict)",
+          "url": "https://github.com/ollama/ollama/blob/main/docs/modelfile.mdx",
+          "by": "Ollama",
+          "read": "2026-12-24"
         }
       ],
-      "review_by": "2027-01-11",
+      "review_by": "2027-03-24",
       "tags": [
         "nvidia",
         "llama-cpp",
         "ggml",
         "speculative-decoding",
-        "inference"
+        "inference",
+        "ollama",
+        "old-hardware"
       ],
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-11-11-speculative-decoding-dflash.md"
     },
