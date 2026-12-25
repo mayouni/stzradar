@@ -26,6 +26,24 @@
       ]
     },
     {
+      "id": "2026-12-25-goodfire-attention-neurons",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-goodfire-attention-neurons.md",
+      "title": "Goodfire makes a language model's attention readable: small units with a meaning, inside the model that answers",
+      "summary": "Goodfire, a research company that studies how AI models work inside, changed an open language model of 26 billion weights so that its attention, the part that decides which earlier words to look at, is made of small units called neurons. Many of these units have a meaning a person can recognise when they fire strongly: one for closing brackets looks for one for opening brackets. The changed model stays within about 2 points of the original on four of eight tests, and loses 4.8 and 8.6 points on two difficult ones. In a blind test on a smaller model, a reader predicted from a description when a unit fires with a score of 86% on its strongest cases and 65% on typical ones, where chance gives 50%. Goodfire calls its evidence moderate and promising.",
+      "content_text": "Goodfire, a research company that studies how AI models work inside, changed an open language model of 26 billion weights so that its attention, the part that decides which earlier words to look at, is made of small units called neurons. Many of these units have a meaning a person can recognise when they fire strongly: one for closing brackets looks for one for opening brackets. The changed model stays within about 2 points of the original on four of eight tests, and loses 4.8 and 8.6 points on two difficult ones. In a blind test on a smaller model, a reader predicted from a description when a unit fires with a score of 86% on its strongest cases and 65% on typical ones, where chance gives 50%. Goodfire calls its evidence moderate and promising.",
+      "date_published": "2026-12-25T00:00:00Z",
+      "tags": [
+        "paper",
+        "watch",
+        "info",
+        "interpretability",
+        "attention",
+        "neurons",
+        "language-models",
+        "goodfire"
+      ]
+    },
+    {
       "id": "2026-12-25-looped-convnext",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-looped-convnext.md",
       "title": "Looped ConvNeXt: a small vision model that reuses its layers beats a looped transformer, and pays in calculation",

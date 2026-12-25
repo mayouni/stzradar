@@ -28,6 +28,27 @@ Sources:
 - CVE-2026-159651, Ubuntu: https://ubuntu.com/security/CVE-2026-159651
 - Re: backdoor in upstream anacron since Dec 2025: https://www.openwall.com/lists/oss-security/2026/12/24/24
 
+## Goodfire makes a language model's attention readable: small units with a meaning, inside the model that answers
+
+- id: 2026-12-25-goodfire-attention-neurons
+- date: 2026-12-25
+- level: info
+- kind: paper
+- stance: watch
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-25-goodfire-attention-neurons.md
+
+Goodfire, a research company that studies how AI models work inside, changed an open language model of 26 billion weights so that its attention, the part that decides which earlier words to look at, is made of small units called neurons. Many of these units have a meaning a person can recognise when they fire strongly: one for closing brackets looks for one for opening brackets. The changed model stays within about 2 points of the original on four of eight tests, and loses 4.8 and 8.6 points on two difficult ones. In a blind test on a smaller model, a reader predicted from a description when a unit fires with a score of 86% on its strongest cases and 65% on typical ones, where chance gives 50%. Goodfire calls its evidence moderate and promising.
+
+For each reader:
+- maintainer: The gain is that the units studied are the ones the model uses to answer, so an explanation is about the real model and not about a copy. For Softanza, a reliable explanation still comes from rules that can be followed step by step; this research is worth following for the models it runs beside them.
+- developer: When a tool explains a model, ask two questions: does it describe the model itself or a copy trained to resemble it, and how good is the description on ordinary cases, beyond the best examples shown?
+- learner: Attention is how a language model decides which earlier words matter for the next one. In 'the bat had a broken ...', it looks back at the word before 'bat' to choose between a wing and a handle.
+
+Sources:
+- Neuron-Based Attention Might Just Work: https://www.goodfire.com/research/neuron-based-attention-might-just-work
+- Inkling-2-Mini-QK-Neurons: https://huggingface.co/Goodfire/Inkling-2-Mini-QK-Neurons
+
 ## Looped ConvNeXt: a small vision model that reuses its layers beats a looped transformer, and pays in calculation
 
 - id: 2026-12-25-looped-convnext
