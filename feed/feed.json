@@ -115,6 +115,24 @@
       ]
     },
     {
+      "id": "2026-12-25-spatial-memory-codec",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-spatial-memory-codec.md",
+      "title": "A video model that remembers a place: small records of the past, found again by where the camera stands",
+      "summary": "Some models generate a video as a camera moves through a place. Most keep only the last moments, so a room can change when the camera comes back to it. A paper accepted at ICLR 2027 gives such a model a memory: what was seen is stored as small records, each with a short label that says what it shows, where and when. To draw a new view, the model compares all the labels and opens only the few records that fit. It generates 28.3 frames a second at 512 by 768 pixels on one NVIDIA B200, a data-centre processor. The announced two hours of memory were tested on recorded driving footage joined from nine drives, with the memory rebuilding views; the generated clips are of 128 frames. The method needs the exact position of the camera.",
+      "content_text": "Some models generate a video as a camera moves through a place. Most keep only the last moments, so a room can change when the camera comes back to it. A paper accepted at ICLR 2027 gives such a model a memory: what was seen is stored as small records, each with a short label that says what it shows, where and when. To draw a new view, the model compares all the labels and opens only the few records that fit. It generates 28.3 frames a second at 512 by 768 pixels on one NVIDIA B200, a data-centre processor. The announced two hours of memory were tested on recorded driving footage joined from nine drives, with the memory rebuilding views; the generated clips are of 128 frames. The method needs the exact position of the camera.",
+      "date_published": "2026-12-25T00:00:00Z",
+      "tags": [
+        "paper",
+        "watch",
+        "info",
+        "video",
+        "world-models",
+        "memory",
+        "retrieval",
+        "iclr-2027"
+      ]
+    },
+    {
       "id": "2026-12-25-video-compression-blind-spots",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-video-compression-blind-spots.md",
       "title": "How GPT-6.3 Astra appears to skip unchanged parts of a video, and what it then fails to see",

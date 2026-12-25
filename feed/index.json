@@ -381,6 +381,64 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-niles-circuit-language.md"
     },
     {
+      "id": "2026-12-25-spatial-memory-codec",
+      "date": "2026-12-25",
+      "title": "A video model that remembers a place: small records of the past, found again by where the camera stands",
+      "kind": "paper",
+      "summary": "Some models generate a video as a camera moves through a place. Most keep only the last moments, so a room can change when the camera comes back to it. A paper accepted at ICLR 2027 gives such a model a memory: what was seen is stored as small records, each with a short label that says what it shows, where and when. To draw a new view, the model compares all the labels and opens only the few records that fit. It generates 28.3 frames a second at 512 by 768 pixels on one NVIDIA B200, a data-centre processor. The announced two hours of memory were tested on recorded driving footage joined from nine drives, with the memory rebuilding views; the generated clips are of 128 frames. The method needs the exact position of the camera.",
+      "stance": "watch",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "developer",
+        "learner",
+        "maintainer"
+      ],
+      "notice": {
+        "developer": "The useful pattern is general: keep a short label beside each stored record, compare the labels, and open only a fixed number of records. The cost of using the memory then stays the same while the store grows. Comparing the labels still grows with the store.",
+        "learner": "A memory has two separate costs: keeping and finding. This paper keeps about 12.6 GiB for each hour of video, and finds what it needs and draws the view in about 19 thousandths of a second.",
+        "maintainer": "Look again when the code is published, and check its licence and the size of machine it needs."
+      },
+      "areas": [
+        "stzlib.intelligence"
+      ],
+      "domains": [
+        "models",
+        "devices"
+      ],
+      "concerns": [
+        "correctness",
+        "speed",
+        "cost"
+      ],
+      "actions": [],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Learning a Spatial Memory Codec for Video World Models",
+          "url": "https://arxiv.org/abs/2612.36761",
+          "by": "Maksym Aslianskyi, Kfir Aberman, Chaim Baskin and Or Patashnik",
+          "read": "2026-12-25"
+        },
+        {
+          "title": "Project page, with example videos",
+          "url": "https://aslyansky-m.github.io/spatial-memory-codec/",
+          "by": "Maksym Aslianskyi and others",
+          "read": "2026-12-25"
+        }
+      ],
+      "review_by": "2027-06-25",
+      "tags": [
+        "video",
+        "world-models",
+        "memory",
+        "retrieval",
+        "iclr-2027"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-spatial-memory-codec.md"
+    },
+    {
       "id": "2026-12-25-video-compression-blind-spots",
       "date": "2026-12-25",
       "title": "How GPT-6.3 Astra appears to skip unchanged parts of a video, and what it then fails to see",
