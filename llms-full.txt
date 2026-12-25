@@ -28,6 +28,26 @@ Sources:
 - CVE-2026-159651, Ubuntu: https://ubuntu.com/security/CVE-2026-159651
 - Re: backdoor in upstream anacron since Dec 2025: https://www.openwall.com/lists/oss-security/2026/12/24/24
 
+## gdocs-agent-memory: a coding agent keeps its memory in a Google Doc that its user can read and correct
+
+- id: 2026-12-25-gdocs-agent-memory
+- date: 2026-12-25
+- level: info
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-25-gdocs-agent-memory.md
+
+Alexandre Freire published gdocs-agent-memory 1.0.0 on 2026-12-23, under the Apache 2.0 licence. It gives a coding agent a memory that lasts from one conversation to the next, kept in a Google Doc of the user. One tab holds what the agent reads at the start of every conversation; the other keeps finished projects and replaced decisions. Once a week the agent sorts its new notes. A program refuses notes that contain a password or a key in a known format. The best idea is that a person can open the memory, read it and delete a line. Each note records its date and its category; where it came from is left out, and that is the part Softanza's own agent memory records.
+
+For each reader:
+- user: If your agent has a memory, open it from time to time. One wrong line is repeated in every later conversation, with full confidence, until someone deletes it.
+- developer: Record with each note where it came from: said by the person, read in a file, or found on the web. A sentence planted in a project's file can otherwise be saved, then read back as if the person had said it.
+- maintainer: Three choices are worth comparing with Softanza's agent memory: a short part read every time and a long part read on demand, replaced decisions kept apart instead of erased, and a line that tells the person each time something is saved.
+
+Sources:
+- gdocs-agent-memory: https://github.com/alexandrefreire/gdocs-agent-memory
+
 ## Goodfire makes a language model's attention readable: small units with a meaning, inside the model that answers
 
 - id: 2026-12-25-goodfire-attention-neurons

@@ -89,6 +89,59 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-anacron-backdoor-debian-ubuntu.md"
     },
     {
+      "id": "2026-12-25-gdocs-agent-memory",
+      "date": "2026-12-25",
+      "title": "gdocs-agent-memory: a coding agent keeps its memory in a Google Doc that its user can read and correct",
+      "kind": "release",
+      "summary": "Alexandre Freire published gdocs-agent-memory 1.0.0 on 2026-12-23, under the Apache 2.0 licence. It gives a coding agent a memory that lasts from one conversation to the next, kept in a Google Doc of the user. One tab holds what the agent reads at the start of every conversation; the other keeps finished projects and replaced decisions. Once a week the agent sorts its new notes. A program refuses notes that contain a password or a key in a known format. The best idea is that a person can open the memory, read it and delete a line. Each note records its date and its category; where it came from is left out, and that is the part Softanza's own agent memory records.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "user",
+        "developer",
+        "maintainer"
+      ],
+      "notice": {
+        "user": "If your agent has a memory, open it from time to time. One wrong line is repeated in every later conversation, with full confidence, until someone deletes it.",
+        "developer": "Record with each note where it came from: said by the person, read in a file, or found on the web. A sentence planted in a project's file can otherwise be saved, then read back as if the person had said it.",
+        "maintainer": "Three choices are worth comparing with Softanza's agent memory: a short part read every time and a long part read on demand, replaced decisions kept apart instead of erased, and a line that tells the person each time something is saved."
+      },
+      "areas": [
+        "agents",
+        "aicha",
+        "harobase"
+      ],
+      "domains": [
+        "agents",
+        "data"
+      ],
+      "concerns": [
+        "trust",
+        "clarity",
+        "sovereignty"
+      ],
+      "actions": [],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "gdocs-agent-memory",
+          "url": "https://github.com/alexandrefreire/gdocs-agent-memory",
+          "by": "Alexandre Freire Kawakami",
+          "read": "2026-12-25"
+        }
+      ],
+      "review_by": "2027-06-25",
+      "tags": [
+        "agent-memory",
+        "google-docs",
+        "skills",
+        "provenance"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-gdocs-agent-memory.md"
+    },
+    {
       "id": "2026-12-25-goodfire-attention-neurons",
       "date": "2026-12-25",
       "title": "Goodfire makes a language model's attention readable: small units with a meaning, inside the model that answers",

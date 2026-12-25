@@ -26,6 +26,23 @@
       ]
     },
     {
+      "id": "2026-12-25-gdocs-agent-memory",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-gdocs-agent-memory.md",
+      "title": "gdocs-agent-memory: a coding agent keeps its memory in a Google Doc that its user can read and correct",
+      "summary": "Alexandre Freire published gdocs-agent-memory 1.0.0 on 2026-12-23, under the Apache 2.0 licence. It gives a coding agent a memory that lasts from one conversation to the next, kept in a Google Doc of the user. One tab holds what the agent reads at the start of every conversation; the other keeps finished projects and replaced decisions. Once a week the agent sorts its new notes. A program refuses notes that contain a password or a key in a known format. The best idea is that a person can open the memory, read it and delete a line. Each note records its date and its category; where it came from is left out, and that is the part Softanza's own agent memory records.",
+      "content_text": "Alexandre Freire published gdocs-agent-memory 1.0.0 on 2026-12-23, under the Apache 2.0 licence. It gives a coding agent a memory that lasts from one conversation to the next, kept in a Google Doc of the user. One tab holds what the agent reads at the start of every conversation; the other keeps finished projects and replaced decisions. Once a week the agent sorts its new notes. A program refuses notes that contain a password or a key in a known format. The best idea is that a person can open the memory, read it and delete a line. Each note records its date and its category; where it came from is left out, and that is the part Softanza's own agent memory records.",
+      "date_published": "2026-12-25T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "info",
+        "agent-memory",
+        "google-docs",
+        "skills",
+        "provenance"
+      ]
+    },
+    {
       "id": "2026-12-25-goodfire-attention-neurons",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-goodfire-attention-neurons.md",
       "title": "Goodfire makes a language model's attention readable: small units with a meaning, inside the model that answers",
