@@ -7,6 +7,24 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-25-malicious-gguf-models",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-malicious-gguf-models.md",
+      "title": "Malware hidden inside model files: five models on Hugging Face, and what Softanza checks",
+      "summary": "Malspark reported on 2026-11-27 five malicious language models on Hugging Face, downloaded 2,428 times. They are GGUF files, the usual format for running a model on one's own computer. Two of them carry a Windows spying program after the model's last weight, where loaders never look, and their chat template later made the model print the command that starts it. The other three order a coding agent to download and run a script. Softanza's engine never reads the chat template of a model file, and opens a file only when its fingerprint is a recorded one. Radar checked the 724 distinct GGUF files on the development machine for hidden bytes and suspicious templates and found none.",
+      "content_text": "Malspark reported on 2026-11-27 five malicious language models on Hugging Face, downloaded 2,428 times. They are GGUF files, the usual format for running a model on one's own computer. Two of them carry a Windows spying program after the model's last weight, where loaders never look, and their chat template later made the model print the command that starts it. The other three order a coding agent to download and run a script. Softanza's engine never reads the chat template of a model file, and opens a file only when its fingerprint is a recorded one. Radar checked the 724 distinct GGUF files on the development machine for hidden bytes and suspicious templates and found none.",
+      "date_published": "2026-12-25T00:00:00Z",
+      "tags": [
+        "security",
+        "defend",
+        "action",
+        "gguf",
+        "malware",
+        "chat-template",
+        "supply-chain",
+        "hugging-face"
+      ]
+    },
+    {
       "id": "2026-12-25-niles-circuit-language",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-niles-circuit-language.md",
       "title": "NILES: a circuit written as a line of text, so that a model can read it and choose its parts",
