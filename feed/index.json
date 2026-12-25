@@ -10,7 +10,7 @@
       "date": "2026-12-25",
       "title": "NILES: a circuit written as a line of text, so that a model can read it and choose its parts",
       "kind": "paper",
-      "summary": "Three authors, for work done at Synopsys, published NILES on 2026-12-22: a way to write an electronic circuit as a sequence of signs, as SMILES writes a molecule. Brackets mark a branch and paired signs close a loop, so a graph becomes a line that a language model can read. Models trained on one 7-nanometre block predict signal arrival times with a median error of 0.29 picosecond on parts of that block kept out of training. When limits were tightened by 10%, their choices repaired 67 to 71% of the cases, as confirmed by a commercial tool. A simple search, given the same number of tries, found the best choice as often as the paper's first method.",
+      "summary": "Three authors, for work done at Synopsys, published NILES on 2026-12-22: a way to write an electronic circuit as a sequence of signs, as SMILES writes a molecule. Brackets mark a branch and paired signs close a loop, so a graph becomes a line that a language model can read. Models trained on one 7-nanometre block predict signal arrival times with a median error of 0.29 picosecond on parts of that block kept out of training. When limits were tightened by 10%, their choices repaired 67 to 71% of the cases, as confirmed by a commercial tool. A simple search does as well when it is allowed many tries; with few tries, the paper's second method finds the best choice in 97.7% of the cases and the simple search in 70.8%.",
       "stance": "watch",
       "relevance": "medium",
       "level": "info",

@@ -6,7 +6,7 @@
   "date": "2026-12-25",
   "title": "NILES: a circuit written as a line of text, so that a model can read it and choose its parts",
   "kind": "paper",
-  "summary": "Three authors, for work done at Synopsys, published NILES on 2026-12-22: a way to write an electronic circuit as a sequence of signs, as SMILES writes a molecule. Brackets mark a branch and paired signs close a loop, so a graph becomes a line that a language model can read. Models trained on one 7-nanometre block predict signal arrival times with a median error of 0.29 picosecond on parts of that block kept out of training. When limits were tightened by 10%, their choices repaired 67 to 71% of the cases, as confirmed by a commercial tool. A simple search, given the same number of tries, found the best choice as often as the paper's first method.",
+  "summary": "Three authors, for work done at Synopsys, published NILES on 2026-12-22: a way to write an electronic circuit as a sequence of signs, as SMILES writes a molecule. Brackets mark a branch and paired signs close a loop, so a graph becomes a line that a language model can read. Models trained on one 7-nanometre block predict signal arrival times with a median error of 0.29 picosecond on parts of that block kept out of training. When limits were tightened by 10%, their choices repaired 67 to 71% of the cases, as confirmed by a commercial tool. A simple search does as well when it is allowed many tries; with few tries, the paper's second method finds the best choice in 97.7% of the cases and the simple search in 70.8%.",
   "stance": "watch",
   "relevance": "medium",
   "level": "info",
@@ -56,10 +56,16 @@ a maker of chip design software. It brings two things:
 use parts of that block kept out of training. "Best choice" means best by the models' own prediction; the last row is
 the one an outside tool confirmed.
 
-**The simple method did as well.** The authors also tried a plain search that changes one cell at a time and keeps each
-improvement. With the same number of tries, it found the best choice in 99.2% of the cases, exactly as their first
-method did. Their second method reaches 97.7% with less than half the tries, and its advantage grows with the
-number of cells.
+**Where the learned method earns its place.** The authors also tried a plain search that changes one cell at a time and
+keeps each improvement. The number of tries decides the comparison:
+
+| tries for each case | learned method | plain search |
+|---|---|---|
+| about 77 | 99.2% | 99.2% |
+| about 34 | 97.7% | 70.8% |
+
+With many tries the plain search is as good. With few, the learned method is far ahead, and its advantage in time
+grows with the number of cells.
 
 ## Why it matters to Softanza
 
