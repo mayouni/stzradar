@@ -2,6 +2,27 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Looped ConvNeXt: a small vision model that reuses its layers beats a looped transformer, and pays in calculation
+
+- id: 2026-12-25-looped-convnext
+- date: 2026-12-25
+- level: info
+- kind: paper
+- stance: watch
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-25-looped-convnext.md
+
+A paper of 2026-12-22 compares two ways to build a vision model that runs the same layers several times. The first uses convolution, a filter that looks at a small neighbourhood; the second uses attention, where every part of the image looks at every other. At about 12 million weights and 10 billion operations for each image, the looped convolution model names the right object in 81.53% of the pictures, the looped transformer in 79.50%. Against ordinary convolution models of the same size, the loop gains 0.2 to 1.1 points and costs 3 to 8 times more calculation. A loop saves memory and spends time, so it suits a device short of memory more than a computer short of speed.
+
+For each reader:
+- maintainer: Softanza's small vision models are convolution models, and this result supports that family. On an ordinary processor calculation is the limit, so the looped version is a choice for devices where the size of the model file decides.
+- developer: Read two columns before choosing a small model: the number of weights and the number of operations. A model with the same weights can need eight times the operations for almost the same result.
+- learner: A filter that sees only its neighbours can still learn about the whole picture: apply it again and again, and each time the neighbours have themselves seen farther. News travels through a crowd the same way.
+
+Sources:
+- ConvNets Beat Transformers in Parameter-Matched Looped Vision Models: https://arxiv.org/abs/2612.37755
+- Looped ConvNeXt, project page: https://looped-convnext.github.io/
+
 ## Malware hidden inside model files: five models on Hugging Face, and what Softanza checks
 
 - id: 2026-12-25-malicious-gguf-models

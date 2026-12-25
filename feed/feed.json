@@ -7,6 +7,24 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-25-looped-convnext",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-looped-convnext.md",
+      "title": "Looped ConvNeXt: a small vision model that reuses its layers beats a looped transformer, and pays in calculation",
+      "summary": "A paper of 2026-12-22 compares two ways to build a vision model that runs the same layers several times. The first uses convolution, a filter that looks at a small neighbourhood; the second uses attention, where every part of the image looks at every other. At about 12 million weights and 10 billion operations for each image, the looped convolution model names the right object in 81.53% of the pictures, the looped transformer in 79.50%. Against ordinary convolution models of the same size, the loop gains 0.2 to 1.1 points and costs 3 to 8 times more calculation. A loop saves memory and spends time, so it suits a device short of memory more than a computer short of speed.",
+      "content_text": "A paper of 2026-12-22 compares two ways to build a vision model that runs the same layers several times. The first uses convolution, a filter that looks at a small neighbourhood; the second uses attention, where every part of the image looks at every other. At about 12 million weights and 10 billion operations for each image, the looped convolution model names the right object in 81.53% of the pictures, the looped transformer in 79.50%. Against ordinary convolution models of the same size, the loop gains 0.2 to 1.1 points and costs 3 to 8 times more calculation. A loop saves memory and spends time, so it suits a device short of memory more than a computer short of speed.",
+      "date_published": "2026-12-25T00:00:00Z",
+      "tags": [
+        "paper",
+        "watch",
+        "info",
+        "vision",
+        "convnext",
+        "looped-models",
+        "small-models",
+        "image-classification"
+      ]
+    },
+    {
       "id": "2026-12-25-malicious-gguf-models",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-malicious-gguf-models.md",
       "title": "Malware hidden inside model files: five models on Hugging Face, and what Softanza checks",
