@@ -2,6 +2,26 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## NILES: a circuit written as a line of text, so that a model can read it and choose its parts
+
+- id: 2026-12-25-niles-circuit-language
+- date: 2026-12-25
+- level: info
+- kind: paper
+- stance: watch
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-25-niles-circuit-language.md
+
+Three authors, for work done at Synopsys, published NILES on 2026-12-22: a way to write an electronic circuit as a sequence of signs, as SMILES writes a molecule. Brackets mark a branch and paired signs close a loop, so a graph becomes a line that a language model can read. Models trained on one 7-nanometre block predict signal arrival times with a median error of 0.29 picosecond on parts of that block kept out of training. When limits were tightened by 10%, their choices repaired 67 to 71% of the cases, as confirmed by a commercial tool. A simple search, given the same number of tries, found the best choice as often as the paper's first method.
+
+For each reader:
+- maintainer: Two ideas travel beyond chips: one short grammar that writes a graph with its branches and loops as text, and values kept in tracks aligned with that text. Both are worth knowing for anyone giving a Softanza graph to a language model.
+- developer: The model proposes and an exact tool decides. Keep that order when a fast learned predictor stands in for a slow calculation, and compare the learned search with a simple one that has the same number of tries.
+- learner: A graph is points joined by lines. To write it as one line of text you walk through it, open a bracket at each branch, and put the same mark at the two ends of a loop. Chemists have written molecules this way since the 1980s.
+
+Sources:
+- NILES: A Circuit Language for Foundation Models in Generative Physical Design: https://arxiv.org/abs/2612.36133
+
 ## Microsoft reads the conversations between attackers and their AI agents
 
 - id: 2026-12-24-attackers-agent-conversations

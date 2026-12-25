@@ -1,10 +1,62 @@
 {
   "feed": "radar",
   "version": 1,
-  "updated": "2026-12-24T00:00:00Z",
+  "updated": "2026-12-25T00:00:00Z",
   "home": "https://github.com/mayouni/stzradar",
   "title": "Softanza Radar",
   "items": [
+    {
+      "id": "2026-12-25-niles-circuit-language",
+      "date": "2026-12-25",
+      "title": "NILES: a circuit written as a line of text, so that a model can read it and choose its parts",
+      "kind": "paper",
+      "summary": "Three authors, for work done at Synopsys, published NILES on 2026-12-22: a way to write an electronic circuit as a sequence of signs, as SMILES writes a molecule. Brackets mark a branch and paired signs close a loop, so a graph becomes a line that a language model can read. Models trained on one 7-nanometre block predict signal arrival times with a median error of 0.29 picosecond on parts of that block kept out of training. When limits were tightened by 10%, their choices repaired 67 to 71% of the cases, as confirmed by a commercial tool. A simple search, given the same number of tries, found the best choice as often as the paper's first method.",
+      "stance": "watch",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "maintainer",
+        "developer",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Two ideas travel beyond chips: one short grammar that writes a graph with its branches and loops as text, and values kept in tracks aligned with that text. Both are worth knowing for anyone giving a Softanza graph to a language model.",
+        "developer": "The model proposes and an exact tool decides. Keep that order when a fast learned predictor stands in for a slow calculation, and compare the learned search with a simple one that has the same number of tries.",
+        "learner": "A graph is points joined by lines. To write it as one line of text you walk through it, open a bracket at each branch, and put the same mark at the two ends of a loop. Chemists have written molecules this way since the 1980s."
+      },
+      "areas": [
+        "softanza",
+        "foundry"
+      ],
+      "domains": [
+        "models",
+        "devices"
+      ],
+      "concerns": [
+        "correctness",
+        "speed"
+      ],
+      "actions": [],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "NILES: A Circuit Language for Foundation Models in Generative Physical Design",
+          "url": "https://arxiv.org/abs/2612.36133",
+          "by": "Arash Hassibi, Pouria Mistani, Soheil Nazar Shahsavani",
+          "read": "2026-12-25"
+        }
+      ],
+      "review_by": "2027-06-25",
+      "tags": [
+        "circuits",
+        "graph",
+        "representation",
+        "chip-design",
+        "diffusion"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-niles-circuit-language.md"
+    },
     {
       "id": "2026-12-24-attackers-agent-conversations",
       "date": "2026-12-24",
