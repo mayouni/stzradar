@@ -48,6 +48,26 @@ For each reader:
 Sources:
 - gdocs-agent-memory: https://github.com/alexandrefreire/gdocs-agent-memory
 
+## General AI models drive a simulated car as well as a specialist, in a simulator that waits for their answer
+
+- id: 2026-12-25-general-models-driving-simulator
+- date: 2026-12-25
+- level: info
+- kind: paper
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-25-general-models-driving-simulator.md
+
+A paper of 2026-12-22 lets general models such as GPT-6.2 Sol and Claude Fable 5.2 drive a car in the CARLA simulator, with instructions in plain language and no training in driving. They score about as well as SimLingo, a model made for driving, and hold up much better when the scene is unfamiliar. Clear written instructions raise the score of GPT-6.2 Sol from 80.69 to 84.98. One condition decides how to read these results: the simulator stops while the model thinks. GPT-6.2 Sol takes about 26 seconds for a decision that a moving car needs every quarter of a second. The authors say so in the paper, and call real-time use impractical today.
+
+For each reader:
+- developer: When your test pauses the world while a model thinks, write the thinking time beside the score, and beside it the time the real task allows. Here the gap is about 100 to 1.
+- learner: A score answers the question of the test, and only that one. This test asks if the model chooses well when it has all the time it wants. Driving also asks if it chooses in time.
+- maintainer: For a machine that moves, use a large model to examine cases and write rules ahead of time, and a small fast program to act.
+
+Sources:
+- Frontier Models are Strong Closed-Loop Drivers: https://arxiv.org/abs/2612.37685
+
 ## Goodfire makes a language model's attention readable: small units with a meaning, inside the model that answers
 
 - id: 2026-12-25-goodfire-attention-neurons
