@@ -381,6 +381,75 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-niles-circuit-language.md"
     },
     {
+      "id": "2026-12-25-video-compression-blind-spots",
+      "date": "2026-12-25",
+      "title": "How GPT-6.3 Astra appears to skip unchanged parts of a video, and what it then fails to see",
+      "kind": "practice",
+      "summary": "A video model can save work by reading only the parts of a frame that changed. On 2026-12-17 Yuwei Niu of LMMs-Lab published 126 test calls to GPT-6.3 Astra and worked out, from the number of tokens billed, how it probably does this: frames are taken two by two, cut into squares of 32 by 32 pixels, and a square of the second frame that resembles the first is skipped. The tests also show the price. A grey square that lined up with the grid was missed 12 times out of 12, and found 12 times out of 12 once it moved by one pixel. With the saving switched off, the model found the first one 11 times out of 12. The authors of a 2025 paper with a similar rule presented the analysis as a sign that Astra uses their technique; the analysis itself says the behaviour is consistent with it.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "user",
+        "developer",
+        "maintainer"
+      ],
+      "notice": {
+        "user": "When you ask GPT-6.3 Astra to read small text or follow a small object in a video, ask it to switch video compression off. In the tests, asking it only to look at every frame left the compression on.",
+        "developer": "If your program skips parts of an image that look unchanged, test it with a faint object placed exactly on the grid, and with an object that disappears. Both were missed here while every ordinary example worked.",
+        "maintainer": "A step that skips unchanged frames needs two tests of its own: an object lined up with the grid, and an object that leaves the picture."
+      },
+      "areas": [
+        "stzlib.intelligence",
+        "aicha"
+      ],
+      "domains": [
+        "models",
+        "devices"
+      ],
+      "concerns": [
+        "correctness",
+        "speed",
+        "cost"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "Add two cases to the proposed ladder for camera frames: a faint object lined up with the grid, and an object that disappears",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-25",
+            "routed": "2026-12-25"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "How Does Astra Compress Visual Context?",
+          "url": "https://www.lmms-lab.com/posts/openai-visual-token-compression/",
+          "by": "Yuwei Niu, LMMs-Lab",
+          "read": "2026-12-25"
+        },
+        {
+          "title": "DIVE-Bench: Codec-Style High-FPS Video Understanding",
+          "url": "https://arxiv.org/abs/2509.14199",
+          "by": "Haichao Zhang, Wenhao Chai, Shwai He, Ang Li and Yun Fu",
+          "read": "2026-12-25"
+        }
+      ],
+      "review_by": "2027-03-25",
+      "tags": [
+        "video",
+        "tokens",
+        "compression",
+        "vision",
+        "gpt-6-3-astra"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-video-compression-blind-spots.md"
+    },
+    {
       "id": "2026-12-24-attackers-agent-conversations",
       "date": "2026-12-24",
       "title": "Microsoft reads the conversations between attackers and their AI agents",

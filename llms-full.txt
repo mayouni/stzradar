@@ -134,6 +134,30 @@ For each reader:
 Sources:
 - NILES: A Circuit Language for Foundation Models in Generative Physical Design: https://arxiv.org/abs/2612.36133
 
+## How GPT-6.3 Astra appears to skip unchanged parts of a video, and what it then fails to see
+
+- id: 2026-12-25-video-compression-blind-spots
+- date: 2026-12-25
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-25-video-compression-blind-spots.md
+
+A video model can save work by reading only the parts of a frame that changed. On 2026-12-17 Yuwei Niu of LMMs-Lab published 126 test calls to GPT-6.3 Astra and worked out, from the number of tokens billed, how it probably does this: frames are taken two by two, cut into squares of 32 by 32 pixels, and a square of the second frame that resembles the first is skipped. The tests also show the price. A grey square that lined up with the grid was missed 12 times out of 12, and found 12 times out of 12 once it moved by one pixel. With the saving switched off, the model found the first one 11 times out of 12. The authors of a 2025 paper with a similar rule presented the analysis as a sign that Astra uses their technique; the analysis itself says the behaviour is consistent with it.
+
+For each reader:
+- user: When you ask GPT-6.3 Astra to read small text or follow a small object in a video, ask it to switch video compression off. In the tests, asking it only to look at every frame left the compression on.
+- developer: If your program skips parts of an image that look unchanged, test it with a faint object placed exactly on the grid, and with an object that disappears. Both were missed here while every ordinary example worked.
+- maintainer: A step that skips unchanged frames needs two tests of its own: an object lined up with the grid, and an object that leaves the picture.
+
+Proposed:
+- stzlib.intelligence: Add two cases to the proposed ladder for camera frames: a faint object lined up with the grid, and an object that disappears (routed)
+
+Sources:
+- How Does Astra Compress Visual Context?: https://www.lmms-lab.com/posts/openai-visual-token-compression/
+- DIVE-Bench: Codec-Style High-FPS Video Understanding: https://arxiv.org/abs/2509.14199
+
 ## Microsoft reads the conversations between attackers and their AI agents
 
 - id: 2026-12-24-attackers-agent-conversations

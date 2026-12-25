@@ -115,6 +115,24 @@
       ]
     },
     {
+      "id": "2026-12-25-video-compression-blind-spots",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-video-compression-blind-spots.md",
+      "title": "How GPT-6.3 Astra appears to skip unchanged parts of a video, and what it then fails to see",
+      "summary": "A video model can save work by reading only the parts of a frame that changed. On 2026-12-17 Yuwei Niu of LMMs-Lab published 126 test calls to GPT-6.3 Astra and worked out, from the number of tokens billed, how it probably does this: frames are taken two by two, cut into squares of 32 by 32 pixels, and a square of the second frame that resembles the first is skipped. The tests also show the price. A grey square that lined up with the grid was missed 12 times out of 12, and found 12 times out of 12 once it moved by one pixel. With the saving switched off, the model found the first one 11 times out of 12. The authors of a 2025 paper with a similar rule presented the analysis as a sign that Astra uses their technique; the analysis itself says the behaviour is consistent with it.",
+      "content_text": "A video model can save work by reading only the parts of a frame that changed. On 2026-12-17 Yuwei Niu of LMMs-Lab published 126 test calls to GPT-6.3 Astra and worked out, from the number of tokens billed, how it probably does this: frames are taken two by two, cut into squares of 32 by 32 pixels, and a square of the second frame that resembles the first is skipped. The tests also show the price. A grey square that lined up with the grid was missed 12 times out of 12, and found 12 times out of 12 once it moved by one pixel. With the saving switched off, the model found the first one 11 times out of 12. The authors of a 2025 paper with a similar rule presented the analysis as a sign that Astra uses their technique; the analysis itself says the behaviour is consistent with it.",
+      "date_published": "2026-12-25T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "video",
+        "tokens",
+        "compression",
+        "vision",
+        "gpt-6-3-astra"
+      ]
+    },
+    {
       "id": "2026-12-24-attackers-agent-conversations",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-24-attackers-agent-conversations.md",
       "title": "Microsoft reads the conversations between attackers and their AI agents",
