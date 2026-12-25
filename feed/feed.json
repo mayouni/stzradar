@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-25-anacron-backdoor-debian-ubuntu",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-anacron-backdoor-debian-ubuntu.md",
+      "title": "A backdoor in Debian's anacron: one year inside a trusted package, hidden in an error message",
+      "summary": "Google's security researchers found a backdoor, a hidden way in, in anacron, a small program that runs scheduled tasks on Linux. It entered Debian's package in December 2025 through a contribution that claimed to add a safety check, and affects versions 2.3-46 to 2.3-53. Ubuntu 26.10 installs it by default on desktops; the long-term versions of Ubuntu and the stable versions of Debian are not affected. The hidden code runs a file from the shared temporary folder with full rights over the machine, if the file has one exact fingerprint. Debian fixed it in 2.3-53.1 and Ubuntu in 2.3-50ubuntu1.1. The Linux system on Softanza's development machine is Ubuntu 26.04 and does not contain anacron.",
+      "content_text": "Google's security researchers found a backdoor, a hidden way in, in anacron, a small program that runs scheduled tasks on Linux. It entered Debian's package in December 2025 through a contribution that claimed to add a safety check, and affects versions 2.3-46 to 2.3-53. Ubuntu 26.10 installs it by default on desktops; the long-term versions of Ubuntu and the stable versions of Debian are not affected. The hidden code runs a file from the shared temporary folder with full rights over the machine, if the file has one exact fingerprint. Debian fixed it in 2.3-53.1 and Ubuntu in 2.3-50ubuntu1.1. The Linux system on Softanza's development machine is Ubuntu 26.04 and does not contain anacron.",
+      "date_published": "2026-12-25T00:00:00Z",
+      "tags": [
+        "security",
+        "defend",
+        "action",
+        "linux",
+        "debian",
+        "ubuntu",
+        "backdoor",
+        "supply-chain",
+        "anacron"
+      ]
+    },
+    {
       "id": "2026-12-25-looped-convnext",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-looped-convnext.md",
       "title": "Looped ConvNeXt: a small vision model that reuses its layers beats a looped transformer, and pays in calculation",

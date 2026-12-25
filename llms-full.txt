@@ -2,6 +2,32 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## A backdoor in Debian's anacron: one year inside a trusted package, hidden in an error message
+
+- id: 2026-12-25-anacron-backdoor-debian-ubuntu
+- date: 2026-12-25
+- level: action
+- kind: security
+- stance: defend
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-25-anacron-backdoor-debian-ubuntu.md
+
+Google's security researchers found a backdoor, a hidden way in, in anacron, a small program that runs scheduled tasks on Linux. It entered Debian's package in December 2025 through a contribution that claimed to add a safety check, and affects versions 2.3-46 to 2.3-53. Ubuntu 26.10 installs it by default on desktops; the long-term versions of Ubuntu and the stable versions of Debian are not affected. The hidden code runs a file from the shared temporary folder with full rights over the machine, if the file has one exact fingerprint. Debian fixed it in 2.3-53.1 and Ubuntu in 2.3-50ubuntu1.1. The Linux system on Softanza's development machine is Ubuntu 26.04 and does not contain anacron.
+
+For each reader:
+- user: If you use Ubuntu 26.10, or a testing version of Debian, install today's updates. The package named anacron must read 2.3-50ubuntu1.1 on Ubuntu, or 2.3-53.1 on Debian, or a later version.
+- developer: Never run a file because it sits in a shared temporary folder under a name you expect. Another program can put it there first. Keep such a script inside your program, or compare its content with your own copy each time.
+- maintainer: The patch solved a problem reported by its own author, added a feature few people needed, and arrived by private mail. Ask three questions of any contribution: who needs it, what does every new constant hold, and which new line can start a program?
+
+Proposed:
+- stzlib.security: weigh two reading rules for the library's own code and for every update of an included outside library: a long encoded text inside a message or an error string is reported, and so is any path that runs a file found in a temporary folder without comparing its content (routed)
+
+Sources:
+- backdoor in upstream anacron since Dec 2025: https://www.openwall.com/lists/oss-security/2026/12/24/12
+- CVE-2026-159651, Debian security tracker: https://security-tracker.debian.org/tracker/CVE-2026-159651
+- CVE-2026-159651, Ubuntu: https://ubuntu.com/security/CVE-2026-159651
+- Re: backdoor in upstream anacron since Dec 2025: https://www.openwall.com/lists/oss-security/2026/12/24/24
+
 ## Looped ConvNeXt: a small vision model that reuses its layers beats a looped transformer, and pays in calculation
 
 - id: 2026-12-25-looped-convnext
