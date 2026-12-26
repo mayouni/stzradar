@@ -26,6 +26,33 @@ Sources:
 - Alderson v1, the model page: https://huggingface.co/divergentlabs/alderson
 - Alderson reaches 99.6% balanced accuracy on SOCBench Detection: https://www.tryelliot.app/blog/introducing-alderson/
 
+## Blood: a language built around the time between an edit and its verdict
+
+- id: 2026-12-26-blood-language
+- date: 2026-12-26
+- level: info
+- kind: release
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-26-blood-language.md
+
+Anomaly, the team behind the coding agent OpenCode, announced Blood on 2026-12-22: an open systems language under the MIT licence. It compiles to native programs and to WebAssembly, and manages memory by ownership, with no garbage collector. Its stated goal is seconds from an edit to a complete verdict: the authors report about 0.2 seconds to check a one-line change in their own 3.6 million lines. A function lists the services it uses, such as files or the clock, and a test can replace each of them. Tests with generated inputs are part of the language, and a library explores every state of a small model. The authors call it early pre-alpha: they state that the ownership checker still accepts some unsafe programs, that the cryptography is unaudited, and that it is unsuitable for production. Its contracts are checked while the program runs, which separates it from Rattle, where they are proved.
+
+For each reader:
+- maintainer: The idea to study is the replaceable service: a function names what it uses, and a test supplies a file system in memory or a fixed clock. Haro already governs what a program may open, and Testoor already names what makes a test vary; a declared stand-in would join the two.
+- developer: Try it on small programs, away from real secrets and real data. The authors promise no compatibility before version 1.0, and Windows support is experimental.
+- learner: A contract checked while the program runs catches a mistake when it happens. A contract that is proved rules the mistake out beforehand, for every input. Both are useful, and they are different promises.
+
+Proposed:
+- haro: weigh a declared stand-in for a door: a test gives a function a file system in memory or a fixed clock in place of the real one, judged by the same rules, so that Testoor can control what it already names as varying (routed)
+
+Sources:
+- Blood, the repository: https://github.com/anomalyco/blood
+- Blood security policy: https://github.com/anomalyco/blood/blob/HEAD/.github/SECURITY.md
+- Effects, Errors and Diagnostics, in the Blood guide: https://github.com/anomalyco/blood/blob/HEAD/docs/guide/effects.md
+- blood-benchmarks: https://github.com/anomalyco/blood-benchmarks
+- A deep dive into the Blood programming language: https://flaviocopes.com/blood/
+
 ## VROOOM: Google's Vulkan driver that runs on the processor
 
 - id: 2026-12-26-vrooom-software-vulkan

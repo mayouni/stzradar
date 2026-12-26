@@ -25,6 +25,25 @@
       ]
     },
     {
+      "id": "2026-12-26-blood-language",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-blood-language.md",
+      "title": "Blood: a language built around the time between an edit and its verdict",
+      "summary": "Anomaly, the team behind the coding agent OpenCode, announced Blood on 2026-12-22: an open systems language under the MIT licence. It compiles to native programs and to WebAssembly, and manages memory by ownership, with no garbage collector. Its stated goal is seconds from an edit to a complete verdict: the authors report about 0.2 seconds to check a one-line change in their own 3.6 million lines. A function lists the services it uses, such as files or the clock, and a test can replace each of them. Tests with generated inputs are part of the language, and a library explores every state of a small model. The authors call it early pre-alpha: they state that the ownership checker still accepts some unsafe programs, that the cryptography is unaudited, and that it is unsuitable for production. Its contracts are checked while the program runs, which separates it from Rattle, where they are proved.",
+      "content_text": "Anomaly, the team behind the coding agent OpenCode, announced Blood on 2026-12-22: an open systems language under the MIT licence. It compiles to native programs and to WebAssembly, and manages memory by ownership, with no garbage collector. Its stated goal is seconds from an edit to a complete verdict: the authors report about 0.2 seconds to check a one-line change in their own 3.6 million lines. A function lists the services it uses, such as files or the clock, and a test can replace each of them. Tests with generated inputs are part of the language, and a library explores every state of a small model. The authors call it early pre-alpha: they state that the ownership checker still accepts some unsafe programs, that the cryptography is unaudited, and that it is unsuitable for production. Its contracts are checked while the program runs, which separates it from Rattle, where they are proved.",
+      "date_published": "2026-12-26T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "info",
+        "programming-languages",
+        "agents",
+        "testing",
+        "effects",
+        "ownership",
+        "incremental-compilation"
+      ]
+    },
+    {
       "id": "2026-12-26-vrooom-software-vulkan",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-vrooom-software-vulkan.md",
       "title": "VROOOM: Google's Vulkan driver that runs on the processor",
