@@ -26,6 +26,30 @@ Sources:
 - Alderson v1, the model page: https://huggingface.co/divergentlabs/alderson
 - Alderson reaches 99.6% balanced accuracy on SOCBench Detection: https://www.tryelliot.app/blog/introducing-alderson/
 
+## VROOOM: Google's Vulkan driver that runs on the processor
+
+- id: 2026-12-26-vrooom-software-vulkan
+- date: 2026-12-26
+- level: info
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-26-vrooom-software-vulkan.md
+
+Google has published VROOOM, a driver written in Rust that carries out Vulkan graphics and computing work on the ordinary processor, with no graphics card. Vulkan is the common language programs use to give work to a graphics card. The driver targets 64-bit Linux and Android, covers a wide part of Vulkan 1.4, ray queries and geometry shaders included, and draws pictures of up to 8192 by 8192 points. The repository was opened on 2026-12-12 and changes every day. Official certification by Khronos, the body behind Vulkan, is on its list of next steps, and until then the driver reports its certified version as 0.0.0.0. Its main use for Softanza is in tests: a driver of this kind lets a machine without a graphics card run the same graphics programs and compare their answers.
+
+For each reader:
+- maintainer: Softanza's GPU tests check the path without a graphics card on machines that lack one. A software driver would let those machines run the graphics programs themselves, and would open the Linux part of the platform tests without buying hardware.
+- developer: Use a software driver to check that answers are right, and a real graphics card to measure speed. When your program lists the devices, read the type of each one, so that a software driver is chosen on purpose.
+- learner: A graphics card and a processor can carry out the same instructions. The card is faster because it does thousands of small operations at once; the processor gives the same kind of answer, more slowly.
+
+Proposed:
+- stzlib.gpu: weigh a software Vulkan driver under Linux as one more machine for the GPU guards, and name a device of software type as such, so that it is chosen on purpose and never timed as a graphics card (routed)
+
+Sources:
+- VROOOM, the repository: https://github.com/google/vrooom
+- VROOOM, Architecture and Design Document: https://github.com/google/vrooom/blob/main/docs/DESIGN.md
+
 ## A backdoor in Debian's anacron: one year inside a trusted package, hidden in an error message
 
 - id: 2026-12-25-anacron-backdoor-debian-ubuntu
