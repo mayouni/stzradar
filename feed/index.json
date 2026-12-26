@@ -191,6 +191,7 @@
       },
       "areas": [
         "agents",
+        "takamba",
         "softanza"
       ],
       "domains": [
@@ -206,6 +207,15 @@
         {
           "area": "stzlib.intelligence",
           "do": "weigh a recall over a folder of dated texts that returns the original passage with its file, line and date, shows a newer passage on the same subject beside an older one, and is measured with questions that share no run of four words with their answer",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-26",
+            "routed": "2026-12-26"
+          }
+        },
+        {
+          "area": "takamba",
+          "do": "weigh letting a question to the records reach the owner's decisions and the conclusions too, each answer with its file, line and date and the newest decision first, and a rule for any search over raw sessions: outside git, cleaned of secrets first, and kept apart from the records",
           "state": "routed",
           "dates": {
             "proposed": "2026-12-26",

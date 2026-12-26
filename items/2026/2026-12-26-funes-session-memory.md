@@ -17,11 +17,12 @@
     "user": "Conversations with an agent often contain private matters. A tool that indexes them deserves the same care as a mailbox: know where the copy is, who can read it, and how to delete it.",
     "learner": "A summary is shorter than the original and can be wrong. Keeping the original words with their date lets each reader judge for themselves."
   },
-  "areas": ["agents", "softanza"],
+  "areas": ["agents", "takamba", "softanza"],
   "domains": ["agents", "data"],
   "concerns": ["trust", "sovereignty", "clarity"],
   "actions": [
-    {"area": "stzlib.intelligence", "do": "weigh a recall over a folder of dated texts that returns the original passage with its file, line and date, shows a newer passage on the same subject beside an older one, and is measured with questions that share no run of four words with their answer", "state": "routed", "dates": {"proposed": "2026-12-26", "routed": "2026-12-26"}}
+    {"area": "stzlib.intelligence", "do": "weigh a recall over a folder of dated texts that returns the original passage with its file, line and date, shows a newer passage on the same subject beside an older one, and is measured with questions that share no run of four words with their answer", "state": "routed", "dates": {"proposed": "2026-12-26", "routed": "2026-12-26"}},
+    {"area": "takamba", "do": "weigh letting a question to the records reach the owner's decisions and the conclusions too, each answer with its file, line and date and the newest decision first, and a rule for any search over raw sessions: outside git, cleaned of secrets first, and kept apart from the records", "state": "routed", "dates": {"proposed": "2026-12-26", "routed": "2026-12-26"}}
   ],
   "status": "routed",
   "confidence": "read",
@@ -80,12 +81,19 @@ reading.
 **The newest word should be visible.** For a decision, the useful answer is the latest one, with the earlier ones behind it.
 Placing a newer passage beside an older one would tell the reader at once.
 
+**Takamba starts from the other end.** Takamba is Softanza's way of running many agent sessions on one project, with any
+coding model. Each session writes down what it did, what it concluded and what it hands over, in plain files kept with the
+project. The next agent, from any maker, reads those files. funes recovers what nobody wrote down, by searching the
+conversations. The two complete each other: a written decision is short and signed, and the conversation behind it holds
+the discussion.
+
 **The test is reusable.** Its questions are phrased as someone would ask weeks later, and share no run of four words with
 the answer, so a search by exact words has little advantage.
 
 ## What we do
 
 - Radar proposes to the intelligence desk to weigh such a recall for dated texts, with this way of testing.
+- Radar proposes to the Takamba desk that a question to a project's records also reach its decisions, the newest first.
 - Look again by 2027-06-26.
 
 ## Sources
