@@ -62,6 +62,25 @@
       ]
     },
     {
+      "id": "2026-12-26-ironmind-agent-os",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-ironmind-agent-os.md",
+      "title": "IronMind: an operating system where an agent's changes wait for your yes",
+      "summary": "IronMind is a young open operating system written in Rust by Youssef A. Mehanna, in Egypt. It starts on its own kernel, without Linux, and runs up to 32 AI agents on one copy of a language model. Its most useful idea concerns files: what a program changes is kept apart, a person reviews it, and accepting applies every change in one step. In the author's tests on one laptop, a chat keeps 98% of its speed beside four busy programs, against 51% on Linux with its usual settings; with one Linux priority setting, both reach the same speed. The project publishes its losses and its own weaknesses beside its wins, and states that it is for virtual machines at this stage.",
+      "content_text": "IronMind is a young open operating system written in Rust by Youssef A. Mehanna, in Egypt. It starts on its own kernel, without Linux, and runs up to 32 AI agents on one copy of a language model. Its most useful idea concerns files: what a program changes is kept apart, a person reviews it, and accepting applies every change in one step. In the author's tests on one laptop, a chat keeps 98% of its speed beside four busy programs, against 51% on Linux with its usual settings; with one Linux priority setting, both reach the same speed. The project publishes its losses and its own weaknesses beside its wins, and states that it is for virtual machines at this stage.",
+      "date_published": "2026-12-26T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "operating-systems",
+        "ai-agents",
+        "rust",
+        "human-approval",
+        "isolation",
+        "benchmarks"
+      ]
+    },
+    {
       "id": "2026-12-26-vrooom-software-vulkan",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-vrooom-software-vulkan.md",
       "title": "VROOOM: Google's Vulkan driver that runs on the processor",

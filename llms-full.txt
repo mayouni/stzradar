@@ -82,6 +82,33 @@ Sources:
 - funes recall eval: https://huggingface.co/datasets/dacorvo/funes-recall-eval
 - recall-eval: https://huggingface.co/datasets/huggingface/recall-eval
 
+## IronMind: an operating system where an agent's changes wait for your yes
+
+- id: 2026-12-26-ironmind-agent-os
+- date: 2026-12-26
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-26-ironmind-agent-os.md
+
+IronMind is a young open operating system written in Rust by Youssef A. Mehanna, in Egypt. It starts on its own kernel, without Linux, and runs up to 32 AI agents on one copy of a language model. Its most useful idea concerns files: what a program changes is kept apart, a person reviews it, and accepting applies every change in one step. In the author's tests on one laptop, a chat keeps 98% of its speed beside four busy programs, against 51% on Linux with its usual settings; with one Linux priority setting, both reach the same speed. The project publishes its losses and its own weaknesses beside its wins, and states that it is for virtual machines at this stage.
+
+For each reader:
+- maintainer: Harobanda already says what each program may reach. Changes held for a yes add the next question: of what the program did there, what do we keep? On Linux, an existing layered file system can give it.
+- developer: Let an agent write to a copy, show the differences, and apply them all together or leave them. If somebody changed the same file meanwhile, refuse and name the file.
+- user: Try IronMind only in a virtual machine, as its author asks. Keep it away from a computer you depend on and from anything secret.
+- learner: An operating system decides which program runs, and what it may touch. IronMind is small enough to read, and its documents explain each choice with a measurement.
+
+Proposed:
+- harobanda: weigh held changes for a declared program: its writes go to a layer above the declared folder, the differences are listed, and a person's yes applies them together or drops them, with a refusal that names a file changed meanwhile; and measure a model's speed beside programs that flood the processor and the memory (routed)
+
+Sources:
+- IronMind, the repository: https://github.com/youssefmohana/IronMind
+- Security and AI benchmarks: https://github.com/youssefmohana/IronMind/blob/main/docs/security-and-ai-benchmarks.md
+- Roadmap and limits: https://github.com/youssefmohana/IronMind/blob/main/docs/roadmap.md
+- The code of held changes: https://github.com/youssefmohana/IronMind/blob/main/fs/src/held.rs
+
 ## VROOOM: Google's Vulkan driver that runs on the processor
 
 - id: 2026-12-26-vrooom-software-vulkan
