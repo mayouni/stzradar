@@ -1,10 +1,84 @@
 {
   "feed": "radar",
   "version": 1,
-  "updated": "2026-12-25T00:00:00Z",
+  "updated": "2026-12-26T00:00:00Z",
   "home": "https://github.com/mayouni/stzradar",
   "title": "Softanza Radar",
   "items": [
+    {
+      "id": "2026-12-26-alderson-attack-detector",
+      "date": "2026-12-26",
+      "title": "Alderson: a small attack detector, and which model earned its score",
+      "kind": "release",
+      "summary": "On 2026-12-23 Divergent Laboratories released Alderson, an open model that reads web requests, cloud records and host records, and flags attackers. It is small: about 35 MB of weights, running on an ordinary processor in the owner's own servers. Its headline is 99.6% on the SOCBench Detection test with zero false alarms. The project's own method page, published two days later, explains that a different version of the model, trained on SOCBench data, earned that score; the version people download reads other kinds of records and detects none of the attacks in that test. On the kinds of traffic it is made for, the released model catches between 65% and 100% of attackers, with zero false alarms in the authors' tests. On attack recordings from sources kept out of training, a rule that only counts connections did better than the neural model.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "maintainer",
+        "developer",
+        "user",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Softanza's own detections already judge an identity against its own history. If a learned detector is ever weighed beside them, compare it first with a plain count and a classic statistical model, on recordings from sources it never saw.",
+        "developer": "Before trusting a model's score, check that the file you download is the one that was tested. Then run it beside your existing protection, in observation only, and read what it would have blocked.",
+        "user": "A detector that runs on your own servers keeps your records at home. The authors call this version a research preview and advise watching its verdicts before letting it block anyone.",
+        "learner": "Zero false alarms in a test has a size. With 543 harmless cases and none flagged, the true rate can still be as high as about 1 in 180. With 21,645 cases, it can be about 1 in 7,200."
+      },
+      "areas": [
+        "softanza",
+        "security",
+        "agents"
+      ],
+      "domains": [
+        "security",
+        "models"
+      ],
+      "concerns": [
+        "trust",
+        "correctness",
+        "sovereignty"
+      ],
+      "actions": [],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "SOCBench Detection Evaluation Methodology, in the Alderson repository",
+          "url": "https://github.com/divergentlabsxyz/alderson/blob/main/evals/SOCBENCH.md",
+          "by": "Divergent Laboratories",
+          "read": "2026-12-26"
+        },
+        {
+          "title": "Alderson, the repository",
+          "url": "https://github.com/divergentlabsxyz/alderson",
+          "by": "Divergent Laboratories",
+          "read": "2026-12-26"
+        },
+        {
+          "title": "Alderson v1, the model page",
+          "url": "https://huggingface.co/divergentlabs/alderson",
+          "by": "Divergent Laboratories",
+          "read": "2026-12-26"
+        },
+        {
+          "title": "Alderson reaches 99.6% balanced accuracy on SOCBench Detection",
+          "url": "https://www.tryelliot.app/blog/introducing-alderson/",
+          "by": "Nick Vernij, Elliot",
+          "read": "2026-12-26"
+        }
+      ],
+      "review_by": "2027-06-26",
+      "tags": [
+        "attack-detection",
+        "small-models",
+        "benchmarks",
+        "false-positives",
+        "local-first"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-alderson-attack-detector.md"
+    },
     {
       "id": "2026-12-25-anacron-backdoor-debian-ubuntu",
       "date": "2026-12-25",

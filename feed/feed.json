@@ -7,6 +7,24 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-26-alderson-attack-detector",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-alderson-attack-detector.md",
+      "title": "Alderson: a small attack detector, and which model earned its score",
+      "summary": "On 2026-12-23 Divergent Laboratories released Alderson, an open model that reads web requests, cloud records and host records, and flags attackers. It is small: about 35 MB of weights, running on an ordinary processor in the owner's own servers. Its headline is 99.6% on the SOCBench Detection test with zero false alarms. The project's own method page, published two days later, explains that a different version of the model, trained on SOCBench data, earned that score; the version people download reads other kinds of records and detects none of the attacks in that test. On the kinds of traffic it is made for, the released model catches between 65% and 100% of attackers, with zero false alarms in the authors' tests. On attack recordings from sources kept out of training, a rule that only counts connections did better than the neural model.",
+      "content_text": "On 2026-12-23 Divergent Laboratories released Alderson, an open model that reads web requests, cloud records and host records, and flags attackers. It is small: about 35 MB of weights, running on an ordinary processor in the owner's own servers. Its headline is 99.6% on the SOCBench Detection test with zero false alarms. The project's own method page, published two days later, explains that a different version of the model, trained on SOCBench data, earned that score; the version people download reads other kinds of records and detects none of the attacks in that test. On the kinds of traffic it is made for, the released model catches between 65% and 100% of attackers, with zero false alarms in the authors' tests. On attack recordings from sources kept out of training, a rule that only counts connections did better than the neural model.",
+      "date_published": "2026-12-26T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "info",
+        "attack-detection",
+        "small-models",
+        "benchmarks",
+        "false-positives",
+        "local-first"
+      ]
+    },
+    {
       "id": "2026-12-25-anacron-backdoor-debian-ubuntu",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-anacron-backdoor-debian-ubuntu.md",
       "title": "A backdoor in Debian's anacron: one year inside a trusted package, hidden in an error message",

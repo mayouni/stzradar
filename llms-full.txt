@@ -2,6 +2,30 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Alderson: a small attack detector, and which model earned its score
+
+- id: 2026-12-26-alderson-attack-detector
+- date: 2026-12-26
+- level: info
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-26-alderson-attack-detector.md
+
+On 2026-12-23 Divergent Laboratories released Alderson, an open model that reads web requests, cloud records and host records, and flags attackers. It is small: about 35 MB of weights, running on an ordinary processor in the owner's own servers. Its headline is 99.6% on the SOCBench Detection test with zero false alarms. The project's own method page, published two days later, explains that a different version of the model, trained on SOCBench data, earned that score; the version people download reads other kinds of records and detects none of the attacks in that test. On the kinds of traffic it is made for, the released model catches between 65% and 100% of attackers, with zero false alarms in the authors' tests. On attack recordings from sources kept out of training, a rule that only counts connections did better than the neural model.
+
+For each reader:
+- maintainer: Softanza's own detections already judge an identity against its own history. If a learned detector is ever weighed beside them, compare it first with a plain count and a classic statistical model, on recordings from sources it never saw.
+- developer: Before trusting a model's score, check that the file you download is the one that was tested. Then run it beside your existing protection, in observation only, and read what it would have blocked.
+- user: A detector that runs on your own servers keeps your records at home. The authors call this version a research preview and advise watching its verdicts before letting it block anyone.
+- learner: Zero false alarms in a test has a size. With 543 harmless cases and none flagged, the true rate can still be as high as about 1 in 180. With 21,645 cases, it can be about 1 in 7,200.
+
+Sources:
+- SOCBench Detection Evaluation Methodology, in the Alderson repository: https://github.com/divergentlabsxyz/alderson/blob/main/evals/SOCBENCH.md
+- Alderson, the repository: https://github.com/divergentlabsxyz/alderson
+- Alderson v1, the model page: https://huggingface.co/divergentlabs/alderson
+- Alderson reaches 99.6% balanced accuracy on SOCBench Detection: https://www.tryelliot.app/blog/introducing-alderson/
+
 ## A backdoor in Debian's anacron: one year inside a trusted package, hidden in an error message
 
 - id: 2026-12-25-anacron-backdoor-debian-ubuntu
