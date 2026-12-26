@@ -53,6 +53,34 @@ Sources:
 - blood-benchmarks: https://github.com/anomalyco/blood-benchmarks
 - A deep dive into the Blood programming language: https://flaviocopes.com/blood/
 
+## funes: one searchable history for several coding agents
+
+- id: 2026-12-26-funes-session-memory
+- date: 2026-12-26
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-26-funes-session-memory.md
+
+funes is an open tool from Hugging Face that indexes a person's past sessions with coding agents, such as Claude Code and Codex, on their own computer, so that any of these agents can search them all. It keeps the original words, with the session and the date of each passage, and no language model rewrites them. In the authors' test, the answer to a question about past work appeared among the first eight results for 196 of 240 questions. Three points call for care: the local index copies the sessions as written, passwords included; results are ordered by relevance, so an old decision can come before the one that replaced it; and the passages found are sent to whichever agent asked, which may run in the cloud.
+
+For each reader:
+- maintainer: Softanza's agent memory keeps facts with their source. funes shows the other half: the original words, searchable, with a date and an address. Its public test set gives a ready way to measure such a search.
+- developer: Before indexing your sessions, search them for passwords and keys, because the index makes a second copy. When you ask about a decision, give a start date, then check the answer against the code as it is now.
+- user: Conversations with an agent often contain private matters. A tool that indexes them deserves the same care as a mailbox: know where the copy is, who can read it, and how to delete it.
+- learner: A summary is shorter than the original and can be wrong. Keeping the original words with their date lets each reader judge for themselves.
+
+Proposed:
+- stzlib.intelligence: weigh a recall over a folder of dated texts that returns the original passage with its file, line and date, shows a newer passage on the same subject beside an older one, and is measured with questions that share no run of four words with their answer (routed)
+
+Sources:
+- funes, the repository: https://github.com/huggingface/funes
+- funes security policy: https://github.com/huggingface/funes/blob/main/SECURITY.md
+- Why funes: https://github.com/huggingface/funes/blob/main/docs/RATIONALE.md
+- funes recall eval: https://huggingface.co/datasets/dacorvo/funes-recall-eval
+- recall-eval: https://huggingface.co/datasets/huggingface/recall-eval
+
 ## VROOOM: Google's Vulkan driver that runs on the processor
 
 - id: 2026-12-26-vrooom-software-vulkan

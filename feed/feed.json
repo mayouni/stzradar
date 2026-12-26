@@ -44,6 +44,24 @@
       ]
     },
     {
+      "id": "2026-12-26-funes-session-memory",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-funes-session-memory.md",
+      "title": "funes: one searchable history for several coding agents",
+      "summary": "funes is an open tool from Hugging Face that indexes a person's past sessions with coding agents, such as Claude Code and Codex, on their own computer, so that any of these agents can search them all. It keeps the original words, with the session and the date of each passage, and no language model rewrites them. In the authors' test, the answer to a question about past work appeared among the first eight results for 196 of 240 questions. Three points call for care: the local index copies the sessions as written, passwords included; results are ordered by relevance, so an old decision can come before the one that replaced it; and the passages found are sent to whichever agent asked, which may run in the cloud.",
+      "content_text": "funes is an open tool from Hugging Face that indexes a person's past sessions with coding agents, such as Claude Code and Codex, on their own computer, so that any of these agents can search them all. It keeps the original words, with the session and the date of each passage, and no language model rewrites them. In the authors' test, the answer to a question about past work appeared among the first eight results for 196 of 240 questions. Three points call for care: the local index copies the sessions as written, passwords included; results are ordered by relevance, so an old decision can come before the one that replaced it; and the passages found are sent to whichever agent asked, which may run in the cloud.",
+      "date_published": "2026-12-26T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "agent-memory",
+        "coding-agents",
+        "retrieval",
+        "local-first",
+        "provenance"
+      ]
+    },
+    {
       "id": "2026-12-26-vrooom-software-vulkan",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-vrooom-software-vulkan.md",
       "title": "VROOOM: Google's Vulkan driver that runs on the processor",
