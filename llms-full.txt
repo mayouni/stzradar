@@ -109,6 +109,31 @@ Sources:
 - Roadmap and limits: https://github.com/youssefmohana/IronMind/blob/main/docs/roadmap.md
 - The code of held changes: https://github.com/youssefmohana/IronMind/blob/main/fs/src/held.rs
 
+## RISC-V, the open processor language, is approved as an international standard
+
+- id: 2026-12-26-riscv-iso-standard
+- date: 2026-12-26
+- level: info
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-26-riscv-iso-standard.md
+
+The countries that vote in ISO/IEC JTC 1, the international committee for computing standards, approved the two RISC-V manuals without an objection. RISC-V International announced it on 11 December 2026 and says that both will soon be published as ISO/IEC 26791, free to read. RISC-V is an instruction set: the list of basic orders that a processor understands, and that every program is finally translated into. Anyone may build a processor that follows it. The approval changes the papers and leaves the processors as they are: a public buyer can now ask for RISC-V by the name of an international standard.
+
+For each reader:
+- maintainer: Harobanda's machine file already accepts RISC-V, and a declared RISC-V core was proven in simulation. A declaration can now cite an international standard and its edition.
+- developer: Your code and your compiler stay the same. For a public tender or a long-lived device, note which edition of the manuals and which extensions your chip follows.
+- user: An open instruction set means that several makers can build processors for the same programs. The standard makes this choice easier to ask for in a contract.
+- learner: An instruction set is an agreement between those who make processors and those who write programs. The RISC-V manuals are free, so you can read the whole agreement.
+
+Proposed:
+- harobanda: weigh, for a declared RISC-V processor, one clause that names the edition of the manuals it follows, so that the ISO/IEC number can be cited once the two parts are published (routed)
+
+Sources:
+- RISC-V ISA Manuals Ratified as ISO/IEC 26791 International Standards: https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/
+- IEEE 1754-1994, a 32-bit microprocessor architecture: https://standards.ieee.org/ieee/1754/2327/
+
 ## VROOOM: Google's Vulkan driver that runs on the processor
 
 - id: 2026-12-26-vrooom-software-vulkan

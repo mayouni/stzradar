@@ -81,6 +81,24 @@
       ]
     },
     {
+      "id": "2026-12-26-riscv-iso-standard",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-riscv-iso-standard.md",
+      "title": "RISC-V, the open processor language, is approved as an international standard",
+      "summary": "The countries that vote in ISO/IEC JTC 1, the international committee for computing standards, approved the two RISC-V manuals without an objection. RISC-V International announced it on 11 December 2026 and says that both will soon be published as ISO/IEC 26791, free to read. RISC-V is an instruction set: the list of basic orders that a processor understands, and that every program is finally translated into. Anyone may build a processor that follows it. The approval changes the papers and leaves the processors as they are: a public buyer can now ask for RISC-V by the name of an international standard.",
+      "content_text": "The countries that vote in ISO/IEC JTC 1, the international committee for computing standards, approved the two RISC-V manuals without an objection. RISC-V International announced it on 11 December 2026 and says that both will soon be published as ISO/IEC 26791, free to read. RISC-V is an instruction set: the list of basic orders that a processor understands, and that every program is finally translated into. Anyone may build a processor that follows it. The approval changes the papers and leaves the processors as they are: a public buyer can now ask for RISC-V by the name of an international standard.",
+      "date_published": "2026-12-26T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "info",
+        "risc-v",
+        "standards",
+        "open-hardware",
+        "procurement",
+        "instruction-set"
+      ]
+    },
+    {
       "id": "2026-12-26-vrooom-software-vulkan",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-vrooom-software-vulkan.md",
       "title": "VROOOM: Google's Vulkan driver that runs on the processor",
