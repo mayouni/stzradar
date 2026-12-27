@@ -45,6 +45,81 @@
       ]
     },
     {
+      "id": "2026-12-27-checks-that-read-one-form",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-checks-that-read-one-form.md",
+      "title": "Five security checks read a request in one form, and the program acted on another",
+      "summary": "On 2026-12-22 GitHub's reviewed database added advisories for three tools used with AI agents or by developers. mcp-shell-server let an agent run git and refused three dangerous git settings, while git has many others that start a program: two of them ran any command. OpenClaw compared a command's kind in exact case, then lowered the case and ran it; it also checked a path that could change before the action, and believed a sender's name supplied by the caller. pnpm 12 checked that a package stays inside its store on one install route and left the other route unchecked. All five are fixed.",
+      "content_text": "On 2026-12-22 GitHub's reviewed database added advisories for three tools used with AI agents or by developers. mcp-shell-server let an agent run git and refused three dangerous git settings, while git has many others that start a program: two of them ran any command. OpenClaw compared a command's kind in exact case, then lowered the case and ran it; it also checked a path that could change before the action, and believed a sender's name supplied by the caller. pnpm 12 checked that a package stays inside its store on one install route and left the other route unchecked. All five are fixed.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "security",
+        "defend",
+        "advice",
+        "mcp",
+        "openclaw",
+        "pnpm",
+        "git",
+        "allowlist",
+        "path-traversal"
+      ]
+    },
+    {
+      "id": "2026-12-27-claude-5-6-and-cryptography-limits",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-claude-5-6-and-cryptography-limits.md",
+      "title": "Claude Opus 5.6 and Sonnet 5.6 arrive, and two companies limit cryptography research with their models",
+      "summary": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 2026-12-21 at the price of the models before them. By its own figures, Opus 5.6 at medium effort scores 56% on the coding test FrontierCode 2.0, against 31% for Opus 5.5, at a lower cost. Thinking is always on, and a request that turns it off returns an error. Most questions of research in cryptography, number theory, complexity theory and quantum algorithms are sent to the earlier model. On 2026-12-27 Google DeepMind announced safeguards with the same aim on its latest Gemini models.",
+      "content_text": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 2026-12-21 at the price of the models before them. By its own figures, Opus 5.6 at medium effort scores 56% on the coding test FrontierCode 2.0, against 31% for Opus 5.5, at a lower cost. Thinking is always on, and a request that turns it off returns an error. Most questions of research in cryptography, number theory, complexity theory and quantum algorithms are sent to the earlier model. On 2026-12-27 Google DeepMind announced safeguards with the same aim on its latest Gemini models.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "claude",
+        "opus-5-6",
+        "sonnet-5-6",
+        "gemini",
+        "cryptography",
+        "safeguards",
+        "effort"
+      ]
+    },
+    {
+      "id": "2026-12-27-clicking-the-past",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-clicking-the-past.md",
+      "title": "An agent that remembers the screen clicks where the button used to be",
+      "summary": "Agents that use a computer now receive the last few pictures of the screen, not only the latest one. A paper shows that these older pictures pull the click toward the place where a button was before it moved. On 167 recordings of real screens, an 8-billion-parameter model fell from 85% correct with one picture to 9% with its history. Asking twice restored 81%: first name the target using the history, then find it on the present screen alone.",
+      "content_text": "Agents that use a computer now receive the last few pictures of the screen, not only the latest one. A paper shows that these older pictures pull the click toward the place where a button was before it moved. On 167 recordings of real screens, an 8-billion-parameter model fell from 85% correct with one picture to 9% with its history. Asking twice restored 81%: first name the target using the history, then find it on the present screen alone.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "info",
+        "computer-use",
+        "vision",
+        "grounding",
+        "screen",
+        "qwen3-vl"
+      ]
+    },
+    {
+      "id": "2026-12-27-deepmind-security-oversight-agent",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-deepmind-security-oversight-agent.md",
+      "title": "Google DeepMind checks an agent's actions before they run, with rules first and a model only when needed",
+      "summary": "Google DeepMind described on 2026-12-21 a program that watches what an AI agent is about to do and lets it pass, stops it or asks a person. Most decisions are made by ordinary code, and a model is called for narrow questions. By its own figures, attacks succeed four times less often than with a watcher made only of a model, and nearly 99% of actions pass without interruption inside Google. It is starting to reach users of Google Antigravity and the Gemini application.",
+      "content_text": "Google DeepMind described on 2026-12-21 a program that watches what an AI agent is about to do and lets it pass, stops it or asks a person. Most decisions are made by ordinary code, and a model is called for narrow questions. By its own figures, attacks succeed four times less often than with a watcher made only of a model, and nearly 99% of actions pass without interruption inside Google. It is starting to reach users of Google Antigravity and the Gemini application.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "feature",
+        "learn",
+        "info",
+        "agents",
+        "oversight",
+        "prompt-injection",
+        "deepmind",
+        "antigravity"
+      ]
+    },
+    {
       "id": "2026-12-27-hidden-heat-flux-pinn",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-hidden-heat-flux-pinn.md",
       "title": "Finding a hidden heat flow: a neural network that obeys physics, and the short calculation beside it",
@@ -61,6 +136,23 @@
         "heat",
         "least-squares",
         "scientific-ml"
+      ]
+    },
+    {
+      "id": "2026-12-27-judge-panels-share-a-bias",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-judge-panels-share-a-bias.md",
+      "title": "When several AI judges agree, part of their agreement is a habit they share",
+      "summary": "Teams often ask several language models to grade an answer, and take their agreement as a sign of quality. A paper compares six such judges with people on seven public collections of ratings. The judges agree with each other more than with people. On five of the seven, 19 to 48% of what the judges have in common is left unexplained by human preference, after correcting for the noise in human ratings. Five usual remedies gave no steady improvement.",
+      "content_text": "Teams often ask several language models to grade an answer, and take their agreement as a sign of quality. A paper compares six such judges with people on seven public collections of ratings. The judges agree with each other more than with people. On five of the seven, 19 to 48% of what the judges have in common is left unexplained by human preference, after correcting for the noise in human ratings. Five usual remedies gave no steady improvement.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "advice",
+        "evaluation",
+        "llm-judge",
+        "agreement",
+        "benchmarks"
       ]
     },
     {
@@ -249,6 +341,24 @@
         "latency",
         "conversation",
         "scheduling"
+      ]
+    },
+    {
+      "id": "2026-12-27-vharness-verified-agent-core",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-vharness-verified-agent-core.md",
+      "title": "vHarness proves the small core of a coding agent, so a cancelled action stays cancelled",
+      "summary": "Researchers studied 1,093 repairs in the core of two open coding agents, Pi and DeepSeek Harness. Most concerned three faults: a result attached to the wrong request, an action that runs after the user cancelled it, and a plug-in removed while still in use. They moved the decisions into a small core written in Rust and proved with Verus. The core prevents 440 of 846 past faults and adds about one millisecond to a turn. The authors plan to release the code when the paper is published.",
+      "content_text": "Researchers studied 1,093 repairs in the core of two open coding agents, Pi and DeepSeek Harness. Most concerned three faults: a result attached to the wrong request, an action that runs after the user cancelled it, and a plug-in removed while still in use. They moved the decisions into a small core written in Rust and proved with Verus. The core prevents 440 of 846 past faults and adds about one millisecond to a turn. The authors plan to release the code when the paper is published.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "info",
+        "verus",
+        "rust",
+        "agents",
+        "formal-verification",
+        "cancellation"
       ]
     },
     {

@@ -3759,6 +3759,164 @@
           "How each device declares its safety limits, and how an agent is authorised to act on it."
         ]
       ]
+    },
+    "2026-12-27-checks-that-read-one-form": {
+      "build": [
+        {
+          "why": "Is one of these tools installed, and at which version?",
+          "cmd": "npm ls -g openclaw pnpm"
+        },
+        {
+          "why": "Does your code let an agent start git?",
+          "cmd": "git grep -n -i \"allow.*git\""
+        }
+      ],
+      "lesson": {
+        "lesson": "A check and an action must read the same thing. If a program checks a word and then changes it before using it, the check protected another word. The same happens when a path changes after its check, or when one route has a check and a second route has none.",
+        "terms": [
+          [
+            "allowlist",
+            "a list of what is accepted; everything else is refused"
+          ],
+          [
+            "denylist",
+            "a list of what is refused; everything else is accepted, including what its author forgot"
+          ]
+        ],
+        "quiz": [
+          [
+            "Why is a list of refused git settings weak?",
+            "Git has many settings that start a program and adds more, so the list always misses some."
+          ]
+        ]
+      }
+    },
+    "2026-12-27-claude-5-6-and-cryptography-limits": {
+      "build": [
+        {
+          "why": "Does your code turn thinking off, or fix a model by name?",
+          "cmd": "git grep -n -E \"thinking|claude-(opus|sonnet)-5\""
+        }
+      ],
+      "lesson": {
+        "lesson": "The price of a token is only half of the cost. A model that reads and thinks more uses more tokens, so compare the price of a finished task. And when a service may pass your question to another model, keep the name of the one that answered.",
+        "terms": [
+          [
+            "token",
+            "a piece of text, often part of a word; models are paid by the token"
+          ],
+          [
+            "effort",
+            "a setting that says how long the model may think before it answers"
+          ]
+        ],
+        "quiz": [
+          [
+            "Sonnet 5.6 costs the same per token as Sonnet 5.5. Why can a task cost more?",
+            "It uses more tokens for the same task, because it reads and thinks more."
+          ]
+        ]
+      }
+    },
+    "2026-12-27-deepmind-security-oversight-agent": {
+      "build": [
+        {
+          "why": "Which places in your code let an agent send something out?",
+          "cmd": "git grep -n -i -E \"send|upload|post\\(\""
+        }
+      ],
+      "lesson": {
+        "lesson": "An agent can be tricked by a text it reads. So check the action, just before it runs. Rules in code are quick and hard to talk round; a model helps with the questions that rules cannot answer.",
+        "terms": [
+          [
+            "prompt injection",
+            "orders hidden in a text that an agent reads, meant to make it act for someone else"
+          ]
+        ],
+        "quiz": [
+          [
+            "Why let ordinary code take most of the decisions?",
+            "Code gives the same answer each time, and a hidden text cannot persuade it."
+          ]
+        ]
+      }
+    },
+    "2026-12-27-vharness-verified-agent-core": {
+      "build": [
+        {
+          "why": "Where does your program wait while a person can cancel?",
+          "cmd": "git grep -n -E \"await |async \""
+        }
+      ],
+      "lesson": {
+        "lesson": "While a program waits, the world changes. If a person cancels during the wait, a late answer must be ignored. A simple way is to number each turn: an answer that carries an old number does nothing.",
+        "terms": [
+          [
+            "harness",
+            "the program around a language model that runs its tools and keeps its history"
+          ],
+          [
+            "proof",
+            "a check, made by a tool, that a program keeps a promise for every input"
+          ]
+        ],
+        "quiz": [
+          [
+            "What happens to an answer that arrives after a cancel?",
+            "It carries the number of the old turn, so the core ignores it."
+          ]
+        ]
+      }
+    },
+    "2026-12-27-clicking-the-past": {
+      "build": [
+        {
+          "why": "Does your code send several pictures in one request to a model?",
+          "cmd": "git grep -n -i -E \"frames|screenshots|images\""
+        }
+      ],
+      "lesson": {
+        "lesson": "A model that sees older pictures may point at the past. Ask two questions: what to click, using everything it saw, and where it is, using the present picture only.",
+        "terms": [
+          [
+            "grounding",
+            "finding the exact place on a picture that matches some words"
+          ]
+        ],
+        "quiz": [
+          [
+            "Why keep the older pictures at all?",
+            "A clue may have disappeared, so they help to know what to click."
+          ]
+        ]
+      }
+    },
+    "2026-12-27-judge-panels-share-a-bias": {
+      "build": [
+        {
+          "why": "Is a language model used as a judge in your tests?",
+          "cmd": "git grep -n -i -E \"judge|rubric\""
+        }
+      ],
+      "lesson": {
+        "lesson": "Two witnesses are worth more than one only if they saw things separately. Language models learn from similar texts, so they can share the same habit, and their agreement then says less than it seems.",
+        "terms": [
+          [
+            "bias",
+            "an error that always leans the same way"
+          ],
+          [
+            "agreement",
+            "how often two raters give the same grade, beyond chance"
+          ]
+        ],
+        "quiz": [
+          [
+            "Six AI judges give the same grade. What is still missing?",
+            "A comparison with people, because the judges may share the same bias."
+          ]
+        ]
+      }
     }
   }
 }

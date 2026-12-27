@@ -151,6 +151,301 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-archiguidex-expert-system.md"
     },
     {
+      "id": "2026-12-27-checks-that-read-one-form",
+      "date": "2026-12-27",
+      "title": "Five security checks read a request in one form, and the program acted on another",
+      "kind": "security",
+      "summary": "On 2026-12-22 GitHub's reviewed database added advisories for three tools used with AI agents or by developers. mcp-shell-server let an agent run git and refused three dangerous git settings, while git has many others that start a program: two of them ran any command. OpenClaw compared a command's kind in exact case, then lowered the case and ran it; it also checked a path that could change before the action, and believed a sender's name supplied by the caller. pnpm 12 checked that a package stays inside its store on one install route and left the other route unchecked. All five are fixed.",
+      "stance": "defend",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "developer"
+      ],
+      "notice": {
+        "maintainer": "Check the exact value the program will act on, after every conversion, and on every route that reaches the action.",
+        "developer": "Update mcp-shell-server to 1.1.2, OpenClaw to 2026.7.1 and pnpm to 12.10.0 if you use them. When a tool may run git, list the arguments you accept and refuse the rest."
+      },
+      "areas": [
+        "stzlib.testoor",
+        "stzlib.agentic",
+        "stzlib.security"
+      ],
+      "domains": [
+        "agents",
+        "security"
+      ],
+      "concerns": [
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.testoor",
+          "do": "add four planted cases to the tool layer's suite: an action name in mixed case, an allowed program given an argument that starts another program (git -c core.fsmonitor), a path changed between its check and its use, and a sender's name supplied by the caller",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-27"
+          }
+        },
+        {
+          "area": "stzlib.agentic",
+          "do": "when an agent's tool may start a program, declare the arguments it accepts and refuse every other one",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "GHSA-56qh-7rgp-wfgr: mcp-shell-server, allowed git runs any command",
+          "url": "https://github.com/advisories/GHSA-56qh-7rgp-wfgr",
+          "by": "GitHub Advisory Database",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "GHSA-8xxh-v4vc-qvm4: OpenClaw, mixed-case command payloads",
+          "url": "https://github.com/advisories/GHSA-8xxh-v4vc-qvm4",
+          "by": "GitHub Advisory Database",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "GHSA-crg9-c62w-j2p5: OpenClaw, path validation race",
+          "url": "https://github.com/advisories/GHSA-crg9-c62w-j2p5",
+          "by": "GitHub Advisory Database",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "GHSA-4wvr-f35r-f8w4: OpenClaw, spoofed requester",
+          "url": "https://github.com/advisories/GHSA-4wvr-f35r-f8w4",
+          "by": "GitHub Advisory Database",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "GHSA-jg5c-8mvg-5wph: pnpm 12, writes outside the store",
+          "url": "https://github.com/advisories/GHSA-jg5c-8mvg-5wph",
+          "by": "GitHub Advisory Database",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-03-27",
+      "tags": [
+        "mcp",
+        "openclaw",
+        "pnpm",
+        "git",
+        "allowlist",
+        "path-traversal"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-checks-that-read-one-form.md"
+    },
+    {
+      "id": "2026-12-27-claude-5-6-and-cryptography-limits",
+      "date": "2026-12-27",
+      "title": "Claude Opus 5.6 and Sonnet 5.6 arrive, and two companies limit cryptography research with their models",
+      "kind": "release",
+      "summary": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 2026-12-21 at the price of the models before them. By its own figures, Opus 5.6 at medium effort scores 56% on the coding test FrontierCode 2.0, against 31% for Opus 5.5, at a lower cost. Thinking is always on, and a request that turns it off returns an error. Most questions of research in cryptography, number theory, complexity theory and quantum algorithms are sent to the earlier model. On 2026-12-27 Google DeepMind announced safeguards with the same aim on its latest Gemini models.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "user"
+      ],
+      "notice": {
+        "developer": "If your program turns thinking off, remove that option before you move to Opus 5.6 or Sonnet 5.6: the request returns an error. Read which model answered.",
+        "maintainer": "Work on cryptography or number theory may be answered by an earlier model. Record the model that answered beside each result.",
+        "user": "Some questions of advanced mathematics now go to an earlier model, and the application tells you when that happens."
+      },
+      "areas": [
+        "stzlib.intelligence",
+        "stzlib.security",
+        "softanza"
+      ],
+      "domains": [
+        "models",
+        "security",
+        "society"
+      ],
+      "concerns": [
+        "trust",
+        "cost",
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "measure Opus 5.6 and Sonnet 5.6 on CODEBENCH at low and medium effort, with the cost of each task, and record for each answer the model that gave it",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-27"
+          }
+        },
+        {
+          "area": "stzlib.security",
+          "do": "in the post-quantum work, record which model answered each question, and keep a second way to check, since questions of cryptography may be sent to an earlier model",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "analysed",
+      "confidence": "claimed",
+      "sources": [
+        {
+          "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+          "url": "https://www.anthropic.com/news/claude-opus-5-6",
+          "by": "Anthropic",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "Dedicated cryptanalysis safeguards for Gemini",
+          "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+          "by": "Google DeepMind",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "Claude Code changelog, version 2.1.354",
+          "url": "https://raw.githubusercontent.com/anthropics/claude-code/refs/heads/main/CHANGELOG.md",
+          "by": "Anthropic",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-03-27",
+      "tags": [
+        "claude",
+        "opus-5-6",
+        "sonnet-5-6",
+        "gemini",
+        "cryptography",
+        "safeguards",
+        "effort"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-claude-5-6-and-cryptography-limits.md"
+    },
+    {
+      "id": "2026-12-27-clicking-the-past",
+      "date": "2026-12-27",
+      "title": "An agent that remembers the screen clicks where the button used to be",
+      "kind": "paper",
+      "summary": "Agents that use a computer now receive the last few pictures of the screen, not only the latest one. A paper shows that these older pictures pull the click toward the place where a button was before it moved. On 167 recordings of real screens, an 8-billion-parameter model fell from 85% correct with one picture to 9% with its history. Asking twice restored 81%: first name the target using the history, then find it on the present screen alone.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "maintainer",
+        "developer"
+      ],
+      "notice": {
+        "maintainer": "Use the history to decide what to click, and the present screen alone to decide where. Then check the result.",
+        "developer": "If your agent sees several pictures of the screen, test it on a page where a row moves down before the click."
+      },
+      "areas": [
+        "stzlib.agentic",
+        "aicha"
+      ],
+      "domains": [
+        "agents",
+        "models",
+        "interfaces"
+      ],
+      "concerns": [
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "when Softanza's vision models read a screen or a sequence of camera frames, name the target from the history and locate it on the latest frame in a second call, and test with a target that moved",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Clicking the Past: When Screen History Misdirects Computer-Use Agents",
+          "url": "https://arxiv.org/abs/2612.33907",
+          "by": "the authors, arXiv",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-06-27",
+      "tags": [
+        "computer-use",
+        "vision",
+        "grounding",
+        "screen",
+        "qwen3-vl"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-clicking-the-past.md"
+    },
+    {
+      "id": "2026-12-27-deepmind-security-oversight-agent",
+      "date": "2026-12-27",
+      "title": "Google DeepMind checks an agent's actions before they run, with rules first and a model only when needed",
+      "kind": "feature",
+      "summary": "Google DeepMind described on 2026-12-21 a program that watches what an AI agent is about to do and lets it pass, stops it or asks a person. Most decisions are made by ordinary code, and a model is called for narrow questions. By its own figures, attacks succeed four times less often than with a watcher made only of a model, and nearly 99% of actions pass without interruption inside Google. It is starting to reach users of Google Antigravity and the Gemini application.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "info",
+      "audiences": [
+        "maintainer",
+        "developer"
+      ],
+      "notice": {
+        "maintainer": "The design agrees with Softanza's: written rules decide, and a model answers a narrow question. The idea to weigh is following where data came from during a session.",
+        "developer": "Check an agent's action just before it runs. Let code decide what code can decide, and ask a model one small question at a time."
+      },
+      "areas": [
+        "stzlib.agentic",
+        "stzlib.security"
+      ],
+      "domains": [
+        "agents",
+        "security"
+      ],
+      "concerns": [
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.agentic",
+          "do": "weigh a record of origin for the files an agent handles in a session, so that a rule can stop a send to an unfamiliar address after a file from outside was read",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "analysed",
+      "confidence": "claimed",
+      "sources": [
+        {
+          "title": "Bringing real-time security oversight to AI agents",
+          "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+          "by": "Google DeepMind",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-03-27",
+      "tags": [
+        "agents",
+        "oversight",
+        "prompt-injection",
+        "deepmind",
+        "antigravity"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-deepmind-security-oversight-agent.md"
+    },
+    {
       "id": "2026-12-27-hidden-heat-flux-pinn",
       "date": "2026-12-27",
       "title": "Finding a hidden heat flow: a neural network that obeys physics, and the short calculation beside it",
@@ -211,6 +506,74 @@
         "scientific-ml"
       ],
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-hidden-heat-flux-pinn.md"
+    },
+    {
+      "id": "2026-12-27-judge-panels-share-a-bias",
+      "date": "2026-12-27",
+      "title": "When several AI judges agree, part of their agreement is a habit they share",
+      "kind": "paper",
+      "summary": "Teams often ask several language models to grade an answer, and take their agreement as a sign of quality. A paper compares six such judges with people on seven public collections of ratings. The judges agree with each other more than with people. On five of the seven, 19 to 48% of what the judges have in common is left unexplained by human preference, after correcting for the noise in human ratings. Five usual remedies gave no steady improvement.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "developer",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Agreement between AI judges measures how alike they are. Keep a set of answers graded by people, and compare the judges with it.",
+        "developer": "Where a program can check an answer, let the program decide. Use a model as judge only for the rest, beside some human grades.",
+        "learner": "Three friends who read the same book may repeat the same mistake. Agreement helps when the sources are independent."
+      },
+      "areas": [
+        "stzlib.testoor",
+        "stzlib.intelligence"
+      ],
+      "domains": [
+        "models",
+        "code"
+      ],
+      "concerns": [
+        "correctness",
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "wherever a benchmark is graded by a language model, keep a sample graded by at least two people, and report the agreement of people with people, of judges with judges, and of judges with people",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-27"
+          }
+        },
+        {
+          "area": "stzlib.testoor",
+          "do": "treat the agreement of several model judges as one piece of evidence, and say so in the grade",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Agreement Is Not Alignment: Measuring Shared Divergence in LLM Judge Panels",
+          "url": "https://arxiv.org/abs/2612.36354",
+          "by": "the authors, arXiv",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-06-27",
+      "tags": [
+        "evaluation",
+        "llm-judge",
+        "agreement",
+        "benchmarks"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-judge-panels-share-a-bias.md"
     },
     {
       "id": "2026-12-27-language-model-on-esp32-c3",
@@ -952,6 +1315,76 @@
         "scheduling"
       ],
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-sluice-conversation-memory.md"
+    },
+    {
+      "id": "2026-12-27-vharness-verified-agent-core",
+      "date": "2026-12-27",
+      "title": "vHarness proves the small core of a coding agent, so a cancelled action stays cancelled",
+      "kind": "paper",
+      "summary": "Researchers studied 1,093 repairs in the core of two open coding agents, Pi and DeepSeek Harness. Most concerned three faults: a result attached to the wrong request, an action that runs after the user cancelled it, and a plug-in removed while still in use. They moved the decisions into a small core written in Rust and proved with Verus. The core prevents 440 of 846 past faults and adds about one millisecond to a turn. The authors plan to release the code when the paper is published.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "info",
+      "audiences": [
+        "maintainer",
+        "developer",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Give every action a number for the turn that approved it. When the turn is cancelled, the number changes, and a late answer is ignored.",
+        "developer": "Test what your agent does when you press cancel while a tool is running, then ask it something else.",
+        "learner": "Proving a whole program is hard. Proving the small part that takes the decisions is possible."
+      },
+      "areas": [
+        "stzlib.agentic",
+        "stzlib.testoor",
+        "haro"
+      ],
+      "domains": [
+        "agents",
+        "code"
+      ],
+      "concerns": [
+        "correctness",
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.testoor",
+          "do": "plant three cases on Softanza's agents: a tool's answer that arrives after a cancel, an approval used after its turn was cancelled, and a skill replaced while it runs",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-27"
+          }
+        },
+        {
+          "area": "stzlib.agentic",
+          "do": "weigh an approval that serves once, for the exact arguments approved, and that a cancel makes void",
+          "state": "proposed",
+          "dates": {
+            "proposed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture",
+          "url": "https://arxiv.org/abs/2612.20556",
+          "by": "the authors, arXiv",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-06-27",
+      "tags": [
+        "verus",
+        "rust",
+        "agents",
+        "formal-verification",
+        "cancellation"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-vharness-verified-agent-core.md"
     },
     {
       "id": "2026-12-26-alderson-attack-detector",
