@@ -570,6 +570,95 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-seven-cameras-one-small-computer.md"
     },
     {
+      "id": "2026-12-27-sharing-compute-kernels",
+      "date": "2026-12-27",
+      "title": "Learning to write compute kernels, and sharing them like models",
+      "kind": "practice",
+      "summary": "A compute kernel is the small program that a graphics card runs thousands of times at once. A short reading list gathers four places to start: Stanford's course on parallel computing, two pages of Hugging Face on writing and using shared kernels, and a guide to Helion, which writes the fast version from a simple one. The new idea is the sharing: a kernel is published once, and other programs load it by its name. Its security page is worth reading by everyone, because a shared kernel is code from somebody else that runs on your machine. Softanza describes a kernel in a few lines of plain text, which its engine reads and checks before running, and this is a good base for sharing.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "learner",
+        "maintainer"
+      ],
+      "notice": {
+        "learner": "Start with the first weeks of the Stanford course: why work in parallel, how a processor does it, then the graphics card. Its 2023 lectures are free on YouTube. Softanza's kernel puzzles run in a browser.",
+        "developer": "When you load a shared kernel, name the exact version you tested, and keep the default that blocks unknown publishers. The option trust_remote_code runs their code on your machine.",
+        "maintainer": "A kernel described as plain text can be read, checked and signed before it runs. It is a safer thing to share than a compiled file."
+      },
+      "areas": [
+        "gpu",
+        "softanza",
+        "zindara"
+      ],
+      "domains": [
+        "code",
+        "learning",
+        "security"
+      ],
+      "concerns": [
+        "speed",
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.gpu",
+          "do": "weigh a shareable form of a kernel description: its text, its version, its test inputs with their answers, the devices it was measured on, and a signature",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-27",
+            "routed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "CS149, Parallel Computing, Fall 2025",
+          "url": "https://gfxcourses.stanford.edu/cs149/fall25",
+          "by": "Stanford University",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "Write kernels",
+          "url": "https://huggingface.co/docs/kernels/builder/writing-kernels",
+          "by": "Hugging Face",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "Kernels quickstart",
+          "url": "https://huggingface.co/docs/kernels/basic-usage",
+          "by": "Hugging Face",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "Kernels security",
+          "url": "https://huggingface.co/docs/kernels/security",
+          "by": "Hugging Face",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "Shipping Kernels with Hugging Face Kernels",
+          "url": "https://helionlang.com/hf_kernels.html",
+          "by": "Helion",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-06-27",
+      "tags": [
+        "gpu",
+        "kernels",
+        "learning",
+        "supply-chain",
+        "signatures",
+        "webgpu"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-sharing-compute-kernels.md"
+    },
+    {
       "id": "2026-12-27-sluice-conversation-memory",
       "date": "2026-12-27",
       "title": "Sluice: when a conversation comes back, moving its memory takes longer than thinking",

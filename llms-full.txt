@@ -192,6 +192,33 @@ Proposed:
 Sources:
 - From 3 to 7 live camera streams on the same 8 GB edge device: https://www.linkedin.com/posts/dhruv-modi-082219195_rust-edgeai-computervision-share-7541856170685317120-qK3l/
 
+## Learning to write compute kernels, and sharing them like models
+
+- id: 2026-12-27-sharing-compute-kernels
+- date: 2026-12-27
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-27-sharing-compute-kernels.md
+
+A compute kernel is the small program that a graphics card runs thousands of times at once. A short reading list gathers four places to start: Stanford's course on parallel computing, two pages of Hugging Face on writing and using shared kernels, and a guide to Helion, which writes the fast version from a simple one. The new idea is the sharing: a kernel is published once, and other programs load it by its name. Its security page is worth reading by everyone, because a shared kernel is code from somebody else that runs on your machine. Softanza describes a kernel in a few lines of plain text, which its engine reads and checks before running, and this is a good base for sharing.
+
+For each reader:
+- learner: Start with the first weeks of the Stanford course: why work in parallel, how a processor does it, then the graphics card. Its 2023 lectures are free on YouTube. Softanza's kernel puzzles run in a browser.
+- developer: When you load a shared kernel, name the exact version you tested, and keep the default that blocks unknown publishers. The option trust_remote_code runs their code on your machine.
+- maintainer: A kernel described as plain text can be read, checked and signed before it runs. It is a safer thing to share than a compiled file.
+
+Proposed:
+- stzlib.gpu: weigh a shareable form of a kernel description: its text, its version, its test inputs with their answers, the devices it was measured on, and a signature (routed)
+
+Sources:
+- CS149, Parallel Computing, Fall 2025: https://gfxcourses.stanford.edu/cs149/fall25
+- Write kernels: https://huggingface.co/docs/kernels/builder/writing-kernels
+- Kernels quickstart: https://huggingface.co/docs/kernels/basic-usage
+- Kernels security: https://huggingface.co/docs/kernels/security
+- Shipping Kernels with Hugging Face Kernels: https://helionlang.com/hf_kernels.html
+
 ## Sluice: when a conversation comes back, moving its memory takes longer than thinking
 
 - id: 2026-12-27-sluice-conversation-memory

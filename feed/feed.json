@@ -157,6 +157,25 @@
       ]
     },
     {
+      "id": "2026-12-27-sharing-compute-kernels",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-sharing-compute-kernels.md",
+      "title": "Learning to write compute kernels, and sharing them like models",
+      "summary": "A compute kernel is the small program that a graphics card runs thousands of times at once. A short reading list gathers four places to start: Stanford's course on parallel computing, two pages of Hugging Face on writing and using shared kernels, and a guide to Helion, which writes the fast version from a simple one. The new idea is the sharing: a kernel is published once, and other programs load it by its name. Its security page is worth reading by everyone, because a shared kernel is code from somebody else that runs on your machine. Softanza describes a kernel in a few lines of plain text, which its engine reads and checks before running, and this is a good base for sharing.",
+      "content_text": "A compute kernel is the small program that a graphics card runs thousands of times at once. A short reading list gathers four places to start: Stanford's course on parallel computing, two pages of Hugging Face on writing and using shared kernels, and a guide to Helion, which writes the fast version from a simple one. The new idea is the sharing: a kernel is published once, and other programs load it by its name. Its security page is worth reading by everyone, because a shared kernel is code from somebody else that runs on your machine. Softanza describes a kernel in a few lines of plain text, which its engine reads and checks before running, and this is a good base for sharing.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "gpu",
+        "kernels",
+        "learning",
+        "supply-chain",
+        "signatures",
+        "webgpu"
+      ]
+    },
+    {
       "id": "2026-12-27-sluice-conversation-memory",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-sluice-conversation-memory.md",
       "title": "Sluice: when a conversation comes back, moving its memory takes longer than thinking",
