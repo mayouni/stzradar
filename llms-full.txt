@@ -26,6 +26,30 @@ Sources:
 - ArchiGuideX, the repository: https://github.com/mahamadouousmanehassanechabami-eng/archiguidex
 - ArchiGuideX, the application: https://archiguidex-frontend.vercel.app/
 
+## Seven lines in Linux: a tool that checks others now refuses an ambiguous description
+
+- id: 2026-12-27-linux-rvgen-ambiguous-machine
+- date: 2026-12-27
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-27-linux-rvgen-ambiguous-machine.md
+
+Linux can watch itself while it runs, with small programs called monitors. A tool named rvgen writes each monitor from a drawing of the states that a part of the system may be in, and of the events that move it from one to the next. A drawing could send the same event, from the same state, to two different places, and rvgen chose one of them silently. Heath Sanchez, of MathGraph, contributed seven lines that refuse such a drawing before any monitor is written, with a test that keeps the refusal in place. Linus Torvalds merged them on 23 December 2026. The lesson applies to every program that reads a description: when it can mean two things, refuse it and say where.
+
+For each reader:
+- developer: If your program holds a table of states and events, check that each pair of state and event leads to one place, and refuse the second when it is declared.
+- maintainer: Softanza has its own state machine. Radar tried the same case on it and proposed the same refusal, with an error for unknown states and unexpected events.
+- learner: A state machine is a list of situations and of what moves you between them, like a door: closed, open, locked. For one situation and one event, there must be one result.
+
+Proposed:
+- softanza: make stzStateMachine refuse a second transition for the same state and event, and raise its errors for an unknown state and an unexpected event (routed)
+
+Sources:
+- verification/rvgen: Reject ambiguous state/event transitions: https://github.com/torvalds/linux/commit/13175ee140944783aa20d3457c34589e7a472098
+- Merge of the runtime verifier updates: https://github.com/torvalds/linux/commit/3fc2757da5b5b408ea257b3208b060008242a150
+
 ## Alderson: a small attack detector, and which model earned its score
 
 - id: 2026-12-26-alderson-attack-detector

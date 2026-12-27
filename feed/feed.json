@@ -26,6 +26,24 @@
       ]
     },
     {
+      "id": "2026-12-27-linux-rvgen-ambiguous-machine",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-linux-rvgen-ambiguous-machine.md",
+      "title": "Seven lines in Linux: a tool that checks others now refuses an ambiguous description",
+      "summary": "Linux can watch itself while it runs, with small programs called monitors. A tool named rvgen writes each monitor from a drawing of the states that a part of the system may be in, and of the events that move it from one to the next. A drawing could send the same event, from the same state, to two different places, and rvgen chose one of them silently. Heath Sanchez, of MathGraph, contributed seven lines that refuse such a drawing before any monitor is written, with a test that keeps the refusal in place. Linus Torvalds merged them on 23 December 2026. The lesson applies to every program that reads a description: when it can mean two things, refuse it and say where.",
+      "content_text": "Linux can watch itself while it runs, with small programs called monitors. A tool named rvgen writes each monitor from a drawing of the states that a part of the system may be in, and of the events that move it from one to the next. A drawing could send the same event, from the same state, to two different places, and rvgen chose one of them silently. Heath Sanchez, of MathGraph, contributed seven lines that refuse such a drawing before any monitor is written, with a test that keeps the refusal in place. Linus Torvalds merged them on 23 December 2026. The lesson applies to every program that reads a description: when it can mean two things, refuse it and say where.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "linux",
+        "runtime-verification",
+        "state-machine",
+        "determinism",
+        "refusal"
+      ]
+    },
+    {
       "id": "2026-12-26-alderson-attack-detector",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-alderson-attack-detector.md",
       "title": "Alderson: a small attack detector, and which model earned its score",
