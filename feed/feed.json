@@ -44,6 +44,24 @@
       ]
     },
     {
+      "id": "2026-12-27-mathgraph-software-assurance",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-mathgraph-software-assurance.md",
+      "title": "MathGraph: after a change, which promises must be checked again?",
+      "summary": "MathGraph, by Heath Sanchez and Metalogic Labs, keeps the promises that a program makes beside the evidence for each one: the test, the exact version it ran on, and the conditions. When the code changes, it names the promises whose evidence no longer covers the new version, and their state becomes unknown until the check runs again. Evidence can also be withdrawn, with a reason, and the history keeps everything. The method found real faults that were corrected in L4YAML, a NASA JPL project, and in the space library Nyx. The tool itself is young, and its demonstrations are its own.",
+      "content_text": "MathGraph, by Heath Sanchez and Metalogic Labs, keeps the promises that a program makes beside the evidence for each one: the test, the exact version it ran on, and the conditions. When the code changes, it names the promises whose evidence no longer covers the new version, and their state becomes unknown until the check runs again. Evidence can also be withdrawn, with a reason, and the history keeps everything. The method found real faults that were corrected in L4YAML, a NASA JPL project, and in the space library Nyx. The tool itself is young, and its demonstrations are its own.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "assurance",
+        "evidence",
+        "testing",
+        "traceability",
+        "dependencies"
+      ]
+    },
+    {
       "id": "2026-12-26-alderson-attack-detector",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-alderson-attack-detector.md",
       "title": "Alderson: a small attack detector, and which model earned its score",

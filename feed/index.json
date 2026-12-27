@@ -160,6 +160,86 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-linux-rvgen-ambiguous-machine.md"
     },
     {
+      "id": "2026-12-27-mathgraph-software-assurance",
+      "date": "2026-12-27",
+      "title": "MathGraph: after a change, which promises must be checked again?",
+      "kind": "practice",
+      "summary": "MathGraph, by Heath Sanchez and Metalogic Labs, keeps the promises that a program makes beside the evidence for each one: the test, the exact version it ran on, and the conditions. When the code changes, it names the promises whose evidence no longer covers the new version, and their state becomes unknown until the check runs again. Evidence can also be withdrawn, with a reason, and the history keeps everything. The method found real faults that were corrected in L4YAML, a NASA JPL project, and in the space library Nyx. The tool itself is young, and its demonstrations are its own.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "developer",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Testoor, Softanza's test framework, already chooses the tests to run after a change. MathGraph adds the promise: a person who decides wants to know what still holds, in words.",
+        "developer": "Test your test reader. Give it a broken report and see what it answers: anything other than a refusal is a green light with nothing behind it.",
+        "learner": "A test that passed yesterday speaks about yesterday's program. After a change, the honest answer is 'unknown' until the test runs again."
+      },
+      "areas": [
+        "testoor",
+        "softanza"
+      ],
+      "domains": [
+        "code",
+        "security"
+      ],
+      "concerns": [
+        "trust",
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "testoor",
+          "do": "count a damaged Testoor line as an unjudged claim, decide what the command answers when a run holds unjudged claims, and weigh a list of the promises to check again after a change",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-27",
+            "routed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "MathGraph",
+          "url": "https://mathgraph.org/",
+          "by": "Metalogic Labs",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "MathGraph assurance version service",
+          "url": "https://github.com/metalogiclabs/mathgraph/blob/main/docs/assurance-version-service.md",
+          "by": "Metalogic Labs",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "Reject malformed JUnit reports, L4YAML #232",
+          "url": "https://github.com/nasa-jpl/L4YAML/pull/232",
+          "by": "Heath Sanchez",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "Preserve trajectory frame identity, Nyx #615",
+          "url": "https://github.com/nyx-space/nyx/pull/615",
+          "by": "Heath Sanchez",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-06-27",
+      "tags": [
+        "assurance",
+        "evidence",
+        "testing",
+        "traceability",
+        "dependencies"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-mathgraph-software-assurance.md"
+    },
+    {
       "id": "2026-12-26-alderson-attack-detector",
       "date": "2026-12-26",
       "title": "Alderson: a small attack detector, and which model earned its score",
