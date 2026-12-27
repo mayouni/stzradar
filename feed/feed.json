@@ -26,6 +26,25 @@
       ]
     },
     {
+      "id": "2026-12-27-language-model-on-esp32-c3",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-language-model-on-esp32-c3.md",
+      "title": "A language model inside a chip with 400 KB of memory, and the table beside it",
+      "summary": "Sergiu-Dan Stan, of the Technical University of Cluj-Napoca, ran a language model of 2.8 million parameters on an ESP32-C3, a small chip with 400 KB of memory, with the network off. It wrote a children's story at 1.84 tokens a second, and its 32 test tokens matched a computer's. The project then became a tutor of mechatronics in English and Romanian, with 64 topics and a smaller model. Each answer is compared with an approved text before it is shown. The engineering is careful and openly reported. The approved texts are themselves on the chip, so a table would give the same 128 answers.",
+      "content_text": "Sergiu-Dan Stan, of the Technical University of Cluj-Napoca, ran a language model of 2.8 million parameters on an ESP32-C3, a small chip with 400 KB of memory, with the network off. It wrote a children's story at 1.84 tokens a second, and its 32 test tokens matched a computer's. The project then became a tutor of mechatronics in English and Romanian, with 64 topics and a smaller model. Each answer is compared with an approved text before it is shown. The engineering is careful and openly reported. The approved texts are themselves on the chip, so a table would give the same 128 answers.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "info",
+        "esp32",
+        "microcontroller",
+        "risc-v",
+        "language-model",
+        "tutor",
+        "offline"
+      ]
+    },
+    {
       "id": "2026-12-27-linux-rvgen-ambiguous-machine",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-linux-rvgen-ambiguous-machine.md",
       "title": "Seven lines in Linux: a tool that checks others now refuses an ambiguous description",

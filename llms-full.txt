@@ -26,6 +26,27 @@ Sources:
 - ArchiGuideX, the repository: https://github.com/mahamadouousmanehassanechabami-eng/archiguidex
 - ArchiGuideX, the application: https://archiguidex-frontend.vercel.app/
 
+## A language model inside a chip with 400 KB of memory, and the table beside it
+
+- id: 2026-12-27-language-model-on-esp32-c3
+- date: 2026-12-27
+- level: info
+- kind: practice
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-27-language-model-on-esp32-c3.md
+
+Sergiu-Dan Stan, of the Technical University of Cluj-Napoca, ran a language model of 2.8 million parameters on an ESP32-C3, a small chip with 400 KB of memory, with the network off. It wrote a children's story at 1.84 tokens a second, and its 32 test tokens matched a computer's. The project then became a tutor of mechatronics in English and Romanian, with 64 topics and a smaller model. Each answer is compared with an approved text before it is shown. The engineering is careful and openly reported. The approved texts are themselves on the chip, so a table would give the same 128 answers.
+
+For each reader:
+- learner: A language model can run on a very small chip. Ask next what it adds there: this tutor's answers are 128 sentences known in advance.
+- developer: Two habits to copy: compare the chip's output with a computer's, token by token, and show a generated answer only when it agrees with an approved one.
+- maintainer: When the good answers can be listed, a table gives them at once and exactly. A model earns its place where the answers cannot be listed.
+
+Sources:
+- llama2mcu-esp32c3: Mechatronics on ESP32-C3: https://github.com/sergiudanstan/llama2mcu-esp32c3
+- llama2mcu, a compiler for small language models on a microcontroller: https://github.com/OmarAzizi/llama2mcu
+
 ## Seven lines in Linux: a tool that checks others now refuses an ambiguous description
 
 - id: 2026-12-27-linux-rvgen-ambiguous-machine
