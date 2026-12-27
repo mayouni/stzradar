@@ -78,6 +78,29 @@ Sources:
 - Reject malformed JUnit reports, L4YAML #232: https://github.com/nasa-jpl/L4YAML/pull/232
 - Preserve trajectory frame identity, Nyx #615: https://github.com/nyx-space/nyx/pull/615
 
+## Seven cameras on a small computer that served three: match the model's input to the camera
+
+- id: 2026-12-27-seven-cameras-one-small-computer
+- date: 2026-12-27
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-27-seven-cameras-one-small-computer.md
+
+Dhruv Modi reports that an NVIDIA Jetson Orin Nano with 8 GB now watches seven cameras at 25 pictures a second, where it watched three. The program was rewritten from Python to Rust, the graphics processor is kept busy, and the detector reads a wide picture in place of a square one. This last change is simple and general: a wide camera picture placed in a square leaves 44% of it empty, and the model works on the empty part too. Radar's calculation predicts 60% of the work after the change, and the post measured 60.5%. The figures are the author's own, from recorded video.
+
+For each reader:
+- developer: Look at the shape your model reads. If it is a square and your camera is wide, up to 44% of each run is spent on filling. Many detectors accept a wide input whose sides are multiples of 32.
+- maintainer: Softanza's detectors of objects and faces place each picture in a square. For a wide camera picture, a fitted input would ask for about 60% of the work.
+- learner: Before buying a faster computer, find where the time goes. Here part of it went to looking at nothing.
+
+Proposed:
+- stzlib.intelligence: weigh an input fitted to the picture's shape for the object and face detectors, and compare its time and its detections with the square input on the same pictures before choosing (routed)
+
+Sources:
+- From 3 to 7 live camera streams on the same 8 GB edge device: https://www.linkedin.com/posts/dhruv-modi-082219195_rust-edgeai-computervision-share-7541856170685317120-qK3l/
+
 ## Alderson: a small attack detector, and which model earned its score
 
 - id: 2026-12-26-alderson-attack-detector

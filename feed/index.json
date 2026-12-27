@@ -240,6 +240,69 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-mathgraph-software-assurance.md"
     },
     {
+      "id": "2026-12-27-seven-cameras-one-small-computer",
+      "date": "2026-12-27",
+      "title": "Seven cameras on a small computer that served three: match the model's input to the camera",
+      "kind": "practice",
+      "summary": "Dhruv Modi reports that an NVIDIA Jetson Orin Nano with 8 GB now watches seven cameras at 25 pictures a second, where it watched three. The program was rewritten from Python to Rust, the graphics processor is kept busy, and the detector reads a wide picture in place of a square one. This last change is simple and general: a wide camera picture placed in a square leaves 44% of it empty, and the model works on the empty part too. Radar's calculation predicts 60% of the work after the change, and the post measured 60.5%. The figures are the author's own, from recorded video.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "developer": "Look at the shape your model reads. If it is a square and your camera is wide, up to 44% of each run is spent on filling. Many detectors accept a wide input whose sides are multiples of 32.",
+        "maintainer": "Softanza's detectors of objects and faces place each picture in a square. For a wide camera picture, a fitted input would ask for about 60% of the work.",
+        "learner": "Before buying a faster computer, find where the time goes. Here part of it went to looking at nothing."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "models",
+        "devices"
+      ],
+      "concerns": [
+        "speed",
+        "cost",
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "weigh an input fitted to the picture's shape for the object and face detectors, and compare its time and its detections with the square input on the same pictures before choosing",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-27",
+            "routed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "claimed",
+      "sources": [
+        {
+          "title": "From 3 to 7 live camera streams on the same 8 GB edge device",
+          "url": "https://www.linkedin.com/posts/dhruv-modi-082219195_rust-edgeai-computervision-share-7541856170685317120-qK3l/",
+          "by": "Dhruv Modi",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-06-27",
+      "tags": [
+        "vision",
+        "camera",
+        "edge",
+        "jetson",
+        "yolo",
+        "performance"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-seven-cameras-one-small-computer.md"
+    },
+    {
       "id": "2026-12-26-alderson-attack-detector",
       "date": "2026-12-26",
       "title": "Alderson: a small attack detector, and which model earned its score",

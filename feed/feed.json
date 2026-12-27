@@ -62,6 +62,25 @@
       ]
     },
     {
+      "id": "2026-12-27-seven-cameras-one-small-computer",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-seven-cameras-one-small-computer.md",
+      "title": "Seven cameras on a small computer that served three: match the model's input to the camera",
+      "summary": "Dhruv Modi reports that an NVIDIA Jetson Orin Nano with 8 GB now watches seven cameras at 25 pictures a second, where it watched three. The program was rewritten from Python to Rust, the graphics processor is kept busy, and the detector reads a wide picture in place of a square one. This last change is simple and general: a wide camera picture placed in a square leaves 44% of it empty, and the model works on the empty part too. Radar's calculation predicts 60% of the work after the change, and the post measured 60.5%. The figures are the author's own, from recorded video.",
+      "content_text": "Dhruv Modi reports that an NVIDIA Jetson Orin Nano with 8 GB now watches seven cameras at 25 pictures a second, where it watched three. The program was rewritten from Python to Rust, the graphics processor is kept busy, and the detector reads a wide picture in place of a square one. This last change is simple and general: a wide camera picture placed in a square leaves 44% of it empty, and the model works on the empty part too. Radar's calculation predicts 60% of the work after the change, and the post measured 60.5%. The figures are the author's own, from recorded video.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "vision",
+        "camera",
+        "edge",
+        "jetson",
+        "yolo",
+        "performance"
+      ]
+    },
+    {
       "id": "2026-12-26-alderson-attack-detector",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-alderson-attack-detector.md",
       "title": "Alderson: a small attack detector, and which model earned its score",
