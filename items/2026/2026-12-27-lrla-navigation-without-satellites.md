@@ -14,13 +14,16 @@
   "notice": {
     "developer": "When several sources are combined, record each measurement that was accepted and each one that was refused. Without that record, a good result cannot say which source earned it.",
     "learner": "One method drifts slowly, another corrects now and then. Together they do better than either alone: this is called sensor fusion.",
-    "maintainer": "Test the map with a second map. Here the simulated ground and the reference map come from different sources, so the system is not marked on its own answer sheet."
+    "maintainer": "Joining an unsteady measure with occasional corrections is a general tool, useful for a sensor, a stock or a clock. In a Radar test in Haro, it took the middle error from 46 metres to 1.3."
   },
   "areas": ["softanza", "testoor"],
   "domains": ["devices", "data"],
   "concerns": ["correctness", "trust"],
-  "actions": [],
-  "status": "analysed",
+  "actions": [
+    {"area": "stzlib.math", "do": "weigh a small estimator that joins a drifting measure with occasional corrections, gives its own uncertainty, refuses a correction that does not fit, records each refusal, and says when it is lost", "state": "routed", "dates": {"proposed": "2026-12-27", "routed": "2026-12-27"}},
+    {"area": "stzlib.intelligence", "do": "where several sources are joined in one answer, report what each one brought, by running again with one source removed", "state": "routed", "dates": {"proposed": "2026-12-27", "routed": "2026-12-27"}}
+  ],
+  "status": "routed",
   "confidence": "read",
   "sources": [
     {"title": "Layered Resilient Localization Architecture", "url": "https://github.com/Ajinkya-001/LRLA", "by": "Ajinkya Patil", "read": "2026-12-27"},
@@ -71,22 +74,51 @@ its direction.
 The author gives real flight as the next stage. The tool that builds the simulated landscape, GeoTerrain, is open under the
 MIT licence; the navigation program itself is private, and the repository presents its results.
 
-## Why it matters to Softanza
+## What Softanza can learn now
 
-The lesson goes well beyond aircraft. Any program that joins several sources (a search in several files, several models
-that vote, several tests) meets the same question: which one earned the result? Two habits answer it: keep a record of each
-piece of evidence, accepted or refused, and run again with one source removed.
+The idea is general. A shop's stock drifts from its records until someone counts it. A clock drifts until it is set. In each
+case a continuous measure drifts, and a rare correction brings it back. Radar wrote the smallest form of it in Haro,
+86 lines with the test included: something moves at 10 metres a second, its speed is read with a small constant error, and a
+position arrives every 10 seconds. One position in five is wrong by 60 metres.
 
-Softanza's geography module reads grids of heights and gives the height at a point. This is the kind of map that such a
-comparison starts from.
+| what is used | middle error | largest error |
+|---|---|---|
+| the speed alone | 46 m | 98 m |
+| the speed and every correction | 13 m | 78 m |
+| the speed and the corrections that fit; the others refused | 1.3 m | 11 m |
+
+These are 40 runs of 300 seconds. Refusing what does not fit brings the largest gain.
+
+**The danger hides in the rare case.** Over 4,000 runs, about 1 in 100 ended lost: one wrong position was accepted, and
+then the true ones were refused, because they no longer fitted. A simple rule, to trust again after three refusals in a row,
+helped little: 32 lost runs in place of 42. So such a tool needs three things besides its answer: how sure it is, what it
+refused, and a way to say "I am lost".
+
+Two more habits apply today:
+
+- **Ask what each source brought.** When a search or an answer joins several sources, run it again with one removed.
+- **Check with a second source.** A test whose expected answer comes from the same place as the answer proves little.
+
+## What it can prepare for later
+
+- **A machine that acts on time.** A position that arrives late is a wrong position. Its age and its certainty can travel
+  with it, as declared facts that a program must read before acting.
+- **Maps as a reference.** Softanza's geography module reads grids of heights and gives the height at a point. Comparing a
+  measured profile with such a map is the next step towards finding one's place on it.
+- **Simulated worlds as tests.** A landscape built from public maps lets a program meet a thousand situations before the
+  first real one.
+- **A lesson for students.** Drift, correction and doubt fit in 86 lines, and one can see them move.
 
 ## What we do
 
-- Keep the report as an example of how to present a result with its limits.
+- Send to the mathematics desk: a small estimator with its certainty, its refusals and its "lost" state.
+- Send to the intelligence desk: what each source brought to a joined answer.
 - Look again by 2027-06-27, for the flights with each source switched on and off, or the first real ones.
 
 ## Sources
 
 - Ajinkya Patil, [LRLA](https://github.com/Ajinkya-001/LRLA) and
   [the method](https://github.com/Ajinkya-001/LRLA/blob/main/docs/method.md), read 2026-12-27.
+- The table and the count of lost runs are Radar's own tests of 2026-12-27, on an invented case: the first in Haro, the second in
+  Python.
 - First seen in the author's LinkedIn post of 2026-12-26.

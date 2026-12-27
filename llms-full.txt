@@ -111,7 +111,11 @@ Ajinkya Patil spent almost a year on LRLA, a system that estimates an aircraft's
 For each reader:
 - developer: When several sources are combined, record each measurement that was accepted and each one that was refused. Without that record, a good result cannot say which source earned it.
 - learner: One method drifts slowly, another corrects now and then. Together they do better than either alone: this is called sensor fusion.
-- maintainer: Test the map with a second map. Here the simulated ground and the reference map come from different sources, so the system is not marked on its own answer sheet.
+- maintainer: Joining an unsteady measure with occasional corrections is a general tool, useful for a sensor, a stock or a clock. In a Radar test in Haro, it took the middle error from 46 metres to 1.3.
+
+Proposed:
+- stzlib.math: weigh a small estimator that joins a drifting measure with occasional corrections, gives its own uncertainty, refuses a correction that does not fit, records each refusal, and says when it is lost (routed)
+- stzlib.intelligence: where several sources are joined in one answer, report what each one brought, by running again with one source removed (routed)
 
 Sources:
 - Layered Resilient Localization Architecture: https://github.com/Ajinkya-001/LRLA
