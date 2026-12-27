@@ -192,6 +192,29 @@ Proposed:
 Sources:
 - From 3 to 7 live camera streams on the same 8 GB edge device: https://www.linkedin.com/posts/dhruv-modi-082219195_rust-edgeai-computervision-share-7541856170685317120-qK3l/
 
+## Sluice: when a conversation comes back, moving its memory takes longer than thinking
+
+- id: 2026-12-27-sluice-conversation-memory
+- date: 2026-12-27
+- level: advice
+- kind: paper
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-27-sluice-conversation-memory.md
+
+Achref Rebai and Marco Canini, of KAUST, study servers with eight graphics cards that serve long conversations. When a person returns to a conversation, its saved memory has to travel back to the card, and this takes 64 to 95% of the wait before the first word. The surprise is where the brake lies: in the computer's main memory, before the links to the cards. Their system, Sluice, places the saved memory on both sides of the machine and lets urgent transfers pass first; the usual wait becomes about four times shorter. On an ordinary computer, Radar measured the lesson that comes just before: Softanza took 4.8 seconds to read a conversation again, and 0.075 to put its saved memory back.
+
+For each reader:
+- maintainer: Two conversations that share one model push each other out in Softanza, and each return reads the whole conversation again. Keeping the memory of the paused one would make the return about 60 times faster, for 24 MB per 1,000 tokens on a small model.
+- developer: Find the narrowest place before you buy a faster part. Here the links could carry 442 GB a second, and the memory that feeds them gave 255.
+- learner: A language model does not remember a conversation by itself. It keeps notes on each word it has read. Keep the notes and it continues at once; lose them and it reads everything again.
+
+Proposed:
+- stzlib.intelligence: weigh keeping the memory of each paused conversation in main memory, within a declared budget and separate for each caller, so that a return puts it back in place of reading the conversation again (routed)
+
+Sources:
+- Sluice: Scheduling Host Memory for KV-Cache Reloads on Multi-GPU Nodes: https://arxiv.org/abs/2612.36934
+
 ## Alderson: a small attack detector, and which model earned its score
 
 - id: 2026-12-26-alderson-attack-detector

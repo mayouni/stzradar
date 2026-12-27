@@ -157,6 +157,25 @@
       ]
     },
     {
+      "id": "2026-12-27-sluice-conversation-memory",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-sluice-conversation-memory.md",
+      "title": "Sluice: when a conversation comes back, moving its memory takes longer than thinking",
+      "summary": "Achref Rebai and Marco Canini, of KAUST, study servers with eight graphics cards that serve long conversations. When a person returns to a conversation, its saved memory has to travel back to the card, and this takes 64 to 95% of the wait before the first word. The surprise is where the brake lies: in the computer's main memory, before the links to the cards. Their system, Sluice, places the saved memory on both sides of the machine and lets urgent transfers pass first; the usual wait becomes about four times shorter. On an ordinary computer, Radar measured the lesson that comes just before: Softanza took 4.8 seconds to read a conversation again, and 0.075 to put its saved memory back.",
+      "content_text": "Achref Rebai and Marco Canini, of KAUST, study servers with eight graphics cards that serve long conversations. When a person returns to a conversation, its saved memory has to travel back to the card, and this takes 64 to 95% of the wait before the first word. The surprise is where the brake lies: in the computer's main memory, before the links to the cards. Their system, Sluice, places the saved memory on both sides of the machine and lets urgent transfers pass first; the usual wait becomes about four times shorter. On an ordinary computer, Radar measured the lesson that comes just before: Softanza took 4.8 seconds to read a conversation again, and 0.075 to put its saved memory back.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "advice",
+        "inference",
+        "kv-cache",
+        "memory",
+        "latency",
+        "conversation",
+        "scheduling"
+      ]
+    },
+    {
       "id": "2026-12-26-alderson-attack-detector",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-alderson-attack-detector.md",
       "title": "Alderson: a small attack detector, and which model earned its score",
