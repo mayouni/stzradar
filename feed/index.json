@@ -363,6 +363,72 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-mathgraph-software-assurance.md"
     },
     {
+      "id": "2026-12-27-pixrenderer-grey-shapes-to-video",
+      "date": "2026-12-27",
+      "title": "PixRenderer: a scene of grey blocks becomes a finished video, while the blocks still move",
+      "kind": "release",
+      "summary": "PixRenderer, by Guian Fang, Mike Zheng Shou and colleagues, turns a simple moving scene (grey blocks, a line drawing, a stick figure) into a realistic video, in the look that a sentence or a first picture asks for. The code and the model were released on 25 December 2026 under Apache 2.0. The figure in the news, 25.65 pictures a second, belongs to two graphics cards and an engine that the authors will release later. On one card the paper reports 5.83 pictures a second and 21 GiB of memory. The lasting idea is the division of work: a program decides where everything is, and the model decides how it looks.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "learner",
+        "developer",
+        "maintainer"
+      ],
+      "notice": {
+        "learner": "You place the shapes and their movement; the model paints them. Knowing how to build a clear, simple scene becomes a useful skill.",
+        "developer": "Read a speed together with the machine behind it. Here, 25.65 pictures a second asks for two cards; one card gives 5.83, and a wait of 1.71 seconds for each group of 12.",
+        "maintainer": "Softanza draws exact 3D scenes. Such a scene is the kind of structure this model takes as its input, so the two can meet through a sequence of pictures."
+      },
+      "areas": [
+        "softanza",
+        "atelier"
+      ],
+      "domains": [
+        "models",
+        "interfaces"
+      ],
+      "concerns": [
+        "speed",
+        "cost",
+        "trust"
+      ],
+      "actions": [],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+          "url": "https://arxiv.org/abs/2612.41443",
+          "by": "Guian Fang, Dongyue Lu, Shengju Qian and colleagues",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "PixRenderer, code",
+          "url": "https://github.com/Enderfga/PixRenderer",
+          "by": "Guian Fang and colleagues",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "PixRenderer, model card",
+          "url": "https://huggingface.co/Enderfga/PixRenderer",
+          "by": "Guian Fang and colleagues",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-06-27",
+      "tags": [
+        "video",
+        "generation",
+        "3d",
+        "rendering",
+        "streaming",
+        "open-weights"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-pixrenderer-grey-shapes-to-video.md"
+    },
+    {
       "id": "2026-12-27-seven-cameras-one-small-computer",
       "date": "2026-12-27",
       "title": "Seven cameras on a small computer that served three: match the model's input to the camera",

@@ -100,6 +100,25 @@
       ]
     },
     {
+      "id": "2026-12-27-pixrenderer-grey-shapes-to-video",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-pixrenderer-grey-shapes-to-video.md",
+      "title": "PixRenderer: a scene of grey blocks becomes a finished video, while the blocks still move",
+      "summary": "PixRenderer, by Guian Fang, Mike Zheng Shou and colleagues, turns a simple moving scene (grey blocks, a line drawing, a stick figure) into a realistic video, in the look that a sentence or a first picture asks for. The code and the model were released on 25 December 2026 under Apache 2.0. The figure in the news, 25.65 pictures a second, belongs to two graphics cards and an engine that the authors will release later. On one card the paper reports 5.83 pictures a second and 21 GiB of memory. The lasting idea is the division of work: a program decides where everything is, and the model decides how it looks.",
+      "content_text": "PixRenderer, by Guian Fang, Mike Zheng Shou and colleagues, turns a simple moving scene (grey blocks, a line drawing, a stick figure) into a realistic video, in the look that a sentence or a first picture asks for. The code and the model were released on 25 December 2026 under Apache 2.0. The figure in the news, 25.65 pictures a second, belongs to two graphics cards and an engine that the authors will release later. On one card the paper reports 5.83 pictures a second and 21 GiB of memory. The lasting idea is the division of work: a program decides where everything is, and the model decides how it looks.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "info",
+        "video",
+        "generation",
+        "3d",
+        "rendering",
+        "streaming",
+        "open-weights"
+      ]
+    },
+    {
       "id": "2026-12-27-seven-cameras-one-small-computer",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-seven-cameras-one-small-computer.md",
       "title": "Seven cameras on a small computer that served three: match the model's input to the camera",

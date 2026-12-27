@@ -122,6 +122,28 @@ Sources:
 - Reject malformed JUnit reports, L4YAML #232: https://github.com/nasa-jpl/L4YAML/pull/232
 - Preserve trajectory frame identity, Nyx #615: https://github.com/nyx-space/nyx/pull/615
 
+## PixRenderer: a scene of grey blocks becomes a finished video, while the blocks still move
+
+- id: 2026-12-27-pixrenderer-grey-shapes-to-video
+- date: 2026-12-27
+- level: info
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-27-pixrenderer-grey-shapes-to-video.md
+
+PixRenderer, by Guian Fang, Mike Zheng Shou and colleagues, turns a simple moving scene (grey blocks, a line drawing, a stick figure) into a realistic video, in the look that a sentence or a first picture asks for. The code and the model were released on 25 December 2026 under Apache 2.0. The figure in the news, 25.65 pictures a second, belongs to two graphics cards and an engine that the authors will release later. On one card the paper reports 5.83 pictures a second and 21 GiB of memory. The lasting idea is the division of work: a program decides where everything is, and the model decides how it looks.
+
+For each reader:
+- learner: You place the shapes and their movement; the model paints them. Knowing how to build a clear, simple scene becomes a useful skill.
+- developer: Read a speed together with the machine behind it. Here, 25.65 pictures a second asks for two cards; one card gives 5.83, and a wait of 1.71 seconds for each group of 12.
+- maintainer: Softanza draws exact 3D scenes. Such a scene is the kind of structure this model takes as its input, so the two can meet through a sequence of pictures.
+
+Sources:
+- PixRenderer: VAE-Free Streaming Generative Reference Rendering: https://arxiv.org/abs/2612.41443
+- PixRenderer, code: https://github.com/Enderfga/PixRenderer
+- PixRenderer, model card: https://huggingface.co/Enderfga/PixRenderer
+
 ## Seven cameras on a small computer that served three: match the model's input to the camera
 
 - id: 2026-12-27-seven-cameras-one-small-computer
