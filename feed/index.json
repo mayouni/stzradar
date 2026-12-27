@@ -6,6 +6,80 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2026-12-27-agentvetted-which-agent-is-calling",
+      "date": "2026-12-27",
+      "title": "Agentvetted: which agent is knocking at the door of your server?",
+      "kind": "release",
+      "summary": "AI agents now call websites and services for us, and anyone can write the name of a famous agent on a request. Agentvetted, a free tool by Abdul Haseeb Dharwarwala, checks who is calling. It verifies the agent's signature, following a method called Web Bot Auth that the internet's standards body is preparing. For an agent that does not sign, it compares the address of the caller with the list that its company publishes. Its best idea is its honesty: it never calls an agent trusted, it lists what was proved, and the owner's own rules decide. Softanza's servers check signatures between machines that already share a secret; meeting an unknown agent is the next case.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer"
+      ],
+      "notice": {
+        "developer": "A signature says who sends the request. It leaves open what the request asks and whether the agent may do it. Decide those with your own rules, for each route.",
+        "maintainer": "Keep three answers apart: proved by a signature, matched by its address, unknown. One word such as trusted hides the difference."
+      },
+      "areas": [
+        "softanza",
+        "agents",
+        "haroserv"
+      ],
+      "domains": [
+        "agents",
+        "security",
+        "web"
+      ],
+      "concerns": [
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.security",
+          "do": "weigh a check of unknown agents at the application server: read a Web Bot Auth signature, say what was proved, and let a rule for each route decide",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-27",
+            "routed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "agentvetted",
+          "url": "https://github.com/abdulhaseeb-dharwa/agentvetted",
+          "by": "Abdul Haseeb Dharwarwala",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "HTTP Message Signatures for automated traffic, draft 01",
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/",
+          "by": "IETF, Web Bot Auth working group",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "RFC 9421, HTTP Message Signatures",
+          "url": "https://www.rfc-editor.org/rfc/rfc9421.txt",
+          "by": "IETF",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-06-27",
+      "tags": [
+        "agents",
+        "identity",
+        "signatures",
+        "web-bot-auth",
+        "rfc-9421",
+        "open-source"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-agentvetted-which-agent-is-calling.md"
+    },
+    {
       "id": "2026-12-27-archiguidex-expert-system",
       "date": "2026-12-27",
       "title": "ArchiGuideX: a student in Niamey builds an advisor that reasons with written rules",

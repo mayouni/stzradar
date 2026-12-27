@@ -2,6 +2,30 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Agentvetted: which agent is knocking at the door of your server?
+
+- id: 2026-12-27-agentvetted-which-agent-is-calling
+- date: 2026-12-27
+- level: advice
+- kind: release
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-27-agentvetted-which-agent-is-calling.md
+
+AI agents now call websites and services for us, and anyone can write the name of a famous agent on a request. Agentvetted, a free tool by Abdul Haseeb Dharwarwala, checks who is calling. It verifies the agent's signature, following a method called Web Bot Auth that the internet's standards body is preparing. For an agent that does not sign, it compares the address of the caller with the list that its company publishes. Its best idea is its honesty: it never calls an agent trusted, it lists what was proved, and the owner's own rules decide. Softanza's servers check signatures between machines that already share a secret; meeting an unknown agent is the next case.
+
+For each reader:
+- developer: A signature says who sends the request. It leaves open what the request asks and whether the agent may do it. Decide those with your own rules, for each route.
+- maintainer: Keep three answers apart: proved by a signature, matched by its address, unknown. One word such as trusted hides the difference.
+
+Proposed:
+- stzlib.security: weigh a check of unknown agents at the application server: read a Web Bot Auth signature, say what was proved, and let a rule for each route decide (routed)
+
+Sources:
+- agentvetted: https://github.com/abdulhaseeb-dharwa/agentvetted
+- HTTP Message Signatures for automated traffic, draft 01: https://datatracker.ietf.org/doc/draft-ietf-webbotauth-httpsig-protocol/
+- RFC 9421, HTTP Message Signatures: https://www.rfc-editor.org/rfc/rfc9421.txt
+
 ## ArchiGuideX: a student in Niamey builds an advisor that reasons with written rules
 
 - id: 2026-12-27-archiguidex-expert-system

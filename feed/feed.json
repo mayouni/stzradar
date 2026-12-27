@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-27-agentvetted-which-agent-is-calling",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-agentvetted-which-agent-is-calling.md",
+      "title": "Agentvetted: which agent is knocking at the door of your server?",
+      "summary": "AI agents now call websites and services for us, and anyone can write the name of a famous agent on a request. Agentvetted, a free tool by Abdul Haseeb Dharwarwala, checks who is calling. It verifies the agent's signature, following a method called Web Bot Auth that the internet's standards body is preparing. For an agent that does not sign, it compares the address of the caller with the list that its company publishes. Its best idea is its honesty: it never calls an agent trusted, it lists what was proved, and the owner's own rules decide. Softanza's servers check signatures between machines that already share a secret; meeting an unknown agent is the next case.",
+      "content_text": "AI agents now call websites and services for us, and anyone can write the name of a famous agent on a request. Agentvetted, a free tool by Abdul Haseeb Dharwarwala, checks who is calling. It verifies the agent's signature, following a method called Web Bot Auth that the internet's standards body is preparing. For an agent that does not sign, it compares the address of the caller with the list that its company publishes. Its best idea is its honesty: it never calls an agent trusted, it lists what was proved, and the owner's own rules decide. Softanza's servers check signatures between machines that already share a secret; meeting an unknown agent is the next case.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "agents",
+        "identity",
+        "signatures",
+        "web-bot-auth",
+        "rfc-9421",
+        "open-source"
+      ]
+    },
+    {
       "id": "2026-12-27-archiguidex-expert-system",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-archiguidex-expert-system.md",
       "title": "ArchiGuideX: a student in Niamey builds an advisor that reasons with written rules",
