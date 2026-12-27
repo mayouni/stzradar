@@ -82,6 +82,25 @@
       ]
     },
     {
+      "id": "2026-12-27-lrla-navigation-without-satellites",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-lrla-navigation-without-satellites.md",
+      "title": "LRLA: an aircraft that finds its way without satellites, in simulation, and an honest report of it",
+      "summary": "Ajinkya Patil spent almost a year on LRLA, a system that estimates an aircraft's position with satellite positioning switched off. It joins several weak sources: motion sensors, cameras, the distance to the ground, and a map of images and heights loaded before the flight. Over a simulated Réunion Island, the middle error of the longest flight is 2.05 metres over 319 seconds, from a known starting point. The report is a model of its kind: it says how the error was measured, and which questions the records leave open, among them how much the matching of images with the map really helped.",
+      "content_text": "Ajinkya Patil spent almost a year on LRLA, a system that estimates an aircraft's position with satellite positioning switched off. It joins several weak sources: motion sensors, cameras, the distance to the ground, and a map of images and heights loaded before the flight. Over a simulated Réunion Island, the middle error of the longest flight is 2.05 metres over 319 seconds, from a known starting point. The report is a model of its kind: it says how the error was measured, and which questions the records leave open, among them how much the matching of images with the map really helped.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "info",
+        "navigation",
+        "sensor-fusion",
+        "simulation",
+        "robotics",
+        "evidence",
+        "terrain"
+      ]
+    },
+    {
       "id": "2026-12-27-mathgraph-software-assurance",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-mathgraph-software-assurance.md",
       "title": "MathGraph: after a change, which promises must be checked again?",

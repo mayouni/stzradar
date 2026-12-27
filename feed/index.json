@@ -283,6 +283,65 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-linux-rvgen-ambiguous-machine.md"
     },
     {
+      "id": "2026-12-27-lrla-navigation-without-satellites",
+      "date": "2026-12-27",
+      "title": "LRLA: an aircraft that finds its way without satellites, in simulation, and an honest report of it",
+      "kind": "practice",
+      "summary": "Ajinkya Patil spent almost a year on LRLA, a system that estimates an aircraft's position with satellite positioning switched off. It joins several weak sources: motion sensors, cameras, the distance to the ground, and a map of images and heights loaded before the flight. Over a simulated Réunion Island, the middle error of the longest flight is 2.05 metres over 319 seconds, from a known starting point. The report is a model of its kind: it says how the error was measured, and which questions the records leave open, among them how much the matching of images with the map really helped.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "developer",
+        "learner",
+        "maintainer"
+      ],
+      "notice": {
+        "developer": "When several sources are combined, record each measurement that was accepted and each one that was refused. Without that record, a good result cannot say which source earned it.",
+        "learner": "One method drifts slowly, another corrects now and then. Together they do better than either alone: this is called sensor fusion.",
+        "maintainer": "Test the map with a second map. Here the simulated ground and the reference map come from different sources, so the system is not marked on its own answer sheet."
+      },
+      "areas": [
+        "softanza",
+        "testoor"
+      ],
+      "domains": [
+        "devices",
+        "data"
+      ],
+      "concerns": [
+        "correctness",
+        "trust"
+      ],
+      "actions": [],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Layered Resilient Localization Architecture",
+          "url": "https://github.com/Ajinkya-001/LRLA",
+          "by": "Ajinkya Patil",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "How the flights were evaluated",
+          "url": "https://github.com/Ajinkya-001/LRLA/blob/main/docs/method.md",
+          "by": "Ajinkya Patil",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-06-27",
+      "tags": [
+        "navigation",
+        "sensor-fusion",
+        "simulation",
+        "robotics",
+        "evidence",
+        "terrain"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-lrla-navigation-without-satellites.md"
+    },
+    {
       "id": "2026-12-27-mathgraph-software-assurance",
       "date": "2026-12-27",
       "title": "MathGraph: after a change, which promises must be checked again?",

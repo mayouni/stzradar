@@ -96,6 +96,27 @@ Sources:
 - Real-time application monitors: https://github.com/torvalds/linux/blob/master/Documentation/trace/rv/monitor_rtapp.rst
 - Merge of the runtime verifier updates: https://github.com/torvalds/linux/commit/3fc2757da5b5b408ea257b3208b060008242a150
 
+## LRLA: an aircraft that finds its way without satellites, in simulation, and an honest report of it
+
+- id: 2026-12-27-lrla-navigation-without-satellites
+- date: 2026-12-27
+- level: info
+- kind: practice
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-27-lrla-navigation-without-satellites.md
+
+Ajinkya Patil spent almost a year on LRLA, a system that estimates an aircraft's position with satellite positioning switched off. It joins several weak sources: motion sensors, cameras, the distance to the ground, and a map of images and heights loaded before the flight. Over a simulated Réunion Island, the middle error of the longest flight is 2.05 metres over 319 seconds, from a known starting point. The report is a model of its kind: it says how the error was measured, and which questions the records leave open, among them how much the matching of images with the map really helped.
+
+For each reader:
+- developer: When several sources are combined, record each measurement that was accepted and each one that was refused. Without that record, a good result cannot say which source earned it.
+- learner: One method drifts slowly, another corrects now and then. Together they do better than either alone: this is called sensor fusion.
+- maintainer: Test the map with a second map. Here the simulated ground and the reference map come from different sources, so the system is not marked on its own answer sheet.
+
+Sources:
+- Layered Resilient Localization Architecture: https://github.com/Ajinkya-001/LRLA
+- How the flights were evaluated: https://github.com/Ajinkya-001/LRLA/blob/main/docs/method.md
+
 ## MathGraph: after a change, which promises must be checked again?
 
 - id: 2026-12-27-mathgraph-software-assurance
