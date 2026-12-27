@@ -283,6 +283,82 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-linux-rvgen-ambiguous-machine.md"
     },
     {
+      "id": "2026-12-27-local-model-behind-a-cloud-agent",
+      "date": "2026-12-27",
+      "title": "A model at home, an agent in the cloud: what stays local, and why a story stopped in the middle of a word",
+      "kind": "practice",
+      "summary": "Yasar Kocyigit shows how an agent kept in Microsoft Foundry can use a language model that runs on two machines at home. The article is careful and complete: a small program checks a key and lets only one route pass, and a tunnel joins the two places. It gives two lessons of wide use. The model is local, yet each question and each answer still travel through Microsoft and the tunnel company. And a long answer was cut in the middle of a word by an old limit of 180 tokens, while the server still answered that all was well. A program should always say why an answer ended.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "user"
+      ],
+      "notice": {
+        "user": "A local model does not make a service private by itself. Ask where the question travels, and who can read it on the way.",
+        "developer": "Test with a long answer that must finish with a fixed line, such as END-OF-TEST. A short sum passes even when long answers are cut.",
+        "maintainer": "An answer can end because it is finished, because its limit was reached, because the memory is full, or because it repeats itself. Give each ending its own name."
+      },
+      "areas": [
+        "softanza",
+        "agents",
+        "aicha"
+      ],
+      "domains": [
+        "models",
+        "agents"
+      ],
+      "concerns": [
+        "sovereignty",
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "give every generated answer a named ending (finished, limit reached, window full, repeating, no legal word), readable from a chat and from an agent",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-27",
+            "routed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "How to use your local LLM from Microsoft Foundry",
+          "url": "https://yasarkocyigit.com/journal/how-to-use-your-local-llm-from-microsoft-foundry",
+          "by": "Yasar Kocyigit",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "Connect models to Microsoft Foundry Agent Service",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/connected-models",
+          "by": "Microsoft",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "What Data Can ngrok See?",
+          "url": "https://ngrok.com/docs/gateway/security-dev-productivity/what-data-ngrok-can-see",
+          "by": "ngrok",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-06-27",
+      "tags": [
+        "local-models",
+        "agents",
+        "gateway",
+        "privacy",
+        "truncation",
+        "microsoft"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-local-model-behind-a-cloud-agent.md"
+    },
+    {
       "id": "2026-12-27-lrla-navigation-without-satellites",
       "date": "2026-12-27",
       "title": "LRLA: an aircraft that finds its way without satellites, in simulation, and an honest report of it",

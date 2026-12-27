@@ -82,6 +82,25 @@
       ]
     },
     {
+      "id": "2026-12-27-local-model-behind-a-cloud-agent",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-local-model-behind-a-cloud-agent.md",
+      "title": "A model at home, an agent in the cloud: what stays local, and why a story stopped in the middle of a word",
+      "summary": "Yasar Kocyigit shows how an agent kept in Microsoft Foundry can use a language model that runs on two machines at home. The article is careful and complete: a small program checks a key and lets only one route pass, and a tunnel joins the two places. It gives two lessons of wide use. The model is local, yet each question and each answer still travel through Microsoft and the tunnel company. And a long answer was cut in the middle of a word by an old limit of 180 tokens, while the server still answered that all was well. A program should always say why an answer ended.",
+      "content_text": "Yasar Kocyigit shows how an agent kept in Microsoft Foundry can use a language model that runs on two machines at home. The article is careful and complete: a small program checks a key and lets only one route pass, and a tunnel joins the two places. It gives two lessons of wide use. The model is local, yet each question and each answer still travel through Microsoft and the tunnel company. And a long answer was cut in the middle of a word by an old limit of 180 tokens, while the server still answered that all was well. A program should always say why an answer ended.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "local-models",
+        "agents",
+        "gateway",
+        "privacy",
+        "truncation",
+        "microsoft"
+      ]
+    },
+    {
       "id": "2026-12-27-lrla-navigation-without-satellites",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-lrla-navigation-without-satellites.md",
       "title": "LRLA: an aircraft that finds its way without satellites, in simulation, and an honest report of it",

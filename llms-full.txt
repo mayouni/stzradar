@@ -96,6 +96,31 @@ Sources:
 - Real-time application monitors: https://github.com/torvalds/linux/blob/master/Documentation/trace/rv/monitor_rtapp.rst
 - Merge of the runtime verifier updates: https://github.com/torvalds/linux/commit/3fc2757da5b5b408ea257b3208b060008242a150
 
+## A model at home, an agent in the cloud: what stays local, and why a story stopped in the middle of a word
+
+- id: 2026-12-27-local-model-behind-a-cloud-agent
+- date: 2026-12-27
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-27-local-model-behind-a-cloud-agent.md
+
+Yasar Kocyigit shows how an agent kept in Microsoft Foundry can use a language model that runs on two machines at home. The article is careful and complete: a small program checks a key and lets only one route pass, and a tunnel joins the two places. It gives two lessons of wide use. The model is local, yet each question and each answer still travel through Microsoft and the tunnel company. And a long answer was cut in the middle of a word by an old limit of 180 tokens, while the server still answered that all was well. A program should always say why an answer ended.
+
+For each reader:
+- user: A local model does not make a service private by itself. Ask where the question travels, and who can read it on the way.
+- developer: Test with a long answer that must finish with a fixed line, such as END-OF-TEST. A short sum passes even when long answers are cut.
+- maintainer: An answer can end because it is finished, because its limit was reached, because the memory is full, or because it repeats itself. Give each ending its own name.
+
+Proposed:
+- stzlib.intelligence: give every generated answer a named ending (finished, limit reached, window full, repeating, no legal word), readable from a chat and from an agent (routed)
+
+Sources:
+- How to use your local LLM from Microsoft Foundry: https://yasarkocyigit.com/journal/how-to-use-your-local-llm-from-microsoft-foundry
+- Connect models to Microsoft Foundry Agent Service: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/connected-models
+- What Data Can ngrok See?: https://ngrok.com/docs/gateway/security-dev-productivity/what-data-ngrok-can-see
+
 ## LRLA: an aircraft that finds its way without satellites, in simulation, and an honest report of it
 
 - id: 2026-12-27-lrla-navigation-without-satellites
