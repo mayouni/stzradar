@@ -218,6 +218,32 @@ Sources:
 - PixRenderer, code: https://github.com/Enderfga/PixRenderer
 - PixRenderer, model card: https://huggingface.co/Enderfga/PixRenderer
 
+## QLever: the map of the world as 148 billion facts you can question
+
+- id: 2026-12-27-qlever-the-world-map-as-facts
+- date: 2026-12-27
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-27-qlever-the-world-map-as-facts.md
+
+QLever is a free database from the University of Freiburg that stores knowledge as facts of three parts: a subject, a relation, an object. Its public demo holds OpenStreetMap, the free map of the world, as 148 billion such facts. Radar asked it two questions: how many railway stations the world has (104,319) and how many schools are mapped in Niger (2,525, in 2.6 seconds). Its speed comes from a simple idea: keep the same facts sorted in six different orders, so that the answer to any question is already grouped in one place. A small test on Haro shows the same effect on 20,000 facts: about 175 times faster than reading them one by one.
+
+For each reader:
+- maintainer: Three ideas serve Softanza's knowledge graph: facts kept in sorted order, questions made of several conditions, and an answer that says when a relation is unknown to the graph.
+- developer: When a graph query answers zero, check the names of your relations first. A relation that is spelled wrong gives the same zero as a relation with no match.
+- learner: A dictionary is fast because its words are sorted. A database of facts is fast for the same reason, and it keeps several dictionaries: one sorted by subject, one by relation, one by object.
+
+Proposed:
+- softanza: weigh three additions to the knowledge graph: facts kept in sorted order, questions of several conditions that share a variable, and an answer that names a relation unknown to the graph (routed)
+
+Sources:
+- QLever, the repository: https://github.com/ad-freiburg/qlever
+- The OpenStreetMap demo: https://qlever.dev/osm-planet
+- QLever performance evaluation and comparison to other SPARQL engines: https://github.com/ad-freiburg/qlever/wiki/QLever-performance-evaluation-and-comparison-to-other-SPARQL-engines
+- QLever quickstart: https://docs.qlever.dev/quickstart/
+
 ## Seven cameras on a small computer that served three: match the model's input to the camera
 
 - id: 2026-12-27-seven-cameras-one-small-computer

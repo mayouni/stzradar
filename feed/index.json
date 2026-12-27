@@ -657,6 +657,89 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-pixrenderer-grey-shapes-to-video.md"
     },
     {
+      "id": "2026-12-27-qlever-the-world-map-as-facts",
+      "date": "2026-12-27",
+      "title": "QLever: the map of the world as 148 billion facts you can question",
+      "kind": "practice",
+      "summary": "QLever is a free database from the University of Freiburg that stores knowledge as facts of three parts: a subject, a relation, an object. Its public demo holds OpenStreetMap, the free map of the world, as 148 billion such facts. Radar asked it two questions: how many railway stations the world has (104,319) and how many schools are mapped in Niger (2,525, in 2.6 seconds). Its speed comes from a simple idea: keep the same facts sorted in six different orders, so that the answer to any question is already grouped in one place. A small test on Haro shows the same effect on 20,000 facts: about 175 times faster than reading them one by one.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Three ideas serve Softanza's knowledge graph: facts kept in sorted order, questions made of several conditions, and an answer that says when a relation is unknown to the graph.",
+        "developer": "When a graph query answers zero, check the names of your relations first. A relation that is spelled wrong gives the same zero as a relation with no match.",
+        "learner": "A dictionary is fast because its words are sorted. A database of facts is fast for the same reason, and it keeps several dictionaries: one sorted by subject, one by relation, one by object."
+      },
+      "areas": [
+        "softanza",
+        "aicha",
+        "harobase"
+      ],
+      "domains": [
+        "data",
+        "web"
+      ],
+      "concerns": [
+        "speed",
+        "correctness",
+        "sovereignty"
+      ],
+      "actions": [
+        {
+          "area": "softanza",
+          "do": "weigh three additions to the knowledge graph: facts kept in sorted order, questions of several conditions that share a variable, and an answer that names a relation unknown to the graph",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-27",
+            "routed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "QLever, the repository",
+          "url": "https://github.com/ad-freiburg/qlever",
+          "by": "University of Freiburg",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "The OpenStreetMap demo",
+          "url": "https://qlever.dev/osm-planet",
+          "by": "University of Freiburg",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "QLever performance evaluation and comparison to other SPARQL engines",
+          "url": "https://github.com/ad-freiburg/qlever/wiki/QLever-performance-evaluation-and-comparison-to-other-SPARQL-engines",
+          "by": "University of Freiburg",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "QLever quickstart",
+          "url": "https://docs.qlever.dev/quickstart/",
+          "by": "University of Freiburg",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-06-27",
+      "tags": [
+        "knowledge-graph",
+        "openstreetmap",
+        "sparql",
+        "database",
+        "maps",
+        "indexing"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-qlever-the-world-map-as-facts.md"
+    },
+    {
       "id": "2026-12-27-seven-cameras-one-small-computer",
       "date": "2026-12-27",
       "title": "Seven cameras on a small computer that served three: match the model's input to the camera",

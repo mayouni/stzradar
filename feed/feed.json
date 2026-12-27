@@ -176,6 +176,25 @@
       ]
     },
     {
+      "id": "2026-12-27-qlever-the-world-map-as-facts",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-qlever-the-world-map-as-facts.md",
+      "title": "QLever: the map of the world as 148 billion facts you can question",
+      "summary": "QLever is a free database from the University of Freiburg that stores knowledge as facts of three parts: a subject, a relation, an object. Its public demo holds OpenStreetMap, the free map of the world, as 148 billion such facts. Radar asked it two questions: how many railway stations the world has (104,319) and how many schools are mapped in Niger (2,525, in 2.6 seconds). Its speed comes from a simple idea: keep the same facts sorted in six different orders, so that the answer to any question is already grouped in one place. A small test on Haro shows the same effect on 20,000 facts: about 175 times faster than reading them one by one.",
+      "content_text": "QLever is a free database from the University of Freiburg that stores knowledge as facts of three parts: a subject, a relation, an object. Its public demo holds OpenStreetMap, the free map of the world, as 148 billion such facts. Radar asked it two questions: how many railway stations the world has (104,319) and how many schools are mapped in Niger (2,525, in 2.6 seconds). Its speed comes from a simple idea: keep the same facts sorted in six different orders, so that the answer to any question is already grouped in one place. A small test on Haro shows the same effect on 20,000 facts: about 175 times faster than reading them one by one.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "knowledge-graph",
+        "openstreetmap",
+        "sparql",
+        "database",
+        "maps",
+        "indexing"
+      ]
+    },
+    {
       "id": "2026-12-27-seven-cameras-one-small-computer",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-seven-cameras-one-small-computer.md",
       "title": "Seven cameras on a small computer that served three: match the model's input to the camera",
