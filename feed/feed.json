@@ -26,6 +26,25 @@
       ]
     },
     {
+      "id": "2026-12-27-hidden-heat-flux-pinn",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-hidden-heat-flux-pinn.md",
+      "title": "Finding a hidden heat flow: a neural network that obeys physics, and the short calculation beside it",
+      "summary": "Mohammed Bouziane Belbekri, a doctoral researcher, shows a physics-informed neural network (PINN) that finds the heat entering a solid from noisy temperatures at its surface. The network is graded on the measurements and on the heat equation together, and the author reports an error of about 3% after 4,000 steps of training. Radar rebuilt the example from the picture and solved it with least squares, a classical method: about 5% of error at 1% of noise and 3% at 0.5%, in about a millisecond. The idea of a network that obeys an equation is sound, and its place is where the short calculation stops.",
+      "content_text": "Mohammed Bouziane Belbekri, a doctoral researcher, shows a physics-informed neural network (PINN) that finds the heat entering a solid from noisy temperatures at its surface. The network is graded on the measurements and on the heat equation together, and the author reports an error of about 3% after 4,000 steps of training. Radar rebuilt the example from the picture and solved it with least squares, a classical method: about 5% of error at 1% of noise and 3% at 0.5%, in about a millisecond. The idea of a network that obeys an equation is sound, and its place is where the short calculation stops.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "physics-informed",
+        "pinn",
+        "inverse-problem",
+        "heat",
+        "least-squares",
+        "scientific-ml"
+      ]
+    },
+    {
       "id": "2026-12-27-language-model-on-esp32-c3",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-language-model-on-esp32-c3.md",
       "title": "A language model inside a chip with 400 KB of memory, and the table beside it",

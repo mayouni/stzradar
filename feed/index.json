@@ -77,6 +77,68 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-archiguidex-expert-system.md"
     },
     {
+      "id": "2026-12-27-hidden-heat-flux-pinn",
+      "date": "2026-12-27",
+      "title": "Finding a hidden heat flow: a neural network that obeys physics, and the short calculation beside it",
+      "kind": "practice",
+      "summary": "Mohammed Bouziane Belbekri, a doctoral researcher, shows a physics-informed neural network (PINN) that finds the heat entering a solid from noisy temperatures at its surface. The network is graded on the measurements and on the heat equation together, and the author reports an error of about 3% after 4,000 steps of training. Radar rebuilt the example from the picture and solved it with least squares, a classical method: about 5% of error at 1% of noise and 3% at 0.5%, in about a millisecond. The idea of a network that obeys an equation is sound, and its place is where the short calculation stops.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "learner",
+        "developer",
+        "maintainer"
+      ],
+      "notice": {
+        "learner": "Physics can stand in for measurements. If you know the law, a few noisy values at the surface tell you what happened out of sight.",
+        "developer": "Before training a network on an equation, ask whether the unknown enters it in a linear way. If so, least squares gives the answer at once, and it is the figure that the network has to beat.",
+        "maintainer": "Softanza's least squares solved this example, with the same answer as NumPy. A named form that chooses the smoothing from the data would open this class of problems to every user."
+      },
+      "areas": [
+        "softanza"
+      ],
+      "domains": [
+        "models",
+        "learning"
+      ],
+      "concerns": [
+        "correctness",
+        "speed"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.math",
+          "do": "weigh a smoothed least-squares form on the matrix, where the amount of smoothing is given or is chosen from the data, for problems that look for a hidden cause",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-27",
+            "routed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "What if a neural network had to obey the laws of physics?",
+          "url": "https://www.linkedin.com/posts/mohammed-bouziane-belbekri-600217214_physicsinformedneuralnetworks-pinn-machinelearning-share-7542614669979611136-KsFV/",
+          "by": "Mohammed Bouziane Belbekri",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-06-27",
+      "tags": [
+        "physics-informed",
+        "pinn",
+        "inverse-problem",
+        "heat",
+        "least-squares",
+        "scientific-ml"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-hidden-heat-flux-pinn.md"
+    },
+    {
       "id": "2026-12-27-language-model-on-esp32-c3",
       "date": "2026-12-27",
       "title": "A language model inside a chip with 400 KB of memory, and the table beside it",
