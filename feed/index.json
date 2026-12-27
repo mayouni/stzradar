@@ -96,7 +96,8 @@
         "learner": "A state machine is a list of situations and of what moves you between them, like a door: closed, open, locked. For one situation and one event, there must be one result."
       },
       "areas": [
-        "softanza"
+        "softanza",
+        "harobanda"
       ],
       "domains": [
         "code",
@@ -115,6 +116,15 @@
             "proposed": "2026-12-27",
             "routed": "2026-12-27"
           }
+        },
+        {
+          "area": "harobanda",
+          "do": "weigh a development build of a timed machine on a kernel that carries Linux's monitors for real-time programs, so that a page fault or an unsafe wait inside a reserved program is reported while it runs",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-27",
+            "routed": "2026-12-27"
+          }
         }
       ],
       "status": "routed",
@@ -124,6 +134,12 @@
           "title": "verification/rvgen: Reject ambiguous state/event transitions",
           "url": "https://github.com/torvalds/linux/commit/13175ee140944783aa20d3457c34589e7a472098",
           "by": "Heath Sanchez",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "Real-time application monitors",
+          "url": "https://github.com/torvalds/linux/blob/master/Documentation/trace/rv/monitor_rtapp.rst",
+          "by": "Nam Cao",
           "read": "2026-12-27"
         },
         {

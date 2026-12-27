@@ -16,16 +16,18 @@
     "maintainer": "Softanza has its own state machine. Radar tried the same case on it and proposed the same refusal, with an error for unknown states and unexpected events.",
     "learner": "A state machine is a list of situations and of what moves you between them, like a door: closed, open, locked. For one situation and one event, there must be one result."
   },
-  "areas": ["softanza"],
+  "areas": ["softanza", "harobanda"],
   "domains": ["code", "security"],
   "concerns": ["correctness", "trust"],
   "actions": [
-    {"area": "softanza", "do": "make stzStateMachine refuse a second transition for the same state and event, and raise its errors for an unknown state and an unexpected event", "state": "routed", "dates": {"proposed": "2026-12-27", "routed": "2026-12-27"}}
+    {"area": "softanza", "do": "make stzStateMachine refuse a second transition for the same state and event, and raise its errors for an unknown state and an unexpected event", "state": "routed", "dates": {"proposed": "2026-12-27", "routed": "2026-12-27"}},
+    {"area": "harobanda", "do": "weigh a development build of a timed machine on a kernel that carries Linux's monitors for real-time programs, so that a page fault or an unsafe wait inside a reserved program is reported while it runs", "state": "routed", "dates": {"proposed": "2026-12-27", "routed": "2026-12-27"}}
   ],
   "status": "routed",
   "confidence": "read",
   "sources": [
     {"title": "verification/rvgen: Reject ambiguous state/event transitions", "url": "https://github.com/torvalds/linux/commit/13175ee140944783aa20d3457c34589e7a472098", "by": "Heath Sanchez", "read": "2026-12-27"},
+    {"title": "Real-time application monitors", "url": "https://github.com/torvalds/linux/blob/master/Documentation/trace/rv/monitor_rtapp.rst", "by": "Nam Cao", "read": "2026-12-27"},
     {"title": "Merge of the runtime verifier updates", "url": "https://github.com/torvalds/linux/commit/3fc2757da5b5b408ea257b3208b060008242a150", "by": "Linus Torvalds", "read": "2026-12-27"}
   ],
   "review_by": "2027-06-27",
@@ -67,9 +69,19 @@ system costs days, because both monitors look right.
 declared decides, so the result follows the order of writing. Radar proposed that the second line be refused, as Linux now
 does.
 
+**Harobanda already refuses.** In Softanza's operating system, a machine is one text file. Radar gave its checker two wrong
+files. In the first, a program received two limits of memory; in the second, two programs had the same name. Both were
+refused, with the line to correct.
+
+**Harobanda can also use the monitors.** It is built on Linux, and it can reserve time for a program that must act at a fixed
+rhythm, as in a robot. Recent versions of Linux carry two monitors for such programs. One reports a program that
+has to wait for its memory; the other reports a program that sleeps in a way that may wake it late. They would name the
+cause of a delay, where a measurement gives only its length.
+
 ## What we do
 
 - Radar proposes this refusal to Softanza, with clear errors for an unknown state and an unexpected event.
+- Radar proposes to Harobanda to try the two monitors in a development build of a timed machine.
 - Look again by 2027-06-27.
 
 ## Sources
@@ -77,4 +89,5 @@ does.
 - Heath Sanchez,
   [the correction](https://github.com/torvalds/linux/commit/13175ee140944783aa20d3457c34589e7a472098), reviewed by Gabriele
   Monaco.
+- Nam Cao, [the monitors for real-time programs](https://github.com/torvalds/linux/blob/master/Documentation/trace/rv/monitor_rtapp.rst).
 - Linus Torvalds, [the merge](https://github.com/torvalds/linux/commit/3fc2757da5b5b408ea257b3208b060008242a150).

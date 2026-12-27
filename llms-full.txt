@@ -45,9 +45,11 @@ For each reader:
 
 Proposed:
 - softanza: make stzStateMachine refuse a second transition for the same state and event, and raise its errors for an unknown state and an unexpected event (routed)
+- harobanda: weigh a development build of a timed machine on a kernel that carries Linux's monitors for real-time programs, so that a page fault or an unsafe wait inside a reserved program is reported while it runs (routed)
 
 Sources:
 - verification/rvgen: Reject ambiguous state/event transitions: https://github.com/torvalds/linux/commit/13175ee140944783aa20d3457c34589e7a472098
+- Real-time application monitors: https://github.com/torvalds/linux/blob/master/Documentation/trace/rv/monitor_rtapp.rst
 - Merge of the runtime verifier updates: https://github.com/torvalds/linux/commit/3fc2757da5b5b408ea257b3208b060008242a150
 
 ## Alderson: a small attack detector, and which model earned its score
