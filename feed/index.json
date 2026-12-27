@@ -1,10 +1,81 @@
 {
   "feed": "radar",
   "version": 1,
-  "updated": "2026-12-26T00:00:00Z",
+  "updated": "2026-12-27T00:00:00Z",
   "home": "https://github.com/mayouni/stzradar",
   "title": "Softanza Radar",
   "items": [
+    {
+      "id": "2026-12-27-archiguidex-expert-system",
+      "date": "2026-12-27",
+      "title": "ArchiGuideX: a student in Niamey builds an advisor that reasons with written rules",
+      "kind": "practice",
+      "summary": "Mahamadou Ousmane Hassane, of the EMIG engineering school in Niamey, Niger, closed a series of seven lessons on the Prolog language with a working application. A person describes a software project in sixteen answers, and ArchiGuideX advises an architecture, a working method, a database, tests and a list of risks. The advice comes from rules that a person wrote and that anyone can read, and each architecture is shown with its reasons. Such rules have a useful property: every possible case can be listed in advance. Radar wrote the architecture rules again for Softanza's logic engine, which went through all 131,220 combinations in a fraction of a second and showed where more rules would help.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "learner",
+        "developer",
+        "maintainer"
+      ],
+      "notice": {
+        "learner": "Seven short lessons, then one complete application: a good way to learn a language. Read the rules file first; each rule can be read almost as a sentence.",
+        "developer": "When advice comes from rules over a few lists of choices, count every combination before publishing. You will know which cases have a rule, and which ones receive a default answer.",
+        "maintainer": "Softanza's logic engine already gives the answer and its proof. Counting the cases that no rule covers would turn a set of rules into something that can be checked as a whole."
+      },
+      "areas": [
+        "softanza",
+        "aicha",
+        "zindara"
+      ],
+      "domains": [
+        "learning",
+        "code"
+      ],
+      "concerns": [
+        "clarity",
+        "correctness",
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "softanza",
+          "do": "weigh, for a set of rules over declared lists of choices, one call that counts every combination, and returns the number that a rule answers with a few examples of those that none answers",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-27",
+            "routed": "2026-12-27"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "ArchiGuideX, the repository",
+          "url": "https://github.com/mahamadouousmanehassanechabami-eng/archiguidex",
+          "by": "Mahamadou Ousmane Hassane",
+          "read": "2026-12-27"
+        },
+        {
+          "title": "ArchiGuideX, the application",
+          "url": "https://archiguidex-frontend.vercel.app/",
+          "by": "Mahamadou Ousmane Hassane",
+          "read": "2026-12-27"
+        }
+      ],
+      "review_by": "2027-06-27",
+      "tags": [
+        "expert-systems",
+        "prolog",
+        "logic-programming",
+        "rules",
+        "education",
+        "niger"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-archiguidex-expert-system.md"
+    },
     {
       "id": "2026-12-26-alderson-attack-detector",
       "date": "2026-12-26",

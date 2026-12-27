@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-27-archiguidex-expert-system",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-archiguidex-expert-system.md",
+      "title": "ArchiGuideX: a student in Niamey builds an advisor that reasons with written rules",
+      "summary": "Mahamadou Ousmane Hassane, of the EMIG engineering school in Niamey, Niger, closed a series of seven lessons on the Prolog language with a working application. A person describes a software project in sixteen answers, and ArchiGuideX advises an architecture, a working method, a database, tests and a list of risks. The advice comes from rules that a person wrote and that anyone can read, and each architecture is shown with its reasons. Such rules have a useful property: every possible case can be listed in advance. Radar wrote the architecture rules again for Softanza's logic engine, which went through all 131,220 combinations in a fraction of a second and showed where more rules would help.",
+      "content_text": "Mahamadou Ousmane Hassane, of the EMIG engineering school in Niamey, Niger, closed a series of seven lessons on the Prolog language with a working application. A person describes a software project in sixteen answers, and ArchiGuideX advises an architecture, a working method, a database, tests and a list of risks. The advice comes from rules that a person wrote and that anyone can read, and each architecture is shown with its reasons. Such rules have a useful property: every possible case can be listed in advance. Radar wrote the architecture rules again for Softanza's logic engine, which went through all 131,220 combinations in a fraction of a second and showed where more rules would help.",
+      "date_published": "2026-12-27T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "info",
+        "expert-systems",
+        "prolog",
+        "logic-programming",
+        "rules",
+        "education",
+        "niger"
+      ]
+    },
+    {
       "id": "2026-12-26-alderson-attack-detector",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-26-alderson-attack-detector.md",
       "title": "Alderson: a small attack detector, and which model earned its score",
