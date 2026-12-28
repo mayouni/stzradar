@@ -6,6 +6,89 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2026-12-28-llm-asm-writes-its-own-apps",
+      "date": "2026-12-28",
+      "title": "llm.asm now drives the graphics card by itself, and the model writes small programs that run beside the chat",
+      "kind": "release",
+      "summary": "In November, llm.asm ran a small model on the processor. A month later, it starts a PC from a USB stick, wakes an NVIDIA RTX 3090 card, and runs a model of 35 billion parameters at about 150 words or pieces of words per second, by its author's own measure. Windows, Linux and CUDA are all absent. The model can also write a small program, which is compiled at once and appears beside the chat. The idea to keep is how this is made safe: the program runs inside a closed area of memory, with a limit on its number of steps, and a program that fails to compile never replaces the one on screen. Since December 19, 2026, the licence is a new one that excludes Anthropic and its Claude products.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "learner",
+        "maintainer",
+        "user"
+      ],
+      "notice": {
+        "developer": "When an agent writes a program for your user, give that program a memory area of its own and a limit of steps, and keep the last good version running until the new one compiles.",
+        "maintainer": "Read the licence before taking any line of this project: every copy or derived work must carry its exclusion clause. Ideas are free to learn from.",
+        "learner": "An operating system shares one computer between many programs. When a machine has one task, much of that work can go.",
+        "user": "This is an experiment for one family of graphics cards. It is for the curious, on a spare computer."
+      },
+      "areas": [
+        "harobanda",
+        "haro",
+        "studio",
+        "takamba"
+      ],
+      "domains": [
+        "agents",
+        "models",
+        "devices",
+        "security"
+      ],
+      "concerns": [
+        "speed",
+        "trust",
+        "sovereignty"
+      ],
+      "actions": [
+        {
+          "area": "haro",
+          "do": "weigh a limit of steps chosen by the host for a program written by an agent, with a clear refusal when it is reached",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-28",
+            "routed": "2026-12-28"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "llm.asm, README, architecture page and licence",
+          "url": "https://github.com/alesha-pro/llm.asm",
+          "by": "Alexey Fateev",
+          "read": "2026-12-28"
+        },
+        {
+          "title": "The post that shows the start from a USB stick",
+          "url": "https://x.com/superalesha/status/2132171529647526190",
+          "by": "Alexey Fateev",
+          "read": "2026-12-28"
+        },
+        {
+          "title": "The post that presents it in French",
+          "url": "https://x.com/gchampeau/status/2132405261969031187",
+          "by": "Guillaume Champeau",
+          "read": "2026-12-28"
+        }
+      ],
+      "review_by": "2027-02-26",
+      "tags": [
+        "bare-metal",
+        "gpu",
+        "live-programming",
+        "sandbox",
+        "step-limit",
+        "licence",
+        "local-models"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-28-llm-asm-writes-its-own-apps.md"
+    },
+    {
       "id": "2026-12-28-openai-eim1-and-im2-safety-case",
       "date": "2026-12-28",
       "title": "OpenAI's agents who planned a wedding, and the safety case written before a training run",
@@ -11336,7 +11419,7 @@
     {
       "id": "2026-11-26-llm-asm-bare-metal",
       "date": "2026-11-26",
-      "updated": "2026-11-30",
+      "updated": "2026-12-28",
       "title": "llm.asm runs the small AI model Qwen3-0.6B from 17,252 lines of x86-64 assembly, as a 14.7 KB Linux program with no libc and as a 24 KB kernel that starts the computer by itself; it states faster text generation than llama.cpp on the same processor",
       "kind": "release",
       "summary": "llm.asm (MIT licence, published by alesha-pro on November 25, 2026) runs Qwen3-0.6B, a small AI language model, in assembly, the programming language closest to the processor's own instructions. It carries every computing step the model takes to produce one word, in all its 28 layers, and the tokenizer that cuts text into the pieces the model reads. It comes in two forms. The first is a Linux program of 14,712 bytes that calls the operating system directly and uses no libc, the standard library most programs rely on. The second is a kernel of 24,252 bytes, a program that runs the computer with no operating system beneath it; GRUB, the program that starts a computer, loads it, and it starts in 74 to 94 ms. A Python script converts the published model once into a file of 613.66 MiB in Q8_0, a format that stores each number in 8 bits. On an AMD EPYC 7642 processor the author measures 20.70 tokens (pieces of text) generated per second on one thread and 125.86 on 40. He states 18 to 36% faster generation than llama.cpp, a widely used program for running models, in the same format. llm.asm reads the prompt one token at a time, where llama.cpp reads it in groups. The kernel reaches 134.9 tokens per second in a virtual machine. Its output matches PyTorch, a reference library for AI models, on 64 of 64 tokens. The figures are the author's own.",

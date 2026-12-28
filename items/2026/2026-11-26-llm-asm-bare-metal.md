@@ -4,7 +4,7 @@
 {
   "id": "2026-11-26-llm-asm-bare-metal",
   "date": "2026-11-26",
-  "updated": "2026-11-30",
+  "updated": "2026-12-28",
   "title": "llm.asm runs the small AI model Qwen3-0.6B from 17,252 lines of x86-64 assembly, as a 14.7 KB Linux program with no libc and as a 24 KB kernel that starts the computer by itself; it states faster text generation than llama.cpp on the same processor",
   "kind": "release",
   "summary": "llm.asm (MIT licence, published by alesha-pro on November 25, 2026) runs Qwen3-0.6B, a small AI language model, in assembly, the programming language closest to the processor's own instructions. It carries every computing step the model takes to produce one word, in all its 28 layers, and the tokenizer that cuts text into the pieces the model reads. It comes in two forms. The first is a Linux program of 14,712 bytes that calls the operating system directly and uses no libc, the standard library most programs rely on. The second is a kernel of 24,252 bytes, a program that runs the computer with no operating system beneath it; GRUB, the program that starts a computer, loads it, and it starts in 74 to 94 ms. A Python script converts the published model once into a file of 613.66 MiB in Q8_0, a format that stores each number in 8 bits. On an AMD EPYC 7642 processor the author measures 20.70 tokens (pieces of text) generated per second on one thread and 125.86 on 40. He states 18 to 36% faster generation than llama.cpp, a widely used program for running models, in the same format. llm.asm reads the prompt one token at a time, where llama.cpp reads it in groups. The kernel reaches 134.9 tokens per second in a virtual machine. Its output matches PyTorch, a reference library for AI models, on 64 of 64 tokens. The figures are the author's own.",
@@ -73,6 +73,9 @@ reads the prompt in groups of tokens, where llm.asm reads it one token at a time
 PyTorch, a reference library for AI models, at full 32-bit precision. The scores the two give to each possible next
 token (logits) agree at a cosine of 0.9996517, where 1 would mean the same. When each always takes its highest-scored
 token, the two produce the same 64 of 64 tokens.
+
+**Update, 28 December 2026.** The project now drives an NVIDIA card, and its licence changed on December 19, 2026: read
+[the new entry](2026-12-28-llm-asm-writes-its-own-apps.md). The MIT licence named above is the one of the first versions.
 
 ## Why it matters to Softanza
 

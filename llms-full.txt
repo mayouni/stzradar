@@ -2,6 +2,32 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## llm.asm now drives the graphics card by itself, and the model writes small programs that run beside the chat
+
+- id: 2026-12-28-llm-asm-writes-its-own-apps
+- date: 2026-12-28
+- level: advice
+- kind: release
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-28-llm-asm-writes-its-own-apps.md
+
+In November, llm.asm ran a small model on the processor. A month later, it starts a PC from a USB stick, wakes an NVIDIA RTX 3090 card, and runs a model of 35 billion parameters at about 150 words or pieces of words per second, by its author's own measure. Windows, Linux and CUDA are all absent. The model can also write a small program, which is compiled at once and appears beside the chat. The idea to keep is how this is made safe: the program runs inside a closed area of memory, with a limit on its number of steps, and a program that fails to compile never replaces the one on screen. Since December 19, 2026, the licence is a new one that excludes Anthropic and its Claude products.
+
+For each reader:
+- developer: When an agent writes a program for your user, give that program a memory area of its own and a limit of steps, and keep the last good version running until the new one compiles.
+- maintainer: Read the licence before taking any line of this project: every copy or derived work must carry its exclusion clause. Ideas are free to learn from.
+- learner: An operating system shares one computer between many programs. When a machine has one task, much of that work can go.
+- user: This is an experiment for one family of graphics cards. It is for the curious, on a spare computer.
+
+Proposed:
+- haro: weigh a limit of steps chosen by the host for a program written by an agent, with a clear refusal when it is reached (routed)
+
+Sources:
+- llm.asm, README, architecture page and licence: https://github.com/alesha-pro/llm.asm
+- The post that shows the start from a USB stick: https://x.com/superalesha/status/2132171529647526190
+- The post that presents it in French: https://x.com/gchampeau/status/2132405261969031187
+
 ## OpenAI's agents who planned a wedding, and the safety case written before a training run
 
 - id: 2026-12-28-openai-eim1-and-im2-safety-case
