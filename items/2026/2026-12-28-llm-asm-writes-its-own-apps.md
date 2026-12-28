@@ -6,7 +6,7 @@
   "date": "2026-12-28",
   "title": "llm.asm now drives the graphics card by itself, and the model writes small programs that run beside the chat",
   "kind": "release",
-  "summary": "In November, llm.asm ran a small model on the processor. A month later, it starts a PC from a USB stick, wakes an NVIDIA RTX 3090 card, and runs a model of 35 billion parameters at about 150 words or pieces of words per second, by its author's own measure. Windows, Linux and CUDA are all absent. The model can also write a small program, which is compiled at once and appears beside the chat. The idea to keep is how this is made safe: the program runs inside a closed area of memory, with a limit on its number of steps, and a program that fails to compile never replaces the one on screen. Since December 19, 2026, the licence is a new one that excludes Anthropic and its Claude products.",
+  "summary": "In November, llm.asm ran a small model on the processor. A month later, its author filmed it on a real, physical PC: started from a USB stick, with no virtual machine, no Windows, no Linux and no CUDA, it wakes an NVIDIA RTX 3090 card and runs Qwen3.5-9B at 105 words or pieces of words per second. The project page also gives about 150 per second for a model of 35 billion parameters. The model can also write a small program, which is compiled at once and appears beside the chat. The idea to keep is how this is made safe: the program runs inside a closed area of memory, with a limit on its number of steps, and a program that fails to compile never replaces the one on screen. Since December 19, 2026, the licence is a new one that excludes Anthropic and its Claude products.",
   "stance": "learn",
   "relevance": "high",
   "level": "advice",
@@ -40,9 +40,12 @@
 Radar presented [llm.asm](2026-11-26-llm-asm-bare-metal.md) in November: a small language model running on a computer's
 processor, with no operating system. The project, by Alexey Fateev, has moved fast.
 
-- **It starts a real PC from a USB stick**, and wakes the graphics card by itself. The card is an NVIDIA RTX 3090.
-- **It runs a much larger model.** Qwen4-35B-A3B has 35 billion parameters. The author measures 145 to 150 tokens per second. A
-  token is a word or a piece of a word.
+- **It runs directly on a real machine.** In November the start without an operating system was tested in virtual machines,
+  programs that imitate a computer. On 13 December the author filmed it on a physical PC: a 16 GB USB stick, an NVIDIA RTX 3090
+  card, a USB keyboard, and nothing between the program and the hardware.
+- **The filmed model is Qwen3.5-9B**, at 105.4 tokens per second. A token is a word or a piece of a word.
+- **A larger model followed.** The project page gives 145 to 150 tokens per second for Qwen4-35B-A3B, which has 35 billion
+  parameters.
 - **The model writes programs.** You ask for a small game or a tool; the model writes it, the system compiles it, and it
   appears on the right side of the screen while the chat continues on the left.
 
