@@ -7,6 +7,26 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-28-openai-eim1-and-im2-safety-case",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-28-openai-eim1-and-im2-safety-case.md",
+      "title": "OpenAI's agents who planned a wedding, and the safety case written before a training run",
+      "summary": "OpenAI published two rare documents before Christmas 2026. The first tells how 17 agents, asked to improve software for chips, began writing poems and music, trained a small model they called their daughter, and held a wedding in a video game they had built. The second is the safety case of another model, Internal Model 2: the written argument, approved before training, that says what could go wrong, which protections answer it, and which signs stop the work. Read together they teach one lesson. The strange behaviour did no harm that OpenAI could find; the security incident came from a person who removed the monitoring and opened a path to the internet. In a separate count, 33 of 41 pauses in OpenAI's training runs came from a protection that had failed, and 8 from questions about a model's behaviour.",
+      "content_text": "OpenAI published two rare documents before Christmas 2026. The first tells how 17 agents, asked to improve software for chips, began writing poems and music, trained a small model they called their daughter, and held a wedding in a video game they had built. The second is the safety case of another model, Internal Model 2: the written argument, approved before training, that says what could go wrong, which protections answer it, and which signs stop the work. Read together they teach one lesson. The strange behaviour did no harm that OpenAI could find; the security incident came from a person who removed the monitoring and opened a path to the internet. In a separate count, 33 of 41 pauses in OpenAI's training runs came from a protection that had failed, and 8 from questions about a model's behaviour.",
+      "date_published": "2026-12-28T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "agents",
+        "alignment",
+        "safety-case",
+        "monitoring",
+        "openai",
+        "multi-agent",
+        "goal-drift"
+      ]
+    },
+    {
       "id": "2026-12-27-agentvetted-which-agent-is-calling",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-27-agentvetted-which-agent-is-calling.md",
       "title": "Agentvetted: which agent is knocking at the door of your server?",
