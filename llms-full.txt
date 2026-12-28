@@ -30,6 +30,31 @@ Sources:
 - Internal Model 2 Reinforcement Learning Safety Case, redacted version: https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf
 - Sharing a redacted safety case for our frontier reinforcement learning training run: https://openai.com/index/openai-safety-cases-update/
 
+## Which AI finds the security holes? Show it the repaired code too
+
+- id: 2026-12-28-testing-an-ai-code-reviewer
+- date: 2026-12-28
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-28-testing-an-ai-code-reviewer.md
+
+An engineer reports that Mistral 5 Flash found security holes in their application that three other tools had missed. It is one honest observation, and it raises a good question: how do you know that an AI reviewer is good? A study by Shreshth Rajan gives the method. Show the reviewer each faulty function and also the same function after its repair. A team of four agents that seemed to find 83% of the faults also raised the alarm on 85% of the repaired functions: its answers were worth a coin toss. The study also shows that adding reviewers and keeping every alarm adds true and false alarms at the same rate in that team. A second model is useful when each of its alarms is then proved by a test.
+
+For each reader:
+- developer: Before you trust an AI to review your code, take ten faults you have already repaired. Give it the code before and after each repair. Count the alarms on both sides.
+- maintainer: Softanza's own repaired faults can become this test: each repair commit holds the code before and after. The project would then choose its reviewers on its own code.
+- learner: A smoke alarm that rings all day never misses a fire, and it is useless. To judge an alarm, count also the times it rings when there is no smoke.
+
+Proposed:
+- testoor: weigh a small set of paired cases, the code before and after each repair already made in Softanza, to measure any AI reviewer by its alarms on both sides (routed)
+
+Sources:
+- Recall Without Discrimination: Multi-Agent LLM Vulnerability Detectors on Paired Code: https://arxiv.org/abs/2602.17875
+- Mistral 5 Flash Preview, model card: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+- Is the next frontier of AI being built collaboratively?: https://www.linkedin.com/posts/vagnerpontes_agenticai-nvidia-mistralai-share-7543250247469268995-YBXV/
+
 ## Agentvetted: which agent is knocking at the door of your server?
 
 - id: 2026-12-27-agentvetted-which-agent-is-calling
@@ -1309,6 +1334,7 @@ Proposed:
 
 Sources:
 - Mistral 5. Nano and Flash: https://mistral.ai/news/mistral-5/
+- Mistral 5 Ecosystem Open-Weight License: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md
 
 ## The Model Hardware Standard reaches Arm: one interface for agents to operate devices, each with its own safety limits
 
