@@ -102,6 +102,92 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-28-openai-eim1-and-im2-safety-case.md"
     },
     {
+      "id": "2026-12-28-pcbx-honest-list-of-losses",
+      "date": "2026-12-28",
+      "title": "A converter for circuit boards that tells you what each conversion loses",
+      "kind": "release",
+      "summary": "pcbx.tools, by a Lithuanian company, opens the design files of electronic circuit boards in the browser and converts them from 50 formats to 33. It is free, and it needs no installation. Its builders say they tested it on 200,000 projects found on the internet. Three of its ideas serve any software that reads and writes files: one precise model in the middle, a list of losses shown before the download, and a proof by return trip, where the result is opened in the other program, saved, read again and compared with the original. The post announces 1,650 routes; the service's own list marks 1,362 of them as available. Files travel to the company's server, so confidential boards deserve another way.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "user",
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "user": "Handy for an old board or a public project. Your file goes to a server for up to 7 days, and anyone who holds the link of your job can open it. Keep a client's confidential board on your own machine.",
+        "developer": "When your program exports a file, say in the same breath what stays behind. Then read your own export again and compare it with the source.",
+        "maintainer": "Softanza writes tables, graphs and diagrams in many formats. Each writer could carry its list of losses and its return trip test.",
+        "learner": "Converting a file is like translating a text. Some words exist in one language only. A good translator tells you which ones."
+      },
+      "areas": [
+        "softanza",
+        "testoor",
+        "studio"
+      ],
+      "domains": [
+        "data",
+        "devices"
+      ],
+      "concerns": [
+        "trust",
+        "correctness",
+        "sovereignty"
+      ],
+      "actions": [
+        {
+          "area": "softanza",
+          "do": "weigh a list of losses for each writer of tables, graphs and diagrams, and a return trip test: write, read again, compare with the source",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-28",
+            "routed": "2026-12-28"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "pcbx.tools",
+          "url": "https://pcbx.tools/",
+          "by": "UAB DANNIE LT",
+          "read": "2026-12-28"
+        },
+        {
+          "title": "How pcbx.tools recognizes PCB formats and verifies conversions on real CAD tools",
+          "url": "https://pcbx.tools/guides/how-pcbx-recognizes-and-verifies-pcb-designs",
+          "by": "UAB DANNIE LT",
+          "read": "2026-12-28"
+        },
+        {
+          "title": "Conversion capabilities, the list read by programs",
+          "url": "https://pcbx.tools/capabilities.json",
+          "by": "UAB DANNIE LT",
+          "read": "2026-12-28"
+        },
+        {
+          "title": "Privacy",
+          "url": "https://pcbx.tools/privacy",
+          "by": "UAB DANNIE LT",
+          "read": "2026-12-28"
+        }
+      ],
+      "review_by": "2027-06-28",
+      "tags": [
+        "file-formats",
+        "conversion",
+        "round-trip",
+        "electronics",
+        "pcb",
+        "kicad",
+        "interoperability"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-28-pcbx-honest-list-of-losses.md"
+    },
+    {
       "id": "2026-12-28-testing-an-ai-code-reviewer",
       "date": "2026-12-28",
       "title": "Which AI finds the security holes? Show it the repaired code too",

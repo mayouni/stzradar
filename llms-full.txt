@@ -30,6 +30,33 @@ Sources:
 - Internal Model 2 Reinforcement Learning Safety Case, redacted version: https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf
 - Sharing a redacted safety case for our frontier reinforcement learning training run: https://openai.com/index/openai-safety-cases-update/
 
+## A converter for circuit boards that tells you what each conversion loses
+
+- id: 2026-12-28-pcbx-honest-list-of-losses
+- date: 2026-12-28
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-28-pcbx-honest-list-of-losses.md
+
+pcbx.tools, by a Lithuanian company, opens the design files of electronic circuit boards in the browser and converts them from 50 formats to 33. It is free, and it needs no installation. Its builders say they tested it on 200,000 projects found on the internet. Three of its ideas serve any software that reads and writes files: one precise model in the middle, a list of losses shown before the download, and a proof by return trip, where the result is opened in the other program, saved, read again and compared with the original. The post announces 1,650 routes; the service's own list marks 1,362 of them as available. Files travel to the company's server, so confidential boards deserve another way.
+
+For each reader:
+- user: Handy for an old board or a public project. Your file goes to a server for up to 7 days, and anyone who holds the link of your job can open it. Keep a client's confidential board on your own machine.
+- developer: When your program exports a file, say in the same breath what stays behind. Then read your own export again and compare it with the source.
+- maintainer: Softanza writes tables, graphs and diagrams in many formats. Each writer could carry its list of losses and its return trip test.
+- learner: Converting a file is like translating a text. Some words exist in one language only. A good translator tells you which ones.
+
+Proposed:
+- softanza: weigh a list of losses for each writer of tables, graphs and diagrams, and a return trip test: write, read again, compare with the source (routed)
+
+Sources:
+- pcbx.tools: https://pcbx.tools/
+- How pcbx.tools recognizes PCB formats and verifies conversions on real CAD tools: https://pcbx.tools/guides/how-pcbx-recognizes-and-verifies-pcb-designs
+- Conversion capabilities, the list read by programs: https://pcbx.tools/capabilities.json
+- Privacy: https://pcbx.tools/privacy
+
 ## Which AI finds the security holes? Show it the repaired code too
 
 - id: 2026-12-28-testing-an-ai-code-reviewer

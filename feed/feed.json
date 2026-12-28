@@ -27,6 +27,26 @@
       ]
     },
     {
+      "id": "2026-12-28-pcbx-honest-list-of-losses",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-28-pcbx-honest-list-of-losses.md",
+      "title": "A converter for circuit boards that tells you what each conversion loses",
+      "summary": "pcbx.tools, by a Lithuanian company, opens the design files of electronic circuit boards in the browser and converts them from 50 formats to 33. It is free, and it needs no installation. Its builders say they tested it on 200,000 projects found on the internet. Three of its ideas serve any software that reads and writes files: one precise model in the middle, a list of losses shown before the download, and a proof by return trip, where the result is opened in the other program, saved, read again and compared with the original. The post announces 1,650 routes; the service's own list marks 1,362 of them as available. Files travel to the company's server, so confidential boards deserve another way.",
+      "content_text": "pcbx.tools, by a Lithuanian company, opens the design files of electronic circuit boards in the browser and converts them from 50 formats to 33. It is free, and it needs no installation. Its builders say they tested it on 200,000 projects found on the internet. Three of its ideas serve any software that reads and writes files: one precise model in the middle, a list of losses shown before the download, and a proof by return trip, where the result is opened in the other program, saved, read again and compared with the original. The post announces 1,650 routes; the service's own list marks 1,362 of them as available. Files travel to the company's server, so confidential boards deserve another way.",
+      "date_published": "2026-12-28T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "file-formats",
+        "conversion",
+        "round-trip",
+        "electronics",
+        "pcb",
+        "kicad",
+        "interoperability"
+      ]
+    },
+    {
       "id": "2026-12-28-testing-an-ai-code-reviewer",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-28-testing-an-ai-code-reviewer.md",
       "title": "Which AI finds the security holes? Show it the repaired code too",
