@@ -65,6 +65,25 @@
       ]
     },
     {
+      "id": "2026-12-29-lidar-mapping-without-gpu",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-lidar-mapping-without-gpu.md",
+      "title": "Does a robot that maps its surroundings need a GPU? Look at the sensor and the method first",
+      "summary": "The robotics engineer Muhammad Hammad Ullah advises trying a Raspberry Pi 5 before buying a board with a graphics processor, when a robot finds its position with a laser scanner. The advice is sound for the light scanner in the post, which sends 200,000 points per second: the two methods named, FAST-LIO2 and DLIO, are written for an ordinary processor. A 2026 study adds the other half. With a scanner that sends 1.3 million points per second, on a stronger board, DLIO still handled 99.9% of the scans without a GPU, and FAST-LIO2 only 10.3%. The method and the sensor decide before the board does. For Softanza, the lesson is to state how often work arrives, and what share of it is finished, before choosing a machine.",
+      "content_text": "The robotics engineer Muhammad Hammad Ullah advises trying a Raspberry Pi 5 before buying a board with a graphics processor, when a robot finds its position with a laser scanner. The advice is sound for the light scanner in the post, which sends 200,000 points per second: the two methods named, FAST-LIO2 and DLIO, are written for an ordinary processor. A 2026 study adds the other half. With a scanner that sends 1.3 million points per second, on a stronger board, DLIO still handled 99.9% of the scans without a GPU, and FAST-LIO2 only 10.3%. The method and the sensor decide before the board does. For Softanza, the lesson is to state how often work arrives, and what share of it is finished, before choosing a machine.",
+      "date_published": "2026-12-29T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "lidar",
+        "raspberry-pi",
+        "embedded",
+        "measurement",
+        "real-time",
+        "gpu"
+      ]
+    },
+    {
       "id": "2026-12-29-nanogpu-learning-by-building",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-nanogpu-learning-by-building.md",
       "title": "nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory",

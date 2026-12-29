@@ -78,6 +78,30 @@ Proposed:
 Sources:
 - Stable-diffusion-from-scratch: the code, the measurements and the notes of each phase: https://github.com/01AbhiSingh/Stable-diffusion-from-scratch
 
+## Does a robot that maps its surroundings need a GPU? Look at the sensor and the method first
+
+- id: 2026-12-29-lidar-mapping-without-gpu
+- date: 2026-12-29
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-29-lidar-mapping-without-gpu.md
+
+The robotics engineer Muhammad Hammad Ullah advises trying a Raspberry Pi 5 before buying a board with a graphics processor, when a robot finds its position with a laser scanner. The advice is sound for the light scanner in the post, which sends 200,000 points per second: the two methods named, FAST-LIO2 and DLIO, are written for an ordinary processor. A 2026 study adds the other half. With a scanner that sends 1.3 million points per second, on a stronger board, DLIO still handled 99.9% of the scans without a GPU, and FAST-LIO2 only 10.3%. The method and the sensor decide before the board does. For Softanza, the lesson is to state how often work arrives, and what share of it is finished, before choosing a machine.
+
+For each reader:
+- developer: Before you buy a board, write three numbers: how often a piece of work arrives, how long the slowest pieces take, and what share is finished. An average time hides the pieces that were dropped.
+- learner: A graphics processor helps when the same simple calculation is made on a great many points. A method that chooses a few hundred useful points can run on an ordinary processor.
+- maintainer: When Softanza measures a small board, report the share of the work finished and the time under which 95% of it falls, beside the average.
+
+Sources:
+- FAST-LIO2: Fast Direct LiDAR-inertial Odometry: https://arxiv.org/abs/2107.06829
+- Direct LiDAR-Inertial Odometry: Lightweight LIO with Continuous-Time Motion Correction: https://arxiv.org/abs/2203.03749
+- Pelorus: Resource-Aware Lidar-Inertial Odometry: https://arxiv.org/abs/2611.22850
+- Mid-360 specifications: https://www.livoxtech.com/mid-360/specs
+- LiDAR odometry-based flight with a Raspberry Pi 5: https://lnkd.in/p/dmxutv8u
+
 ## nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory
 
 - id: 2026-12-29-nanogpu-learning-by-building

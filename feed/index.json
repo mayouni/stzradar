@@ -235,6 +235,85 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-joined-gpu-kernels-diffusion.md"
     },
     {
+      "id": "2026-12-29-lidar-mapping-without-gpu",
+      "date": "2026-12-29",
+      "title": "Does a robot that maps its surroundings need a GPU? Look at the sensor and the method first",
+      "kind": "practice",
+      "summary": "The robotics engineer Muhammad Hammad Ullah advises trying a Raspberry Pi 5 before buying a board with a graphics processor, when a robot finds its position with a laser scanner. The advice is sound for the light scanner in the post, which sends 200,000 points per second: the two methods named, FAST-LIO2 and DLIO, are written for an ordinary processor. A 2026 study adds the other half. With a scanner that sends 1.3 million points per second, on a stronger board, DLIO still handled 99.9% of the scans without a GPU, and FAST-LIO2 only 10.3%. The method and the sensor decide before the board does. For Softanza, the lesson is to state how often work arrives, and what share of it is finished, before choosing a machine.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "learner",
+        "maintainer"
+      ],
+      "notice": {
+        "developer": "Before you buy a board, write three numbers: how often a piece of work arrives, how long the slowest pieces take, and what share is finished. An average time hides the pieces that were dropped.",
+        "learner": "A graphics processor helps when the same simple calculation is made on a great many points. A method that chooses a few hundred useful points can run on an ordinary processor.",
+        "maintainer": "When Softanza measures a small board, report the share of the work finished and the time under which 95% of it falls, beside the average."
+      },
+      "areas": [
+        "harobanda-edge",
+        "softanza",
+        "zindara"
+      ],
+      "domains": [
+        "devices",
+        "learning"
+      ],
+      "concerns": [
+        "speed",
+        "cost",
+        "correctness"
+      ],
+      "actions": [],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "FAST-LIO2: Fast Direct LiDAR-inertial Odometry",
+          "url": "https://arxiv.org/abs/2107.06829",
+          "by": "Wei Xu and co-authors",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "Direct LiDAR-Inertial Odometry: Lightweight LIO with Continuous-Time Motion Correction",
+          "url": "https://arxiv.org/abs/2203.03749",
+          "by": "Kenny Chen, Ryan Nemiroff, Brett T. Lopez",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "Pelorus: Resource-Aware Lidar-Inertial Odometry",
+          "url": "https://arxiv.org/abs/2611.22850",
+          "by": "Charlotte Sieh and Mario Porrmann",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "Mid-360 specifications",
+          "url": "https://www.livoxtech.com/mid-360/specs",
+          "by": "Livox",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "LiDAR odometry-based flight with a Raspberry Pi 5",
+          "url": "https://lnkd.in/p/dmxutv8u",
+          "by": "Muhammad Hammad Ullah",
+          "read": "2026-12-29"
+        }
+      ],
+      "review_by": "2027-06-29",
+      "tags": [
+        "lidar",
+        "raspberry-pi",
+        "embedded",
+        "measurement",
+        "real-time",
+        "gpu"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-lidar-mapping-without-gpu.md"
+    },
+    {
       "id": "2026-12-29-nanogpu-learning-by-building",
       "date": "2026-12-29",
       "title": "nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory",
