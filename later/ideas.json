@@ -674,6 +674,63 @@
       "state": "kept",
       "since": "2026-12-29",
       "look_by": "2027-06-29"
+    },
+    {
+      "id": "solver-made-for-one-plan",
+      "idea": "A small solver is built for one kind of plan that is solved every day, and a general solver stays beside it as its judge.",
+      "for": [
+        "softanza",
+        "foundry"
+      ],
+      "when": "A customer solves the same kind of plan every day and waits for the answer.",
+      "signs": [
+        "planning problem",
+        "daily plan",
+        "schedule optimisation",
+        "optimal plan"
+      ],
+      "from": "2026-12-29-agentic-solver-problem-structure",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "start-from-the-last-plan",
+      "idea": "A machine that plans again many times each second starts from the plan it had a moment ago.",
+      "for": [
+        "harobanda-edge",
+        "harobanda"
+      ],
+      "when": "A Softanza program guides a moving machine, or repeats the same plan with slightly changed numbers.",
+      "signs": [
+        "moving machine",
+        "control loop",
+        "replan",
+        "trajectory"
+      ],
+      "from": "2026-12-29-agentic-solver-problem-structure",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "speed-explained-by-structure",
+      "idea": "An agent that makes code faster says which structure gives the gain, replaces special cases by one rule, and is measured on cases kept aside.",
+      "for": [
+        "agents",
+        "testoor"
+      ],
+      "when": "An agent is asked to make a program faster against a benchmark.",
+      "signs": [
+        "make it faster",
+        "faster on the benchmark",
+        "optimise the code",
+        "performance agent"
+      ],
+      "from": "2026-12-29-agentic-solver-problem-structure",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
     }
   ],
   "nothing_kept": []
