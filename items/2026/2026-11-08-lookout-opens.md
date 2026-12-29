@@ -35,7 +35,7 @@
     {
       "area": "stzlib",
       "do": "propose a command that reads this feed and selects the notices for its user's audience and level",
-      "state": "routed", "dates": { "proposed": "2026-11-08", "routed": "2026-12-29" }
+      "state": "routed", "dates": { "proposed": "2026-11-08", "routed": "2026-11-08" }
     }
   ],
   "status": "done",
