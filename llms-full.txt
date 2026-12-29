@@ -55,6 +55,29 @@ Sources:
 - Django4Shell : exécution de code à distance via le RasterField de GeoDjango: https://defensy.io/2026/12/03/django4shell-cve-2026-124827-rce-geodjango-rasterfield/
 - Django security releases issued: 6.1.4, 6.0.11 and 5.2.20: https://www.djangoproject.com/weblog/2026/dec/02/security-releases/
 
+## Joining small GPU programs: a diffusion sampler written three times, and the honest 7%
+
+- id: 2026-12-29-joined-gpu-kernels-diffusion
+- date: 2026-12-29
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-29-joined-gpu-kernels-diffusion.md
+
+The engineer Abhishek Singh wrote the same image generator three times: in plain PyTorch, in PyTorch with shorter numbers, and in C++ with hand-written GPU programs. One step falls from 12.8 to 4.65 milliseconds, 2.8 times faster. The author then gave PyTorch's automatic compiler the same improvements, and it reached 4.96: the hand-written version keeps a lead of 7%. Two lessons remain. Measure where the time goes before writing anything: the first hand-written program saved 1%, because it replaced a part that took almost no time. Then join small programs that follow each other, so that the data crosses the memory once. Radar tried this on Softanza's GPU tools: four small steps joined into one ran 3.8 times faster on 4 million numbers, with exactly the same results.
+
+For each reader:
+- developer: Before writing a GPU program by hand, measure the share of each part, then give the automatic compiler the same data layout and the same number format. What remains between the two is the true value of your work.
+- learner: On a GPU, simple arithmetic is cheap and moving the data is expensive. Four passes over the same numbers cost almost four times one pass, even when each pass does very little.
+- maintainer: Softanza already sends several GPU programs in one launch. Joining those that treat each number alone is the next gain, and its checker can prove that the joined program gives the same answer.
+
+Proposed:
+- stzlib.gpu: Offer a way to join a chain of kernels that treat each element alone into one kernel, and prove it equal to the chain with the existing checker. (routed)
+
+Sources:
+- Stable-diffusion-from-scratch: the code, the measurements and the notes of each phase: https://github.com/01AbhiSingh/Stable-diffusion-from-scratch
+
 ## nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory
 
 - id: 2026-12-29-nanogpu-learning-by-building

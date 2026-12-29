@@ -170,6 +170,71 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-defensy-finding-proved-and-signed.md"
     },
     {
+      "id": "2026-12-29-joined-gpu-kernels-diffusion",
+      "date": "2026-12-29",
+      "title": "Joining small GPU programs: a diffusion sampler written three times, and the honest 7%",
+      "kind": "practice",
+      "summary": "The engineer Abhishek Singh wrote the same image generator three times: in plain PyTorch, in PyTorch with shorter numbers, and in C++ with hand-written GPU programs. One step falls from 12.8 to 4.65 milliseconds, 2.8 times faster. The author then gave PyTorch's automatic compiler the same improvements, and it reached 4.96: the hand-written version keeps a lead of 7%. Two lessons remain. Measure where the time goes before writing anything: the first hand-written program saved 1%, because it replaced a part that took almost no time. Then join small programs that follow each other, so that the data crosses the memory once. Radar tried this on Softanza's GPU tools: four small steps joined into one ran 3.8 times faster on 4 million numbers, with exactly the same results.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "learner",
+        "maintainer"
+      ],
+      "notice": {
+        "developer": "Before writing a GPU program by hand, measure the share of each part, then give the automatic compiler the same data layout and the same number format. What remains between the two is the true value of your work.",
+        "learner": "On a GPU, simple arithmetic is cheap and moving the data is expensive. Four passes over the same numbers cost almost four times one pass, even when each pass does very little.",
+        "maintainer": "Softanza already sends several GPU programs in one launch. Joining those that treat each number alone is the next gain, and its checker can prove that the joined program gives the same answer."
+      },
+      "areas": [
+        "gpu",
+        "softanza",
+        "zindara"
+      ],
+      "domains": [
+        "code",
+        "models",
+        "learning"
+      ],
+      "concerns": [
+        "speed",
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.gpu",
+          "do": "Offer a way to join a chain of kernels that treat each element alone into one kernel, and prove it equal to the chain with the existing checker.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-29",
+            "routed": "2026-12-29"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Stable-diffusion-from-scratch: the code, the measurements and the notes of each phase",
+          "url": "https://github.com/01AbhiSingh/Stable-diffusion-from-scratch",
+          "by": "Abhishek Singh",
+          "read": "2026-12-29"
+        }
+      ],
+      "review_by": "2027-06-29",
+      "tags": [
+        "gpu",
+        "kernels",
+        "kernel-fusion",
+        "diffusion",
+        "measurement",
+        "torch-compile"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-joined-gpu-kernels-diffusion.md"
+    },
+    {
       "id": "2026-12-29-nanogpu-learning-by-building",
       "date": "2026-12-29",
       "title": "nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory",
