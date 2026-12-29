@@ -46,6 +46,24 @@
       ]
     },
     {
+      "id": "2026-12-29-artex-page-gives-orders",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-artex-page-gives-orders.md",
+      "title": "When the page an agent reads gives it orders: the Artex case",
+      "summary": "Artex is an open-source tool in which AI agents test the security of a site by themselves. Endor Labs, a security company, placed one sentence on a test page, and an agent ran the command it contained. The protection against such sentences was switched on. The command could then read another client's password, and leave a program that started during a later job. The lesson: a warning given to the model helps, and only a closed room protects. The room must also be emptied between two jobs.",
+      "content_text": "Artex is an open-source tool in which AI agents test the security of a site by themselves. Endor Labs, a security company, placed one sentence on a test page, and an agent ran the command it contained. The protection against such sentences was switched on. The command could then read another client's password, and leave a program that started during a later job. The lesson: a warning given to the model helps, and only a closed room protects. The room must also be emptied between two jobs.",
+      "date_published": "2026-12-29T00:00:00Z",
+      "tags": [
+        "security",
+        "defend",
+        "action",
+        "prompt-injection",
+        "agents",
+        "isolation",
+        "pentest",
+        "artex"
+      ]
+    },
+    {
       "id": "2026-12-29-berkeley-humanoid-lite",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-berkeley-humanoid-lite.md",
       "title": "Berkeley Humanoid Lite: a walking robot with printed gears, for less than 5,000 dollars",

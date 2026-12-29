@@ -788,6 +788,26 @@
       "state": "kept",
       "since": "2026-12-29",
       "look_by": "2027-06-29"
+    },
+    {
+      "id": "one-room-for-each-job",
+      "idea": "An agent that works for several clients receives fresh folders for each job; they are emptied at the end, and what must be kept leaves by a named door.",
+      "for": [
+        "agents",
+        "haroserv",
+        "harobanda"
+      ],
+      "when": "One Softanza service runs agents for more than one client.",
+      "signs": [
+        "several clients",
+        "multi-tenant",
+        "shared folder",
+        "home folder"
+      ],
+      "from": "2026-12-29-artex-page-gives-orders",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
     }
   ],
   "nothing_kept": []
