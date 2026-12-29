@@ -557,6 +557,89 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-lidar-mapping-without-gpu.md"
     },
     {
+      "id": "2026-12-29-memor-one-memory-many-questions",
+      "date": "2026-12-29",
+      "title": "Memor: one memory of a place, and many questions asked of it",
+      "kind": "release",
+      "summary": "Meta and Carnegie Mellon University publish Memor, a vision model that reads the pictures of a place once and keeps the result as a memory. Small separate programs then ask this memory for a 3D map, the movement of people, the place of an object described in words, or a path. The large part, with 6 billion parameters, never changes when a new task is added. Two habits are worth taking today: do the costly reading once for all the questions, and keep what was seen, so that an earlier answer can be corrected when more is known.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "learner",
+        "maintainer"
+      ],
+      "notice": {
+        "developer": "When several questions concern the same picture or document, do the costly reading once, keep its result, and let each question use it. Identify the kept result by the content itself, so that a changed picture is read again.",
+        "learner": "A memory of a place has two costs: building it and asking it. In Memor's navigation test, building took about one second, and choosing a path 0.16 second.",
+        "maintainer": "Read the licence before a trial. The code and the model are for non-commercial research. The authors announce the MIT licence for the code in early 2027, and keep the present licence for the model."
+      },
+      "areas": [
+        "stzlib.intelligence",
+        "foundry",
+        "aicha"
+      ],
+      "domains": [
+        "models",
+        "devices"
+      ],
+      "concerns": [
+        "speed",
+        "correctness",
+        "cost"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "keep the reading of a picture between two questions, as is done for the object at a point, and give each question only its own work",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-29",
+            "routed": "2026-12-29"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+          "url": "https://arxiv.org/abs/2612.38632",
+          "by": "Nikhil Keetha, Yuchen Zhang and others, Meta and Carnegie Mellon University",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "Project page, with its supplement and films",
+          "url": "https://facebookresearch.github.io/memor/",
+          "by": "Meta and Carnegie Mellon University",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "memor, the repository, with its licence",
+          "url": "https://github.com/facebookresearch/memor",
+          "by": "Meta",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "The model's card and files",
+          "url": "https://huggingface.co/facebook/memor",
+          "by": "Meta",
+          "read": "2026-12-29"
+        }
+      ],
+      "review_by": "2027-06-29",
+      "tags": [
+        "vision",
+        "memory",
+        "3d",
+        "navigation",
+        "robotics",
+        "licence"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-memor-one-memory-many-questions.md"
+    },
+    {
       "id": "2026-12-29-nanogpu-learning-by-building",
       "date": "2026-12-29",
       "title": "nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory",

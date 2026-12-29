@@ -769,6 +769,25 @@
       "state": "kept",
       "since": "2026-12-29",
       "look_by": "2027-06-29"
+    },
+    {
+      "id": "old-answer-asked-again",
+      "idea": "An answer keeps the date and the facts it was made with; when new facts arrive, the answers that used the same subject are asked again, from what was seen and not from what was concluded.",
+      "for": [
+        "aicha",
+        "agents"
+      ],
+      "when": "An assistant keeps a memory for weeks and gives answers that others build on.",
+      "signs": [
+        "stale answer",
+        "outdated answer",
+        "answer again",
+        "memory grows"
+      ],
+      "from": "2026-12-29-memor-one-memory-many-questions",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
     }
   ],
   "nothing_kept": []

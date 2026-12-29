@@ -141,6 +141,25 @@
       ]
     },
     {
+      "id": "2026-12-29-memor-one-memory-many-questions",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-memor-one-memory-many-questions.md",
+      "title": "Memor: one memory of a place, and many questions asked of it",
+      "summary": "Meta and Carnegie Mellon University publish Memor, a vision model that reads the pictures of a place once and keeps the result as a memory. Small separate programs then ask this memory for a 3D map, the movement of people, the place of an object described in words, or a path. The large part, with 6 billion parameters, never changes when a new task is added. Two habits are worth taking today: do the costly reading once for all the questions, and keep what was seen, so that an earlier answer can be corrected when more is known.",
+      "content_text": "Meta and Carnegie Mellon University publish Memor, a vision model that reads the pictures of a place once and keeps the result as a memory. Small separate programs then ask this memory for a 3D map, the movement of people, the place of an object described in words, or a path. The large part, with 6 billion parameters, never changes when a new task is added. Two habits are worth taking today: do the costly reading once for all the questions, and keep what was seen, so that an earlier answer can be corrected when more is known.",
+      "date_published": "2026-12-29T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "vision",
+        "memory",
+        "3d",
+        "navigation",
+        "robotics",
+        "licence"
+      ]
+    },
+    {
       "id": "2026-12-29-nanogpu-learning-by-building",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-nanogpu-learning-by-building.md",
       "title": "nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory",

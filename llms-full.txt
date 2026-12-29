@@ -179,6 +179,32 @@ Sources:
 - Mid-360 specifications: https://www.livoxtech.com/mid-360/specs
 - LiDAR odometry-based flight with a Raspberry Pi 5: https://lnkd.in/p/dmxutv8u
 
+## Memor: one memory of a place, and many questions asked of it
+
+- id: 2026-12-29-memor-one-memory-many-questions
+- date: 2026-12-29
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-29-memor-one-memory-many-questions.md
+
+Meta and Carnegie Mellon University publish Memor, a vision model that reads the pictures of a place once and keeps the result as a memory. Small separate programs then ask this memory for a 3D map, the movement of people, the place of an object described in words, or a path. The large part, with 6 billion parameters, never changes when a new task is added. Two habits are worth taking today: do the costly reading once for all the questions, and keep what was seen, so that an earlier answer can be corrected when more is known.
+
+For each reader:
+- developer: When several questions concern the same picture or document, do the costly reading once, keep its result, and let each question use it. Identify the kept result by the content itself, so that a changed picture is read again.
+- learner: A memory of a place has two costs: building it and asking it. In Memor's navigation test, building took about one second, and choosing a path 0.16 second.
+- maintainer: Read the licence before a trial. The code and the model are for non-commercial research. The authors announce the MIT licence for the code in early 2027, and keep the present licence for the model.
+
+Proposed:
+- stzlib.intelligence: keep the reading of a picture between two questions, as is done for the object at a point, and give each question only its own work (routed)
+
+Sources:
+- Memor: Scaling Flexible Memory Decoding for Spatial Intelligence: https://arxiv.org/abs/2612.38632
+- Project page, with its supplement and films: https://facebookresearch.github.io/memor/
+- memor, the repository, with its licence: https://github.com/facebookresearch/memor
+- The model's card and files: https://huggingface.co/facebook/memor
+
 ## nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory
 
 - id: 2026-12-29-nanogpu-learning-by-building
