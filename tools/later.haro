@@ -67,6 +67,7 @@ func Root
         end
     end
     if nEnd > 1 return Left(tMe, nEnd - 1) end
+    if nMarks = 0 and FExists("../later/ideas.json") return ".." end
     return CurrentDir()
 end
 func Line(tT)
