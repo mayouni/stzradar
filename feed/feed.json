@@ -122,6 +122,25 @@
       ]
     },
     {
+      "id": "2026-12-29-torchcad-named-faces",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-torchcad-named-faces.md",
+      "title": "TorchCAD: a drawing tool that can say how far a part must move",
+      "summary": "Three researchers at ETH Zurich published TorchCAD 0.1.0, open software for describing mechanical parts as text. It brings two ideas together. Every face keeps the name it had in the description, even when a dimension changes, so a rule such as 'the bottom of the cap touches the top of the plate' stays true to its subject. And each check gives a direction as well as an answer: how much is wrong, and which way to move to repair it. Radar tried the second idea with Softanza's own function tool: a part that had to move away from its neighbour found its place in one step, where trying and checking took fifteen. This is a first version, described in a paper that awaits review by other researchers.",
+      "content_text": "Three researchers at ETH Zurich published TorchCAD 0.1.0, open software for describing mechanical parts as text. It brings two ideas together. Every face keeps the name it had in the description, even when a dimension changes, so a rule such as 'the bottom of the cap touches the top of the plate' stays true to its subject. And each check gives a direction as well as an answer: how much is wrong, and which way to move to repair it. Radar tried the second idea with Softanza's own function tool: a part that had to move away from its neighbour found its place in one step, where trying and checking took fifteen. This is a first version, described in a paper that awaits review by other researchers.",
+      "date_published": "2026-12-29T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "info",
+        "cad",
+        "geometry",
+        "gradient",
+        "named-faces",
+        "declarative",
+        "agents"
+      ]
+    },
+    {
       "id": "2026-12-29-tunisia-medical-ai-index",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-tunisia-medical-ai-index.md",
       "title": "Medical AI from Tunisia: twenty researchers, and a study that shows how to read a small test",

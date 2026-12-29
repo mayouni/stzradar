@@ -154,6 +154,28 @@ Sources:
 - Open Universal Arabic ASR Leaderboard: https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard
 - cohere-transcribe-2.0-nano (model card): https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
 
+## TorchCAD: a drawing tool that can say how far a part must move
+
+- id: 2026-12-29-torchcad-named-faces
+- date: 2026-12-29
+- level: info
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-29-torchcad-named-faces.md
+
+Three researchers at ETH Zurich published TorchCAD 0.1.0, open software for describing mechanical parts as text. It brings two ideas together. Every face keeps the name it had in the description, even when a dimension changes, so a rule such as 'the bottom of the cap touches the top of the plate' stays true to its subject. And each check gives a direction as well as an answer: how much is wrong, and which way to move to repair it. Radar tried the second idea with Softanza's own function tool: a part that had to move away from its neighbour found its place in one step, where trying and checking took fifteen. This is a first version, described in a paper that awaits review by other researchers.
+
+For each reader:
+- developer: When a check fails, return how much it failed and in which direction, beside yes or no. A person, a program or an agent can then repair it without guessing.
+- learner: A gradient is the answer to a simple question: if I move this a little, does the error grow or shrink, and how fast? With it, a computer can walk toward a solution.
+- maintainer: Tie a rule to the name a thing has in its description, never to its number in a list. The number changes when the design changes.
+
+Sources:
+- TorchCAD: A Differentiable Implicit Geometry Kernel: https://arxiv.org/abs/2612.37246
+- TorchCAD, the repository: https://github.com/IDEALLab/TorchCAD
+- TorchCAD, the documentation: https://torchcad.ideal.ethz.ch/
+
 ## Medical AI from Tunisia: twenty researchers, and a study that shows how to read a small test
 
 - id: 2026-12-29-tunisia-medical-ai-index

@@ -481,6 +481,73 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-nawah-small-arabic-asr.md"
     },
     {
+      "id": "2026-12-29-torchcad-named-faces",
+      "date": "2026-12-29",
+      "title": "TorchCAD: a drawing tool that can say how far a part must move",
+      "kind": "release",
+      "summary": "Three researchers at ETH Zurich published TorchCAD 0.1.0, open software for describing mechanical parts as text. It brings two ideas together. Every face keeps the name it had in the description, even when a dimension changes, so a rule such as 'the bottom of the cap touches the top of the plate' stays true to its subject. And each check gives a direction as well as an answer: how much is wrong, and which way to move to repair it. Radar tried the second idea with Softanza's own function tool: a part that had to move away from its neighbour found its place in one step, where trying and checking took fifteen. This is a first version, described in a paper that awaits review by other researchers.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "developer",
+        "learner",
+        "maintainer"
+      ],
+      "notice": {
+        "developer": "When a check fails, return how much it failed and in which direction, beside yes or no. A person, a program or an agent can then repair it without guessing.",
+        "learner": "A gradient is the answer to a simple question: if I move this a little, does the error grow or shrink, and how fast? With it, a computer can walk toward a solution.",
+        "maintainer": "Tie a rule to the name a thing has in its description, never to its number in a list. The number changes when the design changes."
+      },
+      "areas": [
+        "softanza",
+        "agents",
+        "zindara"
+      ],
+      "domains": [
+        "code",
+        "devices",
+        "learning"
+      ],
+      "concerns": [
+        "correctness",
+        "clarity"
+      ],
+      "actions": [],
+      "status": "analysed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "TorchCAD: A Differentiable Implicit Geometry Kernel",
+          "url": "https://arxiv.org/abs/2612.37246",
+          "by": "Tim Aebersold, Gerhard Bräunlich, Mark Fuge",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "TorchCAD, the repository",
+          "url": "https://github.com/IDEALLab/TorchCAD",
+          "by": "IDEALLab, ETH Zurich",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "TorchCAD, the documentation",
+          "url": "https://torchcad.ideal.ethz.ch/",
+          "by": "IDEALLab, ETH Zurich",
+          "read": "2026-12-29"
+        }
+      ],
+      "review_by": "2027-06-29",
+      "tags": [
+        "cad",
+        "geometry",
+        "gradient",
+        "named-faces",
+        "declarative",
+        "agents"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-torchcad-named-faces.md"
+    },
+    {
       "id": "2026-12-29-tunisia-medical-ai-index",
       "date": "2026-12-29",
       "title": "Medical AI from Tunisia: twenty researchers, and a study that shows how to read a small test",
