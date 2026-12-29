@@ -65,6 +65,24 @@
       ]
     },
     {
+      "id": "2026-12-29-langextract-facts-with-their-place",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-langextract-facts-with-their-place.md",
+      "title": "LangExtract: facts taken from a text, each with its place, and why the kind of match matters",
+      "summary": "LangExtract is an open Python library, published by Google engineers, that asks a language model to take facts out of free text: a medicine and its dose, a complaint, a name. The user gives a description and a few examples. Its best idea is that a program, after the model, looks for each fact in the source and records where it stands. The program accepts three kinds of place: exact, partial and approximate. Radar read that rule in version 1.7.3 and rewrote it in a short Haro program. A dose of 250 mg taken from a text that says 500 mg still receives a place, marked partial. So a place alone is a help for a reader, and an exact match is the proof that the words were copied.",
+      "content_text": "LangExtract is an open Python library, published by Google engineers, that asks a language model to take facts out of free text: a medicine and its dose, a complaint, a name. The user gives a description and a few examples. Its best idea is that a program, after the model, looks for each fact in the source and records where it stands. The program accepts three kinds of place: exact, partial and approximate. Radar read that rule in version 1.7.3 and rewrote it in a short Haro program. A dose of 250 mg taken from a text that says 500 mg still receives a place, marked partial. So a place alone is a help for a reader, and an exact match is the proof that the words were copied.",
+      "date_published": "2026-12-29T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "extraction",
+        "structured-output",
+        "evidence",
+        "knowledge-graph",
+        "documents"
+      ]
+    },
+    {
       "id": "2026-12-29-lidar-mapping-without-gpu",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-lidar-mapping-without-gpu.md",
       "title": "Does a robot that maps its surroundings need a GPU? Look at the sensor and the method first",

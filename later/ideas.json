@@ -559,6 +559,44 @@
       "state": "kept",
       "since": "2026-12-29",
       "look_by": "2027-06-27"
+    },
+    {
+      "id": "fact-keeps-its-characters",
+      "idea": "Each fact taken from a document keeps the document's name and the characters it came from; when the document changes, only the facts from the changed characters are read again.",
+      "for": [
+        "aicha",
+        "harobase"
+      ],
+      "when": "Aicha or HaroBase starts to fill a knowledge graph from documents.",
+      "signs": [
+        "facts from documents",
+        "knowledge graph from",
+        "extract facts",
+        "document changes"
+      ],
+      "from": "2026-12-29-langextract-facts-with-their-place",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "read-long-text-twice",
+      "idea": "A long document is cut into pieces and read more than once, and the facts gained by the second reading are counted against its cost.",
+      "for": [
+        "softanza",
+        "foundry"
+      ],
+      "when": "A Softanza flow first takes facts out of a document longer than its model can read at once.",
+      "signs": [
+        "long document",
+        "chunk",
+        "second pass",
+        "extraction pass"
+      ],
+      "from": "2026-12-29-langextract-facts-with-their-place",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
     }
   ],
   "nothing_kept": []
