@@ -560,7 +560,7 @@
       "date": "2026-12-29",
       "title": "Netflix cut a machine learning job from nine hours to one by measuring the waiting first",
       "kind": "practice",
-      "summary": "For each episode, Netflix runs several models to choose pictures for its artwork. An episode of 45 to 60 minutes took about nine hours in the usual case and almost 25 hours in the slowest cases. Before changing any model, the team measured where the time went: the calculation was 39% of it. The rest was bringing the video in, waiting for one job to end before the next could start, and finding a free machine. The new system lets pieces of video flow through reading, preparation and model at the same time, and keeps small tasks away from the graphics cards. The time fell to about one hour, and to 1 hour 18 minutes in the slow cases. The lesson fits any program made of steps: measure the share of real work before buying a faster machine or changing a model.",
+      "summary": "For each episode, Netflix runs several models to choose pictures for its artwork. An episode of 45 to 60 minutes took about nine hours in the usual case and almost 25 hours in the slowest cases. Before changing any model, the team measured where the time went: the calculation was 39% of it. The rest was bringing the video in, waiting for one job to end before the next could start, and finding a free machine. The new system keeps the same models. It lets the video flow through reading, preparation and model at the same time, reuses results already computed, and answers every request. The time fell to about one hour, and to 1 hour 18 minutes in the slow cases; a later rewrite brought the usual time to about 20 minutes. The lesson fits any program made of steps: measure the share of real work before buying a faster machine or changing a model.",
       "stance": "learn",
       "relevance": "high",
       "level": "advice",
@@ -591,7 +591,7 @@
       "actions": [
         {
           "area": "stzlib.intelligence",
-          "do": "let a flow of models report its total time in three parts, loading, work and waiting, and let it take a list of documents stage by stage, so that each model is loaded once for the whole list",
+          "do": "let a flow of models report its total time in three parts, loading, work and waiting, and let it take a list of documents stage by stage, so that each model is loaded once for the whole list; keep results on disk under a key that includes the fingerprint of the model file",
           "state": "routed",
           "dates": {
             "proposed": "2026-12-29",
@@ -600,12 +600,12 @@
         }
       ],
       "status": "routed",
-      "confidence": "claimed",
+      "confidence": "read",
       "sources": [
         {
           "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
           "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4",
-          "by": "Netflix Technology Blog",
+          "by": "Dewang Sultania, Harry Singh, Victor Chiapaikeo, Obi-Ike Nwoke, Benjamin Klein, Netflix",
           "read": "2026-12-29"
         },
         {

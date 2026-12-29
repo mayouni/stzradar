@@ -600,7 +600,7 @@
     },
     {
       "id": "pieces-flow-with-a-small-queue",
-      "idea": "Reading, preparing and recognising run at the same time on successive pieces, with a small fixed number of pieces waiting between two steps, so that memory stays bounded and the model stays busy.",
+      "idea": "Reading, preparing and recognising run at the same time on successive pieces, with a small fixed number of pieces waiting between two steps, so that memory stays bounded and the model stays busy; the picture is prepared inside the model's step and dropped before the result is passed on.",
       "for": [
         "harobanda-edge",
         "foundry"
@@ -630,6 +630,45 @@
         "service level",
         "sla",
         "p95"
+      ],
+      "from": "2026-12-29-netflix-nine-hours-to-one",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "one-running-one-waiting",
+      "idea": "For the same subject, one run works and one request waits; a new request replaces the waiting one only when it covers more, the run at work finishes, and a replaced caller is told.",
+      "for": [
+        "agents",
+        "haroserv"
+      ],
+      "when": "An agent or a service receives repeated requests about the same subject while it is still working.",
+      "signs": [
+        "repeated request",
+        "duplicate request",
+        "queue of requests",
+        "job queue"
+      ],
+      "from": "2026-12-29-netflix-nine-hours-to-one",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "every-request-one-ending",
+      "idea": "Every request ends in exactly one of three answers, succeeded, failed or cancelled, and a separate check sends the failure when the work itself has crashed.",
+      "for": [
+        "agents",
+        "haroserv",
+        "harobanda"
+      ],
+      "when": "A Softanza service or agent first works on a request after its caller has gone on.",
+      "signs": [
+        "asynchronous",
+        "background job",
+        "long-running",
+        "callback"
       ],
       "from": "2026-12-29-netflix-nine-hours-to-one",
       "state": "kept",
