@@ -2,6 +2,33 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## In Tunis, Defensy lets AI agents search for security flaws, and a person confirms and signs each one
+
+- id: 2026-12-29-defensy-finding-proved-and-signed
+- date: 2026-12-29
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-29-defensy-finding-proved-and-signed.md
+
+Defensy, a cybersecurity company founded in 2021 and based in Tunis and Sfax, presented IGIDER STRIKE to more than forty people on December 15, 2026. AI agents look for the flaws of a system and try to prove them. A specialist then confirms, rejects or passes on each result, and signs the report. After the repair, a new test checks that the flaw is closed. The lesson for any software team is the life of a finding: proved, judged by a named person, repaired, then tested again. The company also explains, with a flaw of the Django web framework, how an ordinary form can lead to a library that writes files.
+
+For each reader:
+- maintainer: Keep with each security finding its proof, the person who judged it, and the test that shows the repair holds.
+- developer: If you use Django with maps and a RasterField, install 6.1.4, 6.0.11 or 5.2.20, even if you already updated in August.
+- user: A voice can be imitated. For any request for money, call the person back on a number you already know.
+- learner: A scanner says that a door may be open. A security test shows it, with permission, and then checks that the new lock works.
+
+Proposed:
+- stzlib.security: weigh a longer life for a finding: its proof, a verdict with a name, and the result of the test after the repair (routed)
+
+Sources:
+- CHECKMATE : l'IA change les règles de l'attaque, IGIDER STRIKE entre en jeu: https://defensy.io/2026/12/23/checkmate-2026-igider-strike/
+- IGIDER STRIKE: https://defensy.io/plateforme/igider-strike/
+- Django4Shell : exécution de code à distance via le RasterField de GeoDjango: https://defensy.io/2026/12/03/django4shell-cve-2026-124827-rce-geodjango-rasterfield/
+- Django security releases issued: 6.1.4, 6.0.11 and 5.2.20: https://www.djangoproject.com/weblog/2026/dec/02/security-releases/
+
 ## nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory
 
 - id: 2026-12-29-nanogpu-learning-by-building

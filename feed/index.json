@@ -6,6 +6,90 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2026-12-29-defensy-finding-proved-and-signed",
+      "date": "2026-12-29",
+      "title": "In Tunis, Defensy lets AI agents search for security flaws, and a person confirms and signs each one",
+      "kind": "practice",
+      "summary": "Defensy, a cybersecurity company founded in 2021 and based in Tunis and Sfax, presented IGIDER STRIKE to more than forty people on December 15, 2026. AI agents look for the flaws of a system and try to prove them. A specialist then confirms, rejects or passes on each result, and signs the report. After the repair, a new test checks that the flaw is closed. The lesson for any software team is the life of a finding: proved, judged by a named person, repaired, then tested again. The company also explains, with a flaw of the Django web framework, how an ordinary form can lead to a library that writes files.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "maintainer",
+        "developer",
+        "user",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Keep with each security finding its proof, the person who judged it, and the test that shows the repair holds.",
+        "developer": "If you use Django with maps and a RasterField, install 6.1.4, 6.0.11 or 5.2.20, even if you already updated in August.",
+        "user": "A voice can be imitated. For any request for money, call the person back on a number you already know.",
+        "learner": "A scanner says that a door may be open. A security test shows it, with permission, and then checks that the new lock works."
+      },
+      "areas": [
+        "softanza",
+        "testoor",
+        "takamba"
+      ],
+      "domains": [
+        "security",
+        "agents"
+      ],
+      "concerns": [
+        "trust",
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.security",
+          "do": "weigh a longer life for a finding: its proof, a verdict with a name, and the result of the test after the repair",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-29",
+            "routed": "2026-12-29"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "CHECKMATE : l'IA change les règles de l'attaque, IGIDER STRIKE entre en jeu",
+          "url": "https://defensy.io/2026/12/23/checkmate-2026-igider-strike/",
+          "by": "Defensy",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "IGIDER STRIKE",
+          "url": "https://defensy.io/plateforme/igider-strike/",
+          "by": "Defensy",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "Django4Shell : exécution de code à distance via le RasterField de GeoDjango",
+          "url": "https://defensy.io/2026/12/03/django4shell-cve-2026-124827-rce-geodjango-rasterfield/",
+          "by": "Defensy",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "Django security releases issued: 6.1.4, 6.0.11 and 5.2.20",
+          "url": "https://www.djangoproject.com/weblog/2026/dec/02/security-releases/",
+          "by": "Django",
+          "read": "2026-12-29"
+        }
+      ],
+      "review_by": "2027-06-29",
+      "tags": [
+        "pentest",
+        "security-testing",
+        "human-review",
+        "django",
+        "tunisia",
+        "agents"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-defensy-finding-proved-and-signed.md"
+    },
+    {
       "id": "2026-12-29-nanogpu-learning-by-building",
       "date": "2026-12-29",
       "title": "nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory",

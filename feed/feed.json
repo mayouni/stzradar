@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-29-defensy-finding-proved-and-signed",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-defensy-finding-proved-and-signed.md",
+      "title": "In Tunis, Defensy lets AI agents search for security flaws, and a person confirms and signs each one",
+      "summary": "Defensy, a cybersecurity company founded in 2021 and based in Tunis and Sfax, presented IGIDER STRIKE to more than forty people on December 15, 2026. AI agents look for the flaws of a system and try to prove them. A specialist then confirms, rejects or passes on each result, and signs the report. After the repair, a new test checks that the flaw is closed. The lesson for any software team is the life of a finding: proved, judged by a named person, repaired, then tested again. The company also explains, with a flaw of the Django web framework, how an ordinary form can lead to a library that writes files.",
+      "content_text": "Defensy, a cybersecurity company founded in 2021 and based in Tunis and Sfax, presented IGIDER STRIKE to more than forty people on December 15, 2026. AI agents look for the flaws of a system and try to prove them. A specialist then confirms, rejects or passes on each result, and signs the report. After the repair, a new test checks that the flaw is closed. The lesson for any software team is the life of a finding: proved, judged by a named person, repaired, then tested again. The company also explains, with a flaw of the Django web framework, how an ordinary form can lead to a library that writes files.",
+      "date_published": "2026-12-29T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "pentest",
+        "security-testing",
+        "human-review",
+        "django",
+        "tunisia",
+        "agents"
+      ]
+    },
+    {
       "id": "2026-12-29-nanogpu-learning-by-building",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-nanogpu-learning-by-building.md",
       "title": "nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory",
