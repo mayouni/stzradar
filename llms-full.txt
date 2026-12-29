@@ -179,6 +179,30 @@ Sources:
 - Open Universal Arabic ASR Leaderboard: https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard
 - cohere-transcribe-2.0-nano (model card): https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
 
+## Netflix cut a machine learning job from nine hours to one by measuring the waiting first
+
+- id: 2026-12-29-netflix-nine-hours-to-one
+- date: 2026-12-29
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-29-netflix-nine-hours-to-one.md
+
+For each episode, Netflix runs several models to choose pictures for its artwork. An episode of 45 to 60 minutes took about nine hours in the usual case and almost 25 hours in the slowest cases. Before changing any model, the team measured where the time went: the calculation was 39% of it. The rest was bringing the video in, waiting for one job to end before the next could start, and finding a free machine. The new system lets pieces of video flow through reading, preparation and model at the same time, and keeps small tasks away from the graphics cards. The time fell to about one hour, and to 1 hour 18 minutes in the slow cases. The lesson fits any program made of steps: measure the share of real work before buying a faster machine or changing a model.
+
+For each reader:
+- developer: Write two times for each step: how long it worked, and how long passed from its request to its answer. If work is 39% of the total, even a model that answers instantly leaves 61% of the time.
+- learner: In a kitchen, the cook may work for ten minutes on a meal that takes an hour to arrive. To serve faster, look first at where the plate waits.
+- maintainer: When several models follow one another over many documents, compare two orders: every model for each document, or every document for each model. The second loads each model once.
+
+Proposed:
+- stzlib.intelligence: let a flow of models report its total time in three parts, loading, work and waiting, and let it take a list of documents stage by stage, so that each model is loaded once for the whole list (routed)
+
+Sources:
+- From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog: https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4
+- Ray Data: A dynamic and scalable system for heterogeneous data processing: https://arxiv.org/abs/2501.12407
+
 ## TorchCAD: a drawing tool that can say how far a part must move
 
 - id: 2026-12-29-torchcad-named-faces

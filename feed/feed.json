@@ -140,6 +140,25 @@
       ]
     },
     {
+      "id": "2026-12-29-netflix-nine-hours-to-one",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-netflix-nine-hours-to-one.md",
+      "title": "Netflix cut a machine learning job from nine hours to one by measuring the waiting first",
+      "summary": "For each episode, Netflix runs several models to choose pictures for its artwork. An episode of 45 to 60 minutes took about nine hours in the usual case and almost 25 hours in the slowest cases. Before changing any model, the team measured where the time went: the calculation was 39% of it. The rest was bringing the video in, waiting for one job to end before the next could start, and finding a free machine. The new system lets pieces of video flow through reading, preparation and model at the same time, and keeps small tasks away from the graphics cards. The time fell to about one hour, and to 1 hour 18 minutes in the slow cases. The lesson fits any program made of steps: measure the share of real work before buying a faster machine or changing a model.",
+      "content_text": "For each episode, Netflix runs several models to choose pictures for its artwork. An episode of 45 to 60 minutes took about nine hours in the usual case and almost 25 hours in the slowest cases. Before changing any model, the team measured where the time went: the calculation was 39% of it. The rest was bringing the video in, waiting for one job to end before the next could start, and finding a free machine. The new system lets pieces of video flow through reading, preparation and model at the same time, and keeps small tasks away from the graphics cards. The time fell to about one hour, and to 1 hour 18 minutes in the slow cases. The lesson fits any program made of steps: measure the share of real work before buying a faster machine or changing a model.",
+      "date_published": "2026-12-29T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "performance",
+        "pipelines",
+        "batch-inference",
+        "gpu",
+        "waiting-time",
+        "video"
+      ]
+    },
+    {
       "id": "2026-12-29-torchcad-named-faces",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-torchcad-named-faces.md",
       "title": "TorchCAD: a drawing tool that can say how far a part must move",

@@ -597,6 +597,44 @@
       "state": "kept",
       "since": "2026-12-29",
       "look_by": "2027-06-29"
+    },
+    {
+      "id": "pieces-flow-with-a-small-queue",
+      "idea": "Reading, preparing and recognising run at the same time on successive pieces, with a small fixed number of pieces waiting between two steps, so that memory stays bounded and the model stays busy.",
+      "for": [
+        "harobanda-edge",
+        "foundry"
+      ],
+      "when": "One box handles several cameras at once, or a recording longer than its memory.",
+      "signs": [
+        "several cameras",
+        "long recording",
+        "video pipeline",
+        "multiple cameras"
+      ],
+      "from": "2026-12-29-netflix-nine-hours-to-one",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "promise-the-slow-case",
+      "idea": "A service states two times, the usual one and the one that 19 requests in 20 stay under, and its test fails on the second.",
+      "for": [
+        "haroserv",
+        "testoor"
+      ],
+      "when": "A Softanza service first promises a response time to a customer.",
+      "signs": [
+        "response time",
+        "service level",
+        "sla",
+        "p95"
+      ],
+      "from": "2026-12-29-netflix-nine-hours-to-one",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
     }
   ],
   "nothing_kept": []
