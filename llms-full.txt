@@ -2,6 +2,32 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Loops and graphs for AI agents: a famous sentence was changed on its way, and a good guide is worth reading
+
+- id: 2026-12-29-agent-loops-and-graphs
+- date: 2026-12-29
+- level: advice
+- kind: idea
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-29-agent-loops-and-graphs.md
+
+A post seen widely on X says that Boris Cherny, who created Claude Code, builds graphs and loops that build his agents, and that everyone will do graph engineering within months. The press reports and a fact check record him speaking of loops: agents that prompt other agents and keep working. The graphs were added by others. The guide linked with the post, by an author who signs delost, is sober and useful. It separates three things: the harness, which gives an agent its tools and limits; the loop, which tries, checks and repairs; and the graph, which orders the steps. Its best idea for Softanza is the way back: when one step proves wrong, redo that step and what depends on it, and keep the rest.
+
+For each reader:
+- developer: Begin with one repeated task and a written definition of finished. Add a loop, then a graph, only when the task asks for it.
+- maintainer: Give each run three possible ends: accepted, blocked, or out of tries. Only the first is a success.
+- user: Before sharing a striking sentence by a known person, look for the recording. This one had been changed.
+- learner: Prompts still matter. A loop repeats an instruction, so a poor instruction repeated is a poor result, many times.
+
+Proposed:
+- stzlib.intelligence: weigh the way back in an agent graph: each result remembers the version of what it was made from, and a changed input marks only the results that depend on it (routed)
+
+Sources:
+- Harness, Loops and Graphs: How to Build AI Agents That Actually Finish the Job: https://x.com/thedelost/status/2130631025994629299
+- The AI world is getting loopy: https://tech.yahoo.com/ai/claude/articles/ai-world-getting-loopy-205311384.html
+- AI Hype Audit: the loops are real; the quote and the buzzword are dressed up: https://schreiergroup.com/hype-audit/head-of-claude-code-graphs-loops/
+
 ## In Tunis, Defensy lets AI agents search for security flaws, and a person confirms and signs each one
 
 - id: 2026-12-29-defensy-finding-proved-and-signed

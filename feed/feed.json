@@ -7,6 +7,26 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-29-agent-loops-and-graphs",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-agent-loops-and-graphs.md",
+      "title": "Loops and graphs for AI agents: a famous sentence was changed on its way, and a good guide is worth reading",
+      "summary": "A post seen widely on X says that Boris Cherny, who created Claude Code, builds graphs and loops that build his agents, and that everyone will do graph engineering within months. The press reports and a fact check record him speaking of loops: agents that prompt other agents and keep working. The graphs were added by others. The guide linked with the post, by an author who signs delost, is sober and useful. It separates three things: the harness, which gives an agent its tools and limits; the loop, which tries, checks and repairs; and the graph, which orders the steps. Its best idea for Softanza is the way back: when one step proves wrong, redo that step and what depends on it, and keep the rest.",
+      "content_text": "A post seen widely on X says that Boris Cherny, who created Claude Code, builds graphs and loops that build his agents, and that everyone will do graph engineering within months. The press reports and a fact check record him speaking of loops: agents that prompt other agents and keep working. The graphs were added by others. The guide linked with the post, by an author who signs delost, is sober and useful. It separates three things: the harness, which gives an agent its tools and limits; the loop, which tries, checks and repairs; and the graph, which orders the steps. Its best idea for Softanza is the way back: when one step proves wrong, redo that step and what depends on it, and keep the rest.",
+      "date_published": "2026-12-29T00:00:00Z",
+      "tags": [
+        "idea",
+        "learn",
+        "advice",
+        "agents",
+        "loops",
+        "graphs",
+        "harness",
+        "orchestration",
+        "fact-check",
+        "claude-code"
+      ]
+    },
+    {
       "id": "2026-12-29-defensy-finding-proved-and-signed",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-defensy-finding-proved-and-signed.md",
       "title": "In Tunis, Defensy lets AI agents search for security flaws, and a person confirms and signs each one",
