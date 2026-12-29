@@ -1,10 +1,82 @@
 {
   "feed": "radar",
   "version": 1,
-  "updated": "2026-12-28T00:00:00Z",
+  "updated": "2026-12-29T00:00:00Z",
   "home": "https://github.com/mayouni/stzradar",
   "title": "Softanza Radar",
   "items": [
+    {
+      "id": "2026-12-29-nanogpu-learning-by-building",
+      "date": "2026-12-29",
+      "title": "nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory",
+      "kind": "practice",
+      "summary": "Okezie Okoye, a systems integration engineer, designed a very small graphics processor (GPU), which runs in a simulator, to understand one sentence: a GPU hides the wait for memory by switching between groups of threads. Two versions of the same calculation, softmax, run on it. One reads the data three times, the other twice, and the second finishes in 388 cycles where the first needs 452. Radar rebuilt the scheduling rule as a short Haro program: it lands within 5 per cent of these figures, and shows how the two savings compare when memory is slower. The switching between groups saves far more than the removed reading.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "learner",
+        "developer",
+        "maintainer"
+      ],
+      "notice": {
+        "learner": "To understand a machine, build a tiny one. The article is long and clear, and it starts from the question of a beginner.",
+        "developer": "On a graphics card, count how many times you read the data before you count the operations. One reading fewer often wins.",
+        "maintainer": "Softanza's course on GPU programming has a softmax puzzle. The version with two readings, and a small picture of the waiting groups, would follow it well."
+      },
+      "areas": [
+        "zindara",
+        "gpu",
+        "haro"
+      ],
+      "domains": [
+        "learning",
+        "devices",
+        "models"
+      ],
+      "concerns": [
+        "clarity",
+        "speed"
+      ],
+      "actions": [
+        {
+          "area": "zindara",
+          "do": "weigh two additions to the GPU puzzles: softmax in two readings, and a small model, run by the learner, of thread groups that wait for memory",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-29",
+            "routed": "2026-12-29"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Building a GPU from Scratch to Understand Memory Latency",
+          "url": "https://medium.com/@okezieowen/building-a-gpu-from-scratch-to-understand-memory-latency-791d3b22d7bf",
+          "by": "Okezie Okoye",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "nanoGPU, the design and its test program",
+          "url": "https://github.com/okezieowen/nanoGPU",
+          "by": "Okezie Okoye",
+          "read": "2026-12-29"
+        }
+      ],
+      "review_by": "2027-06-29",
+      "tags": [
+        "gpu",
+        "latency",
+        "softmax",
+        "flash-attention",
+        "scheduling",
+        "simulation",
+        "learning"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-nanogpu-learning-by-building.md"
+    },
     {
       "id": "2026-12-28-llm-asm-writes-its-own-apps",
       "date": "2026-12-28",

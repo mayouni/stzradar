@@ -2,6 +2,30 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory
+
+- id: 2026-12-29-nanogpu-learning-by-building
+- date: 2026-12-29
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-29-nanogpu-learning-by-building.md
+
+Okezie Okoye, a systems integration engineer, designed a very small graphics processor (GPU), which runs in a simulator, to understand one sentence: a GPU hides the wait for memory by switching between groups of threads. Two versions of the same calculation, softmax, run on it. One reads the data three times, the other twice, and the second finishes in 388 cycles where the first needs 452. Radar rebuilt the scheduling rule as a short Haro program: it lands within 5 per cent of these figures, and shows how the two savings compare when memory is slower. The switching between groups saves far more than the removed reading.
+
+For each reader:
+- learner: To understand a machine, build a tiny one. The article is long and clear, and it starts from the question of a beginner.
+- developer: On a graphics card, count how many times you read the data before you count the operations. One reading fewer often wins.
+- maintainer: Softanza's course on GPU programming has a softmax puzzle. The version with two readings, and a small picture of the waiting groups, would follow it well.
+
+Proposed:
+- zindara: weigh two additions to the GPU puzzles: softmax in two readings, and a small model, run by the learner, of thread groups that wait for memory (routed)
+
+Sources:
+- Building a GPU from Scratch to Understand Memory Latency: https://medium.com/@okezieowen/building-a-gpu-from-scratch-to-understand-memory-latency-791d3b22d7bf
+- nanoGPU, the design and its test program: https://github.com/okezieowen/nanoGPU
+
 ## llm.asm now drives the graphics card by itself, and the model writes small programs that run beside the chat
 
 - id: 2026-12-28-llm-asm-writes-its-own-apps

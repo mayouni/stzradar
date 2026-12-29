@@ -7,6 +7,26 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-29-nanogpu-learning-by-building",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-nanogpu-learning-by-building.md",
+      "title": "nanoGPU: an engineer built a tiny graphics processor to understand how it hides the wait for memory",
+      "summary": "Okezie Okoye, a systems integration engineer, designed a very small graphics processor (GPU), which runs in a simulator, to understand one sentence: a GPU hides the wait for memory by switching between groups of threads. Two versions of the same calculation, softmax, run on it. One reads the data three times, the other twice, and the second finishes in 388 cycles where the first needs 452. Radar rebuilt the scheduling rule as a short Haro program: it lands within 5 per cent of these figures, and shows how the two savings compare when memory is slower. The switching between groups saves far more than the removed reading.",
+      "content_text": "Okezie Okoye, a systems integration engineer, designed a very small graphics processor (GPU), which runs in a simulator, to understand one sentence: a GPU hides the wait for memory by switching between groups of threads. Two versions of the same calculation, softmax, run on it. One reads the data three times, the other twice, and the second finishes in 388 cycles where the first needs 452. Radar rebuilt the scheduling rule as a short Haro program: it lands within 5 per cent of these figures, and shows how the two savings compare when memory is slower. The switching between groups saves far more than the removed reading.",
+      "date_published": "2026-12-29T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "gpu",
+        "latency",
+        "softmax",
+        "flash-attention",
+        "scheduling",
+        "simulation",
+        "learning"
+      ]
+    },
+    {
       "id": "2026-12-28-llm-asm-writes-its-own-apps",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-28-llm-asm-writes-its-own-apps.md",
       "title": "llm.asm now drives the graphics card by itself, and the model writes small programs that run beside the chat",
