@@ -242,6 +242,91 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-nanogpu-learning-by-building.md"
     },
     {
+      "id": "2026-12-29-tunisia-medical-ai-index",
+      "date": "2026-12-29",
+      "title": "Medical AI from Tunisia: twenty researchers, and a study that shows how to read a small test",
+      "kind": "practice",
+      "summary": "Dr Riadh Chaker published a list of twenty researchers, in Tunisia and abroad, who work on AI for medicine. The list sorts their studies by the origin of the data: Tunisian patients, or public international collections. Radar read one of the studies made with Tunisian data. It reads 560 pathology reports, written in French, from the Military Hospital of Tunis, and finds the matching codes in three international medical vocabularies. Its best system answers 79.2% of the cases correctly against 75.5% for the simpler one. The test holds 53 cases, so the difference is two cases, and the authors say themselves that chance could explain it. The lesson serves everyone who compares two models: count the cases before reading the percentages.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "learner",
+        "maintainer",
+        "user"
+      ],
+      "notice": {
+        "developer": "When you compare two models on the same questions, look only at the questions where they disagree. If one wins all of them, it takes at least five to pass the usual limit of 5%. With fewer, collect more questions.",
+        "learner": "Turn a percentage back into a count. A rise from 75.5% to 79.2% sounds like progress; on 53 questions, it is 42 right answers in place of 40.",
+        "maintainer": "Softanza chooses a model only when its wins are unlikely to be luck. It can also tell the reader when a set of questions is too small to decide.",
+        "user": "Before you trust a medical AI, ask two questions: on whose patients was it tested, and on how many?"
+      },
+      "areas": [
+        "softanza",
+        "aicha",
+        "zindara"
+      ],
+      "domains": [
+        "models",
+        "data",
+        "society",
+        "learning"
+      ],
+      "concerns": [
+        "trust",
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "In the model comparison, separate two answers that share one word today: a challenger that lost, and a set of questions too small to decide; say how many more disagreements would be needed.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-29",
+            "routed": "2026-12-29"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Tunisia Medical AI Index: 20 Researchers to Know (December 2026 Snapshot)",
+          "url": "https://www.linkedin.com/pulse/tunisia-medical-ai-index-20-researchers-know-december-dr-riadh-chaker-7kjgf/",
+          "by": "Dr Riadh Chaker",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "Accurate Clinical Entity Recognition and Code Mapping of Anatomopathological Reports Using BioClinicalBERT Enhanced by Retrieval-Augmented Generation",
+          "url": "https://www.mdpi.com/2306-5354/13/1/30",
+          "by": "Hanene Boussi Rahmouni and colleagues, Bioengineering 13(1), 30",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "Anatomical prognosis after idiopathic macular hole surgery: machine learning based prediction",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35180831/",
+          "by": "Zgolli, El Zarrug, Meddeb, Mabrouk, Khlifa",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "Artificial Intelligence for Cardiac Diseases Diagnosis and Prediction Using ECG Images on Embedded Systems",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36009560/",
+          "by": "Mhamdi, Dammak, Cottin, Dhaou",
+          "read": "2026-12-29"
+        }
+      ],
+      "review_by": "2027-06-29",
+      "tags": [
+        "tunisia",
+        "medical-ai",
+        "model-comparison",
+        "small-tests",
+        "french"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-tunisia-medical-ai-index.md"
+    },
+    {
       "id": "2026-12-28-llm-asm-writes-its-own-apps",
       "date": "2026-12-28",
       "title": "llm.asm now drives the graphics card by itself, and the model writes small programs that run beside the chat",
@@ -2705,12 +2790,13 @@
     {
       "id": "2026-12-25-looped-convnext",
       "date": "2026-12-25",
+      "updated": "2026-12-29",
       "title": "Looped ConvNeXt: a small vision model that reuses its layers beats a looped transformer, and pays in calculation",
       "kind": "paper",
-      "summary": "A paper of 2026-12-22 compares two ways to build a vision model that runs the same layers several times. The first uses convolution, a filter that looks at a small neighbourhood; the second uses attention, where every part of the image looks at every other. At about 12 million weights and 10 billion operations for each image, the looped convolution model names the right object in 81.53% of the pictures, the looped transformer in 79.50%. Against ordinary convolution models of the same size, the loop gains 0.2 to 1.1 points and costs 3 to 8 times more calculation. A loop saves memory and spends time, so it suits a device short of memory more than a computer short of speed.",
-      "stance": "watch",
+      "summary": "A paper of 2026-12-22 compares two ways to build a vision model that runs the same layers several times. The first uses convolution, a filter that looks at a small neighbourhood; the second uses attention, where every part of the image looks at every other. At about 12 million weights and 10 billion operations for each image, the looped convolution model names the right object in 81.53% of the pictures, the looped transformer in 79.50%. Against ordinary convolution models of the same size, the loop gains 0.2 to 1.1 points and costs 3 to 8 times more calculation. A loop saves memory and spends time, so it suits a device short of memory more than a computer short of speed. An appendix adds a second lesson: with half of the picture hidden, moving the hidden squares by a few pixels takes the transformer from 83% to 61% of its normal accuracy and leaves the convolution model at 89%. Two models with close scores can fail on different pictures.",
+      "stance": "learn",
       "relevance": "medium",
-      "level": "info",
+      "level": "advice",
       "audiences": [
         "maintainer",
         "developer",
@@ -2718,7 +2804,7 @@
       ],
       "notice": {
         "maintainer": "Softanza's small vision models are convolution models, and this result supports that family. On an ordinary processor calculation is the limit, so the looped version is a choice for devices where the size of the model file decides.",
-        "developer": "Read two columns before choosing a small model: the number of weights and the number of operations. A model with the same weights can need eight times the operations for almost the same result.",
+        "developer": "Read two columns before choosing a small model: the number of weights and the number of operations. A model with the same weights can need eight times the operations for almost the same result. Then test it on your own pictures moved by a few pixels, blurred and partly hidden: one score hides these differences.",
         "learner": "A filter that sees only its neighbours can still learn about the whole picture: apply it again and again, and each time the neighbours have themselves seen farther. News travels through a crowd the same way."
       },
       "areas": [
@@ -2733,8 +2819,18 @@
         "speed",
         "cost"
       ],
-      "actions": [],
-      "status": "analysed",
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "Beside the score of a vision model, record how often it keeps its answer when the same test picture is moved, partly hidden or blurred.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-29",
+            "routed": "2026-12-29"
+          }
+        }
+      ],
+      "status": "routed",
       "confidence": "read",
       "sources": [
         {
@@ -2756,7 +2852,8 @@
         "convnext",
         "looped-models",
         "small-models",
-        "image-classification"
+        "image-classification",
+        "robustness"
       ],
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-looped-convnext.md"
     },

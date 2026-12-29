@@ -66,6 +66,24 @@
       ]
     },
     {
+      "id": "2026-12-29-tunisia-medical-ai-index",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-tunisia-medical-ai-index.md",
+      "title": "Medical AI from Tunisia: twenty researchers, and a study that shows how to read a small test",
+      "summary": "Dr Riadh Chaker published a list of twenty researchers, in Tunisia and abroad, who work on AI for medicine. The list sorts their studies by the origin of the data: Tunisian patients, or public international collections. Radar read one of the studies made with Tunisian data. It reads 560 pathology reports, written in French, from the Military Hospital of Tunis, and finds the matching codes in three international medical vocabularies. Its best system answers 79.2% of the cases correctly against 75.5% for the simpler one. The test holds 53 cases, so the difference is two cases, and the authors say themselves that chance could explain it. The lesson serves everyone who compares two models: count the cases before reading the percentages.",
+      "content_text": "Dr Riadh Chaker published a list of twenty researchers, in Tunisia and abroad, who work on AI for medicine. The list sorts their studies by the origin of the data: Tunisian patients, or public international collections. Radar read one of the studies made with Tunisian data. It reads 560 pathology reports, written in French, from the Military Hospital of Tunis, and finds the matching codes in three international medical vocabularies. Its best system answers 79.2% of the cases correctly against 75.5% for the simpler one. The test holds 53 cases, so the difference is two cases, and the authors say themselves that chance could explain it. The lesson serves everyone who compares two models: count the cases before reading the percentages.",
+      "date_published": "2026-12-29T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "tunisia",
+        "medical-ai",
+        "model-comparison",
+        "small-tests",
+        "french"
+      ]
+    },
+    {
       "id": "2026-12-28-llm-asm-writes-its-own-apps",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-28-llm-asm-writes-its-own-apps.md",
       "title": "llm.asm now drives the graphics card by itself, and the model writes small programs that run beside the chat",
@@ -685,18 +703,20 @@
       "id": "2026-12-25-looped-convnext",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-25-looped-convnext.md",
       "title": "Looped ConvNeXt: a small vision model that reuses its layers beats a looped transformer, and pays in calculation",
-      "summary": "A paper of 2026-12-22 compares two ways to build a vision model that runs the same layers several times. The first uses convolution, a filter that looks at a small neighbourhood; the second uses attention, where every part of the image looks at every other. At about 12 million weights and 10 billion operations for each image, the looped convolution model names the right object in 81.53% of the pictures, the looped transformer in 79.50%. Against ordinary convolution models of the same size, the loop gains 0.2 to 1.1 points and costs 3 to 8 times more calculation. A loop saves memory and spends time, so it suits a device short of memory more than a computer short of speed.",
-      "content_text": "A paper of 2026-12-22 compares two ways to build a vision model that runs the same layers several times. The first uses convolution, a filter that looks at a small neighbourhood; the second uses attention, where every part of the image looks at every other. At about 12 million weights and 10 billion operations for each image, the looped convolution model names the right object in 81.53% of the pictures, the looped transformer in 79.50%. Against ordinary convolution models of the same size, the loop gains 0.2 to 1.1 points and costs 3 to 8 times more calculation. A loop saves memory and spends time, so it suits a device short of memory more than a computer short of speed.",
+      "summary": "A paper of 2026-12-22 compares two ways to build a vision model that runs the same layers several times. The first uses convolution, a filter that looks at a small neighbourhood; the second uses attention, where every part of the image looks at every other. At about 12 million weights and 10 billion operations for each image, the looped convolution model names the right object in 81.53% of the pictures, the looped transformer in 79.50%. Against ordinary convolution models of the same size, the loop gains 0.2 to 1.1 points and costs 3 to 8 times more calculation. A loop saves memory and spends time, so it suits a device short of memory more than a computer short of speed. An appendix adds a second lesson: with half of the picture hidden, moving the hidden squares by a few pixels takes the transformer from 83% to 61% of its normal accuracy and leaves the convolution model at 89%. Two models with close scores can fail on different pictures.",
+      "content_text": "A paper of 2026-12-22 compares two ways to build a vision model that runs the same layers several times. The first uses convolution, a filter that looks at a small neighbourhood; the second uses attention, where every part of the image looks at every other. At about 12 million weights and 10 billion operations for each image, the looped convolution model names the right object in 81.53% of the pictures, the looped transformer in 79.50%. Against ordinary convolution models of the same size, the loop gains 0.2 to 1.1 points and costs 3 to 8 times more calculation. A loop saves memory and spends time, so it suits a device short of memory more than a computer short of speed. An appendix adds a second lesson: with half of the picture hidden, moving the hidden squares by a few pixels takes the transformer from 83% to 61% of its normal accuracy and leaves the convolution model at 89%. Two models with close scores can fail on different pictures.",
       "date_published": "2026-12-25T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "paper",
-        "watch",
-        "info",
+        "learn",
+        "advice",
         "vision",
         "convnext",
         "looped-models",
         "small-models",
-        "image-classification"
+        "image-classification",
+        "robustness"
       ]
     },
     {
