@@ -242,6 +242,91 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-nanogpu-learning-by-building.md"
     },
     {
+      "id": "2026-12-29-nawah-small-arabic-asr",
+      "date": "2026-12-29",
+      "title": "Nawah 1.1: a very small Arabic speech model reaches ninth place of 44, and its neighbour is free to use",
+      "kind": "release",
+      "summary": "Nawah Arabic ASR 1.1, by the engineer Ahmed Wasfy, writes down Arabic speech with 62.7 million parameters, the numbers a model learns. On the Open Universal Arabic ASR Leaderboard it gets 29.72% of the words wrong on average, ninth of 44 systems, ahead of models up to hundreds of times larger. An earlier model of the same family was trained from zero on 8,723 hours of speech with one graphics card. The page of version 1.1 states that no licence is granted, so it is a result to learn from. For a product, the leaderboard shows a neighbour: cohere-transcribe-2.0-nano, 450 million parameters, 22.29% on the same test, under the Apache 2.0 licence, with Arabic and French among its 14 languages.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "learner",
+        "user"
+      ],
+      "notice": {
+        "developer": "Read the licence line before the score. Nawah 1.1 grants none; cohere-transcribe-2.0-nano is under Apache 2.0, and small versions of about 284 MB exist for ordinary computers.",
+        "maintainer": "The Arabic speech model that Softanza uses today is a file of 3.2 GB. A model of 450 million parameters with a better leaderboard score deserves a measurement on the same recordings.",
+        "learner": "A small model that learns one language well can pass a giant that learned a hundred. Choose the task first, then the size.",
+        "user": "Speech recognition in Arabic can run on your own computer, so a recording can be written down without leaving it. Clear speech works well; everyday dialect still needs a careful second reading."
+      },
+      "areas": [
+        "softanza",
+        "foundry",
+        "aicha"
+      ],
+      "domains": [
+        "models",
+        "devices"
+      ],
+      "concerns": [
+        "sovereignty",
+        "cost",
+        "correctness",
+        "speed"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "Measure cohere-transcribe-2.0-nano beside Voxtral and Whisper small on the same recordings in Arabic and French: errors, memory and time on an ordinary processor.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-29",
+            "routed": "2026-12-29"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Nawah Arabic ASR 1.1-final (model card)",
+          "url": "https://huggingface.co/oddadmix/nawah-arabic-asr-1.1-final",
+          "by": "oddadmix (Ahmed Wasfy)",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "Nawah-ASR-60M-Max-Arabic (model card)",
+          "url": "https://huggingface.co/oddadmix/Nawah-ASR-60M-Max-Arabic",
+          "by": "oddadmix (Ahmed Wasfy)",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "Open Universal Arabic ASR Leaderboard",
+          "url": "https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard",
+          "by": "Elm Research Center",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "cohere-transcribe-2.0-nano (model card)",
+          "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+          "by": "Cohere and Cohere Labs",
+          "read": "2026-12-29"
+        }
+      ],
+      "review_by": "2027-03-29",
+      "tags": [
+        "speech-recognition",
+        "arabic",
+        "small-models",
+        "dialects",
+        "licence"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-nawah-small-arabic-asr.md"
+    },
+    {
       "id": "2026-12-29-tunisia-medical-ai-index",
       "date": "2026-12-29",
       "title": "Medical AI from Tunisia: twenty researchers, and a study that shows how to read a small test",
