@@ -731,6 +731,44 @@
       "state": "kept",
       "since": "2026-12-29",
       "look_by": "2027-06-29"
+    },
+    {
+      "id": "order-with-its-age",
+      "idea": "Every order to a machine carries the number of its decision and the time it stays valid; the machine takes its safe position when new decisions stop, even if messages continue.",
+      "for": [
+        "harobanda-edge",
+        "harobanda"
+      ],
+      "when": "A Softanza program first sends orders to a motor, a valve or a door.",
+      "signs": [
+        "motor",
+        "actuator",
+        "heartbeat",
+        "safe state"
+      ],
+      "from": "2026-12-29-berkeley-humanoid-lite",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "model-holds-its-settings",
+      "idea": "A model that drives a machine keeps, in the same file, the order of its inputs and outputs, their units and their limits.",
+      "for": [
+        "foundry",
+        "harobanda-edge"
+      ],
+      "when": "A Softanza program loads a model made elsewhere to act on a device.",
+      "signs": [
+        "joint order",
+        "input order",
+        "model settings",
+        "policy file"
+      ],
+      "from": "2026-12-29-berkeley-humanoid-lite",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
     }
   ],
   "nothing_kept": []

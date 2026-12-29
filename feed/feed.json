@@ -46,6 +46,26 @@
       ]
     },
     {
+      "id": "2026-12-29-berkeley-humanoid-lite",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-berkeley-humanoid-lite.md",
+      "title": "Berkeley Humanoid Lite: a walking robot with printed gears, for less than 5,000 dollars",
+      "summary": "A team at the University of California, Berkeley publishes the complete plans of a small humanoid robot: 0.8 m tall, 16 kg, 22 motors, and parts for 4,312 dollars at 2025 prices in the United States. Its gears and its body come from an ordinary 3D printer. It learned to walk in a simulator, and the same small neural network then drove the real robot, 25 decisions per second on a mini PC. Radar read the paper and the control program, and draws one lesson for every machine that obeys a program: a motor should trust an order only while the order is fresh.",
+      "content_text": "A team at the University of California, Berkeley publishes the complete plans of a small humanoid robot: 0.8 m tall, 16 kg, 22 motors, and parts for 4,312 dollars at 2025 prices in the United States. Its gears and its body come from an ordinary 3D printer. It learned to walk in a simulator, and the same small neural network then drove the real robot, 25 decisions per second on a mini PC. Radar read the paper and the control program, and draws one lesson for every machine that obeys a program: a motor should trust an order only while the order is fresh.",
+      "date_published": "2026-12-29T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "robotics",
+        "3d-printing",
+        "actuator",
+        "safety",
+        "watchdog",
+        "open-hardware",
+        "simulation"
+      ]
+    },
+    {
       "id": "2026-12-29-defensy-finding-proved-and-signed",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-defensy-finding-proved-and-signed.md",
       "title": "In Tunis, Defensy lets AI agents search for security flaws, and a person confirms and signs each one",

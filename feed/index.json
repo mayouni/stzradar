@@ -163,6 +163,97 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-agentic-solver-problem-structure.md"
     },
     {
+      "id": "2026-12-29-berkeley-humanoid-lite",
+      "date": "2026-12-29",
+      "title": "Berkeley Humanoid Lite: a walking robot with printed gears, for less than 5,000 dollars",
+      "kind": "release",
+      "summary": "A team at the University of California, Berkeley publishes the complete plans of a small humanoid robot: 0.8 m tall, 16 kg, 22 motors, and parts for 4,312 dollars at 2025 prices in the United States. Its gears and its body come from an ordinary 3D printer. It learned to walk in a simulator, and the same small neural network then drove the real robot, 25 decisions per second on a mini PC. Radar read the paper and the control program, and draws one lesson for every machine that obeys a program: a motor should trust an order only while the order is fresh.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "learner",
+        "maintainer"
+      ],
+      "notice": {
+        "developer": "When a program sends orders to a motor, number each decision. Let the motor count a new number as a sign of life, and take its safe position when the numbers stop.",
+        "learner": "You can start with one motor instead of a whole robot. The Berkeley team uses a single printed actuator in class, to show how a gear trades speed for force.",
+        "maintainer": "Test the stop in two ways: cut the cable, then freeze the deciding program while the cable keeps working. The second test finds what the first one hides."
+      },
+      "areas": [
+        "harobanda-edge",
+        "harobanda",
+        "zindara"
+      ],
+      "domains": [
+        "devices",
+        "learning",
+        "code"
+      ],
+      "concerns": [
+        "trust",
+        "cost",
+        "clarity"
+      ],
+      "actions": [
+        {
+          "area": "harobanda-edge",
+          "do": "when a machine's brain sends its sign of life to its motors, tie that sign to each new decision, with a number and a duration, and test a frozen brain on a working cable",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-29",
+            "routed": "2026-12-29"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Demonstrating Berkeley Humanoid Lite: An Open-source, Accessible, and Customizable 3D-printed Humanoid Robot",
+          "url": "https://arxiv.org/abs/2504.17249",
+          "by": "Yufeng Chi and others, University of California, Berkeley",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "Berkeley Humanoid Lite, the project's site",
+          "url": "https://lite.berkeley-humanoid.org/",
+          "by": "Hybrid Robotics, UC Berkeley",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "berkeley-humanoid-lite, the repository",
+          "url": "https://github.com/HybridRobotics/berkeley-humanoid-lite",
+          "by": "Hybrid Robotics, UC Berkeley",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "berkeley-humanoid-lite-lowlevel, the program that runs on the robot",
+          "url": "https://github.com/HybridRobotics/berkeley-humanoid-lite-lowlevel",
+          "by": "Hybrid Robotics, UC Berkeley",
+          "read": "2026-12-29"
+        },
+        {
+          "title": "Recoil motor controller, the program inside each motor",
+          "url": "https://github.com/T-K-233/Recoil-Motor-Controller-BESC",
+          "by": "T-K-233",
+          "read": "2026-12-29"
+        }
+      ],
+      "review_by": "2027-06-29",
+      "tags": [
+        "robotics",
+        "3d-printing",
+        "actuator",
+        "safety",
+        "watchdog",
+        "open-hardware",
+        "simulation"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-berkeley-humanoid-lite.md"
+    },
+    {
       "id": "2026-12-29-defensy-finding-proved-and-signed",
       "date": "2026-12-29",
       "title": "In Tunis, Defensy lets AI agents search for security flaws, and a person confirms and signs each one",

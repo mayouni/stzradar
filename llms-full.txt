@@ -53,6 +53,33 @@ Sources:
 - Rebalance 4,000 stocks in milliseconds: https://mit-lu-lab.github.io/agentic-solver/portfolio.html
 - agentic-solver, the repository: https://github.com/MIT-Lu-Lab/agentic-solver
 
+## Berkeley Humanoid Lite: a walking robot with printed gears, for less than 5,000 dollars
+
+- id: 2026-12-29-berkeley-humanoid-lite
+- date: 2026-12-29
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-29-berkeley-humanoid-lite.md
+
+A team at the University of California, Berkeley publishes the complete plans of a small humanoid robot: 0.8 m tall, 16 kg, 22 motors, and parts for 4,312 dollars at 2025 prices in the United States. Its gears and its body come from an ordinary 3D printer. It learned to walk in a simulator, and the same small neural network then drove the real robot, 25 decisions per second on a mini PC. Radar read the paper and the control program, and draws one lesson for every machine that obeys a program: a motor should trust an order only while the order is fresh.
+
+For each reader:
+- developer: When a program sends orders to a motor, number each decision. Let the motor count a new number as a sign of life, and take its safe position when the numbers stop.
+- learner: You can start with one motor instead of a whole robot. The Berkeley team uses a single printed actuator in class, to show how a gear trades speed for force.
+- maintainer: Test the stop in two ways: cut the cable, then freeze the deciding program while the cable keeps working. The second test finds what the first one hides.
+
+Proposed:
+- harobanda-edge: when a machine's brain sends its sign of life to its motors, tie that sign to each new decision, with a number and a duration, and test a frozen brain on a working cable (routed)
+
+Sources:
+- Demonstrating Berkeley Humanoid Lite: An Open-source, Accessible, and Customizable 3D-printed Humanoid Robot: https://arxiv.org/abs/2504.17249
+- Berkeley Humanoid Lite, the project's site: https://lite.berkeley-humanoid.org/
+- berkeley-humanoid-lite, the repository: https://github.com/HybridRobotics/berkeley-humanoid-lite
+- berkeley-humanoid-lite-lowlevel, the program that runs on the robot: https://github.com/HybridRobotics/berkeley-humanoid-lite-lowlevel
+- Recoil motor controller, the program inside each motor: https://github.com/T-K-233/Recoil-Motor-Controller-BESC
+
 ## In Tunis, Defensy lets AI agents search for security flaws, and a person confirms and signs each one
 
 - id: 2026-12-29-defensy-finding-proved-and-signed
