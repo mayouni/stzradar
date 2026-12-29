@@ -4,6 +4,7 @@
 {
   "id": "2026-12-15-local-servers-reached-from-a-web-page",
   "date": "2026-12-15",
+  "updated": "2026-12-29",
   "title": "MCP servers reached from a web page: CircleCI's DNS rebinding and command injection, and FrontMCP's token check",
   "kind": "security",
   "summary": "Between December 9 and 11, GitHub's advisory database added four critical advisories for CircleCI's MCP server and one high advisory for FrontMCP. A web page could reach CircleCI's local server through DNS rebinding, because it checked neither the Host nor the Origin header, and call its tools with the token the server held (fixed in 0.17.0); a file name passed to one tool ran as shell in the CI job (fixed in 0.16.1); and a client that sent Host: localhost with no Origin passed the later check (fixed in 0.19.2). FrontMCP accepted a token whatever its issuer and never checked its audience (fixed in 1.5.4).",
@@ -13,14 +14,14 @@
   "audiences": ["developer", "maintainer"],
   "notice": {
     "developer": "A server on 127.0.0.1 is reachable from any web page the user opens: check the Origin header against a list, check the Host header, and require a token, even on loopback.",
-    "maintainer": "Softanza's WebSocket server binds 127.0.0.1 by default and refuses an Origin outside its list, but accepts every Origin while the list is empty and does not check Host; the proposal makes refusal the default."
+    "maintainer": "Softanza's WebSocket server binds 127.0.0.1 by default and refuses an Origin outside its list. Give the list for every server a browser can reach."
   },
   "areas": ["stzlib", "security"],
   "domains": ["security", "agents", "web"],
   "concerns": ["trust"],
   "actions": [
-    {"area": "stzlib", "do": "Make the engine's WebSocket server refuse a browser handshake whose Origin is not listed when no list is set, check the Host header against the bound address, and add both cases to its tests", "state": "proposed", "dates": {"proposed": "2026-12-15"}},
-    {"area": "security", "do": "Add a DNS-rebinding case and a missing-Origin case to the security desk's checks for every local server the estate ships, including any future MCP server", "state": "proposed", "dates": {"proposed": "2026-12-15"}}
+    {"area": "stzlib", "do": "Weigh the Origin and Host checks of the engine's WebSocket server against these four advisories, with a test for each", "state": "routed", "dates": {"proposed": "2026-12-15", "routed": "2026-12-29"}},
+    {"area": "security", "do": "Add a DNS-rebinding case and a missing-Origin case to the security desk's checks for every local server the estate ships, including any future MCP server", "state": "routed", "dates": {"proposed": "2026-12-15", "routed": "2026-12-29"}}
   ],
   "status": "analysed",
   "confidence": "read",
@@ -52,13 +53,12 @@ December 9 and 11, which is when most scanners see them.
 These are four mistakes that any local server can make: trusting the loopback address, trusting a header the client
 writes, pasting input into a shell, and checking a token's signature but not who it was made for. The local server
 Softanza ships is its engine's WebSocket server, read on stzlib's main on 2026-12-15: it binds 127.0.0.1 unless told
-otherwise, and refuses a handshake whose Origin is outside its list. While that list is empty it accepts every Origin
-and any Host header, so a page the user opens in a browser can talk to it. A browser always sends
-Origin, which is why refusing an unknown Origin by default closes the browser path.
+otherwise, and refuses a handshake whose Origin is outside the list given with `SetAllowedOrigins`. A browser always
+sends Origin, so that list is what closes the browser path: a program gives it for every server a browser can reach.
 
 ## What we do
 
-- Propose to stzlib: refuse an unlisted browser Origin by default, check Host, and test both.
+- Propose to stzlib: weigh the server's Origin and Host checks against these four advisories, with a test for each.
 - Propose to the security desk: a DNS-rebinding case and a missing-Origin case for every local server the estate ships.
 - Look again by 2027-03-15.
 

@@ -4,6 +4,7 @@
 {
   "id": "2026-12-21-nvidia-structured-data-models-0-4",
   "date": "2026-12-21",
+  "updated": "2026-12-29",
   "title": "NVIDIA Structured Data Models 0.4: a table model paired with a small language model, explanations for each prediction, and 8-bit attention",
   "kind": "release",
   "summary": "NVIDIA released Structured Data Models (SDM) 0.4.0 on 2026-12-16, its Apache 2.0 Python library of foundation models for tables, related tables and time series, which predict from example rows given with the question, with no training (in-context learning). It adds KumoLabsTLP, which pairs the KumoTabular model with Nemotron 3 Nano 4B so that a classification of up to 8 classes can use descriptions of the table, its columns and its classes, and text columns; sdm.explain, explainers for each prediction (gradients, Shapley values) and for the whole model (permutation, leave-one-column-out, response curves); 8-bit (FP8) attention, which by NVIDIA's figures makes KumoTabular Large up to 1.6 times faster and cuts its peak GPU memory from 37.2 to 19.2 GiB at one million context rows, with a median error change of 0.01 per cent; CPU offloading of the row table for tables larger than GPU memory; and KumoForecast that handles missing observations. The library is the reference path for Kumo Relational, which Softanza's intelligence desk decided on 2026-12-01 to run on a client's related tables when they arrive.",
@@ -19,7 +20,7 @@
   "domains": ["models", "data"],
   "concerns": ["clarity", "cost"],
   "actions": [
-    { "area": "stzlib.intelligence", "do": "when the Kumo Relational run decided under RADAR-KUMOREL-01 takes place, use SDM 0.4 or later and report each prediction with its Shapley explanation (sdm.explain), so a client sees which columns decided it", "state": "proposed", "dates": { "proposed": "2026-12-21" } }
+    { "area": "stzlib.intelligence", "do": "when the Kumo Relational run decided under RADAR-KUMOREL-01 takes place, use SDM 0.4 or later and report each prediction with its Shapley explanation (sdm.explain), so a client sees which columns decided it", "state": "routed", "dates": { "proposed": "2026-12-21", "routed": "2026-12-21" } }
   ],
   "status": "analysed",
   "confidence": "read",

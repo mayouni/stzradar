@@ -4,6 +4,7 @@
 {
   "id": "2026-12-20-unbounded-protocol-decoders",
   "date": "2026-12-20",
+  "updated": "2026-12-29",
   "title": "Four protocol decoders trusted a declared length: WebSocket, HTTP/1 chunks, HPACK integers and images",
   "kind": "security",
   "summary": "Between 2026-12-15 and 2026-12-16 GitHub's reviewed advisory database added four high-severity flaws of one shape: a decoder that trusts a length the peer declares. http4s (Scala) buffered WebSocket fragments without a limit and accepted any frame length up to 2^31; the fix caps frames and messages at 64 MiB. Mint (Elixir) buffered an HTTP/1 chunk until its declared size arrived, so a server could announce a huge chunk and dribble bytes; the fix hands data on as it arrives. hpax (Elixir) decoded HPACK integers with no cap on value or length, costing quadratic time; the fix caps the value at 2^32-1. vLLM decoded an uploaded image before checking its declared pixel count; the fix checks it first, against about 179 million pixels by default.",
@@ -19,7 +20,7 @@
   "domains": ["security", "web"],
   "concerns": ["trust"],
   "actions": [
-    { "area": "stzlib.security", "do": "add one guard per bound of the engine's network readers, each sending a declared length far above the bound with few real bytes behind it (a WebSocket frame header, a continuation run, a Content-Length, a compressed message that inflates past the limit) and expecting a refusal within a second and no growth of memory past the bound; and list each reader together with its bound, starting with image decoding of uploaded files", "state": "proposed", "dates": { "proposed": "2026-12-20" } }
+    { "area": "stzlib.security", "do": "add one guard per bound of the engine's network readers, each sending a declared length far above the bound with few real bytes behind it (a WebSocket frame header, a continuation run, a Content-Length, a compressed message that inflates past the limit) and expecting a refusal within a second and no growth of memory past the bound; and list each reader together with its bound, starting with image decoding of uploaded files", "state": "routed", "dates": { "proposed": "2026-12-20", "routed": "2026-12-29" } }
   ],
   "status": "analysed",
   "confidence": "read",

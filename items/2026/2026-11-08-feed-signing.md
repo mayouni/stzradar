@@ -4,7 +4,7 @@
 {
   "id": "2026-11-08-feed-signing",
   "date": "2026-11-08",
-  "updated": "2026-11-30",
+  "updated": "2026-12-29",
   "title": "Radar's feed is signed: check it came from this repository unchanged",
   "kind": "feature",
   "summary": "Radar's feed is the data file that programs read to show its notices. Radar now publishes an SSH signature beside each feed file, feed/index.json.sig and feed/feed.json.sig: a short file, made with a secret key, that proves the feed file is exactly what was signed. It is made with one Ed25519 key (a common kind of signing key) kept for this purpose by Radar's maintainer. Any reader with OpenSSH, a common set of security tools, can check a feed with its ssh-keygen command against the public key and the namespace radar-feed. The change adds files and adds nothing to the feed itself, so the feed stays at version 1; docs/FEED.md gives the key, its fingerprint and the command.",
@@ -20,7 +20,7 @@
   "domains": ["security"],
   "concerns": ["trust"],
   "actions": [
-    { "area": "stzlib", "do": "add the signature check to the feed reader proposed in docs/READER.md, with the key's fingerprint written into the library", "state": "proposed", "dates": { "proposed": "2026-11-08" } }
+    { "area": "stzlib", "do": "add the signature check to the feed reader proposed in docs/READER.md, with the key's fingerprint written into the library", "state": "routed", "dates": { "proposed": "2026-11-08", "routed": "2026-11-08" } }
   ],
   "status": "done",
   "confidence": "read",

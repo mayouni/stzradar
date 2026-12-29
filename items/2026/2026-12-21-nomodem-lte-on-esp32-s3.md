@@ -4,6 +4,7 @@
 {
   "id": "2026-12-21-nomodem-lte-on-esp32-s3",
   "date": "2026-12-21",
+  "updated": "2026-12-29",
   "title": "NoModem: a $5 ESP32-S3 joins an LTE network in software, with no modem chip and no SIM card",
   "kind": "release",
   "summary": "Jonathan Muller published NoModem on 2026-12-17 (AGPL-3.0, ESP-IDF 6.1.1). It turns the Wi-Fi radio of an ESP32-S3, a $5 microcontroller with two 240 MHz cores and 512 KB of internal memory, into a software-defined radio that receives and transmits raw LTE signal, and runs the whole LTE phone stack on the chip, with parts of srsRAN, and a SoftSIM (a SIM profile kept as a file) for authentication. The board signs in to an operator's network, gets an IP address and offers ordinary UDP and TCP sockets through ESP-IDF's standard network interface; in the latest test 24 of 24 runs signed in and exchanged DNS, UDP and TCP traffic, on a lab cell on band 1, 10 MHz wide, connected to the operator's core network. Sending a small packet takes 0.4 to 2 seconds and a link holds about a minute, after which it reconnects by itself. A receive-only cell scanner, whose build carries no transmit code, runs on any ESP32-S3. Transmitting uses licensed frequencies, so the project supports it only in a lab with permission, and it is off by default in every build.",
@@ -19,7 +20,7 @@
   "domains": ["devices"],
   "concerns": ["cost", "sovereignty"],
   "actions": [
-    { "area": "radar", "do": "watch NoModem for more bands, links that last, and a version tested on a public network with an operator's agreement; then weigh it for Softanza's edge sensors where Wi-Fi does not reach", "state": "proposed", "dates": { "proposed": "2026-12-21" } }
+    { "area": "radar", "do": "watch NoModem for more bands, links that last, and a version tested on a public network with an operator's agreement; then weigh it for Softanza's edge sensors where Wi-Fi does not reach", "state": "in-progress", "dates": { "proposed": "2026-12-21", "in-progress": "2026-12-29" } }
   ],
   "status": "analysed",
   "confidence": "read",

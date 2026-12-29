@@ -4,6 +4,7 @@
 {
   "id": "2026-12-27-judge-panels-share-a-bias",
   "date": "2026-12-27",
+  "updated": "2026-12-29",
   "title": "When several AI judges agree, part of their agreement is a habit they share",
   "kind": "paper",
   "summary": "Teams often ask several language models to grade an answer, and take their agreement as a sign of quality. A paper compares six such judges with people on seven public collections of ratings. The judges agree with each other more than with people. On five of the seven, 19 to 48% of what the judges have in common is left unexplained by human preference, after correcting for the noise in human ratings. Five usual remedies gave no steady improvement.",
@@ -36,17 +37,17 @@
     {
       "area": "stzlib.intelligence",
       "do": "wherever a benchmark is graded by a language model, keep a sample graded by at least two people, and report the agreement of people with people, of judges with judges, and of judges with people",
-      "state": "proposed",
+      "state": "routed",
       "dates": {
-        "proposed": "2026-12-27"
+        "proposed": "2026-12-27", "routed": "2026-12-29"
       }
     },
     {
       "area": "stzlib.testoor",
       "do": "treat the agreement of several model judges as one piece of evidence, and say so in the grade",
-      "state": "proposed",
+      "state": "routed",
       "dates": {
-        "proposed": "2026-12-27"
+        "proposed": "2026-12-27", "routed": "2026-12-29"
       }
     }
   ],

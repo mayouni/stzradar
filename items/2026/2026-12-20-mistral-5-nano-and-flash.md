@@ -4,7 +4,7 @@
 {
   "id": "2026-12-20-mistral-5-nano-and-flash",
   "date": "2026-12-20",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "title": "Mistral 5 Nano and Flash: two open-weight previews, built with NVIDIA, under a licence that charges large users",
   "kind": "release",
   "summary": "On 2026-12-17 Mistral released previews of two open-weight mixture-of-experts models made with NVIDIA and the Nemotron Coalition: Mistral 5 Nano, 95B parameters with 7B active, and Mistral 5 Flash, 422B with 24B active. Their licence, the Mistral Ecosystem Open-Weight 5 licence, is a modified MIT licence that is free unless the user is a model host or a large company; testing and benchmarking are allowed. By Mistral's own figures Flash solves 77% of 200 held-out pull requests from Mistral's code base against 60% for Mistral Large 4, and Nano runs on a single Hopper GPU. API prices are $0.21 and $0.60 per million input and output tokens for Flash, half that for Nano. The post states no context length and names no supported languages.",
@@ -19,7 +19,7 @@
   "domains": ["models", "code"],
   "concerns": ["cost", "sovereignty"],
   "actions": [
-    { "area": "stzlib.intelligence", "do": "when the final Mistral 5 weights and licence text are published, read the licence's threshold for paying users and, if Softanza's use falls under it, measure Mistral 5 Nano on CODEBENCH beside the models it already runs, with its memory at load", "state": "proposed", "dates": { "proposed": "2026-12-20" } }
+    { "area": "stzlib.intelligence", "do": "when the final Mistral 5 weights and licence text are published, read the licence's threshold for paying users and, if Softanza's use falls under it, measure Mistral 5 Nano on CODEBENCH beside the models it already runs, with its memory at load", "state": "routed", "dates": { "proposed": "2026-12-20", "routed": "2026-12-28" } }
   ],
   "status": "analysed",
   "confidence": "claimed",

@@ -539,6 +539,26 @@
       "state": "kept",
       "since": "2026-12-29",
       "look_by": "2027-03-21"
+    },
+    {
+      "id": "model-judges-beside-people",
+      "idea": "When a model grades answers, a sample is also graded by at least two people, and the report gives three agreements: people with people, models with models, models with people.",
+      "for": [
+        "softanza",
+        "testoor",
+        "foundry"
+      ],
+      "when": "A Softanza benchmark is first graded by a model in place of a fixed check.",
+      "signs": [
+        "model judge",
+        "judged by a model",
+        "graded by a model",
+        "llm judge"
+      ],
+      "from": "2026-12-27-judge-panels-share-a-bias",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-27"
     }
   ],
   "nothing_kept": []

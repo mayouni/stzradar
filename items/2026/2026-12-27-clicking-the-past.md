@@ -4,6 +4,7 @@
 {
   "id": "2026-12-27-clicking-the-past",
   "date": "2026-12-27",
+  "updated": "2026-12-29",
   "title": "An agent that remembers the screen clicks where the button used to be",
   "kind": "paper",
   "summary": "Agents that use a computer now receive the last few pictures of the screen, not only the latest one. A paper shows that these older pictures pull the click toward the place where a button was before it moved. On 167 recordings of real screens, an 8-billion-parameter model fell from 85% correct with one picture to 9% with its history. Asking twice restored 81%: first name the target using the history, then find it on the present screen alone.",
@@ -34,9 +35,9 @@
     {
       "area": "stzlib.intelligence",
       "do": "when Softanza's vision models read a screen or a sequence of camera frames, name the target from the history and locate it on the latest frame in a second call, and test with a target that moved",
-      "state": "proposed",
+      "state": "routed",
       "dates": {
-        "proposed": "2026-12-27"
+        "proposed": "2026-12-27", "routed": "2026-12-29"
       }
     }
   ],

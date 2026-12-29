@@ -4,6 +4,7 @@
 {
   "id": "2026-12-20-waico-first-council-shanghai",
   "date": "2026-12-20",
+  "updated": "2026-12-29",
   "title": "WAICO, the China-hosted intergovernmental AI organisation, begins work in Shanghai and offers its members sovereign models and language data",
   "kind": "regulation",
   "summary": "The World Artificial Intelligence Cooperation Organization (WAICO) held the first plenary session of its Council in Shanghai on 2026-12-19 and began operating from its headquarters there. The session adopted the Council's rules of procedure and the secretariat's working rules, appointed Chen Jie as first secretary-general and discussed priorities for 2027. Twenty-nine countries signed its founding agreement on 2026-07-16; reports name among them Russia, Brazil, South Africa, Pakistan, Indonesia, Malaysia, Kazakhstan and Senegal, and no G7 country. China's foreign minister Wang Yi called it the first intergovernmental organisation dedicated to AI, asked members to oppose the use of AI to build a 'silicon curtain', to work toward a UN-led system of rules, and to build monitoring, risk warning and emergency response for AI. China, as host, offers members six forms of support: sharing of AI strategies and laws; help deploying and training sovereign large models and building high-quality text collections (corpora) in an open-source ecosystem; financing; priority training; priority access to MAZU, its AI weather warning system; and help with AI security risks.",
@@ -19,7 +20,7 @@
   "domains": ["society", "models"],
   "concerns": ["sovereignty"],
   "actions": [
-    { "area": "radar", "do": "watch for the first models, corpora and licences published under WAICO's support to members, in Arabic and in African languages first, and measure any with an open licence on Softanza's language benches as they appear", "state": "proposed", "dates": { "proposed": "2026-12-20" } }
+    { "area": "radar", "do": "watch for the first models, corpora and licences published under WAICO's support to members, in Arabic and in African languages first, and measure any with an open licence on Softanza's language benches as they appear", "state": "in-progress", "dates": { "proposed": "2026-12-20", "in-progress": "2026-12-29" } }
   ],
   "status": "analysed",
   "confidence": "read",

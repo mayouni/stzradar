@@ -282,6 +282,7 @@
       "summary": "On 2026-12-22 GitHub's reviewed database added advisories for three tools used with AI agents or by developers. mcp-shell-server let an agent run git and refused three dangerous git settings, while git has many others that start a program: two of them ran any command. OpenClaw compared a command's kind in exact case, then lowered the case and ran it; it also checked a path that could change before the action, and believed a sender's name supplied by the caller. pnpm 12 checked that a package stays inside its store on one install route and left the other route unchecked. All five are fixed.",
       "content_text": "On 2026-12-22 GitHub's reviewed database added advisories for three tools used with AI agents or by developers. mcp-shell-server let an agent run git and refused three dangerous git settings, while git has many others that start a program: two of them ran any command. OpenClaw compared a command's kind in exact case, then lowered the case and ran it; it also checked a path that could change before the action, and believed a sender's name supplied by the caller. pnpm 12 checked that a package stays inside its store on one install route and left the other route unchecked. All five are fixed.",
       "date_published": "2026-12-27T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "security",
         "defend",
@@ -301,6 +302,7 @@
       "summary": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 2026-12-21 at the price of the models before them. By its own figures, Opus 5.6 at medium effort scores 56% on the coding test FrontierCode 2.0, against 31% for Opus 5.5, at a lower cost. Thinking is always on, and a request that turns it off returns an error. Most questions of research in cryptography, number theory, complexity theory and quantum algorithms are sent to the earlier model. On 2026-12-27 Google DeepMind announced safeguards with the same aim on its latest Gemini models.",
       "content_text": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 2026-12-21 at the price of the models before them. By its own figures, Opus 5.6 at medium effort scores 56% on the coding test FrontierCode 2.0, against 31% for Opus 5.5, at a lower cost. Thinking is always on, and a request that turns it off returns an error. Most questions of research in cryptography, number theory, complexity theory and quantum algorithms are sent to the earlier model. On 2026-12-27 Google DeepMind announced safeguards with the same aim on its latest Gemini models.",
       "date_published": "2026-12-27T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "release",
         "learn",
@@ -321,6 +323,7 @@
       "summary": "Agents that use a computer now receive the last few pictures of the screen, not only the latest one. A paper shows that these older pictures pull the click toward the place where a button was before it moved. On 167 recordings of real screens, an 8-billion-parameter model fell from 85% correct with one picture to 9% with its history. Asking twice restored 81%: first name the target using the history, then find it on the present screen alone.",
       "content_text": "Agents that use a computer now receive the last few pictures of the screen, not only the latest one. A paper shows that these older pictures pull the click toward the place where a button was before it moved. On 167 recordings of real screens, an 8-billion-parameter model fell from 85% correct with one picture to 9% with its history. Asking twice restored 81%: first name the target using the history, then find it on the present screen alone.",
       "date_published": "2026-12-27T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "paper",
         "learn",
@@ -339,6 +342,7 @@
       "summary": "Google DeepMind described on 2026-12-21 a program that watches what an AI agent is about to do and lets it pass, stops it or asks a person. Most decisions are made by ordinary code, and a model is called for narrow questions. By its own figures, attacks succeed four times less often than with a watcher made only of a model, and nearly 99% of actions pass without interruption inside Google. It is starting to reach users of Google Antigravity and the Gemini application.",
       "content_text": "Google DeepMind described on 2026-12-21 a program that watches what an AI agent is about to do and lets it pass, stops it or asks a person. Most decisions are made by ordinary code, and a model is called for narrow questions. By its own figures, attacks succeed four times less often than with a watcher made only of a model, and nearly 99% of actions pass without interruption inside Google. It is starting to reach users of Google Antigravity and the Gemini application.",
       "date_published": "2026-12-27T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "feature",
         "learn",
@@ -376,6 +380,7 @@
       "summary": "Teams often ask several language models to grade an answer, and take their agreement as a sign of quality. A paper compares six such judges with people on seven public collections of ratings. The judges agree with each other more than with people. On five of the seven, 19 to 48% of what the judges have in common is left unexplained by human preference, after correcting for the noise in human ratings. Five usual remedies gave no steady improvement.",
       "content_text": "Teams often ask several language models to grade an answer, and take their agreement as a sign of quality. A paper compares six such judges with people on seven public collections of ratings. The judges agree with each other more than with people. On five of the seven, 19 to 48% of what the judges have in common is left unexplained by human preference, after correcting for the noise in human ratings. Five usual remedies gave no steady improvement.",
       "date_published": "2026-12-27T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "paper",
         "learn",
@@ -581,6 +586,7 @@
       "summary": "Researchers studied 1,093 repairs in the core of two open coding agents, Pi and DeepSeek Harness. Most concerned three faults: a result attached to the wrong request, an action that runs after the user cancelled it, and a plug-in removed while still in use. They moved the decisions into a small core written in Rust and proved with Verus. The core prevents 440 of 846 past faults and adds about one millisecond to a turn. The authors plan to release the code when the paper is published.",
       "content_text": "Researchers studied 1,093 repairs in the core of two open coding agents, Pi and DeepSeek Harness. Most concerned three faults: a result attached to the wrong request, an action that runs after the user cancelled it, and a plug-in removed while still in use. They moved the decisions into a small core written in Rust and proved with Verus. The core prevents 440 of 846 past faults and adds about one millisecond to a turn. The authors plan to release the code when the paper is published.",
       "date_published": "2026-12-27T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "paper",
         "learn",
@@ -1126,6 +1132,7 @@
       "summary": "Jonathan Muller published NoModem on 2026-12-17 (AGPL-3.0, ESP-IDF 6.1.1). It turns the Wi-Fi radio of an ESP32-S3, a $5 microcontroller with two 240 MHz cores and 512 KB of internal memory, into a software-defined radio that receives and transmits raw LTE signal, and runs the whole LTE phone stack on the chip, with parts of srsRAN, and a SoftSIM (a SIM profile kept as a file) for authentication. The board signs in to an operator's network, gets an IP address and offers ordinary UDP and TCP sockets through ESP-IDF's standard network interface; in the latest test 24 of 24 runs signed in and exchanged DNS, UDP and TCP traffic, on a lab cell on band 1, 10 MHz wide, connected to the operator's core network. Sending a small packet takes 0.4 to 2 seconds and a link holds about a minute, after which it reconnects by itself. A receive-only cell scanner, whose build carries no transmit code, runs on any ESP32-S3. Transmitting uses licensed frequencies, so the project supports it only in a lab with permission, and it is off by default in every build.",
       "content_text": "Jonathan Muller published NoModem on 2026-12-17 (AGPL-3.0, ESP-IDF 6.1.1). It turns the Wi-Fi radio of an ESP32-S3, a $5 microcontroller with two 240 MHz cores and 512 KB of internal memory, into a software-defined radio that receives and transmits raw LTE signal, and runs the whole LTE phone stack on the chip, with parts of srsRAN, and a SoftSIM (a SIM profile kept as a file) for authentication. The board signs in to an operator's network, gets an IP address and offers ordinary UDP and TCP sockets through ESP-IDF's standard network interface; in the latest test 24 of 24 runs signed in and exchanged DNS, UDP and TCP traffic, on a lab cell on band 1, 10 MHz wide, connected to the operator's core network. Sending a small packet takes 0.4 to 2 seconds and a link holds about a minute, after which it reconnects by itself. A receive-only cell scanner, whose build carries no transmit code, runs on any ESP32-S3. Transmitting uses licensed frequencies, so the project supports it only in a lab with permission, and it is off by default in every build.",
       "date_published": "2026-12-21T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "release",
         "watch",
@@ -1146,6 +1153,7 @@
       "summary": "NVIDIA released Structured Data Models (SDM) 0.4.0 on 2026-12-16, its Apache 2.0 Python library of foundation models for tables, related tables and time series, which predict from example rows given with the question, with no training (in-context learning). It adds KumoLabsTLP, which pairs the KumoTabular model with Nemotron 3 Nano 4B so that a classification of up to 8 classes can use descriptions of the table, its columns and its classes, and text columns; sdm.explain, explainers for each prediction (gradients, Shapley values) and for the whole model (permutation, leave-one-column-out, response curves); 8-bit (FP8) attention, which by NVIDIA's figures makes KumoTabular Large up to 1.6 times faster and cuts its peak GPU memory from 37.2 to 19.2 GiB at one million context rows, with a median error change of 0.01 per cent; CPU offloading of the row table for tables larger than GPU memory; and KumoForecast that handles missing observations. The library is the reference path for Kumo Relational, which Softanza's intelligence desk decided on 2026-12-01 to run on a client's related tables when they arrive.",
       "content_text": "NVIDIA released Structured Data Models (SDM) 0.4.0 on 2026-12-16, its Apache 2.0 Python library of foundation models for tables, related tables and time series, which predict from example rows given with the question, with no training (in-context learning). It adds KumoLabsTLP, which pairs the KumoTabular model with Nemotron 3 Nano 4B so that a classification of up to 8 classes can use descriptions of the table, its columns and its classes, and text columns; sdm.explain, explainers for each prediction (gradients, Shapley values) and for the whole model (permutation, leave-one-column-out, response curves); 8-bit (FP8) attention, which by NVIDIA's figures makes KumoTabular Large up to 1.6 times faster and cuts its peak GPU memory from 37.2 to 19.2 GiB at one million context rows, with a median error change of 0.01 per cent; CPU offloading of the row table for tables larger than GPU memory; and KumoForecast that handles missing observations. The library is the reference path for Kumo Relational, which Softanza's intelligence desk decided on 2026-12-01 to run on a client's related tables when they arrive.",
       "date_published": "2026-12-21T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "release",
         "watch",
@@ -1188,6 +1196,7 @@
       "summary": "OpenAI's Codex 0.179.0, released on 2026-12-17, asks a fresh approval before it retries a command outside the sandbox: approval to run it inside no longer covers running it without restrictions, and a late answer to the first prompt can no longer approve the retry. It also keeps read-only paths read-only when a writable folder is a symlink to them, on Linux and macOS. Codex 0.178.0, on 2026-12-15, kept each chat's permissions when a chat is switched, resumed or forked. Claude Code's two newest releases, 2.1.352 and 2.1.353, allow deny and ask rules on one parameter of an MCP tool, refuse find commands that combine -prune and -delete, let SubagentStop hooks block a subagent's report, and block a guarded action when a hook's server connection is lost.",
       "content_text": "OpenAI's Codex 0.179.0, released on 2026-12-17, asks a fresh approval before it retries a command outside the sandbox: approval to run it inside no longer covers running it without restrictions, and a late answer to the first prompt can no longer approve the retry. It also keeps read-only paths read-only when a writable folder is a symlink to them, on Linux and macOS. Codex 0.178.0, on 2026-12-15, kept each chat's permissions when a chat is switched, resumed or forked. Claude Code's two newest releases, 2.1.352 and 2.1.353, allow deny and ask rules on one parameter of an MCP tool, refuse find commands that combine -prune and -delete, let SubagentStop hooks block a subagent's report, and block a guarded action when a hook's server connection is lost.",
       "date_published": "2026-12-20T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "feature",
         "learn",
@@ -1247,7 +1256,7 @@
       "summary": "On 2026-12-17 Mistral released previews of two open-weight mixture-of-experts models made with NVIDIA and the Nemotron Coalition: Mistral 5 Nano, 95B parameters with 7B active, and Mistral 5 Flash, 422B with 24B active. Their licence, the Mistral Ecosystem Open-Weight 5 licence, is a modified MIT licence that is free unless the user is a model host or a large company; testing and benchmarking are allowed. By Mistral's own figures Flash solves 77% of 200 held-out pull requests from Mistral's code base against 60% for Mistral Large 4, and Nano runs on a single Hopper GPU. API prices are $0.21 and $0.60 per million input and output tokens for Flash, half that for Nano. The post states no context length and names no supported languages.",
       "content_text": "On 2026-12-17 Mistral released previews of two open-weight mixture-of-experts models made with NVIDIA and the Nemotron Coalition: Mistral 5 Nano, 95B parameters with 7B active, and Mistral 5 Flash, 422B with 24B active. Their licence, the Mistral Ecosystem Open-Weight 5 licence, is a modified MIT licence that is free unless the user is a model host or a large company; testing and benchmarking are allowed. By Mistral's own figures Flash solves 77% of 200 held-out pull requests from Mistral's code base against 60% for Mistral Large 4, and Nano runs on a single Hopper GPU. API prices are $0.21 and $0.60 per million input and output tokens for Flash, half that for Nano. The post states no context length and names no supported languages.",
       "date_published": "2026-12-20T00:00:00Z",
-      "date_modified": "2026-12-28T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "release",
         "watch",
@@ -1267,6 +1276,7 @@
       "summary": "On 2026-12-16 Anthropic announced that Arm is joining it and HHMI's Janelia Research Campus in developing the Model Hardware Standard, a specification in research preview that lets AI agents operate physical devices through one interface, with safety limits set for each device. Arm helped build its networking features. Infineon is making its chips compatible and NXP is exploring it; Universal Robots has used it so agents can program its arms within each robot's own limits; AWS is adding it to its open-source Strands Agents toolkit and Oracle is exploring it. The three partners are preparing to publish the standard as open source; the post names no licence, no date and no specification repository, and does not describe how an agent is authorised.",
       "content_text": "On 2026-12-16 Anthropic announced that Arm is joining it and HHMI's Janelia Research Campus in developing the Model Hardware Standard, a specification in research preview that lets AI agents operate physical devices through one interface, with safety limits set for each device. Arm helped build its networking features. Infineon is making its chips compatible and NXP is exploring it; Universal Robots has used it so agents can program its arms within each robot's own limits; AWS is adding it to its open-source Strands Agents toolkit and Oracle is exploring it. The three partners are preparing to publish the standard as open source; the post names no licence, no date and no specification repository, and does not describe how an agent is authorised.",
       "date_published": "2026-12-20T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "release",
         "watch",
@@ -1304,6 +1314,7 @@
       "summary": "Between 2026-12-15 and 2026-12-16 GitHub's reviewed advisory database added four high-severity flaws of one shape: a decoder that trusts a length the peer declares. http4s (Scala) buffered WebSocket fragments without a limit and accepted any frame length up to 2^31; the fix caps frames and messages at 64 MiB. Mint (Elixir) buffered an HTTP/1 chunk until its declared size arrived, so a server could announce a huge chunk and dribble bytes; the fix hands data on as it arrives. hpax (Elixir) decoded HPACK integers with no cap on value or length, costing quadratic time; the fix caps the value at 2^32-1. vLLM decoded an uploaded image before checking its declared pixel count; the fix checks it first, against about 179 million pixels by default.",
       "content_text": "Between 2026-12-15 and 2026-12-16 GitHub's reviewed advisory database added four high-severity flaws of one shape: a decoder that trusts a length the peer declares. http4s (Scala) buffered WebSocket fragments without a limit and accepted any frame length up to 2^31; the fix caps frames and messages at 64 MiB. Mint (Elixir) buffered an HTTP/1 chunk until its declared size arrived, so a server could announce a huge chunk and dribble bytes; the fix hands data on as it arrives. hpax (Elixir) decoded HPACK integers with no cap on value or length, costing quadratic time; the fix caps the value at 2^32-1. vLLM decoded an uploaded image before checking its declared pixel count; the fix checks it first, against about 179 million pixels by default.",
       "date_published": "2026-12-20T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "security",
         "defend",
@@ -1323,6 +1334,7 @@
       "summary": "The World Artificial Intelligence Cooperation Organization (WAICO) held the first plenary session of its Council in Shanghai on 2026-12-19 and began operating from its headquarters there. The session adopted the Council's rules of procedure and the secretariat's working rules, appointed Chen Jie as first secretary-general and discussed priorities for 2027. Twenty-nine countries signed its founding agreement on 2026-07-16; reports name among them Russia, Brazil, South Africa, Pakistan, Indonesia, Malaysia, Kazakhstan and Senegal, and no G7 country. China's foreign minister Wang Yi called it the first intergovernmental organisation dedicated to AI, asked members to oppose the use of AI to build a 'silicon curtain', to work toward a UN-led system of rules, and to build monitoring, risk warning and emergency response for AI. China, as host, offers members six forms of support: sharing of AI strategies and laws; help deploying and training sovereign large models and building high-quality text collections (corpora) in an open-source ecosystem; financing; priority training; priority access to MAZU, its AI weather warning system; and help with AI security risks.",
       "content_text": "The World Artificial Intelligence Cooperation Organization (WAICO) held the first plenary session of its Council in Shanghai on 2026-12-19 and began operating from its headquarters there. The session adopted the Council's rules of procedure and the secretariat's working rules, appointed Chen Jie as first secretary-general and discussed priorities for 2027. Twenty-nine countries signed its founding agreement on 2026-07-16; reports name among them Russia, Brazil, South Africa, Pakistan, Indonesia, Malaysia, Kazakhstan and Senegal, and no G7 country. China's foreign minister Wang Yi called it the first intergovernmental organisation dedicated to AI, asked members to oppose the use of AI to build a 'silicon curtain', to work toward a UN-led system of rules, and to build monitoring, risk warning and emergency response for AI. China, as host, offers members six forms of support: sharing of AI strategies and laws; help deploying and training sovereign large models and building high-quality text collections (corpora) in an open-source ecosystem; financing; priority training; priority access to MAZU, its AI weather warning system; and help with AI security risks.",
       "date_published": "2026-12-20T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "regulation",
         "watch",
@@ -1666,6 +1678,7 @@
       "summary": "Three releases of Claude Code, 2.1.345 to 2.1.347, close gaps in how an agent's commands are allowed: an allow rule no longer covers a command run through xargs, a sandboxed command is no longer approved just because it is sandboxed, hooks of skills can no longer approve actions in auto mode, and a check refuses to delete the home folder or a system folder. On December 10, GitHub Copilot let a model write a short program that calls tools in one step, each call still passing the usual permission prompts and sandbox. On December 8, GitHub's secret scanning of Actions workflow logs became generally available.",
       "content_text": "Three releases of Claude Code, 2.1.345 to 2.1.347, close gaps in how an agent's commands are allowed: an allow rule no longer covers a command run through xargs, a sandboxed command is no longer approved just because it is sandboxed, hooks of skills can no longer approve actions in auto mode, and a check refuses to delete the home folder or a system folder. On December 10, GitHub Copilot let a model write a short program that calls tools in one step, each call still passing the usual permission prompts and sandbox. On December 8, GitHub's secret scanning of Actions workflow logs became generally available.",
       "date_published": "2026-12-15T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "feature",
         "learn",
@@ -1809,6 +1822,7 @@
       "summary": "On December 11, 2026, OpenAI released GPT-6.3 Astra in ChatGPT, Codex and its API at the same price as GPT-6.2 Astra, 8 dollars per million input tokens and 40 per million output. OpenAI claims 67.3% on Terminal-Bench 4.1 at 4.40 dollars per task, and native audio and video input. Its system card rates the model at OpenAI's critical threshold for cybersecurity and high for biology and chemistry and for AI self-improvement; it became the default model of Codex 0.177.3 the same day and reached GitHub Copilot.",
       "content_text": "On December 11, 2026, OpenAI released GPT-6.3 Astra in ChatGPT, Codex and its API at the same price as GPT-6.2 Astra, 8 dollars per million input tokens and 40 per million output. OpenAI claims 67.3% on Terminal-Bench 4.1 at 4.40 dollars per task, and native audio and video input. Its system card rates the model at OpenAI's critical threshold for cybersecurity and high for biology and chemistry and for AI self-improvement; it became the default model of Codex 0.177.3 the same day and reached GitHub Copilot.",
       "date_published": "2026-12-15T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "release",
         "watch",
@@ -1844,6 +1858,7 @@
       "summary": "Between December 9 and 11, GitHub's advisory database added four critical advisories for CircleCI's MCP server and one high advisory for FrontMCP. A web page could reach CircleCI's local server through DNS rebinding, because it checked neither the Host nor the Origin header, and call its tools with the token the server held (fixed in 0.17.0); a file name passed to one tool ran as shell in the CI job (fixed in 0.16.1); and a client that sent Host: localhost with no Origin passed the later check (fixed in 0.19.2). FrontMCP accepted a token whatever its issuer and never checked its audience (fixed in 1.5.4).",
       "content_text": "Between December 9 and 11, GitHub's advisory database added four critical advisories for CircleCI's MCP server and one high advisory for FrontMCP. A web page could reach CircleCI's local server through DNS rebinding, because it checked neither the Host nor the Origin header, and call its tools with the token the server held (fixed in 0.17.0); a file name passed to one tool ran as shell in the CI job (fixed in 0.16.1); and a client that sent Host: localhost with no Origin passed the later check (fixed in 0.19.2). FrontMCP accepted a token whatever its issuer and never checked its audience (fixed in 1.5.4).",
       "date_published": "2026-12-15T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "security",
         "defend",
@@ -1863,6 +1878,7 @@
       "summary": "A paper of December 7, 2026 shows that a model which tests as safe in a fresh context can become unsafe after its agent memory evolves: hidden markers in its own earlier outputs act as a backdoor trigger once they are retrieved from memory. The abstract reports the harmful rate rising from under 5% to about 90% after evolution; for the ExpeL memory method on two small Qwen3 models, the body reports high-harm rates of 96% and 94%. The desk read the abstract and the reported tables, not the whole paper.",
       "content_text": "A paper of December 7, 2026 shows that a model which tests as safe in a fresh context can become unsafe after its agent memory evolves: hidden markers in its own earlier outputs act as a backdoor trigger once they are retrieved from memory. The abstract reports the harmful rate rising from under 5% to about 90% after evolution; for the ExpeL memory method on two small Qwen3 models, the body reports high-harm rates of 96% and 94%. The desk read the abstract and the reported tables, not the whole paper.",
       "date_published": "2026-12-15T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "paper",
         "learn",
@@ -1898,6 +1914,7 @@
       "summary": "On December 9, 2026, NIST released the initial public draft of the Super Intelligence Risk Management Framework 2.0, NIST SP 2400-101, which it presents as the first update of its 2023 AI Risk Management Framework. Comments are open until February 8, 2027, and a webinar is announced for December 15. The page says the draft answers the White House AI Action Plan of July 2025 and the community's feedback; the desk read the page, not the draft itself.",
       "content_text": "On December 9, 2026, NIST released the initial public draft of the Super Intelligence Risk Management Framework 2.0, NIST SP 2400-101, which it presents as the first update of its 2023 AI Risk Management Framework. Comments are open until February 8, 2027, and a webinar is announced for December 15. The page says the draft answers the White House AI Action Plan of July 2025 and the community's feedback; the desk read the page, not the draft itself.",
       "date_published": "2026-12-15T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "regulation",
         "watch",
@@ -3748,7 +3765,7 @@
       "summary": "Radar's feed is the data file that programs read to show its notices. Radar now publishes an SSH signature beside each feed file, feed/index.json.sig and feed/feed.json.sig: a short file, made with a secret key, that proves the feed file is exactly what was signed. It is made with one Ed25519 key (a common kind of signing key) kept for this purpose by Radar's maintainer. Any reader with OpenSSH, a common set of security tools, can check a feed with its ssh-keygen command against the public key and the namespace radar-feed. The change adds files and adds nothing to the feed itself, so the feed stays at version 1; docs/FEED.md gives the key, its fingerprint and the command.",
       "content_text": "Radar's feed is the data file that programs read to show its notices. Radar now publishes an SSH signature beside each feed file, feed/index.json.sig and feed/feed.json.sig: a short file, made with a secret key, that proves the feed file is exactly what was signed. It is made with one Ed25519 key (a common kind of signing key) kept for this purpose by Radar's maintainer. Any reader with OpenSSH, a common set of security tools, can check a feed with its ssh-keygen command against the public key and the namespace radar-feed. The change adds files and adds nothing to the feed itself, so the feed stays at version 1; docs/FEED.md gives the key, its fingerprint and the command.",
       "date_published": "2026-11-08T00:00:00Z",
-      "date_modified": "2026-11-30T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "feature",
         "adopt",
@@ -3800,7 +3817,7 @@
       "summary": "Softanza opened Radar, a public repository that reads developments in AI at their source and judges each one against what Softanza builds. Every entry is written twice in one file, as a page for people and as data for programs, and a feed, a data file that other programs can fetch and read, is generated from the data.",
       "content_text": "Softanza opened Radar, a public repository that reads developments in AI at their source and judges each one against what Softanza builds. Every entry is written twice in one file, as a page for people and as data for programs, and a feed, a data file that other programs can fetch and read, is generated from the data.",
       "date_published": "2026-11-08T00:00:00Z",
-      "date_modified": "2026-11-30T00:00:00Z",
+      "date_modified": "2026-12-29T00:00:00Z",
       "tags": [
         "idea",
         "adopt",

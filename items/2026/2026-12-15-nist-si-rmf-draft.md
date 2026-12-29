@@ -4,6 +4,7 @@
 {
   "id": "2026-12-15-nist-si-rmf-draft",
   "date": "2026-12-15",
+  "updated": "2026-12-29",
   "title": "NIST's draft risk framework 2.0, renamed for superintelligence, open for comment until February 8",
   "kind": "regulation",
   "summary": "On December 9, 2026, NIST released the initial public draft of the Super Intelligence Risk Management Framework 2.0, NIST SP 2400-101, which it presents as the first update of its 2023 AI Risk Management Framework. Comments are open until February 8, 2027, and a webinar is announced for December 15. The page says the draft answers the White House AI Action Plan of July 2025 and the community's feedback; the desk read the page, not the draft itself.",
@@ -18,7 +19,7 @@
   "domains": ["society", "security"],
   "concerns": ["trust"],
   "actions": [
-    {"area": "security", "do": "Read the draft SP 2400-101 before 2027-02-08, list where Softanza's declared controls already answer it, and decide whether to send a comment", "state": "proposed", "dates": {"proposed": "2026-12-15"}}
+    {"area": "security", "do": "Read the draft SP 2400-101 before 2027-02-08, list where Softanza's declared controls already answer it, and decide whether to send a comment", "state": "routed", "dates": {"proposed": "2026-12-15", "routed": "2026-12-29"}}
   ],
   "status": "analysed",
   "confidence": "read",

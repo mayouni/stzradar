@@ -4,6 +4,7 @@
 {
   "id": "2026-12-15-memory-poisoning-agents",
   "date": "2026-12-15",
+  "updated": "2026-12-29",
   "title": "Asynchronous agentic poisoning: an agent that is safe today turns harmful once its memory has grown",
   "kind": "paper",
   "summary": "A paper of December 7, 2026 shows that a model which tests as safe in a fresh context can become unsafe after its agent memory evolves: hidden markers in its own earlier outputs act as a backdoor trigger once they are retrieved from memory. The abstract reports the harmful rate rising from under 5% to about 90% after evolution; for the ExpeL memory method on two small Qwen3 models, the body reports high-harm rates of 96% and 94%. The desk read the abstract and the reported tables, not the whole paper.",
@@ -19,8 +20,8 @@
   "domains": ["agents", "security", "models"],
   "concerns": ["trust", "correctness"],
   "actions": [
-    {"area": "agents", "do": "Record where every item of an agent's long-term memory came from, and let a guard filter retrieved items as it filters outside input", "state": "proposed", "dates": {"proposed": "2026-12-15"}},
-    {"area": "testoor", "do": "Add an agent safety case that runs after a memory has grown over many sessions, not only on an empty memory", "state": "proposed", "dates": {"proposed": "2026-12-15"}}
+    {"area": "agents", "do": "Record where every item of an agent's long-term memory came from, and let a guard filter retrieved items as it filters outside input", "state": "done", "dates": {"proposed": "2026-12-15", "done": "2026-12-25"}},
+    {"area": "testoor", "do": "Add an agent safety case that runs after a memory has grown over many sessions, not only on an empty memory", "state": "routed", "dates": {"proposed": "2026-12-15", "routed": "2026-12-29"}}
   ],
   "status": "analysed",
   "confidence": "read",

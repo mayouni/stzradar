@@ -4,7 +4,7 @@
 {
   "id": "2026-11-08-lookout-opens",
   "date": "2026-11-08",
-  "updated": "2026-11-30",
+  "updated": "2026-12-29",
   "title": "Radar opens: a public watch on AI, read from Softanza's point of view",
   "kind": "idea",
   "summary": "Softanza opened Radar, a public repository that reads developments in AI at their source and judges each one against what Softanza builds. Every entry is written twice in one file, as a page for people and as data for programs, and a feed, a data file that other programs can fetch and read, is generated from the data.",
@@ -30,12 +30,12 @@
     {
       "area": "softanza",
       "do": "run the first weekly survey of AI developments and publish its digest, the weekly summary",
-      "state": "proposed", "dates": { "proposed": "2026-11-08" }
+      "state": "done", "dates": { "proposed": "2026-11-08", "done": "2026-11-08" }
     },
     {
       "area": "stzlib",
       "do": "propose a command that reads this feed and selects the notices for its user's audience and level",
-      "state": "proposed", "dates": { "proposed": "2026-11-08" }
+      "state": "routed", "dates": { "proposed": "2026-11-08", "routed": "2026-12-29" }
     }
   ],
   "status": "done",

@@ -35,7 +35,7 @@ func main
     oRun.Go(tMode)
 
     nMs = Floor((Clock() - nStart) * 1000 / ClocksPerSecond())
-    FWrite(stdout, "entries accepted " + String(oRun.nEntries) + ", problems " + String(Len(oRun.xProblems)) + ", " + String(nMs) + " ms" + Char(10))
+    FWrite(stdout, "entries accepted " + String(oRun.nEntries) + ", problems " + String(Len(oRun.xProblems)) + ", proposals to send " + String(oRun.ToSend()) + ", " + String(nMs) + " ms" + Char(10))
     Shutdown(Len(oRun.xProblems))
 end
 

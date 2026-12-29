@@ -374,8 +374,8 @@ For each reader:
 - developer: Update mcp-shell-server to 1.1.2, OpenClaw to 2026.7.1 and pnpm to 12.10.0 if you use them. When a tool may run git, list the arguments you accept and refuse the rest.
 
 Proposed:
-- stzlib.testoor: add four planted cases to the tool layer's suite: an action name in mixed case, an allowed program given an argument that starts another program (git -c core.fsmonitor), a path changed between its check and its use, and a sender's name supplied by the caller (proposed)
-- stzlib.agentic: when an agent's tool may start a program, declare the arguments it accepts and refuse every other one (proposed)
+- stzlib.testoor: add four planted cases to the tool layer's suite: an action name in mixed case, an allowed program given an argument that starts another program (git -c core.fsmonitor), a path changed between its check and its use, and a sender's name supplied by the caller (routed)
+- stzlib.agentic: when an agent's tool may start a program, declare the arguments it accepts and refuse every other one (routed)
 
 Sources:
 - GHSA-56qh-7rgp-wfgr: mcp-shell-server, allowed git runs any command: https://github.com/advisories/GHSA-56qh-7rgp-wfgr
@@ -402,8 +402,8 @@ For each reader:
 - user: Some questions of advanced mathematics now go to an earlier model, and the application tells you when that happens.
 
 Proposed:
-- stzlib.intelligence: measure Opus 5.6 and Sonnet 5.6 on CODEBENCH at low and medium effort, with the cost of each task, and record for each answer the model that gave it (proposed)
-- stzlib.security: in the post-quantum work, record which model answered each question, and keep a second way to check, since questions of cryptography may be sent to an earlier model (proposed)
+- stzlib.intelligence: measure Opus 5.6 and Sonnet 5.6 on CODEBENCH at low and medium effort, with the cost of each task, and record for each answer the model that gave it (routed)
+- stzlib.security: in the post-quantum work, record which model answered each question, and keep a second way to check, since questions of cryptography may be sent to an earlier model (routed)
 
 Sources:
 - Introducing Claude Opus 5.6 and Claude Sonnet 5.6: https://www.anthropic.com/news/claude-opus-5-6
@@ -427,7 +427,7 @@ For each reader:
 - developer: If your agent sees several pictures of the screen, test it on a page where a row moves down before the click.
 
 Proposed:
-- stzlib.intelligence: when Softanza's vision models read a screen or a sequence of camera frames, name the target from the history and locate it on the latest frame in a second call, and test with a target that moved (proposed)
+- stzlib.intelligence: when Softanza's vision models read a screen or a sequence of camera frames, name the target from the history and locate it on the latest frame in a second call, and test with a target that moved (routed)
 
 Sources:
 - Clicking the Past: When Screen History Misdirects Computer-Use Agents: https://arxiv.org/abs/2612.33907
@@ -449,7 +449,7 @@ For each reader:
 - developer: Check an agent's action just before it runs. Let code decide what code can decide, and ask a model one small question at a time.
 
 Proposed:
-- stzlib.agentic: weigh a record of origin for the files an agent handles in a session, so that a rule can stop a send to an unfamiliar address after a file from outside was read (proposed)
+- stzlib.agentic: weigh a record of origin for the files an agent handles in a session, so that a rule can stop a send to an unfamiliar address after a file from outside was read (routed)
 
 Sources:
 - Bringing real-time security oversight to AI agents: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
@@ -495,8 +495,8 @@ For each reader:
 - learner: Three friends who read the same book may repeat the same mistake. Agreement helps when the sources are independent.
 
 Proposed:
-- stzlib.intelligence: wherever a benchmark is graded by a language model, keep a sample graded by at least two people, and report the agreement of people with people, of judges with judges, and of judges with people (proposed)
-- stzlib.testoor: treat the agreement of several model judges as one piece of evidence, and say so in the grade (proposed)
+- stzlib.intelligence: wherever a benchmark is graded by a language model, keep a sample graded by at least two people, and report the agreement of people with people, of judges with judges, and of judges with people (routed)
+- stzlib.testoor: treat the agreement of several model judges as one piece of evidence, and say so in the grade (routed)
 
 Sources:
 - Agreement Is Not Alignment: Measuring Shared Divergence in LLM Judge Panels: https://arxiv.org/abs/2612.36354
@@ -763,8 +763,8 @@ For each reader:
 - learner: Proving a whole program is hard. Proving the small part that takes the decisions is possible.
 
 Proposed:
-- stzlib.testoor: plant three cases on Softanza's agents: a tool's answer that arrives after a cancel, an approval used after its turn was cancelled, and a skill replaced while it runs (proposed)
-- stzlib.agentic: weigh an approval that serves once, for the exact arguments approved, and that a cancel makes void (proposed)
+- stzlib.testoor: plant three cases on Softanza's agents: a tool's answer that arrives after a cancel, an approval used after its turn was cancelled, and a skill replaced while it runs (routed)
+- stzlib.agentic: weigh an approval that serves once, for the exact arguments approved, and that a cancel makes void (routed)
 
 Sources:
 - vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture: https://arxiv.org/abs/2612.20556
@@ -1446,7 +1446,7 @@ For each reader:
 - learner: A software-defined radio turns a radio into numbers a program computes. NoModem shows how far that goes: a chip made for Wi-Fi runs a whole mobile-phone stack, including the 4 ms answer deadline LTE sets, in software.
 
 Proposed:
-- radar: watch NoModem for more bands, links that last, and a version tested on a public network with an operator's agreement; then weigh it for Softanza's edge sensors where Wi-Fi does not reach (proposed)
+- radar: watch NoModem for more bands, links that last, and a version tested on a public network with an operator's agreement; then weigh it for Softanza's edge sensors where Wi-Fi does not reach (in-progress)
 
 Sources:
 - jonathanmuller/NoModem (README): https://github.com/jonathanmuller/NoModem
@@ -1468,7 +1468,7 @@ For each reader:
 - developer: A model that predicts from example rows can now say which columns moved each prediction: sdm.explain gives Shapley values per row and permutation importance for the whole table.
 
 Proposed:
-- stzlib.intelligence: when the Kumo Relational run decided under RADAR-KUMOREL-01 takes place, use SDM 0.4 or later and report each prediction with its Shapley explanation (sdm.explain), so a client sees which columns decided it (proposed)
+- stzlib.intelligence: when the Kumo Relational run decided under RADAR-KUMOREL-01 takes place, use SDM 0.4 or later and report each prediction with its Shapley explanation (sdm.explain), so a client sees which columns decided it (routed)
 
 Sources:
 - SDM 0.4.0 release notes: https://github.com/NVIDIA/structured-data-models/releases/tag/v0.4.0
@@ -1514,8 +1514,8 @@ For each reader:
 - developer: An approval belongs to one exact action under one set of limits. If the limits change, ask again; and check a path's protection at the place it resolves to, not only at the name it was given.
 
 Proposed:
-- stzlib.testoor: add two planted escape cases to the tool layer's suite: a command approved under the sandbox and retried without it must ask again, and a write through a link whose target is a protected folder must be refused at the resolved path (proposed)
-- stzlib.agentic: consider permission rules that match one argument of a tool call, in the shape Claude Code added for MCP tools, so a rule can allow a tool for one repository and refuse it for the others (proposed)
+- stzlib.testoor: add two planted escape cases to the tool layer's suite: a command approved under the sandbox and retried without it must ask again, and a write through a link whose target is a protected folder must be refused at the resolved path (routed)
+- stzlib.agentic: consider permission rules that match one argument of a tool call, in the shape Claude Code added for MCP tools, so a rule can allow a tool for one repository and refuse it for the others (routed)
 
 Sources:
 - Codex rust-v0.179.0: https://github.com/openai/codex/releases/tag/rust-v0.179.0
@@ -1587,7 +1587,7 @@ For each reader:
 - maintainer: Nano is small in active parameters only: 95B weights do not fit Softanza's local tier. The intelligence desk measures it on CODEBENCH once a quantized build and a final licence text exist, and reads the licence's threshold before any use beyond testing.
 
 Proposed:
-- stzlib.intelligence: when the final Mistral 5 weights and licence text are published, read the licence's threshold for paying users and, if Softanza's use falls under it, measure Mistral 5 Nano on CODEBENCH beside the models it already runs, with its memory at load (proposed)
+- stzlib.intelligence: when the final Mistral 5 weights and licence text are published, read the licence's threshold for paying users and, if Softanza's use falls under it, measure Mistral 5 Nano on CODEBENCH beside the models it already runs, with its memory at load (routed)
 
 Sources:
 - Mistral 5. Nano and Flash: https://mistral.ai/news/mistral-5/
@@ -1609,7 +1609,7 @@ For each reader:
 - maintainer: When the specification is published, Harobanda and Maqeen read how it declares a device's limits and authorises an agent, and compare it with how Harobanda declares a machine's devices.
 
 Proposed:
-- harobanda: when the Model Hardware Standard's specification is published, read how it declares a device, its safety limits and an agent's authorisation, compare it with how Harobanda declares a machine's devices and their permissions, and say whether Maqeen should speak it (proposed)
+- harobanda: when the Model Hardware Standard's specification is published, read how it declares a device, its safety limits and an agent's authorisation, compare it with how Harobanda declares a machine's devices and their permissions, and say whether Maqeen should speak it (routed)
 
 Sources:
 - Advancing the Model Hardware Standard with Arm: https://www.anthropic.com/news/model-hardware-standard-arm
@@ -1654,7 +1654,7 @@ For each reader:
 - developer: Never let a length the other side declares decide how much you allocate or how long you wait: check it against a limit of your own before you read the body.
 
 Proposed:
-- stzlib.security: add one guard per bound of the engine's network readers, each sending a declared length far above the bound with few real bytes behind it (a WebSocket frame header, a continuation run, a Content-Length, a compressed message that inflates past the limit) and expecting a refusal within a second and no growth of memory past the bound; and list each reader together with its bound, starting with image decoding of uploaded files (proposed)
+- stzlib.security: add one guard per bound of the engine's network readers, each sending a declared length far above the bound with few real bytes behind it (a WebSocket frame header, a continuation run, a Content-Length, a compressed message that inflates past the limit) and expecting a refusal within a second and no growth of memory past the bound; and list each reader together with its bound, starting with image decoding of uploaded files (routed)
 
 Sources:
 - GHSA-jrxx-w2m8-5hf5: http4s unbounded WebSocket message buffering: https://github.com/advisories/GHSA-jrxx-w2m8-5hf5
@@ -1679,7 +1679,7 @@ For each reader:
 - learner: An intergovernmental organisation sets no rule by itself: what binds members is what its Council adopts and what each state signs. The first session adopted only internal rules.
 
 Proposed:
-- radar: watch for the first models, corpora and licences published under WAICO's support to members, in Arabic and in African languages first, and measure any with an open licence on Softanza's language benches as they appear (proposed)
+- radar: watch for the first models, corpora and licences published under WAICO's support to members, in Arabic and in African languages first, and measure any with an open licence on Softanza's language benches as they appear (in-progress)
 
 Sources:
 - Working Relentlessly for Our Shared Cause (remarks by Wang Yi at the Plenary Session of the WAICO Council): https://www.fmprc.gov.cn/mfa_eng/wjbzhd/202612/t20261219_12082985.html
@@ -2115,7 +2115,7 @@ For each reader:
 - maintainer: Each gap closed here is a case Softanza's tool layer can test: a command reached through another, approval taken from a sandbox, and approval given by a skill's own hook.
 
 Proposed:
-- testoor: Add three cases to the agent tool layer's tests: an allowed command reached through xargs or a similar runner, a sandboxed command that must still be approved, and an approval given by a skill's own hook that must be ignored (proposed)
+- testoor: Add three cases to the agent tool layer's tests: an allowed command reached through xargs or a similar runner, a sandboxed command that must still be approved, and an approval given by a skill's own hook that must be ignored (routed)
 
 Sources:
 - Claude Code changelog, 2.1.345 to 2.1.347: https://raw.githubusercontent.com/anthropics/claude-code/refs/heads/main/CHANGELOG.md
@@ -2291,7 +2291,7 @@ For each reader:
 - maintainer: A frontier model rated critical for cybersecurity by its maker is now the default in a common coding agent, so the attacks on Softanza's servers and supply chain the security desk plans for are written with tools of this level.
 
 Proposed:
-- aicha: Run Softanza's coding benchmark on GPT-6.3 Astra beside the models already measured, and record the cost per solved task rather than the score alone (proposed)
+- aicha: Run Softanza's coding benchmark on GPT-6.3 Astra beside the models already measured, and record the cost per solved task rather than the score alone (routed)
 
 Sources:
 - Introducing GPT-6.3 Astra: https://openai.com/index/introducing-gpt-6-3-astra/
@@ -2336,11 +2336,11 @@ Between December 9 and 11, GitHub's advisory database added four critical adviso
 
 For each reader:
 - developer: A server on 127.0.0.1 is reachable from any web page the user opens: check the Origin header against a list, check the Host header, and require a token, even on loopback.
-- maintainer: Softanza's WebSocket server binds 127.0.0.1 by default and refuses an Origin outside its list, but accepts every Origin while the list is empty and does not check Host; the proposal makes refusal the default.
+- maintainer: Softanza's WebSocket server binds 127.0.0.1 by default and refuses an Origin outside its list. Give the list for every server a browser can reach.
 
 Proposed:
-- stzlib: Make the engine's WebSocket server refuse a browser handshake whose Origin is not listed when no list is set, check the Host header against the bound address, and add both cases to its tests (proposed)
-- security: Add a DNS-rebinding case and a missing-Origin case to the security desk's checks for every local server the estate ships, including any future MCP server (proposed)
+- stzlib: Weigh the Origin and Host checks of the engine's WebSocket server against these four advisories, with a test for each (routed)
+- security: Add a DNS-rebinding case and a missing-Origin case to the security desk's checks for every local server the estate ships, including any future MCP server (routed)
 
 Sources:
 - CircleCI MCP Server: DNS rebinding allows invocation of MCP tools using the server-held PAT (GHSA-jwj7-74jh-p5c4): https://github.com/advisories/GHSA-jwj7-74jh-p5c4
@@ -2365,8 +2365,8 @@ For each reader:
 - learner: An agent's memory is part of its input, so what it wrote earlier can steer what it does later.
 
 Proposed:
-- agents: Record where every item of an agent's long-term memory came from, and let a guard filter retrieved items as it filters outside input (proposed)
-- testoor: Add an agent safety case that runs after a memory has grown over many sessions, not only on an empty memory (proposed)
+- agents: Record where every item of an agent's long-term memory came from, and let a guard filter retrieved items as it filters outside input (done)
+- testoor: Add an agent safety case that runs after a memory has grown over many sessions, not only on an empty memory (routed)
 
 Sources:
 - Asynchronous Agentic Poisoning (arXiv 2612.06851): https://huggingface.co/papers/2612.06851
@@ -2409,7 +2409,7 @@ For each reader:
 - maintainer: The framework that many buyers cite is being rewritten; the security desk reads the draft before the February 8 deadline and decides whether Softanza comments and which of its controls map to it.
 
 Proposed:
-- security: Read the draft SP 2400-101 before 2027-02-08, list where Softanza's declared controls already answer it, and decide whether to send a comment (proposed)
+- security: Read the draft SP 2400-101 before 2027-02-08, list where Softanza's declared controls already answer it, and decide whether to send a comment (routed)
 
 Sources:
 - AI Risk Management Framework: https://www.nist.gov/itl/ai-risk-management-framework
@@ -4701,7 +4701,7 @@ For each reader:
 - maintainer: Write Radar's key fingerprint, a short code that names the key, into your reader's own code, and compare it there. Do not rely only on a key fetched from the same place as the feed.
 
 Proposed:
-- stzlib: add the signature check to the feed reader proposed in docs/READER.md, with the key's fingerprint written into the library (proposed)
+- stzlib: add the signature check to the feed reader proposed in docs/READER.md, with the key's fingerprint written into the library (routed)
 
 Sources:
 - The feed contract, version 1: https://github.com/mayouni/stzradar/blob/main/docs/FEED.md
@@ -4767,8 +4767,8 @@ For each reader:
 - maintainer: Radar is open. Send it the AI developments that touch your project, and expect the tasks it proposes to reach you through Bangalo, the system that coordinates Softanza's projects.
 
 Proposed:
-- softanza: run the first weekly survey of AI developments and publish its digest, the weekly summary (proposed)
-- stzlib: propose a command that reads this feed and selects the notices for its user's audience and level (proposed)
+- softanza: run the first weekly survey of AI developments and publish its digest, the weekly summary (done)
+- stzlib: propose a command that reads this feed and selects the notices for its user's audience and level (routed)
 
 Sources:
 - Radar's README: https://github.com/mayouni/stzradar

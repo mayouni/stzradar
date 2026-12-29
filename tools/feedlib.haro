@@ -894,6 +894,21 @@ class FeedRun
     # Every action carries the day it reached each stage, so the radar site can say how fast Softanza
     # reacts. A stage is dated between the entry's date and the day the entry was last written, the
     # stages run in order, the current state has its date, and no stage beyond it is dated.
+    # The actions still at "proposed": written in an entry, and sent to no project. Every run prints the number.
+    def ToSend
+        nWait = 0
+        nE = Len(xEntries)
+        for i = 1 to nE
+            xD = xEntries[i][2]
+            if not JHas(xD, "actions") loop end
+            xAs = JItems(JGet(xD, "actions"))
+            nA = Len(xAs)
+            for j = 1 to nA
+                if JGet(xAs[j], "state") = "proposed" nWait++ end
+            end
+        end
+        return nWait
+    end
     def ActionDates(tRel, xData)
         if not JHas(xData, "actions") return end
         xStages = ["proposed", "routed", "in-progress", "done"]

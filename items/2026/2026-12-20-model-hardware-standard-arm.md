@@ -4,6 +4,7 @@
 {
   "id": "2026-12-20-model-hardware-standard-arm",
   "date": "2026-12-20",
+  "updated": "2026-12-29",
   "title": "The Model Hardware Standard reaches Arm: one interface for agents to operate devices, each with its own safety limits",
   "kind": "release",
   "summary": "On 2026-12-16 Anthropic announced that Arm is joining it and HHMI's Janelia Research Campus in developing the Model Hardware Standard, a specification in research preview that lets AI agents operate physical devices through one interface, with safety limits set for each device. Arm helped build its networking features. Infineon is making its chips compatible and NXP is exploring it; Universal Robots has used it so agents can program its arms within each robot's own limits; AWS is adding it to its open-source Strands Agents toolkit and Oracle is exploring it. The three partners are preparing to publish the standard as open source; the post names no licence, no date and no specification repository, and does not describe how an agent is authorised.",
@@ -18,7 +19,7 @@
   "domains": ["devices", "agents"],
   "concerns": ["trust", "sovereignty"],
   "actions": [
-    { "area": "harobanda", "do": "when the Model Hardware Standard's specification is published, read how it declares a device, its safety limits and an agent's authorisation, compare it with how Harobanda declares a machine's devices and their permissions, and say whether Maqeen should speak it", "state": "proposed", "dates": { "proposed": "2026-12-20" } }
+    { "area": "harobanda", "do": "when the Model Hardware Standard's specification is published, read how it declares a device, its safety limits and an agent's authorisation, compare it with how Harobanda declares a machine's devices and their permissions, and say whether Maqeen should speak it", "state": "routed", "dates": { "proposed": "2026-12-20", "routed": "2026-12-29" } }
   ],
   "status": "analysed",
   "confidence": "read",

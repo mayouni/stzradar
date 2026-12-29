@@ -4,6 +4,7 @@
 {
   "id": "2026-12-15-agent-harness-permissions",
   "date": "2026-12-15",
+  "updated": "2026-12-29",
   "title": "Coding agents tighten their permissions: Claude Code's sandbox, Copilot's programs, secrets in CI logs",
   "kind": "feature",
   "summary": "Three releases of Claude Code, 2.1.345 to 2.1.347, close gaps in how an agent's commands are allowed: an allow rule no longer covers a command run through xargs, a sandboxed command is no longer approved just because it is sandboxed, hooks of skills can no longer approve actions in auto mode, and a check refuses to delete the home folder or a system folder. On December 10, GitHub Copilot let a model write a short program that calls tools in one step, each call still passing the usual permission prompts and sandbox. On December 8, GitHub's secret scanning of Actions workflow logs became generally available.",
@@ -19,7 +20,7 @@
   "domains": ["agents", "security", "code"],
   "concerns": ["trust", "correctness"],
   "actions": [
-    {"area": "testoor", "do": "Add three cases to the agent tool layer's tests: an allowed command reached through xargs or a similar runner, a sandboxed command that must still be approved, and an approval given by a skill's own hook that must be ignored", "state": "proposed", "dates": {"proposed": "2026-12-15"}}
+    {"area": "testoor", "do": "Add three cases to the agent tool layer's tests: an allowed command reached through xargs or a similar runner, a sandboxed command that must still be approved, and an approval given by a skill's own hook that must be ignored", "state": "routed", "dates": {"proposed": "2026-12-15", "routed": "2026-12-29"}}
   ],
   "status": "analysed",
   "confidence": "read",

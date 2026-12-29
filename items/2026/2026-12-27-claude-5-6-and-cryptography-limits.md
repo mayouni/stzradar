@@ -4,6 +4,7 @@
 {
   "id": "2026-12-27-claude-5-6-and-cryptography-limits",
   "date": "2026-12-27",
+  "updated": "2026-12-29",
   "title": "Claude Opus 5.6 and Sonnet 5.6 arrive, and two companies limit cryptography research with their models",
   "kind": "release",
   "summary": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 2026-12-21 at the price of the models before them. By its own figures, Opus 5.6 at medium effort scores 56% on the coding test FrontierCode 2.0, against 31% for Opus 5.5, at a lower cost. Thinking is always on, and a request that turns it off returns an error. Most questions of research in cryptography, number theory, complexity theory and quantum algorithms are sent to the earlier model. On 2026-12-27 Google DeepMind announced safeguards with the same aim on its latest Gemini models.",
@@ -39,17 +40,17 @@
     {
       "area": "stzlib.intelligence",
       "do": "measure Opus 5.6 and Sonnet 5.6 on CODEBENCH at low and medium effort, with the cost of each task, and record for each answer the model that gave it",
-      "state": "proposed",
+      "state": "routed",
       "dates": {
-        "proposed": "2026-12-27"
+        "proposed": "2026-12-27", "routed": "2026-12-29"
       }
     },
     {
       "area": "stzlib.security",
       "do": "in the post-quantum work, record which model answered each question, and keep a second way to check, since questions of cryptography may be sent to an earlier model",
-      "state": "proposed",
+      "state": "routed",
       "dates": {
-        "proposed": "2026-12-27"
+        "proposed": "2026-12-27", "routed": "2026-12-29"
       }
     }
   ],

@@ -63,6 +63,8 @@ project is in `radar.yaml`, which the run reads first.
    and `haro tools/feed.haro verify` must pass before any push (`docs/FEED.md`, "The signature").
 5. Write the memo in `.central/outbox.md`. List the entries, their levels, and every action proposed, with its area,
    so that Central can route it. An `urgent` entry goes first, with the word URGENT in the subject.
+   **The next attended session sends them**: one message per project, then `state` becomes `routed` with its date. Each run of
+   `haro tools/feed.haro` prints `proposals to send`, and an attended session closes with that number at 0.
 6. Append the week, as `YYYY-Www`, on its own line to `.central/surveyed.txt`.
 7. Append the cost line to `.central/cost.jsonl`, reading `closed` from the clock just before you write it, in UTC.
 

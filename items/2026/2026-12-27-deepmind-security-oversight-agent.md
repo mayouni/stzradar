@@ -4,6 +4,7 @@
 {
   "id": "2026-12-27-deepmind-security-oversight-agent",
   "date": "2026-12-27",
+  "updated": "2026-12-29",
   "title": "Google DeepMind checks an agent's actions before they run, with rules first and a model only when needed",
   "kind": "feature",
   "summary": "Google DeepMind described on 2026-12-21 a program that watches what an AI agent is about to do and lets it pass, stops it or asks a person. Most decisions are made by ordinary code, and a model is called for narrow questions. By its own figures, attacks succeed four times less often than with a watcher made only of a model, and nearly 99% of actions pass without interruption inside Google. It is starting to reach users of Google Antigravity and the Gemini application.",
@@ -33,9 +34,9 @@
     {
       "area": "stzlib.agentic",
       "do": "weigh a record of origin for the files an agent handles in a session, so that a rule can stop a send to an unfamiliar address after a file from outside was read",
-      "state": "proposed",
+      "state": "routed",
       "dates": {
-        "proposed": "2026-12-27"
+        "proposed": "2026-12-27", "routed": "2026-12-29"
       }
     }
   ],

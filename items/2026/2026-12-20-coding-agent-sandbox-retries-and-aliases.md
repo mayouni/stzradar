@@ -4,6 +4,7 @@
 {
   "id": "2026-12-20-coding-agent-sandbox-retries-and-aliases",
   "date": "2026-12-20",
+  "updated": "2026-12-29",
   "title": "Coding agents close two more sandbox gaps: a retry outside the sandbox, and a folder reached through a symlink",
   "kind": "feature",
   "summary": "OpenAI's Codex 0.179.0, released on 2026-12-17, asks a fresh approval before it retries a command outside the sandbox: approval to run it inside no longer covers running it without restrictions, and a late answer to the first prompt can no longer approve the retry. It also keeps read-only paths read-only when a writable folder is a symlink to them, on Linux and macOS. Codex 0.178.0, on 2026-12-15, kept each chat's permissions when a chat is switched, resumed or forked. Claude Code's two newest releases, 2.1.352 and 2.1.353, allow deny and ask rules on one parameter of an MCP tool, refuse find commands that combine -prune and -delete, let SubagentStop hooks block a subagent's report, and block a guarded action when a hook's server connection is lost.",
@@ -19,8 +20,8 @@
   "domains": ["agents", "security"],
   "concerns": ["trust"],
   "actions": [
-    { "area": "stzlib.testoor", "do": "add two planted escape cases to the tool layer's suite: a command approved under the sandbox and retried without it must ask again, and a write through a link whose target is a protected folder must be refused at the resolved path", "state": "proposed", "dates": { "proposed": "2026-12-20" } },
-    { "area": "stzlib.agentic", "do": "consider permission rules that match one argument of a tool call, in the shape Claude Code added for MCP tools, so a rule can allow a tool for one repository and refuse it for the others", "state": "proposed", "dates": { "proposed": "2026-12-20" } }
+    { "area": "stzlib.testoor", "do": "add two planted escape cases to the tool layer's suite: a command approved under the sandbox and retried without it must ask again, and a write through a link whose target is a protected folder must be refused at the resolved path", "state": "routed", "dates": { "proposed": "2026-12-20", "routed": "2026-12-29" } },
+    { "area": "stzlib.agentic", "do": "consider permission rules that match one argument of a tool call, in the shape Claude Code added for MCP tools, so a rule can allow a tool for one repository and refuse it for the others", "state": "routed", "dates": { "proposed": "2026-12-20", "routed": "2026-12-29" } }
   ],
   "status": "analysed",
   "confidence": "read",

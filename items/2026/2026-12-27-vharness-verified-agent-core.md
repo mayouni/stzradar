@@ -4,6 +4,7 @@
 {
   "id": "2026-12-27-vharness-verified-agent-core",
   "date": "2026-12-27",
+  "updated": "2026-12-29",
   "title": "vHarness proves the small core of a coding agent, so a cancelled action stays cancelled",
   "kind": "paper",
   "summary": "Researchers studied 1,093 repairs in the core of two open coding agents, Pi and DeepSeek Harness. Most concerned three faults: a result attached to the wrong request, an action that runs after the user cancelled it, and a plug-in removed while still in use. They moved the decisions into a small core written in Rust and proved with Verus. The core prevents 440 of 846 past faults and adds about one millisecond to a turn. The authors plan to release the code when the paper is published.",
@@ -37,17 +38,17 @@
     {
       "area": "stzlib.testoor",
       "do": "plant three cases on Softanza's agents: a tool's answer that arrives after a cancel, an approval used after its turn was cancelled, and a skill replaced while it runs",
-      "state": "proposed",
+      "state": "routed",
       "dates": {
-        "proposed": "2026-12-27"
+        "proposed": "2026-12-27", "routed": "2026-12-29"
       }
     },
     {
       "area": "stzlib.agentic",
       "do": "weigh an approval that serves once, for the exact arguments approved, and that a cancel makes void",
-      "state": "proposed",
+      "state": "routed",
       "dates": {
-        "proposed": "2026-12-27"
+        "proposed": "2026-12-27", "routed": "2026-12-29"
       }
     }
   ],

@@ -4,6 +4,7 @@
 {
   "id": "2026-12-27-checks-that-read-one-form",
   "date": "2026-12-27",
+  "updated": "2026-12-29",
   "title": "Five security checks read a request in one form, and the program acted on another",
   "kind": "security",
   "summary": "On 2026-12-22 GitHub's reviewed database added advisories for three tools used with AI agents or by developers. mcp-shell-server let an agent run git and refused three dangerous git settings, while git has many others that start a program: two of them ran any command. OpenClaw compared a command's kind in exact case, then lowered the case and ran it; it also checked a path that could change before the action, and believed a sender's name supplied by the caller. pnpm 12 checked that a package stays inside its store on one install route and left the other route unchecked. All five are fixed.",
@@ -34,17 +35,17 @@
     {
       "area": "stzlib.testoor",
       "do": "add four planted cases to the tool layer's suite: an action name in mixed case, an allowed program given an argument that starts another program (git -c core.fsmonitor), a path changed between its check and its use, and a sender's name supplied by the caller",
-      "state": "proposed",
+      "state": "routed",
       "dates": {
-        "proposed": "2026-12-27"
+        "proposed": "2026-12-27", "routed": "2026-12-29"
       }
     },
     {
       "area": "stzlib.agentic",
       "do": "when an agent's tool may start a program, declare the arguments it accepts and refuse every other one",
-      "state": "proposed",
+      "state": "routed",
       "dates": {
-        "proposed": "2026-12-27"
+        "proposed": "2026-12-27", "routed": "2026-12-29"
       }
     }
   ],
