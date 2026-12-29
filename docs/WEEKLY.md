@@ -33,6 +33,18 @@ project is in `radar.yaml`, which the run reads first.
    stage; when Central reports that a proposal moved, set its new `state`, date that stage, and move `updated`.
 6. Mark each line of `inbox/LINKS.md` you handled with the entry's id, or with `declined: <reason>`.
 
+## The ideas kept for later
+
+[`docs/LATER.md`](LATER.md) explains the list. Do this in every run, also in a week with no new entry.
+
+1. Read what the projects started since the last run. `<last run>` is the day of the previous survey, and `%CENTRAL%` is in `.central/PATHS.local.md`:
+   `haro tools/later.haro scan since <last run> except "| stzradar |" %CENTRAL%/dashboard/CONCLUSIONS.md %CENTRAL%/prompts/QUEUE.md`
+   A file it names as `NOT READ` goes into the memo.
+2. Read each match and judge it. When the moment has come, propose the idea in the memo as an action for its project, then set its `state` to `sent`,
+   with `closed` and `reason`. When it has not, leave the idea as it is.
+3. For each idea under `WEIGH AGAIN`, choose a new `look_by`, better signs, or `dropped` with the reason.
+4. In the memo, give three numbers: matches read, ideas sent, ideas kept. A run with no match says so.
+
 ## The outputs
 
 1. Write `digests/<YYYY-Www>.md`: one paragraph per entry, most important first, each linking to its page.

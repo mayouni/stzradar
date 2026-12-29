@@ -4,6 +4,8 @@
 #
 # It runs on Haro and needs no other library.
 
+load "laterlib.haro"
+
 # ---------------------------------------------------------------- JSON values
 #
 # A string is a Haro string. Everything else is a list whose first item says what it is:
@@ -281,7 +283,35 @@ class FeedRun
         ReadEntries()
         LessonsCheck()
         MapCheck()
+        LaterCheck()
         Finish(tMode)
+    end
+    # later/ideas.json, the ideas kept for later (docs/LATER.md). A watch without that file skips this.
+    def LaterCheck
+        if not FExists(tRoot + "/later/ideas.json") return end
+        oLater = new LaterList
+        oLater.tRoot = tRoot
+        if oLater.Open()
+            xIds = []
+            xForward = []
+            nE = Len(xEntries)
+            for i = 1 to nE
+                tId = JGet(xEntries[i][2], "id")
+                xIds + tId
+                tPage = Lower(ReadText(tRoot + "/items/" + Left(tId, 4) + "/" + tId + ".md"))
+                if SubStr(tPage, Char(10) + "## what it prepares for later") > 0 or SubStr(tPage, Char(10) + "## what it can prepare for later") > 0
+                    xForward + tId
+                end
+            end
+            oJson = new JsonReader
+            xMap = oJson.Parse(ReadText(tRoot + "/map/estate.json"), "map/estate.json")
+            oLater.Check(xIds, MapIds(xMap, "projects"), xForward)
+        end
+        xBad = oLater.xSaid
+        nBad = Len(xBad)
+        for i = 1 to nBad
+            Problem("later", xBad[i])
+        end
     end
     # map/estate.json is the estate as Radar reads it: layers, projects, domains, concerns. Every
     # entry's areas must name a project of the map (by id or alias, or a dotted sub-area of one), and

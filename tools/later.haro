@@ -1,0 +1,154 @@
+# The ideas kept for later, and how they come back (docs/LATER.md).
+#
+#   haro tools/later.haro find <word> ...                   the ideas for a subject, before new work starts
+#   haro tools/later.haro scan [since YYYY-MM-DD] [except <text>] <file> ...
+#                                                           the ideas whose moment a text seems to announce
+#   haro tools/later.haro list                              every kept idea, with its moment
+#
+# It runs from any folder and finds the list beside its own. It writes nothing. A match is a reason to read the idea: a
+# person or an agent decides whether its moment has come. The check of the list runs inside tools/feed.haro.
+# Exit codes: 0 it ran, 1 the call is wrong, 2 a file could not be read.
+
+load "feedlib.haro"
+
+func main
+    vArgs = []
+    nArgs = Len(sysargv)
+    for i = 3 to nArgs
+        vArgs + sysargv[i]
+    end
+    tDo = ""
+    if Len(vArgs) > 0 tDo = Lower(vArgs[1]) end
+    if not (tDo = "list" or (tDo = "find" and Len(vArgs) > 1) or (tDo = "scan" and Len(vArgs) > 1))
+        Line("usage: haro tools/later.haro find <word> ... | scan [since YYYY-MM-DD] [except <text>] <file> ... | list")
+        Shutdown(1)
+    end
+    tRoot = Root()
+    if not FExists(tRoot + "/later/ideas.json")
+        Line("later/ideas.json is not in " + tRoot)
+        Shutdown(2)
+    end
+    oL = new LaterList
+    oL.tRoot = tRoot
+    if not oL.Open()
+        Line(oL.xSaid[1])
+        Shutdown(2)
+    end
+    if tDo = "list"
+        ListAll(oL)
+    elseif tDo = "find"
+        vWords = []
+        nV = Len(vArgs)
+        for i = 2 to nV
+            vPart = Pieces(vArgs[i], " ")
+            nP = Len(vPart)
+            for j = 1 to nP
+                if vPart[j] != "" vWords + vPart[j] end
+            end
+        end
+        FindThem(oL, vWords)
+    else
+        Shutdown(ScanThem(oL, vArgs))
+    end
+    Shutdown(0)
+end
+# The repository's folder: the one above tools/, where this file stands.
+func Root
+    tMe = sysargv[2]
+    nEnd = 0
+    nMarks = 0
+    for i = Len(tMe) to 1 step -1
+        if tMe[i] = "/" or Ascii(tMe[i]) = 92
+            nMarks++
+            if nMarks = 2
+                nEnd = i
+                exit
+            end
+        end
+    end
+    if nEnd > 1 return Left(tMe, nEnd - 1) end
+    return CurrentDir()
+end
+func Line(tT)
+    FWrite(stdout, tT + Char(10))
+end
+func ShowIdea(oL, xO)
+    tState = oL.Text(xO, "state")
+    Line(oL.Text(xO, "id") + "  [" + tState + "]  for " + oL.Joined2(oL.Words(xO, "for")))
+    Line("    " + oL.Text(xO, "idea"))
+    Line("    When: " + oL.Text(xO, "when"))
+    Line("    From: " + oL.Text(xO, "from"))
+    if tState != "kept" Line("    " + oL.Text(xO, "closed") + ": " + oL.Text(xO, "reason")) end
+end
+func ListAll(oL)
+    nKept = 0
+    xAll = oL.xIdeas
+    nAll = Len(xAll)
+    for i = 1 to nAll
+        if oL.Text(xAll[i], "state") = "kept"
+            nKept++
+            ShowIdea(oL, xAll[i])
+        end
+    end
+    Line("kept " + String(nKept) + " of " + String(nAll))
+end
+func FindThem(oL, vWords)
+    xHits = oL.Seek(vWords)
+    nHits = Len(xHits)
+    for i = 1 to nHits
+        ShowIdea(oL, xHits[i][2])
+    end
+    Line("found " + String(nHits) + " of " + String(Len(oL.xIdeas)))
+end
+func ScanThem(oL, vArgs)
+    nFrom = 2
+    tSince = ""
+    if Lower(vArgs[2]) = "since"
+        if Len(vArgs) < 4 or not IsDate(vArgs[3])
+            Line("since takes a date, YYYY-MM-DD, and then the files")
+            return 1
+        end
+        tSince = vArgs[3]
+        nFrom = 4
+    end
+    tExcept = ""
+    if nFrom < Len(vArgs) and Lower(vArgs[nFrom]) = "except"
+        tExcept = vArgs[nFrom + 1]
+        nFrom = nFrom + 2
+    end
+    if nFrom > Len(vArgs)
+        Line("scan takes one file or more")
+        return 1
+    end
+    nLost = 0
+    nSeen = 0
+    nArgs = Len(vArgs)
+    for i = nFrom to nArgs
+        if not FExists(vArgs[i])
+            Line("NOT READ " + vArgs[i])
+            nLost++
+            loop
+        end
+        xHits = oL.Scan(Read(vArgs[i]), tSince, tExcept)
+        nHits = Len(xHits)
+        for j = 1 to nHits
+            nSeen++
+            ShowIdea(oL, xHits[j][1])
+            Line('    Seen: "' + xHits[j][2] + '" in ' + vArgs[i])
+            Line("          " + Trim(xHits[j][3]))
+        end
+    end
+    xDue = oL.Due(Today())
+    nDue = Len(xDue)
+    for i = 1 to nDue
+        Line("WEIGH AGAIN " + oL.Text(xDue[i], "id") + ": its date, " + oL.Text(xDue[i], "look_by") + ", has passed")
+    end
+    Line("matches " + String(nSeen) + ", to weigh again " + String(nDue) + ", files not read " + String(nLost))
+    if nLost > 0 return 2 end
+    return 0
+end
+# The machine's date as YYYY-MM-DD.
+func Today
+    tD = Date()
+    return SubStr(tD, 7, 4) + "-" + SubStr(tD, 4, 2) + "-" + Left(tD, 2)
+end

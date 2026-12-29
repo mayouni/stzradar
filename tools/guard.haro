@@ -40,6 +40,7 @@ class Guard
         Dates()
         Yaml()
         Config()
+        Later()
     end
     def Pass(tName)
         nPass++
@@ -497,6 +498,66 @@ class Guard
             return
         end
         if SubStr(tSaid, tReason) > 0 Pass(tName) else Fail(tName, "not refused for this reason: " + tSaid) end
+    end
+    # The list of ideas kept for later: the good one passes, and each change is refused for its reason.
+    def Later
+        tGoodIdea = '{"ideas":[{"id":"a","idea":"A check says how much is wrong and which way to move.","for":["haro"],"when":"A desk designs a new checking tool.","signs":["new case"],"from":"2026-01-01-x","state":"kept","since":"2026-01-01","look_by":"2026-06-01"}],"nothing_kept":[]}'
+        LaterCase("later: a good list", tGoodIdea, "", "", "")
+        LaterCase("later: a vague moment", tGoodIdea, "A desk designs a new checking tool.", "It will be useful one day, surely.", "name an event")
+        LaterCase("later: no moment", tGoodIdea, "A desk designs a new checking tool.", "", "says when")
+        LaterCase("later: no signs", tGoodIdea, '["new case"]', "[]", "gives the signs")
+        LaterCase("later: a project the map does not list", tGoodIdea, '["haro"]', '["nowhere"]', "map does not list")
+        LaterCase("later: an entry that does not exist", tGoodIdea, "2026-01-01-x", "2026-01-01-y", "which is no entry")
+        LaterCase("later: a state that does not exist", tGoodIdea, '"kept"', '"maybe"', "has a state among")
+        LaterCase("later: dropped without a reason", tGoodIdea, '"state":"kept"', '"state":"dropped","closed":"2026-02-01"', "gives the reason")
+        LaterCase("later: a file that is not JSON", tGoodIdea, '{"ideas"', '{"ideas', "of the block")
+
+        # an entry that speaks of the future and leaves no idea
+        oL = new LaterList
+        oL.OpenText(tGoodIdea)
+        oL.Check(["2026-01-01-x", "2026-01-02-z"], ["haro"], ["2026-01-02-z"])
+        if SubStr(Joined(oL.xSaid), "leaves no idea") > 0 Pass("later: an entry whose future is left out") else Fail("later: an entry whose future is left out", Joined(oL.xSaid)) end
+
+        # finding: by a sign, by the start of a word, and nothing for a stranger's word
+        if Len(oL.Seek(["CASE"])) = 1 and Len(oL.Seek(["check"])) = 1 and Len(oL.Seek(["hecking", "zebra"])) = 0
+            Pass("later: find")
+        else
+            Fail("later: find", "a word found or missed wrongly")
+        end
+        # scanning: the words of a sign in any order, the dates respected, a closed idea left alone,
+        # a line of the watch itself left out, and two words far apart that make no sign
+        tNl = Char(10)
+        tNews = "- 2026-03-01 maqam: the case is new" + tNl + "  its second line" + tNl + "- 2026-03-05 other: a showcase, newly made"
+        bAll = Len(oL.Scan(tNews, "", "")) = 1 and Len(oL.Scan(tNews, "2026-03-01", "")) = 1 and Len(oL.Scan(tNews, "2026-03-02", "")) = 0
+        if Len(oL.Scan(tNews, "", "MAQAM")) != 0 or Len(oL.Scan("a new thing " + Copy(".", 80) + " a case", "", "")) != 0 bAll = false end
+        oL.OpenText(Swap(tGoodIdea, '"kept"', '"used"'))
+        if bAll and Len(oL.Scan(tNews, "", "")) = 0 Pass("later: scan") else Fail("later: scan", "a line read or left wrongly") end
+        oL.OpenText(tGoodIdea)
+        if Len(oL.Due("2026-06-02")) = 1 and Len(oL.Due("2026-06-01")) = 0 Pass("later: a date that has passed") else Fail("later: a date that has passed", "counted wrongly") end
+    end
+    def LaterCase(tName, tText, tOld, tNew, tReason)
+        if tOld != ""
+            if SubStr(tText, tOld) = 0
+                Fail(tName, "the change did not apply")
+                return
+            end
+            tText = Swap(tText, tOld, tNew)
+        end
+        oL = new LaterList
+        if oL.OpenText(tText) oL.Check(["2026-01-01-x"], ["haro"], ["2026-01-01-x"]) end
+        tSaid = Joined(oL.xSaid)
+        if tReason = ""
+            if tSaid = "" Pass(tName) else Fail(tName, tSaid) end
+        elseif SubStr(tSaid, tReason) > 0
+            Pass(tName)
+        else
+            Fail(tName, "not refused for this reason: " + tSaid)
+        end
+    end
+    def Swap(tText, tOld, tNew)
+        nAt = SubStr(tText, tOld)
+        if nAt = 0 return tText end
+        return Left(tText, nAt - 1) + tNew + SubStr(tText, nAt + Len(tOld))
     end
     def q2(xS)
         return '"' + xS + '"'

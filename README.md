@@ -131,4 +131,6 @@ entry, or with a line saying why it was not kept.
 Radar is a [Softanza](https://mayouni.github.io/stzsite/) project. © 2026 Mansour Ayouni. Released under the MIT
 licence, see [LICENSE](LICENSE).
 
+**Ideas kept for later.** Each one names the moment when it becomes useful, and comes back then: [`docs/LATER.md`](docs/LATER.md).
+
 **For agents.** [llms.txt](https://mayouni.github.io/stzradar/llms.txt) gives agents and language models the whole watch as text, and [an MCP server](docs/MCP.md) (`tools/mcp.haro`, read-only, signature checked first) lets any MCP agent ask it while it works.

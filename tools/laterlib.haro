@@ -1,0 +1,281 @@
+# The ideas kept for later: reads later/ideas.json, checks it, and finds the ideas that fit a
+# subject or a text. tools/later.haro is its command, tools/feed.haro runs its check with every
+# generation, and tools/guard.haro proves its refusals. The fields are explained in docs/LATER.md.
+
+# The pieces of a text between one character and the next.
+func Pieces(tText, tMark)
+    vOut = []
+    nN = Len(tText)
+    nFrom = 1
+    for i = 1 to nN
+        if tText[i] = tMark
+            if i > nFrom vOut + SubStr(tText, nFrom, i - nFrom) else vOut + "" end
+            nFrom = i + 1
+        end
+    end
+    if nFrom <= nN vOut + SubStr(tText, nFrom, nN - nFrom + 1) else vOut + "" end
+    return vOut
+end
+
+class LaterList
+    tRoot = ""
+    xDoc = ""
+    xIdeas = []
+    xSaid = []          # the problems Check found
+    nNear = 60          # how close the words of a sign stand in a text, in characters
+    nMostKept = 40      # a longer list is one that nobody reads
+
+    def Open
+        return OpenText(Read(tRoot + "/later/ideas.json"))
+    end
+    def OpenText(tText)
+        xIdeas = []
+        oRead = new JsonReader
+        try
+            xDoc = oRead.Parse(tText, "later/ideas.json")
+        catch e
+            Bad("the file", e.Message())
+            return false
+        end
+        if JKind(xDoc) != "object" or not JHas(xDoc, "ideas") or JKind(JGet(xDoc, "ideas")) != "array"
+            Bad("the file", 'holds an "ideas" array')
+            return false
+        end
+        xIdeas = JItems(JGet(xDoc, "ideas"))
+        return true
+    end
+    def Bad(tWho, tMsg)
+        xSaid + ("later/ideas.json: " + tWho + ": " + tMsg)
+    end
+    def Text(xObj, tKey)
+        if JKind(xObj) != "object" or not JHas(xObj, tKey) return "" end
+        xV = JGet(xObj, tKey)
+        if not IsString(xV) return "" end
+        return xV
+    end
+    def Words(xObj, tKey)
+        vOut = []
+        if JKind(xObj) != "object" or not JHas(xObj, tKey) return vOut end
+        xV = JGet(xObj, tKey)
+        if JKind(xV) != "array" return vOut end
+        xAll = JItems(xV)
+        nAll = Len(xAll)
+        for i = 1 to nAll
+            if IsString(xAll[i]) and Trim(xAll[i]) != "" vOut + xAll[i] end
+        end
+        return vOut
+    end
+
+    # xIds: the ids of the entries; xAreas: the names of the map's projects; xForward: the ids of
+    # the entries that carry a section on what they prepare for later.
+    def Check(xIds, xAreas, xForward)
+        xSeen = []
+        xFrom = []
+        nKept = 0
+        nIdeas = Len(xIdeas)
+        for i = 1 to nIdeas
+            xO = xIdeas[i]
+            tId = Text(xO, "id")
+            if tId = ""
+                Bad("idea " + String(i), "has an id")
+                loop
+            end
+            if Find(xSeen, tId) > 0 Bad(tId, "is written twice") end
+            xSeen + tId
+            if Len(Text(xO, "idea")) < 30 Bad(tId, "says its idea in a full sentence") end
+            CheckMoment(tId, Text(xO, "when"))
+            if Len(Words(xO, "signs")) = 0 Bad(tId, "gives the signs of its moment, words that a text would use") end
+            vFor = Words(xO, "for")
+            nFor = Len(vFor)
+            if nFor = 0 Bad(tId, "names who it is for") end
+            for j = 1 to nFor
+                if Find(xAreas, vFor[j]) = 0 Bad(tId, "names " + vFor[j] + ", which the map does not list") end
+            end
+            tFrom = Text(xO, "from")
+            if Find(xIds, tFrom) = 0 Bad(tId, "comes from " + tFrom + ", which is no entry") end
+            xFrom + tFrom
+            if not IsDate(Text(xO, "since")) Bad(tId, "gives the date it was kept, since") end
+            if not IsDate(Text(xO, "look_by")) Bad(tId, "gives the date to weigh it again, look_by") end
+            tState = Text(xO, "state")
+            if tState = "kept"
+                nKept++
+            elseif tState = "sent" or tState = "used" or tState = "dropped"
+                if not IsDate(Text(xO, "closed")) Bad(tId, "is " + tState + " and gives the date, closed") end
+                if Len(Text(xO, "reason")) < 10 Bad(tId, "is " + tState + " and gives the reason") end
+            else
+                Bad(tId, "has a state among kept, sent, used and dropped")
+            end
+        end
+        if nKept > nMostKept
+            Bad("the list", "keeps " + String(nKept) + " ideas, and the most is " + String(nMostKept) + ": use or drop some")
+        end
+        # an entry that speaks of the future leaves an idea here, or says why it leaves none
+        xNone = []
+        if JHas(xDoc, "nothing_kept") and JKind(JGet(xDoc, "nothing_kept")) = "array" xNone = JItems(JGet(xDoc, "nothing_kept")) end
+        nNone = Len(xNone)
+        for i = 1 to nNone
+            if Len(Text(xNone[i], "why")) < 10 Bad("nothing_kept " + String(i), "says why") end
+            xFrom + Text(xNone[i], "entry")
+        end
+        nFw = Len(xForward)
+        for i = 1 to nFw
+            if Find(xFrom, xForward[i]) = 0
+                Bad(xForward[i], "speaks of what it prepares for later, and leaves no idea in the list")
+            end
+        end
+    end
+    def CheckMoment(tId, tWhen)
+        if Len(tWhen) < 20
+            Bad(tId, "says when it becomes useful, as an event that one can see")
+            return
+        end
+        vVague = ["one day", "some day", "someday", "in the future", "eventually", "at some point"]
+        tLow = Lower(tWhen)
+        nV = Len(vVague)
+        for i = 1 to nV
+            if SubStr(tLow, vVague[i]) > 0 Bad(tId, 'says "' + vVague[i] + '": name an event that one can see') end
+        end
+    end
+
+    # The ideas that hold any of the words, best first: [ [score, idea], ... ]. A word of the signs
+    # or of the areas counts three times a word of the text.
+    def Seek(vWords)
+        xHits = []
+        nIdeas = Len(xIdeas)
+        nWords = Len(vWords)
+        for i = 1 to nIdeas
+            xO = xIdeas[i]
+            tStrong = Lower(Joined2(Words(xO, "signs")) + " " + Joined2(Words(xO, "for")) + " " + Text(xO, "id"))
+            tPlain = Lower(Text(xO, "idea") + " " + Text(xO, "when"))
+            nScore = 0
+            for j = 1 to nWords
+                tW = Lower(vWords[j])
+                if HasWord(tStrong, tW) nScore = nScore + 3 end
+                if HasWord(tPlain, tW) nScore = nScore + 1 end
+            end
+            if nScore > 0 xHits + [nScore, xO] end
+        end
+        # by score, the list's own order kept between equals
+        xOut = []
+        nHits = Len(xHits)
+        for nWant = nWords * 4 to 1 step -1
+            for i = 1 to nHits
+                if xHits[i][1] = nWant xOut + xHits[i] end
+            end
+        end
+        return xOut
+    end
+    # The kept ideas whose signs appear in a text, line by line: [ [idea, sign, line], ... ], each
+    # idea once, at its newest line. A line dated before tSince is left out; a line with no date
+    # takes the date of the line above it. A line that holds tExcept is left out: a watch leaves out its own.
+    def Scan(tText, tSince, tExcept)
+        xOut = []
+        vLines = Pieces(StripCR(tText), Char(10))
+        nLines = Len(vLines)
+        vLow = []
+        vIn = []
+        bIn = true
+        for i = 1 to nLines
+            tDay = DayOf(vLines[i])
+            if tDay != "" and tSince != "" bIn = not Before(tDay, tSince) end
+            bRead = bIn
+            if tExcept != "" and SubStr(Lower(vLines[i]), Lower(tExcept)) > 0 bRead = false end
+            vIn + bRead
+            if bRead vLow + Lower(vLines[i]) else vLow + "" end
+        end
+        nIdeas = Len(xIdeas)
+        for i = 1 to nIdeas
+            if Text(xIdeas[i], "state") != "kept" loop end
+            vSigns = Words(xIdeas[i], "signs")
+            nSigns = Len(vSigns)
+            bFound = false
+            for k = nLines to 1 step -1
+                if not vIn[k] or vLow[k] = "" loop end
+                for j = 1 to nSigns
+                    nAt = SignAt(vLow[k], Lower(vSigns[j]))
+                    if nAt > 0
+                        nCut = nAt - 90
+                        if nCut < 1 nCut = 1 end
+                        xOut + [xIdeas[i], vSigns[j], SubStr(vLines[k], nCut, 220)]
+                        bFound = true
+                        exit
+                    end
+                end
+                if bFound exit end
+            end
+        end
+        return xOut
+    end
+    # The kept ideas whose look_by has passed.
+    def Due(tToday)
+        xOut = []
+        nIdeas = Len(xIdeas)
+        for i = 1 to nIdeas
+            if Text(xIdeas[i], "state") = "kept" and Before(Text(xIdeas[i], "look_by"), tToday) xOut + xIdeas[i] end
+        end
+        return xOut
+    end
+    # The first date written in the first 24 characters of a line, or "".
+    def DayOf(tLine)
+        nMost = Len(tLine) - 9
+        if nMost > 15 nMost = 15 end
+        for i = 1 to nMost
+            tD = SubStr(tLine, i, 10)
+            if IsDate(tD) return tD end
+        end
+        return ""
+    end
+    # Where the words of a sign stand together, in any order, within nNear characters of its first word; 0 when they do not.
+    def SignAt(tLow, tSign)
+        vW = Pieces(tSign, " ")
+        nW = Len(vW)
+        nBase = 0
+        while true
+            nAt = WordAt(tLow, vW[1], nBase + 1)
+            if nAt = 0 return 0 end
+            nLeft = nAt - nNear
+            if nLeft < 1 nLeft = 1 end
+            tAround = SubStr(tLow, nLeft, nAt + nNear - nLeft)
+            bAll = true
+            for i = 2 to nW
+                if vW[i] != "" and not HasWord(tAround, vW[i])
+                    bAll = false
+                    exit
+                end
+            end
+            if bAll return nAt end
+            nBase = nAt
+        end
+        return 0
+    end
+    # The word at the start of a word of the text: "case" is found in "cases", and is not in "showcase".
+    def HasWord(tLow, tWord)
+        return WordAt(tLow, tWord, 1) > 0
+    end
+    def WordAt(tLow, tWord, nFrom)
+        if Len(tWord) = 0 return 0 end
+        nBase = nFrom - 1
+        while nBase < Len(tLow)
+            nAt = SubStr(SubStr(tLow, nBase + 1), tWord)
+            if nAt = 0 return 0 end
+            nHere = nBase + nAt
+            if nHere = 1 return 1 end
+            if not IsLetter(tLow[nHere - 1]) return nHere end
+            nBase = nHere
+        end
+        return 0
+    end
+    def IsLetter(tC)
+        nC = Ascii(tC)
+        return (nC >= 97 and nC <= 122) or (nC >= 48 and nC <= 57) or nC >= 128
+    end
+    def Joined2(vT)
+        tOut = ""
+        nT = Len(vT)
+        for i = 1 to nT
+            if i > 1 tOut += " " end
+            tOut += vT[i]
+        end
+        return tOut
+    end
+end

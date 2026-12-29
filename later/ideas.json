@@ -1,0 +1,545 @@
+{
+  "about": "The ideas Radar keeps for later. Each one names the moment when it becomes useful, so that it comes back then. docs/LATER.md explains the fields; tools/later.haro reads them.",
+  "ideas": [
+    {
+      "id": "check-says-how-much",
+      "idea": "A check that fails says how much is wrong and which way to move, beside yes or no.",
+      "for": [
+        "softanza",
+        "testoor",
+        "agents"
+      ],
+      "when": "A desk designs a new checking tool, or changes what a refusal says.",
+      "signs": [
+        "new check",
+        "refusal message",
+        "validator",
+        "new guard",
+        "checker"
+      ],
+      "from": "2026-12-29-torchcad-named-faces",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "rules-between-named-pieces",
+      "idea": "A part, a box or a page is described in a few lines, with rules between named pieces, and the engine proposes the smallest change that satisfies them.",
+      "for": [
+        "softanza",
+        "harobanda-edge",
+        "zayn"
+      ],
+      "when": "A new case or a new physical part is drawn, or a page layout is described with rules.",
+      "signs": [
+        "new case",
+        "enclosure",
+        "layout rule",
+        "constraint layout",
+        "3d print"
+      ],
+      "from": "2026-12-29-torchcad-named-faces",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "declared-rhythm",
+      "idea": "A program declares its rhythm, for example ten times per second, and the runtime reports the share it kept.",
+      "for": [
+        "harobanda",
+        "harobanda-edge"
+      ],
+      "when": "Harobanda first runs a program on a real board.",
+      "signs": [
+        "board boot",
+        "board first start",
+        "image pi 4",
+        "real board",
+        "physical box"
+      ],
+      "from": "2026-12-29-lidar-mapping-without-gpu",
+      "state": "sent",
+      "since": "2026-12-29",
+      "look_by": "2027-03-29",
+      "closed": "2026-12-29",
+      "reason": "The first physical box is declared: proposed to Harobanda."
+    },
+    {
+      "id": "steps-joined-by-the-engine",
+      "idea": "A program describes its steps one by one in clear words, and the engine joins them before running, so that the data crosses the memory once.",
+      "for": [
+        "gpu",
+        "haro"
+      ],
+      "when": "The GPU part of the library joins its first chain of kernels, or Haro plans operations on whole lists.",
+      "signs": [
+        "joinkernel",
+        "join kernel",
+        "kernel chain",
+        "lazy list"
+      ],
+      "from": "2026-12-29-joined-gpu-kernels-diffusion",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "puzzle-four-kernels",
+      "idea": "A learner's puzzle: here are four small GPU programs that work; write one that gives the same answer faster.",
+      "for": [
+        "zindara"
+      ],
+      "when": "New GPU puzzles are written.",
+      "signs": [
+        "gpu puzzle",
+        "kernel puzzle",
+        "new puzzle"
+      ],
+      "from": "2026-12-29-joined-gpu-kernels-diffusion",
+      "state": "sent",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29",
+      "closed": "2026-12-29",
+      "reason": "A page of the GPU puzzle course is being written: proposed to the education desk."
+    },
+    {
+      "id": "tiny-machines-to-build",
+      "idea": "A series of tiny machines that learners build themselves, a processor, a memory, a network, each answering one question.",
+      "for": [
+        "zindara"
+      ],
+      "when": "A course on how computers work is planned.",
+      "signs": [
+        "course computer",
+        "course processor",
+        "lesson hardware"
+      ],
+      "from": "2026-12-29-nanogpu-learning-by-building",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "tunisian-speech-model",
+      "idea": "A small speech model for Tunisian Arabic, trained on recordings given with permission, with a test set kept apart from the start.",
+      "for": [
+        "foundry",
+        "aicha"
+      ],
+      "when": "A voice product for Tunisia is planned, or recordings with permission become available.",
+      "signs": [
+        "tunisian speech",
+        "tunisian voice",
+        "derja",
+        "speech dialect",
+        "voice recordings permission"
+      ],
+      "from": "2026-12-29-nawah-small-arabic-asr",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "medical-test-method",
+      "idea": "A test of a medical assistant uses questions from local specialists, a record of where the data came from, a comparison that resists luck, and patient data that stays in the hospital.",
+      "for": [
+        "aicha",
+        "foundry"
+      ],
+      "when": "A health customer or a health project appears.",
+      "signs": [
+        "hospital",
+        "medical",
+        "health deployment",
+        "patient"
+      ],
+      "from": "2026-12-29-tunisia-medical-ai-index",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "test-at-each-release",
+      "idea": "A security test runs at each new version, and its record of findings, proofs and repairs can be shown to a client.",
+      "for": [
+        "security",
+        "testoor"
+      ],
+      "when": "A product is prepared for a bank or a public administration.",
+      "signs": [
+        "bank",
+        "administration client",
+        "penetration test",
+        "pentest",
+        "security audit client"
+      ],
+      "from": "2026-12-29-defensy-finding-proved-and-signed",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "long-work-can-stop",
+      "idea": "Long work by several agents keeps versions and three clear ends, so that a task stops on Monday and continues on Thursday.",
+      "for": [
+        "agents",
+        "aicha"
+      ],
+      "when": "An agent's task is planned to last more than one session.",
+      "signs": [
+        "long task agent",
+        "resume agent",
+        "multi-agent",
+        "agent days"
+      ],
+      "from": "2026-12-29-agent-loops-and-graphs",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "messages-that-serve",
+      "idea": "When several agents work together for days, count how many messages serve the task, give them one simple form that a person can read, and close the exchange when the task ends.",
+      "for": [
+        "agents",
+        "aicha"
+      ],
+      "when": "Several Softanza agents work on one task together.",
+      "signs": [
+        "agents together",
+        "multi-agent",
+        "agent team",
+        "agent message"
+      ],
+      "from": "2026-12-28-openai-eim1-and-im2-safety-case",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "losses-named-on-export",
+      "idea": "A tool that exports or converts a file gives the exact list of what the new format cannot hold, and an agent reads it before acting.",
+      "for": [
+        "softanza",
+        "agents",
+        "studio"
+      ],
+      "when": "A new export or a new file conversion is built.",
+      "signs": [
+        "new export",
+        "export to",
+        "converter",
+        "convert file",
+        "import from"
+      ],
+      "from": "2026-12-28-pcbx-honest-list-of-losses",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "reviewer-judged-by-past-repairs",
+      "idea": "Testoor takes a project's past repairs and says which code reviewer, person or model, deserves trust on that project.",
+      "for": [
+        "testoor"
+      ],
+      "when": "Testoor plans a new service, or a new model is considered for reviewing code.",
+      "signs": [
+        "testoor service",
+        "testoor offer",
+        "review model",
+        "code reviewer"
+      ],
+      "from": "2026-12-28-testing-an-ai-code-reviewer",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "machine-with-one-task",
+      "idea": "A reading post for a school or a health centre starts directly into its assistant.",
+      "for": [
+        "harobanda",
+        "aicha"
+      ],
+      "when": "A device with a single use is planned for a school or a public place.",
+      "signs": [
+        "kiosk",
+        "school device",
+        "reading post",
+        "single-use device"
+      ],
+      "from": "2026-12-28-llm-asm-writes-its-own-apps",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "licence-with-date",
+      "idea": "A project records the licence of what it takes with its date and version, and checks whether the licence names who may use the work.",
+      "for": [
+        "softanza",
+        "foundry"
+      ],
+      "when": "A desk adds a new outside library or model.",
+      "signs": [
+        "vendored",
+        "vendor library",
+        "new dependency",
+        "new model licence"
+      ],
+      "from": "2026-12-28-llm-asm-writes-its-own-apps",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "urgent-before-useful",
+      "idea": "On a machine with several agents, the work a person waits for passes first, with a limit so that the background always advances.",
+      "for": [
+        "harobanda",
+        "aicha"
+      ],
+      "when": "Two agents or two models share one machine.",
+      "signs": [
+        "agent scheduler",
+        "model scheduler",
+        "two models",
+        "shared model",
+        "priority queue"
+      ],
+      "from": "2026-12-27-sluice-conversation-memory",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "conversation-notes-half-size",
+      "idea": "The notes a model keeps during a conversation are stored in half precision, once the answers have been compared.",
+      "for": [
+        "foundry"
+      ],
+      "when": "Memory limits the number of conversations a local model can hold.",
+      "signs": [
+        "kv cache",
+        "model memory limit",
+        "context memory",
+        "slots memory"
+      ],
+      "from": "2026-12-27-sluice-conversation-memory",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "kernel-library-with-reasons",
+      "idea": "A small library of GPU programs carries, for each one, its text, its proof, the cards on which it was measured, and the reason a version is refused on a machine.",
+      "for": [
+        "gpu"
+      ],
+      "when": "Softanza shares GPU programs with other people.",
+      "signs": [
+        "kernel library",
+        "share kernel",
+        "kernel catalogue",
+        "publish kernel"
+      ],
+      "from": "2026-12-27-sharing-compute-kernels",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "local-facts-for-a-country",
+      "idea": "The schools, health centres, markets and roads of a country come from a free source, stay on the user's machine, and answer questions without a connection.",
+      "for": [
+        "aicha",
+        "harobase"
+      ],
+      "when": "A project needs places or public facts of an African country.",
+      "signs": [
+        "openstreetmap",
+        "map tunisia",
+        "places data",
+        "public data country",
+        "offline map"
+      ],
+      "from": "2026-12-27-qlever-the-world-map-as-facts",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "act-on-complete-answers",
+      "idea": "An agent acts only on an answer that arrived whole: an order cut in the middle can be a different order.",
+      "for": [
+        "agents",
+        "aicha"
+      ],
+      "when": "An agent is given a new way to act: pay, send, delete or start a machine.",
+      "signs": [
+        "agent pay",
+        "agent send",
+        "agent delete",
+        "agent act",
+        "new agent tool"
+      ],
+      "from": "2026-12-27-local-model-behind-a-cloud-agent",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "one-model-several-programs",
+      "idea": "One local model serves several programs behind a small door: one key, one route, one model.",
+      "for": [
+        "foundry",
+        "haroserv"
+      ],
+      "when": "A second program needs the local model on the same machine.",
+      "signs": [
+        "model server",
+        "model resident",
+        "shared model",
+        "local model door"
+      ],
+      "from": "2026-12-27-local-model-behind-a-cloud-agent",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "values-with-age-and-certainty",
+      "idea": "A measured value travels with its age and its certainty, as declared facts that a program reads before acting.",
+      "for": [
+        "harobanda-edge",
+        "harobanda"
+      ],
+      "when": "A program acts on a sensor's value.",
+      "signs": [
+        "sensor",
+        "actuator",
+        "measured value"
+      ],
+      "from": "2026-12-27-lrla-navigation-without-satellites",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "door-for-agents",
+      "idea": "A web server has a door for agents with a rule for each route: reading is open to known agents, ordering asks for a signature, paying asks for a person's agreement.",
+      "for": [
+        "haroserv",
+        "agents"
+      ],
+      "when": "A Softanza server receives agents from outside, or a page is offered to agents.",
+      "signs": [
+        "agent door",
+        "agentdoor",
+        "agents visit",
+        "mcp server",
+        "web agent"
+      ],
+      "from": "2026-12-27-agentvetted-which-agent-is-calling",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "keeps-its-answer-when-moved",
+      "idea": "A vision model carries two figures: how often it is right, and how often it keeps its answer when the picture moves.",
+      "for": [
+        "foundry",
+        "harobanda-edge"
+      ],
+      "when": "A vision model is chosen for a camera or for scanned pages.",
+      "signs": [
+        "camera model",
+        "vision model",
+        "scan model",
+        "new ocr"
+      ],
+      "from": "2026-12-25-looped-convnext",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "point-on-latest-frame",
+      "idea": "An agent that reads a screen names its target from the history, then finds it on the latest picture in a second step.",
+      "for": [
+        "agents",
+        "foundry"
+      ],
+      "when": "A Softanza agent clicks on a screen, or follows an object in camera pictures.",
+      "signs": [
+        "agent click",
+        "screen agent",
+        "computer use",
+        "camera frames"
+      ],
+      "from": "2026-12-27-clicking-the-past",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "device-declaration-compared",
+      "idea": "Read how the Model Hardware Standard declares a device, its safety limits and an agent's permission, and compare it with Harobanda's own declaration.",
+      "for": [
+        "harobanda"
+      ],
+      "when": "The standard's specification is published, or Harobanda changes how it declares a device.",
+      "signs": [
+        "model hardware standard",
+        "device declaration",
+        "declare device"
+      ],
+      "from": "2026-12-20-model-hardware-standard-arm",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-03-20"
+    },
+    {
+      "id": "prediction-with-its-reasons",
+      "idea": "A prediction made from a customer's tables is given with the columns that decided it.",
+      "for": [
+        "foundry",
+        "harobase"
+      ],
+      "when": "Softanza runs a prediction on a customer's tables.",
+      "signs": [
+        "prediction tables",
+        "kumo",
+        "relational model",
+        "churn"
+      ],
+      "from": "2026-12-21-nvidia-structured-data-models-0-4",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-06-29"
+    },
+    {
+      "id": "radio-where-wifi-stops",
+      "idea": "A small sensor sends its data over the telephone network through software alone.",
+      "for": [
+        "harobanda-edge"
+      ],
+      "when": "A sensor is planned in a place that Wi-Fi does not reach.",
+      "signs": [
+        "sensor lte",
+        "remote sensor",
+        "field sensor",
+        "greenhouse",
+        "cellular"
+      ],
+      "from": "2026-12-21-nomodem-lte-on-esp32-s3",
+      "state": "kept",
+      "since": "2026-12-29",
+      "look_by": "2027-03-21"
+    }
+  ],
+  "nothing_kept": []
+}
