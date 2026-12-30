@@ -82,6 +82,91 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-30-skylos-is-the-agent-done.md"
     },
     {
+      "id": "2026-12-30-voice-assistant-remembers-what-was-heard",
+      "date": "2026-12-30",
+      "title": "A voice assistant that remembers what you heard",
+      "kind": "release",
+      "summary": "Hugging Face's speech-to-speech runs a complete voice assistant on your own computer: it hears, thinks and answers aloud, under the Apache 2.0 licence. Its best idea concerns the moment you interrupt it. The assistant then keeps in memory only the words you had time to hear, so it does not believe that it told you the rest. Softanza measured what this asks of its own voices: guessing the place from the length of the text finds the exact word less than half the time.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "developer",
+        "user",
+        "learner"
+      ],
+      "notice": {
+        "developer": "When a person interrupts a spoken answer, cut the text in the conversation's memory at the same place as the sound. Keep the server on your own machine: it answers without asking who calls.",
+        "user": "The whole assistant works on your computer, and offline after the first start. Plan for a Mac with 16 GB of memory, or a graphics card with 24 GB.",
+        "learner": "A voice assistant is four programs in a row: one notices that somebody speaks, one writes the words, one prepares the answer, one says it."
+      },
+      "areas": [
+        "softanza",
+        "foundry",
+        "aicha",
+        "agents",
+        "zindara"
+      ],
+      "domains": [
+        "models",
+        "agents",
+        "interfaces"
+      ],
+      "concerns": [
+        "correctness",
+        "sovereignty",
+        "speed"
+      ],
+      "actions": [
+        {
+          "area": "softanza",
+          "do": "give the place of each word together with the spoken sound, so that a program knows which words were heard when the sound stops",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-30",
+            "routed": "2026-12-30"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "speech-to-speech, the repository",
+          "url": "https://github.com/huggingface/speech-to-speech",
+          "by": "Hugging Face",
+          "read": "2026-12-30"
+        },
+        {
+          "title": "Realtime engine: interrupted replies and false interruptions",
+          "url": "https://github.com/huggingface/speech-to-speech/blob/main/src/speech_to_speech/api/openai_realtime/README.md",
+          "by": "Hugging Face",
+          "read": "2026-12-30"
+        },
+        {
+          "title": "Response latency logs",
+          "url": "https://github.com/huggingface/speech-to-speech/blob/main/docs/response-latency.md",
+          "by": "Hugging Face",
+          "read": "2026-12-30"
+        },
+        {
+          "title": "Echo cancellation",
+          "url": "https://github.com/huggingface/speech-to-speech/blob/main/docs/echo-cancellation.md",
+          "by": "Hugging Face",
+          "read": "2026-12-30"
+        }
+      ],
+      "review_by": "2027-06-30",
+      "tags": [
+        "voice",
+        "speech-recognition",
+        "speech-synthesis",
+        "local-models",
+        "open-source"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-30-voice-assistant-remembers-what-was-heard.md"
+    },
+    {
       "id": "2026-12-29-agent-loops-and-graphs",
       "date": "2026-12-29",
       "title": "Loops and graphs for AI agents: a famous sentence was changed on its way, and a good guide is worth reading",

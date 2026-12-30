@@ -388,9 +388,11 @@
         "new agent tool"
       ],
       "from": "2026-12-27-local-model-behind-a-cloud-agent",
-      "state": "kept",
+      "state": "sent",
       "since": "2026-12-29",
-      "look_by": "2027-06-29"
+      "look_by": "2027-06-29",
+      "closed": "2026-12-30",
+      "reason": "Proposed to the intelligence desk on 2026-12-27, with one ending for each generated answer."
     },
     {
       "id": "one-model-several-programs",
@@ -827,6 +829,27 @@
         "deleted test"
       ],
       "from": "2026-12-30-skylos-is-the-agent-done",
+      "state": "kept",
+      "since": "2026-12-30",
+      "look_by": "2027-06-30"
+    },
+    {
+      "id": "remember-what-was-heard",
+      "idea": "When a person interrupts a spoken answer, the assistant keeps in memory only the words they heard; a declared word such as stop always counts, and any other short noise lets the message continue.",
+      "for": [
+        "aicha",
+        "agents",
+        "foundry"
+      ],
+      "when": "A Softanza assistant holds a spoken conversation, or a guide speaks while a person works.",
+      "signs": [
+        "voice assistant",
+        "spoken conversation",
+        "interrupt speech",
+        "spoken guide",
+        "voice interface"
+      ],
+      "from": "2026-12-30-voice-assistant-remembers-what-was-heard",
       "state": "kept",
       "since": "2026-12-30",
       "look_by": "2027-06-30"

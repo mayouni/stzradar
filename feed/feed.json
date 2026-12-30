@@ -25,6 +25,24 @@
       ]
     },
     {
+      "id": "2026-12-30-voice-assistant-remembers-what-was-heard",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-30-voice-assistant-remembers-what-was-heard.md",
+      "title": "A voice assistant that remembers what you heard",
+      "summary": "Hugging Face's speech-to-speech runs a complete voice assistant on your own computer: it hears, thinks and answers aloud, under the Apache 2.0 licence. Its best idea concerns the moment you interrupt it. The assistant then keeps in memory only the words you had time to hear, so it does not believe that it told you the rest. Softanza measured what this asks of its own voices: guessing the place from the length of the text finds the exact word less than half the time.",
+      "content_text": "Hugging Face's speech-to-speech runs a complete voice assistant on your own computer: it hears, thinks and answers aloud, under the Apache 2.0 licence. Its best idea concerns the moment you interrupt it. The assistant then keeps in memory only the words you had time to hear, so it does not believe that it told you the rest. Softanza measured what this asks of its own voices: guessing the place from the length of the text finds the exact word less than half the time.",
+      "date_published": "2026-12-30T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "info",
+        "voice",
+        "speech-recognition",
+        "speech-synthesis",
+        "local-models",
+        "open-source"
+      ]
+    },
+    {
       "id": "2026-12-29-agent-loops-and-graphs",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-agent-loops-and-graphs.md",
       "title": "Loops and graphs for AI agents: a famous sentence was changed on its way, and a good guide is worth reading",
