@@ -7,6 +7,24 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-30-skylos-is-the-agent-done",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-30-skylos-is-the-agent-done.md",
+      "title": "Skylos: is the coding agent really done?",
+      "summary": "A coding agent says: done, all tests pass. Skylos, a free program for Python and JavaScript projects, checks this sentence. It runs the tests itself, compares them with the main branch, and refuses the work when a test was deleted, skipped or emptied, or when the code recognises a test and returns the expected answer. It needs no language model. Radar's small trial on Testoor gives the lesson for Softanza: count the tests that passed, and also name those that are gone.",
+      "content_text": "A coding agent says: done, all tests pass. Skylos, a free program for Python and JavaScript projects, checks this sentence. It runs the tests itself, compares them with the main branch, and refuses the work when a test was deleted, skipped or emptied, or when the code recognises a test and returns the expected answer. It needs no language model. Radar's small trial on Testoor gives the lesson for Softanza: count the tests that passed, and also name those that are gone.",
+      "date_published": "2026-12-30T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "testing",
+        "coding-agents",
+        "code-review",
+        "mutation-testing",
+        "open-source"
+      ]
+    },
+    {
       "id": "2026-12-29-agent-loops-and-graphs",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-29-agent-loops-and-graphs.md",
       "title": "Loops and graphs for AI agents: a famous sentence was changed on its way, and a good guide is worth reading",

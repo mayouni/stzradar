@@ -1,10 +1,86 @@
 {
   "feed": "radar",
   "version": 1,
-  "updated": "2026-12-29T00:00:00Z",
+  "updated": "2026-12-30T00:00:00Z",
   "home": "https://github.com/mayouni/stzradar",
   "title": "Softanza Radar",
   "items": [
+    {
+      "id": "2026-12-30-skylos-is-the-agent-done",
+      "date": "2026-12-30",
+      "title": "Skylos: is the coding agent really done?",
+      "kind": "release",
+      "summary": "A coding agent says: done, all tests pass. Skylos, a free program for Python and JavaScript projects, checks this sentence. It runs the tests itself, compares them with the main branch, and refuses the work when a test was deleted, skipped or emptied, or when the code recognises a test and returns the expected answer. It needs no language model. Radar's small trial on Testoor gives the lesson for Softanza: count the tests that passed, and also name those that are gone.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "developer": "When an agent says that all tests pass, compare the list of tests with the one before its work. The number of failures alone hides a deleted test.",
+        "maintainer": "Keep the rules of the check on the main branch, and read them from there. A change must never have power over the check that judges it.",
+        "learner": "A test is useful when it fails on a wrong program. Put an error in your code on purpose, and see whether your test notices."
+      },
+      "areas": [
+        "testoor",
+        "agents",
+        "refine",
+        "zindara"
+      ],
+      "domains": [
+        "code",
+        "agents"
+      ],
+      "concerns": [
+        "trust",
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "testoor",
+          "do": "make a claim that disappeared between two runs a finding, and ask of each changed test whether it still notices an error",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-30",
+            "routed": "2026-12-30"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "skylos, the repository",
+          "url": "https://github.com/duriantaco/skylos",
+          "by": "duriantaco",
+          "read": "2026-12-30"
+        },
+        {
+          "title": "Done gate, the description of each check",
+          "url": "https://github.com/duriantaco/skylos/blob/main/docs/done-gate.md",
+          "by": "duriantaco",
+          "read": "2026-12-30"
+        },
+        {
+          "title": "Done-gate benchmark",
+          "url": "https://github.com/duriantaco/skylos/blob/main/docs/done-gate-benchmark.md",
+          "by": "duriantaco",
+          "read": "2026-12-30"
+        }
+      ],
+      "review_by": "2027-06-30",
+      "tags": [
+        "testing",
+        "coding-agents",
+        "code-review",
+        "mutation-testing",
+        "open-source"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-30-skylos-is-the-agent-done.md"
+    },
     {
       "id": "2026-12-29-agent-loops-and-graphs",
       "date": "2026-12-29",

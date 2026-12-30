@@ -252,9 +252,11 @@
         "code reviewer"
       ],
       "from": "2026-12-28-testing-an-ai-code-reviewer",
-      "state": "kept",
+      "state": "sent",
       "since": "2026-12-29",
-      "look_by": "2027-06-29"
+      "look_by": "2027-06-29",
+      "closed": "2026-12-30",
+      "reason": "The measure on past repairs was proposed to the Testoor desk on 2026-12-28."
     },
     {
       "id": "machine-with-one-task",
@@ -808,6 +810,26 @@
       "state": "kept",
       "since": "2026-12-29",
       "look_by": "2027-06-29"
+    },
+    {
+      "id": "done-with-a-receipt",
+      "idea": "When an agent finishes, another program verifies the work and writes a receipt of one page: what was run, which tests changed or left, what was left unverified.",
+      "for": [
+        "testoor",
+        "agents",
+        "aicha"
+      ],
+      "when": "An agent of Softanza delivers work that a person must accept.",
+      "signs": [
+        "agent done",
+        "work accepted",
+        "acceptance page",
+        "deleted test"
+      ],
+      "from": "2026-12-30-skylos-is-the-agent-done",
+      "state": "kept",
+      "since": "2026-12-30",
+      "look_by": "2027-06-30"
     }
   ],
   "nothing_kept": []
