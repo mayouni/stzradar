@@ -7,6 +7,26 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-31-lansy-arabic-hearing-live",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-lansy-arabic-hearing-live.md",
+      "title": "Lansy-ASR-Arabic: accurate Arabic hearing without a graphics card, and what it costs to write while a person still speaks",
+      "summary": "Lansy-ASR-Arabic-v1, by the company Collabo Tech, writes down Arabic and English speech with 760 million parameters. By its maker's own run, it gets 19.81% of the words wrong on the six collections of the Open Universal Arabic ASR Leaderboard, a figure that would place it second. It needs 5.2 minutes for an hour of speech on an ordinary processor. Its licence keeps it for research and for a company's trial of up to 90 days. For a product, cohere-transcribe-2.0 has almost the same average, 19.96%, under Apache 2.0. The page also publishes the price of writing live: with pieces of 320 milliseconds, the errors go from 20.02% to 24.37%. Radar measured the same question on a free model made for complete recordings: cut every 4 seconds, it makes 33 word errors of 310 in place of 14; cut at the quiet moments, it makes 16.",
+      "content_text": "Lansy-ASR-Arabic-v1, by the company Collabo Tech, writes down Arabic and English speech with 760 million parameters. By its maker's own run, it gets 19.81% of the words wrong on the six collections of the Open Universal Arabic ASR Leaderboard, a figure that would place it second. It needs 5.2 minutes for an hour of speech on an ordinary processor. Its licence keeps it for research and for a company's trial of up to 90 days. For a product, cohere-transcribe-2.0 has almost the same average, 19.96%, under Apache 2.0. The page also publishes the price of writing live: with pieces of 320 milliseconds, the errors go from 20.02% to 24.37%. Radar measured the same question on a free model made for complete recordings: cut every 4 seconds, it makes 33 word errors of 310 in place of 14; cut at the quiet moments, it makes 16.",
+      "date_published": "2026-12-31T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "speech-recognition",
+        "arabic",
+        "dialects",
+        "streaming",
+        "cpu",
+        "licence",
+        "measured"
+      ]
+    },
+    {
       "id": "2026-12-30-skylos-is-the-agent-done",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-30-skylos-is-the-agent-done.md",
       "title": "Skylos: is the coding agent really done?",

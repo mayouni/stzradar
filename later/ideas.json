@@ -122,7 +122,7 @@
     },
     {
       "id": "tunisian-speech-model",
-      "idea": "A small speech model for Tunisian Arabic, trained on recordings given with permission, with a test set kept apart from the start.",
+      "idea": "A small speech model for Tunisian Arabic starts from a free model that already knows the sound of speech, such as GigaAM-Multilingual-v2, then learns from recordings given with permission, with a test set kept apart from the start.",
       "for": [
         "foundry",
         "aicha"
@@ -855,5 +855,10 @@
       "look_by": "2027-06-30"
     }
   ],
-  "nothing_kept": []
+  "nothing_kept": [
+    {
+      "entry": "2026-12-31-lansy-arabic-hearing-live",
+      "why": "Its idea, starting from a free speech model, was added to the kept idea tunisian-speech-model."
+    }
+  ]
 }

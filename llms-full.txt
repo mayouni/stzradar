@@ -2,6 +2,33 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Lansy-ASR-Arabic: accurate Arabic hearing without a graphics card, and what it costs to write while a person still speaks
+
+- id: 2026-12-31-lansy-arabic-hearing-live
+- date: 2026-12-31
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-31-lansy-arabic-hearing-live.md
+
+Lansy-ASR-Arabic-v1, by the company Collabo Tech, writes down Arabic and English speech with 760 million parameters. By its maker's own run, it gets 19.81% of the words wrong on the six collections of the Open Universal Arabic ASR Leaderboard, a figure that would place it second. It needs 5.2 minutes for an hour of speech on an ordinary processor. Its licence keeps it for research and for a company's trial of up to 90 days. For a product, cohere-transcribe-2.0 has almost the same average, 19.96%, under Apache 2.0. The page also publishes the price of writing live: with pieces of 320 milliseconds, the errors go from 20.02% to 24.37%. Radar measured the same question on a free model made for complete recordings: cut every 4 seconds, it makes 33 word errors of 310 in place of 14; cut at the quiet moments, it makes 16.
+
+For each reader:
+- developer: If you cut a long recording before a speech model hears it, cut where the voice is quiet. In Radar's test on 15 Arabic recordings, this brought the errors from 33 words to 16, against 14 for whole recordings.
+- maintainer: Give two figures for every speech model: one for complete recordings, one for speech written live. The second is always harder, and an interface that shows words while a person speaks lives by it.
+- learner: A speech model understands a word with the help of its neighbours. Cut the sound in the middle of a word and both halves become a guess.
+- user: Words that appear while you speak come with more errors than a text written after you finish. Read the final text before you use it.
+
+Proposed:
+- stzlib.intelligence: When a recording is cut before hearing, cut it at the quiet moments; and record two figures for each speech model, complete recordings and live speech. (routed)
+
+Sources:
+- Lansy-ASR-Arabic-v1 (model card): https://huggingface.co/collabo-tech/Lansy-ASR-Arabic-v1
+- Lansy-ASR-Arabic: Arabic speech recognition on your server: https://lansy.ai/arabic-asr
+- GigaAM-Multilingual-v2 (model card): https://huggingface.co/ai-sage/GigaAM-Multilingual-v2
+- Open Universal Arabic ASR Leaderboard: https://huggingface.co/spaces/elmresearchcenter/open_universal_arabic_asr_leaderboard
+
 ## Skylos: is the coding agent really done?
 
 - id: 2026-12-30-skylos-is-the-agent-done
