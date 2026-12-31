@@ -127,6 +127,26 @@
       ]
     },
     {
+      "id": "2026-12-31-watch-for-hands-that-work",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-watch-for-hands-that-work.md",
+      "title": "A watch for people whose hands are busy",
+      "summary": "Many trades keep both hands busy: a cook, a mechanic, a farmer, a nurse. For them a phone stays in the pocket, and a watch is already in place. A study followed 11 factory workers during four weeks of normal work: all 11 preferred the watch to the phone, because they felt its vibration through work clothes and noise. The parts to build such a watch are now open or cheap: complete designs, systems and boards that can be worn. A recent post by Taiting Lu, a researcher who builds sensing devices, announces open designs for rings, watches and glasses, and it is a good occasion to look at the whole subject.",
+      "content_text": "Many trades keep both hands busy: a cook, a mechanic, a farmer, a nurse. For them a phone stays in the pocket, and a watch is already in place. A study followed 11 factory workers during four weeks of normal work: all 11 preferred the watch to the phone, because they felt its vibration through work clothes and noise. The parts to build such a watch are now open or cheap: complete designs, systems and boards that can be worn. A recent post by Taiting Lu, a researcher who builds sensing devices, announces open designs for rings, watches and glasses, and it is a good occasion to look at the whole subject.",
+      "date_published": "2026-12-31T00:00:00Z",
+      "tags": [
+        "practice",
+        "adopt",
+        "advice",
+        "smartwatch",
+        "wearables",
+        "manual-work",
+        "open-hardware",
+        "haptics",
+        "factory",
+        "voice"
+      ]
+    },
+    {
       "id": "2026-12-30-skylos-is-the-agent-done",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-30-skylos-is-the-agent-done.md",
       "title": "Skylos: is the coding agent really done?",

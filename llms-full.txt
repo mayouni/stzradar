@@ -163,6 +163,35 @@ Sources:
 - tinyasr on device (web demonstration): https://dkaraush.github.io/tinyasr/web/
 - linto-dataset-audio-ar-tn (Tunisian recordings): https://huggingface.co/datasets/linagora/linto-dataset-audio-ar-tn
 
+## A watch for people whose hands are busy
+
+- id: 2026-12-31-watch-for-hands-that-work
+- date: 2026-12-31
+- level: advice
+- kind: practice
+- stance: adopt
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-31-watch-for-hands-that-work.md
+
+Many trades keep both hands busy: a cook, a mechanic, a farmer, a nurse. For them a phone stays in the pocket, and a watch is already in place. A study followed 11 factory workers during four weeks of normal work: all 11 preferred the watch to the phone, because they felt its vibration through work clothes and noise. The parts to build such a watch are now open or cheap: complete designs, systems and boards that can be worn. A recent post by Taiting Lu, a researcher who builds sensing devices, announces open designs for rings, watches and glasses, and it is a good occasion to look at the whole subject.
+
+For each reader:
+- developer: On a watch, show one fact and ask for one gesture. Let the message leave by itself when the problem is solved. Send few messages, and give a way to silence them.
+- user: If your work keeps your hands busy, a watch that vibrates can tell you what matters while your phone stays in your pocket. Near a machine that turns, wear it only if your safety rules allow it.
+- learner: A good tool fits the body and the work. The same message, on the wrist or in the pocket, does not have the same value.
+- maintainer: Read the licence of an open hardware design before you build a product on it. Some designs are open for study and closed for sale.
+
+Proposed:
+- harobanda-edge: Weigh a wrist device as a use case of the small-machine line, with vibration, a button and voice before touch. (routed)
+
+Sources:
+- Ubiquitous Machinery Monitoring: A Field Study on Manufacturing Workers' User Experience: https://doi.org/10.1145/3546733
+- Smart Digital Assistance Devices for the Support of Machine Operation Processes: https://zenodo.org/records/6523901
+- EITWatch hardware: https://github.com/XuanyouLiu/EITWatch_Hardware
+- T-Watch Ultra, hardware: https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-ultra.md
+- ESP32-C6-Touch-AMOLED-2.06: https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm
+- VisRing: https://github.com/TaitingLu/VisRing
+
 ## Skylos: is the coding agent really done?
 
 - id: 2026-12-30-skylos-is-the-agent-done

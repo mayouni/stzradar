@@ -538,6 +538,104 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-tinyasr-telegram-pocket-hearing.md"
     },
     {
+      "id": "2026-12-31-watch-for-hands-that-work",
+      "date": "2026-12-31",
+      "title": "A watch for people whose hands are busy",
+      "kind": "practice",
+      "summary": "Many trades keep both hands busy: a cook, a mechanic, a farmer, a nurse. For them a phone stays in the pocket, and a watch is already in place. A study followed 11 factory workers during four weeks of normal work: all 11 preferred the watch to the phone, because they felt its vibration through work clothes and noise. The parts to build such a watch are now open or cheap: complete designs, systems and boards that can be worn. A recent post by Taiting Lu, a researcher who builds sensing devices, announces open designs for rings, watches and glasses, and it is a good occasion to look at the whole subject.",
+      "stance": "adopt",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "user",
+        "learner",
+        "maintainer"
+      ],
+      "notice": {
+        "developer": "On a watch, show one fact and ask for one gesture. Let the message leave by itself when the problem is solved. Send few messages, and give a way to silence them.",
+        "user": "If your work keeps your hands busy, a watch that vibrates can tell you what matters while your phone stays in your pocket. Near a machine that turns, wear it only if your safety rules allow it.",
+        "learner": "A good tool fits the body and the work. The same message, on the wrist or in the pocket, does not have the same value.",
+        "maintainer": "Read the licence of an open hardware design before you build a product on it. Some designs are open for study and closed for sale."
+      },
+      "areas": [
+        "softanza",
+        "harobanda-edge",
+        "aicha"
+      ],
+      "domains": [
+        "devices",
+        "interfaces"
+      ],
+      "concerns": [
+        "clarity",
+        "speed",
+        "sovereignty"
+      ],
+      "actions": [
+        {
+          "area": "harobanda-edge",
+          "do": "Weigh a wrist device as a use case of the small-machine line, with vibration, a button and voice before touch.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-31",
+            "routed": "2026-12-31"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Ubiquitous Machinery Monitoring: A Field Study on Manufacturing Workers' User Experience",
+          "url": "https://doi.org/10.1145/3546733",
+          "by": "Müller, Baldauf, Seeliger (2022)",
+          "read": "2026-12-31"
+        },
+        {
+          "title": "Smart Digital Assistance Devices for the Support of Machine Operation Processes",
+          "url": "https://zenodo.org/records/6523901",
+          "by": "Czerniak and others, RWTH Aachen (2020)",
+          "read": "2026-12-31"
+        },
+        {
+          "title": "EITWatch hardware",
+          "url": "https://github.com/XuanyouLiu/EITWatch_Hardware",
+          "by": "Liu, Alam, Ahuja (UIST 2026)",
+          "read": "2026-12-31"
+        },
+        {
+          "title": "T-Watch Ultra, hardware",
+          "url": "https://github.com/Xinyuan-LilyGO/LilyGoLib/blob/master/docs/hardware/lilygo-t-watch-ultra.md",
+          "by": "LilyGO",
+          "read": "2026-12-31"
+        },
+        {
+          "title": "ESP32-C6-Touch-AMOLED-2.06",
+          "url": "https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm",
+          "by": "Waveshare",
+          "read": "2026-12-31"
+        },
+        {
+          "title": "VisRing",
+          "url": "https://github.com/TaitingLu/VisRing",
+          "by": "Taiting Lu and others",
+          "read": "2026-12-31"
+        }
+      ],
+      "review_by": "2027-03-31",
+      "tags": [
+        "smartwatch",
+        "wearables",
+        "manual-work",
+        "open-hardware",
+        "haptics",
+        "factory",
+        "voice"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-watch-for-hands-that-work.md"
+    },
+    {
       "id": "2026-12-30-skylos-is-the-agent-done",
       "date": "2026-12-30",
       "title": "Skylos: is the coding agent really done?",

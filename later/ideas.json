@@ -937,6 +937,26 @@
       "look_by": "2027-06-30",
       "closed": "2026-12-31",
       "reason": "Proposed to the Harobanda desks the same day, as part (c) of RADAR-DISHWALLS-01."
+    },
+    {
+      "id": "gesture-through-the-glove",
+      "idea": "A watch reads a finger gesture inside the wrist, so a gloved hand answers yes or seen without touching a screen; start from EITWatch's open design.",
+      "for": [
+        "harobanda-edge"
+      ],
+      "when": "The first trial of a work watch shows that a button is not enough.",
+      "signs": [
+        "gesture",
+        "electrical impedance",
+        "glove",
+        "wristband"
+      ],
+      "from": "2026-12-31-watch-for-hands-that-work",
+      "state": "sent",
+      "since": "2026-12-31",
+      "look_by": "2027-06-30",
+      "closed": "2026-12-31",
+      "reason": "Sent the same day as the last step of RADAR-WORKWATCH-01."
     }
   ],
   "nothing_kept": [
