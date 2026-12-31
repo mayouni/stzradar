@@ -368,6 +368,86 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-lansy-arabic-hearing-live.md"
     },
     {
+      "id": "2026-12-31-starlink-dish-opened-from-the-network",
+      "date": "2026-12-31",
+      "title": "The Starlink dish opened from the network, and the walls added after",
+      "kind": "security",
+      "summary": "Georg Felber and Johannes Berndorfer took full control of the Starlink dish, the antenna a customer puts on the roof, through its local network and without opening it. They showed it live at the 40C3 conference. The way in was a small service that gives updates to an accessory, the power supply: it reserved memory by multiplying two numbers sent by the visitor. From there they used a known flaw of the Linux kernel to leave the closed room the service ran in. SpaceX repaired the service the day it received the report, before the talk, then added several walls. The lesson for any device: count every service that listens, check each size a stranger sends, and close the parts of the kernel that a service never uses.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "user",
+        "learner"
+      ],
+      "notice": {
+        "developer": "When a visitor sends a size, compare it with a limit before you reserve memory. When two sizes are multiplied, compare the result too.",
+        "maintainer": "For each service of a device, list what it asks of the system, and refuse everything else. A rule about files leaves the kernel itself within reach.",
+        "user": "If you have a Starlink dish, let it update. The researchers report that software from March 1, 2026 contains the repair.",
+        "learner": "A strong lock on the front door is not enough. Here the way in was a side door made for the power supply."
+      },
+      "areas": [
+        "harobanda",
+        "harobanda-edge",
+        "security"
+      ],
+      "domains": [
+        "security",
+        "devices"
+      ],
+      "concerns": [
+        "trust",
+        "correctness",
+        "sovereignty"
+      ],
+      "actions": [
+        {
+          "area": "harobanda",
+          "do": "Weigh the walls SpaceX added against those of a Harobanda world: the kernel's fast request queue closed to every world, and memory that is never writable and executable.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-31",
+            "routed": "2026-12-31"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "A SpaceX Odyssey: Hacking the Starlink User Terminal (talk, 39 minutes)",
+          "url": "https://media.ccc.de/v/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal",
+          "by": "0x6fe1be2 and berndoJ, 40C3",
+          "read": "2026-12-31"
+        },
+        {
+          "title": "Hacking the Starlink User Terminal",
+          "url": "https://gerfalk.com/briefs/hacking-the-starlink-user-terminal/",
+          "by": "Gerfalk",
+          "read": "2026-12-31"
+        },
+        {
+          "title": "Security Analysis of the Starlink User Terminal (abstract)",
+          "url": "https://gerfalk.com/research/security-analysis-of-the-starlink-user-terminal/",
+          "by": "Georg Felber, Johannes Berndorfer",
+          "read": "2026-12-31"
+        }
+      ],
+      "review_by": "2027-03-31",
+      "tags": [
+        "starlink",
+        "embedded",
+        "linux-kernel",
+        "io-uring",
+        "sandbox",
+        "seccomp",
+        "40c3"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-starlink-dish-opened-from-the-network.md"
+    },
+    {
       "id": "2026-12-31-tinyasr-telegram-pocket-hearing",
       "date": "2026-12-31",
       "title": "TinyASR: Telegram's speech recognition in 31 megabytes, and what it does with Tunisian",

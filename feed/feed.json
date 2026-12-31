@@ -86,6 +86,26 @@
       ]
     },
     {
+      "id": "2026-12-31-starlink-dish-opened-from-the-network",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-starlink-dish-opened-from-the-network.md",
+      "title": "The Starlink dish opened from the network, and the walls added after",
+      "summary": "Georg Felber and Johannes Berndorfer took full control of the Starlink dish, the antenna a customer puts on the roof, through its local network and without opening it. They showed it live at the 40C3 conference. The way in was a small service that gives updates to an accessory, the power supply: it reserved memory by multiplying two numbers sent by the visitor. From there they used a known flaw of the Linux kernel to leave the closed room the service ran in. SpaceX repaired the service the day it received the report, before the talk, then added several walls. The lesson for any device: count every service that listens, check each size a stranger sends, and close the parts of the kernel that a service never uses.",
+      "content_text": "Georg Felber and Johannes Berndorfer took full control of the Starlink dish, the antenna a customer puts on the roof, through its local network and without opening it. They showed it live at the 40C3 conference. The way in was a small service that gives updates to an accessory, the power supply: it reserved memory by multiplying two numbers sent by the visitor. From there they used a known flaw of the Linux kernel to leave the closed room the service ran in. SpaceX repaired the service the day it received the report, before the talk, then added several walls. The lesson for any device: count every service that listens, check each size a stranger sends, and close the parts of the kernel that a service never uses.",
+      "date_published": "2026-12-31T00:00:00Z",
+      "tags": [
+        "security",
+        "learn",
+        "advice",
+        "starlink",
+        "embedded",
+        "linux-kernel",
+        "io-uring",
+        "sandbox",
+        "seccomp",
+        "40c3"
+      ]
+    },
+    {
       "id": "2026-12-31-tinyasr-telegram-pocket-hearing",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-tinyasr-telegram-pocket-hearing.md",
       "title": "TinyASR: Telegram's speech recognition in 31 megabytes, and what it does with Tunisian",

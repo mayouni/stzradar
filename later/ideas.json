@@ -916,6 +916,27 @@
       "look_by": "2027-06-30",
       "closed": "2026-12-31",
       "reason": "Proposed to the security and Haro desks the same day, with the reader script."
+    },
+    {
+      "id": "accessory-updates-pushed",
+      "idea": "A device brings the signed update to its accessory at a moment it chooses, and keeps no update service waiting for visitors.",
+      "for": [
+        "harobanda-edge",
+        "harobanda"
+      ],
+      "when": "A device of ours gets an accessory with its own software.",
+      "signs": [
+        "accessory",
+        "firmware update",
+        "peripheral",
+        "power supply"
+      ],
+      "from": "2026-12-31-starlink-dish-opened-from-the-network",
+      "state": "sent",
+      "since": "2026-12-31",
+      "look_by": "2027-06-30",
+      "closed": "2026-12-31",
+      "reason": "Proposed to the Harobanda desks the same day, as part (c) of RADAR-DISHWALLS-01."
     }
   ],
   "nothing_kept": [
