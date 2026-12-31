@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-31-embedded-terminal-and-agent",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-embedded-terminal-and-agent.md",
+      "title": "One terminal for low-level programmers: an agent that boots, reads the log and stops after five tries",
+      "summary": "João Peixoto, an embedded software engineer, published a complete working environment for people who program close to the machine: one terminal where the editor, the build, the messages of the board and an AI agent work side by side, under the Apache 2.0 licence. Three ideas in it are useful to everyone. First, the agent proves a repair by starting the machine and reading its messages, changes one thing at a time, and stops after five tries. Second, the tool that explains a crash first checks that the log and the program come from the same build, and says so when they differ. Third, the closed room where the agent works alone also protects the files that will run later outside it. Radar read the code and ran none of it.",
+      "content_text": "João Peixoto, an embedded software engineer, published a complete working environment for people who program close to the machine: one terminal where the editor, the build, the messages of the board and an AI agent work side by side, under the Apache 2.0 licence. Three ideas in it are useful to everyone. First, the agent proves a repair by starting the machine and reading its messages, changes one thing at a time, and stops after five tries. Second, the tool that explains a crash first checks that the log and the program come from the same build, and says so when they differ. Third, the closed room where the agent works alone also protects the files that will run later outside it. Radar read the code and ran none of it.",
+      "date_published": "2026-12-31T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "embedded",
+        "agents",
+        "crash-report",
+        "sandbox",
+        "qemu",
+        "registers"
+      ]
+    },
+    {
       "id": "2026-12-31-lansy-arabic-hearing-live",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-lansy-arabic-hearing-live.md",
       "title": "Lansy-ASR-Arabic: accurate Arabic hearing without a graphics card, and what it costs to write while a person still speaks",

@@ -6,6 +6,98 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2026-12-31-embedded-terminal-and-agent",
+      "date": "2026-12-31",
+      "title": "One terminal for low-level programmers: an agent that boots, reads the log and stops after five tries",
+      "kind": "practice",
+      "summary": "João Peixoto, an embedded software engineer, published a complete working environment for people who program close to the machine: one terminal where the editor, the build, the messages of the board and an AI agent work side by side, under the Apache 2.0 licence. Three ideas in it are useful to everyone. First, the agent proves a repair by starting the machine and reading its messages, changes one thing at a time, and stops after five tries. Second, the tool that explains a crash first checks that the log and the program come from the same build, and says so when they differ. Third, the closed room where the agent works alone also protects the files that will run later outside it. Radar read the code and ran none of it.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "developer": "When an agent repairs a program for a machine, ask it for the lines of the log that prove the repair, and for the list of what it did not test. Give it a number of tries, five for example, then let it report.",
+        "maintainer": "A crash report is useful only with the program that crashed. Write the identity of the build in the first line of every log, and compare it before you read a line number.",
+        "learner": "An AI model can invent a register's bit that looks right, and the program will compile. Look the value up in the maker's table, each time."
+      },
+      "areas": [
+        "harobanda",
+        "harobanda-edge",
+        "haro",
+        "security",
+        "agents"
+      ],
+      "domains": [
+        "agents",
+        "devices",
+        "code"
+      ],
+      "concerns": [
+        "correctness",
+        "trust",
+        "clarity"
+      ],
+      "actions": [
+        {
+          "area": "harobanda-edge",
+          "do": "When an agent works with a board: one cause and one small change for each try, undone when the log stays the same, five tries at most, and a person writes the program to the board.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-31",
+            "routed": "2026-12-31"
+          }
+        },
+        {
+          "area": "haro",
+          "do": "Consider a short identity of the program in the report of a stop, so that a line number is read with the right text.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-31",
+            "routed": "2026-12-31"
+          }
+        },
+        {
+          "area": "stzlib.security",
+          "do": "In the closed room of an agent, keep the files that run later outside it, such as the hooks of a repository and the settings of the tools, in reading only.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-31",
+            "routed": "2026-12-31"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "embedded-nvim-tmux-bash-ai-setup",
+          "url": "https://github.com/joaopeixoto13/embedded-nvim-tmux-bash-ai-setup",
+          "by": "João Peixoto",
+          "read": "2026-12-31"
+        },
+        {
+          "title": "The announcement",
+          "url": "https://www.linkedin.com/posts/joaopeixoto13_embeddedsystems-embeddedsoftware-firmware-ugcPost-7543994746441080833-UE7K/",
+          "by": "João Peixoto",
+          "read": "2026-12-31"
+        }
+      ],
+      "review_by": "2027-06-30",
+      "tags": [
+        "embedded",
+        "agents",
+        "crash-report",
+        "sandbox",
+        "qemu",
+        "registers"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-embedded-terminal-and-agent.md"
+    },
+    {
       "id": "2026-12-31-lansy-arabic-hearing-live",
       "date": "2026-12-31",
       "title": "Lansy-ASR-Arabic: accurate Arabic hearing without a graphics card, and what it costs to write while a person still speaks",

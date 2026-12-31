@@ -853,6 +853,27 @@
       "state": "kept",
       "since": "2026-12-30",
       "look_by": "2027-06-30"
+    },
+    {
+      "id": "five-tries-on-the-board",
+      "idea": "An agent that repairs a program for a machine makes one small change for each try, undoes it when the log stays the same, stops after five tries, and says what it did not test.",
+      "for": [
+        "harobanda",
+        "harobanda-edge"
+      ],
+      "when": "An agent first builds and starts a program on a real board.",
+      "signs": [
+        "board agent",
+        "serial log",
+        "first boot",
+        "agent boot"
+      ],
+      "from": "2026-12-31-embedded-terminal-and-agent",
+      "state": "sent",
+      "since": "2026-12-31",
+      "look_by": "2027-06-30",
+      "closed": "2026-12-31",
+      "reason": "Proposed to the two Harobanda desks the same day, with the identity of the build in the log."
     }
   ],
   "nothing_kept": [
