@@ -46,6 +46,27 @@
       ]
     },
     {
+      "id": "2026-12-31-tinyasr-telegram-pocket-hearing",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-tinyasr-telegram-pocket-hearing.md",
+      "title": "TinyASR: Telegram's speech recognition in 31 megabytes, and what it does with Tunisian",
+      "summary": "TinyASR, published by Telegram under Apache 2.0, writes down speech on the phone itself or inside a web page. It covers 75 languages in 38 packs of about 30 to 38 megabytes, so a program installs only the languages it needs. The Arabic pack is 31 megabytes and names eleven dialects, Tunisian among them. Radar ran it on its own recordings. On 310 words of read Arabic it makes 20 word errors, against 14 for a free model of 912 megabytes and 70 for Whisper small. On 429 words of French it makes 50, against 36 and 74. On ten short recordings of everyday Tunisian it makes 28 errors of 72 words, against 40 for the larger model. When a Tunisian speaker mixes in French, it usually writes the French words in Arabic letters. The recogniser is a Rust library without dependencies, with recipes to train it further.",
+      "content_text": "TinyASR, published by Telegram under Apache 2.0, writes down speech on the phone itself or inside a web page. It covers 75 languages in 38 packs of about 30 to 38 megabytes, so a program installs only the languages it needs. The Arabic pack is 31 megabytes and names eleven dialects, Tunisian among them. Radar ran it on its own recordings. On 310 words of read Arabic it makes 20 word errors, against 14 for a free model of 912 megabytes and 70 for Whisper small. On 429 words of French it makes 50, against 36 and 74. On ten short recordings of everyday Tunisian it makes 28 errors of 72 words, against 40 for the larger model. When a Tunisian speaker mixes in French, it usually writes the French words in Arabic letters. The recogniser is a Rust library without dependencies, with recipes to train it further.",
+      "date_published": "2026-12-31T00:00:00Z",
+      "tags": [
+        "release",
+        "adopt",
+        "action",
+        "speech-recognition",
+        "arabic",
+        "tunisian",
+        "french",
+        "on-device",
+        "webassembly",
+        "rust",
+        "measured"
+      ]
+    },
+    {
       "id": "2026-12-30-skylos-is-the-agent-done",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-30-skylos-is-the-agent-done.md",
       "title": "Skylos: is the coding agent really done?",

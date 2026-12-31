@@ -185,6 +185,96 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-lansy-arabic-hearing-live.md"
     },
     {
+      "id": "2026-12-31-tinyasr-telegram-pocket-hearing",
+      "date": "2026-12-31",
+      "title": "TinyASR: Telegram's speech recognition in 31 megabytes, and what it does with Tunisian",
+      "kind": "release",
+      "summary": "TinyASR, published by Telegram under Apache 2.0, writes down speech on the phone itself or inside a web page. It covers 75 languages in 38 packs of about 30 to 38 megabytes, so a program installs only the languages it needs. The Arabic pack is 31 megabytes and names eleven dialects, Tunisian among them. Radar ran it on its own recordings. On 310 words of read Arabic it makes 20 word errors, against 14 for a free model of 912 megabytes and 70 for Whisper small. On 429 words of French it makes 50, against 36 and 74. On ten short recordings of everyday Tunisian it makes 28 errors of 72 words, against 40 for the larger model. When a Tunisian speaker mixes in French, it usually writes the French words in Arabic letters. The recogniser is a Rust library without dependencies, with recipes to train it further.",
+      "stance": "adopt",
+      "relevance": "high",
+      "level": "action",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "user",
+        "learner"
+      ],
+      "notice": {
+        "developer": "You can add speech recognition to a phone or a web page with a pack of about 31 megabytes, and the voice stays on the device. Give it one language for each recording. Test it with your own speakers before you choose it.",
+        "maintainer": "Try the Arabic pack in the court of hearing models, with a separate score for Tunisian. Its size suits a phone, its licence suits a product, and its code is Rust.",
+        "user": "Your phone can write down what you say without sending your voice to a company. In everyday Tunisian, read the text again before you use it.",
+        "learner": "Each number inside this model is stored in 4 bits in place of the usual 32. This is a large part of how 60 million numbers fit in 31 megabytes."
+      },
+      "areas": [
+        "softanza",
+        "foundry",
+        "aicha",
+        "takamba"
+      ],
+      "domains": [
+        "models",
+        "devices",
+        "web"
+      ],
+      "concerns": [
+        "sovereignty",
+        "correctness",
+        "speed",
+        "cost"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "Judge TinyASR's Arabic pack in the hearing court as the small tier for phones and web pages, with a separate Tunisian score and a rule for French words written in Arabic letters.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2026-12-31",
+            "routed": "2026-12-31"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "TinyASR (model card)",
+          "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+          "by": "Telegram",
+          "read": "2026-12-31"
+        },
+        {
+          "title": "tinyasr (source code)",
+          "url": "https://github.com/dkaraush/tinyasr",
+          "by": "dkaraush",
+          "read": "2026-12-31"
+        },
+        {
+          "title": "tinyasr on device (web demonstration)",
+          "url": "https://dkaraush.github.io/tinyasr/web/",
+          "by": "dkaraush",
+          "read": "2026-12-31"
+        },
+        {
+          "title": "linto-dataset-audio-ar-tn (Tunisian recordings)",
+          "url": "https://huggingface.co/datasets/linagora/linto-dataset-audio-ar-tn",
+          "by": "LINAGORA",
+          "read": "2026-12-31"
+        }
+      ],
+      "review_by": "2027-06-30",
+      "tags": [
+        "speech-recognition",
+        "arabic",
+        "tunisian",
+        "french",
+        "on-device",
+        "webassembly",
+        "rust",
+        "measured"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-tinyasr-telegram-pocket-hearing.md"
+    },
+    {
       "id": "2026-12-30-skylos-is-the-agent-done",
       "date": "2026-12-30",
       "title": "Skylos: is the coding agent really done?",
