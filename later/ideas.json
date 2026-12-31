@@ -957,6 +957,27 @@
       "look_by": "2027-06-30",
       "closed": "2026-12-31",
       "reason": "Sent the same day as the last step of RADAR-WORKWATCH-01."
+    },
+    {
+      "id": "vocabulary-with-our-languages",
+      "idea": "When a model is adapted for our region, Arabic, French and Haro each receive their places in its vocabulary from the start, and the token cost of each is measured before training.",
+      "for": [
+        "softanza",
+        "haro"
+      ],
+      "when": "A model of our own, or a deep adaptation of one, is planned.",
+      "signs": [
+        "tokenizer",
+        "vocabulary",
+        "arabic",
+        "fine-tuning"
+      ],
+      "from": "2026-12-31-xing-4-1-flash-and-the-price-of-arabic",
+      "state": "sent",
+      "since": "2026-12-31",
+      "look_by": "2027-06-30",
+      "closed": "2026-12-31",
+      "reason": "Sent the same day as part (c) of RADAR-VOCABFIRST-01."
     }
   ],
   "nothing_kept": [

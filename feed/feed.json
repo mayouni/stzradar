@@ -147,6 +147,27 @@
       ]
     },
     {
+      "id": "2026-12-31-xing-4-1-flash-and-the-price-of-arabic",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-xing-4-1-flash-and-the-price-of-arabic.md",
+      "title": "Xing4.1-Flash: a large open model from China Telecom, and the price of Arabic",
+      "summary": "China Telecom published Xing4.1-Flash on December 30, 2026, free to use and sell (Apache 2.0). It is made for programming and for agents that work alone during a long task. Its makers say they trained it on 8,192 Huawei chips, and that they drew the model to suit these chips. They also rebuilt its vocabulary for code. Radar measured what this vocabulary does to Arabic: 267 sentences cost 32,387 tokens, against 12,885 with the previous model of the same family and 11,577 with Qwen3. In Arabic, this model therefore reads two and a half times more pieces for the same text. A vocabulary is a file of 10 MB that can be read in seconds, so it is the first thing to check before choosing a model for Arabic.",
+      "content_text": "China Telecom published Xing4.1-Flash on December 30, 2026, free to use and sell (Apache 2.0). It is made for programming and for agents that work alone during a long task. Its makers say they trained it on 8,192 Huawei chips, and that they drew the model to suit these chips. They also rebuilt its vocabulary for code. Radar measured what this vocabulary does to Arabic: 267 sentences cost 32,387 tokens, against 12,885 with the previous model of the same family and 11,577 with Qwen3. In Arabic, this model therefore reads two and a half times more pieces for the same text. A vocabulary is a file of 10 MB that can be read in seconds, so it is the first thing to check before choosing a model for Arabic.",
+      "date_published": "2026-12-31T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "open-weights",
+        "tokenizer",
+        "arabic",
+        "french",
+        "mixture-of-experts",
+        "ascend",
+        "agents",
+        "sovereignty"
+      ]
+    },
+    {
       "id": "2026-12-30-skylos-is-the-agent-done",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-30-skylos-is-the-agent-done.md",
       "title": "Skylos: is the coding agent really done?",

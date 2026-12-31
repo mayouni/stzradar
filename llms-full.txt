@@ -192,6 +192,32 @@ Sources:
 - ESP32-C6-Touch-AMOLED-2.06: https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm
 - VisRing: https://github.com/TaitingLu/VisRing
 
+## Xing4.1-Flash: a large open model from China Telecom, and the price of Arabic
+
+- id: 2026-12-31-xing-4-1-flash-and-the-price-of-arabic
+- date: 2026-12-31
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-31-xing-4-1-flash-and-the-price-of-arabic.md
+
+China Telecom published Xing4.1-Flash on December 30, 2026, free to use and sell (Apache 2.0). It is made for programming and for agents that work alone during a long task. Its makers say they trained it on 8,192 Huawei chips, and that they drew the model to suit these chips. They also rebuilt its vocabulary for code. Radar measured what this vocabulary does to Arabic: 267 sentences cost 32,387 tokens, against 12,885 with the previous model of the same family and 11,577 with Qwen3. In Arabic, this model therefore reads two and a half times more pieces for the same text. A vocabulary is a file of 10 MB that can be read in seconds, so it is the first thing to check before choosing a model for Arabic.
+
+For each reader:
+- developer: Before you download a large model, fetch only its vocabulary file and count the tokens of a few pages in your own language. The test takes seconds, and it tells you what each page will cost.
+- maintainer: Xing4.1-Flash weighs 572 GB and needs several large graphics cards. For Arabic, prefer a model whose vocabulary was made with Arabic in it.
+- learner: A language model reads pieces of words, called tokens. When its vocabulary knows a language badly, it reads that language almost letter by letter.
+
+Proposed:
+- stzlib.intelligence: Make the token cost of Arabic and French the first test of any candidate model, from its vocabulary file alone, before its weights are downloaded. (routed)
+
+Sources:
+- Xing4.1-Flash, model card: https://huggingface.co/XingChen-AGI/Xing4.1-Flash
+- TeleChat to Xing4 (abstract): https://arxiv.org/abs/2611.22115
+- Xing4.0-29B-A4B, model card: https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B
+- FLEURS, test sentences in Arabic, French and English: https://huggingface.co/datasets/google/fleurs
+
 ## Skylos: is the coding agent really done?
 
 - id: 2026-12-30-skylos-is-the-agent-done
