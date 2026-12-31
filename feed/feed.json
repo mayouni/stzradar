@@ -28,6 +28,25 @@
       ]
     },
     {
+      "id": "2026-12-31-bincfi-guard-for-finished-programs",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-bincfi-guard-for-finished-programs.md",
+      "title": "binCFI: a guard added to a finished Linux program, and what it costs",
+      "summary": "binCFI, by Mingwei Zhang, takes a finished Linux program and makes a protected copy of it, without the source code. In the copy, every jump whose destination is decided while the program runs is checked first, so an attacker who has damaged the memory finds it much harder to lead the program elsewhere. It covers the whole process: the program, its libraries, and the code that loads them. It is open source under BSD 2-Clause, and its documentation calls it a research prototype. The price is measured by its author: almost nothing for openssl, 1.2 times the time for gzip, 4.4 times for a mix of Python work, 4.5 times for SQLite. The same idea, built in by the compiler or the processor, costs much less, so a team that has its source code starts there.",
+      "content_text": "binCFI, by Mingwei Zhang, takes a finished Linux program and makes a protected copy of it, without the source code. In the copy, every jump whose destination is decided while the program runs is checked first, so an attacker who has damaged the memory finds it much harder to lead the program elsewhere. It covers the whole process: the program, its libraries, and the code that loads them. It is open source under BSD 2-Clause, and its documentation calls it a research prototype. The price is measured by its author: almost nothing for openssl, 1.2 times the time for gzip, 4.4 times for a mix of Python work, 4.5 times for SQLite. The same idea, built in by the compiler or the processor, costs much less, so a team that has its source code starts there.",
+      "date_published": "2026-12-31T00:00:00Z",
+      "tags": [
+        "security",
+        "learn",
+        "advice",
+        "control-flow-integrity",
+        "linux",
+        "binary-rewriting",
+        "shadow-stack",
+        "hardening",
+        "release"
+      ]
+    },
+    {
       "id": "2026-12-31-embedded-terminal-and-agent",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-embedded-terminal-and-agent.md",
       "title": "One terminal for low-level programmers: an agent that boots, reads the log and stops after five tries",

@@ -895,6 +895,27 @@
       "look_by": "2027-06-30",
       "closed": "2026-12-31",
       "reason": "Proposed to the sound desk the same day, with Radar's test of eight sentences."
+    },
+    {
+      "id": "file-says-its-guards",
+      "idea": "A release reads which protections each program file declares, and stops when one that was promised is absent.",
+      "for": [
+        "haro",
+        "softanza"
+      ],
+      "when": "A public version of Haro or the engine is prepared.",
+      "signs": [
+        "release check",
+        "control flow guard",
+        "shadow stack",
+        "hardening"
+      ],
+      "from": "2026-12-31-bincfi-guard-for-finished-programs",
+      "state": "sent",
+      "since": "2026-12-31",
+      "look_by": "2027-06-30",
+      "closed": "2026-12-31",
+      "reason": "Proposed to the security and Haro desks the same day, with the reader script."
     }
   ],
   "nothing_kept": [

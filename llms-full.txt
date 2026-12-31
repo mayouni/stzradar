@@ -29,6 +29,34 @@ Sources:
 - Text normalization: https://github.com/0xShug0/audio.cpp/blob/main/docs/framework/text_normalization.md
 - Supertonic 3 (model card): https://huggingface.co/Supertone/supertonic-3
 
+## binCFI: a guard added to a finished Linux program, and what it costs
+
+- id: 2026-12-31-bincfi-guard-for-finished-programs
+- date: 2026-12-31
+- level: advice
+- kind: security
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-31-bincfi-guard-for-finished-programs.md
+
+binCFI, by Mingwei Zhang, takes a finished Linux program and makes a protected copy of it, without the source code. In the copy, every jump whose destination is decided while the program runs is checked first, so an attacker who has damaged the memory finds it much harder to lead the program elsewhere. It covers the whole process: the program, its libraries, and the code that loads them. It is open source under BSD 2-Clause, and its documentation calls it a research prototype. The price is measured by its author: almost nothing for openssl, 1.2 times the time for gzip, 4.4 times for a mix of Python work, 4.5 times for SQLite. The same idea, built in by the compiler or the processor, costs much less, so a team that has its source code starts there.
+
+For each reader:
+- developer: Before you release a program, read which protections its file declares: random addresses, data that cannot run, checked jumps, a second stack for returns. The first two are usually on; the other two are often an option you must ask for.
+- maintainer: Keep binCFI in mind for one case: an old Linux program that you must run and cannot rebuild. Measure its speed first, and wait for its hardening stage before you rely on it.
+- learner: An attack on memory often adds no new code. It makes the program run its own pieces in a wrong order. Checking each jump makes this much harder.
+
+Proposed:
+- stzlib.security: Add to the release check a reading of the protections each program file declares, and weigh checked jumps and the processor's second stack for the engine, with their cost measured. (routed)
+
+Sources:
+- binCFI: https://bincfi.dev/
+- binCFI, design and measurements: https://github.com/bincfi/binCFI/blob/main/docs/design.md
+- binCFI, system calls and self-protection: https://github.com/bincfi/binCFI/blob/main/docs/syscalls.md
+- Stitching the Gadgets: https://www.usenix.org/conference/usenixsecurity14/technical-sessions/presentation/davi
+- /CETCOMPAT: https://learn.microsoft.com/en-us/cpp/build/reference/cetcompat
+- Codegen options: control-flow-guard: https://doc.rust-lang.org/rustc/codegen-options/index.html
+
 ## One terminal for low-level programmers: an agent that boots, reads the log and stops after five tries
 
 - id: 2026-12-31-embedded-terminal-and-agent
