@@ -57,6 +57,31 @@ Sources:
 - /CETCOMPAT: https://learn.microsoft.com/en-us/cpp/build/reference/cetcompat
 - Codegen options: control-flow-guard: https://doc.rust-lang.org/rustc/codegen-options/index.html
 
+## Security work by AI becomes cheap, and a repair must be proved
+
+- id: 2026-12-31-cheap-security-ai-and-the-false-repair
+- date: 2026-12-31
+- level: action
+- kind: security
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2026/2026-12-31-cheap-security-ai-and-the-false-repair.md
+
+Microsoft put its small security model, MAI Cyber 2 Flash, into its tool that searches programs for weaknesses. In its own tests, the model finds 85% of the known weaknesses where a larger one finds 91%, for a ninth of the model's price. To explain why price matters, Microsoft cites CyberWarBench, a new contest where AI agents attack and defend complete company networks. This contest teaches more than the announcement: many AI defenders stopped the test attack and left the weakness in place, and in 218 of 272 defences with no repair at all, every service check was green. The lesson is for people as well as for machines: a repair is proved by a second attack from another side, and by a service that still works.
+
+For each reader:
+- developer: When you repair a weakness, keep the attack that showed it, then try it again by another route. If only the first attempt fails, you closed one door of the room.
+- maintainer: When a key has leaked, close the leak and replace the key. A copy that left is still valid until you cancel it.
+- learner: "The alarm has stopped" and "the fault is repaired" are two different facts. Each one needs its own test.
+
+Proposed:
+- stzlib.security: Give each security repair three proofs: the first attack, the same weakness reached by another route, and the service still working; and add the replacement of any key that leaked. (routed)
+- testoor: Weigh the repair that only blocks the known attack as a trap of its own, with a planted example. (routed)
+
+Sources:
+- Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash: https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/
+- CyberWarBench: AI Agents on Offense and Defense: https://www.cyberwarbench.com/
+
 ## One terminal for low-level programmers: an agent that boots, reads the log and stops after five tries
 
 - id: 2026-12-31-embedded-terminal-and-agent

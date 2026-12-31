@@ -978,6 +978,27 @@
       "look_by": "2027-06-30",
       "closed": "2026-12-31",
       "reason": "Sent the same day as part (c) of RADAR-VOCABFIRST-01."
+    },
+    {
+      "id": "judge-replays-the-attack",
+      "idea": "When an agent repairs a machine, a separate judge replays the attack on a copy, tries another route, and checks the service, before the word repaired is written.",
+      "for": [
+        "security",
+        "harobanda"
+      ],
+      "when": "An agent of ours is allowed to repair a machine by itself.",
+      "signs": [
+        "auto-remediation",
+        "self-healing",
+        "incident response",
+        "agent"
+      ],
+      "from": "2026-12-31-cheap-security-ai-and-the-false-repair",
+      "state": "sent",
+      "since": "2026-12-31",
+      "look_by": "2027-06-30",
+      "closed": "2026-12-31",
+      "reason": "Sent the same day as part (d) of RADAR-TRUEREPAIR-01."
     }
   ],
   "nothing_kept": [
