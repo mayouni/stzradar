@@ -46,6 +46,9 @@
 In December 2026, Telegram published TinyASR, a family of small models that listen to speech and write the words. The work happens on the device: a phone, a
 computer, or a web page. The code and the models are under Apache 2.0, so a product can use them.
 
+The licence is recent: Telegram moved from GPL to Apache 2.0 on December 29, 2026. Copies converted before that day, on other pages, still carry the GPL. A product takes the files
+from Telegram's own page, at a revision of that day or later.
+
 - **One pack for a language or a small group of languages.** There are 38 packs, each about 30 to 38 megabytes, for 75 languages in total. The figure of 35 megabytes that
   circulates is the size of one pack.
 - **Arabic with its dialects.** The Arabic pack is 31 megabytes. It has a code for standard Arabic and for eleven dialects, including Tunisian, Algerian and Moroccan.

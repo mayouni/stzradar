@@ -7,6 +7,27 @@
   "language": "en",
   "items": [
     {
+      "id": "2026-12-31-audio-cpp-many-voices-one-engine",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-audio-cpp-many-voices-one-engine.md",
+      "title": "audio.cpp: one free engine for hundreds of sound models, and why a number should be written in words before it is spoken",
+      "summary": "audio.cpp, by Liang Wang and 224 contributors, runs speech and music models on one's own computer with a single program in C++, under Apache 2.0. Its author counts 232 models after six months. The project is also a good map: for each model it lists the languages and says whether its licence allows commercial use. From that map, Radar took one voice model that speaks Arabic and French, Supertonic 3, and asked a second model to write down what it heard. The speech is very clear: 11 words of 310 came back different in Arabic and 21 of 429 in French. Numbers are the weak point. Of eight Arabic sentences with a number in digits, five came back with a wrong number. With the same numbers written in words, all eight came back right.",
+      "content_text": "audio.cpp, by Liang Wang and 224 contributors, runs speech and music models on one's own computer with a single program in C++, under Apache 2.0. Its author counts 232 models after six months. The project is also a good map: for each model it lists the languages and says whether its licence allows commercial use. From that map, Radar took one voice model that speaks Arabic and French, Supertonic 3, and asked a second model to write down what it heard. The speech is very clear: 11 words of 310 came back different in Arabic and 21 of 429 in French. Numbers are the weak point. Of eight Arabic sentences with a number in digits, five came back with a wrong number. With the same numbers written in words, all eight came back right.",
+      "date_published": "2026-12-31T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "text-to-speech",
+        "arabic",
+        "french",
+        "on-device",
+        "numbers",
+        "licence",
+        "ggml",
+        "measured"
+      ]
+    },
+    {
       "id": "2026-12-31-embedded-terminal-and-agent",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-embedded-terminal-and-agent.md",
       "title": "One terminal for low-level programmers: an agent that boots, reads the log and stops after five tries",

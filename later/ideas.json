@@ -874,6 +874,27 @@
       "look_by": "2027-06-30",
       "closed": "2026-12-31",
       "reason": "Proposed to the two Harobanda desks the same day, with the identity of the build in the log."
+    },
+    {
+      "id": "numbers-heard-back",
+      "idea": "Before a program speaks, it writes the numbers in words, and a test has the voice read everyday sentences to a listening model, then compares the numbers; one wrong number refuses the voice.",
+      "for": [
+        "softanza",
+        "aicha"
+      ],
+      "when": "A voice that speaks Arabic is chosen or changed.",
+      "signs": [
+        "arabic voice",
+        "text to speech",
+        "spoken number",
+        "voice model"
+      ],
+      "from": "2026-12-31-audio-cpp-many-voices-one-engine",
+      "state": "sent",
+      "since": "2026-12-31",
+      "look_by": "2027-06-30",
+      "closed": "2026-12-31",
+      "reason": "Proposed to the sound desk the same day, with Radar's test of eight sentences."
     }
   ],
   "nothing_kept": [
