@@ -89,6 +89,83 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-ajax-a-small-model-that-picks-the-tools.md"
     },
     {
+      "id": "2027-01-01-artex-five-layers-of-defence",
+      "date": "2027-01-01",
+      "title": "Defending a bank against Artex: begin inside, then guard the door",
+      "kind": "practice",
+      "summary": "Artex is a program in which AI agents attack a computer system by themselves. An article by Yury Niño gives four measures to protect a bank on Google Cloud. They are good, and two of them guard the outer door. Google's own investigators add the essential fact: in several attacks, Artex entered with a real password, already stolen. So the strongest measures are inside: passwords that expire quickly, small rights for each program, a ceiling on powerful actions, and error messages that tell a stranger nothing.",
+      "stance": "defend",
+      "relevance": "high",
+      "level": "action",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "user"
+      ],
+      "notice": {
+        "developer": "Send a stranger a short error and a reference number. Keep the details in your own log: an attacking agent reads each error and corrects its next try.",
+        "maintainer": "Begin with three checks: administration pages reachable from the internet, passwords and keys that never expire, and test systems that share a key with the real one.",
+        "user": "Use a passkey or a second proof of identity. Many of these attacks begin with a stolen password."
+      },
+      "areas": [
+        "security",
+        "stzlib.security",
+        "agents",
+        "haroserv"
+      ],
+      "domains": [
+        "security",
+        "agents"
+      ],
+      "concerns": [
+        "trust"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.security",
+          "do": "Review what a stranger reads when a request fails, block for a time a visitor who fails too often, and set a ceiling on powerful actions.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-01",
+            "routed": "2027-01-01"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Defending the Bank against the Artex Threat Being an AppMod Engineer",
+          "url": "https://yurynino.medium.com/defending-the-bank-against-the-artex-threat-5d59914b84a0",
+          "by": "Yury Niño",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "ARTEX and Friends: Enter Agentic Offensive Frameworks",
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+          "by": "Google Threat Intelligence Group and Mandiant",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "Adaptive Protection overview",
+          "url": "https://docs.cloud.google.com/armor/docs/adaptive-protection-overview",
+          "by": "Google Cloud",
+          "read": "2027-01-01"
+        }
+      ],
+      "review_by": "2027-04-01",
+      "tags": [
+        "artex",
+        "agents",
+        "bank",
+        "rate-limit",
+        "error-messages",
+        "credentials",
+        "defence"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-artex-five-layers-of-defence.md"
+    },
+    {
       "id": "2027-01-01-glibc-the-forgotten-name-in-a-list",
       "date": "2027-01-01",
       "title": "A 26-year-old hole in Linux: one name forgotten in a list",

@@ -27,6 +27,26 @@
       ]
     },
     {
+      "id": "2027-01-01-artex-five-layers-of-defence",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-artex-five-layers-of-defence.md",
+      "title": "Defending a bank against Artex: begin inside, then guard the door",
+      "summary": "Artex is a program in which AI agents attack a computer system by themselves. An article by Yury Niño gives four measures to protect a bank on Google Cloud. They are good, and two of them guard the outer door. Google's own investigators add the essential fact: in several attacks, Artex entered with a real password, already stolen. So the strongest measures are inside: passwords that expire quickly, small rights for each program, a ceiling on powerful actions, and error messages that tell a stranger nothing.",
+      "content_text": "Artex is a program in which AI agents attack a computer system by themselves. An article by Yury Niño gives four measures to protect a bank on Google Cloud. They are good, and two of them guard the outer door. Google's own investigators add the essential fact: in several attacks, Artex entered with a real password, already stolen. So the strongest measures are inside: passwords that expire quickly, small rights for each program, a ceiling on powerful actions, and error messages that tell a stranger nothing.",
+      "date_published": "2027-01-01T00:00:00Z",
+      "tags": [
+        "practice",
+        "defend",
+        "action",
+        "artex",
+        "agents",
+        "bank",
+        "rate-limit",
+        "error-messages",
+        "credentials",
+        "defence"
+      ]
+    },
+    {
       "id": "2027-01-01-glibc-the-forgotten-name-in-a-list",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-glibc-the-forgotten-name-in-a-list.md",
       "title": "A 26-year-old hole in Linux: one name forgotten in a list",

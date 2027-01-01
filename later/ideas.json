@@ -1105,6 +1105,28 @@
       "look_by": "2027-07-01",
       "closed": "2027-01-01",
       "reason": "Sent the same day as RADAR-TOOLSHORTLIST-01."
+    },
+    {
+      "id": "ceiling-beside-the-permission",
+      "idea": "Each powerful action of an agent declares its ceiling beside its permission, such as 20 recipients a day, and a person's yes is needed above it.",
+      "for": [
+        "security",
+        "agents",
+        "aicha"
+      ],
+      "when": "An agent or a service can send messages, create accounts, order or pay.",
+      "signs": [
+        "bulk message",
+        "recipients",
+        "spending limit",
+        "abuse of a normal function"
+      ],
+      "from": "2027-01-01-artex-five-layers-of-defence",
+      "state": "sent",
+      "since": "2027-01-01",
+      "look_by": "2027-07-01",
+      "closed": "2027-01-01",
+      "reason": "Sent the same day as part (c) of RADAR-QUIETERROR-01."
     }
   ],
   "nothing_kept": [
