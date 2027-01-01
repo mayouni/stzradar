@@ -155,11 +155,11 @@ There is a second lesson, about code. The program carried a text in English sayi
 
 ## Why it matters to Softanza
 
-Softanza's promise is that a person's data stays with them. This case shows that the promise must be visible, and checkable by someone who does not trust us.
+Softanza's promise is that a person's data stays with them. This case shows that the promise must be visible, and checkable by someone who does not trust us. Three rules follow from it, and we propose them to every desk:
 
-- **No locked code.** What Softanza installs can be read by the person who receives it.
-- **The list before the act.** What a product reads, and what leaves the machine, is written before the version that does it.
-- **A program that states its doors.** Haro, our language, lets a program show which parts of the machine it reaches: files, network, clock. A page written from that answer is worth more than a promise written by hand.
+- **No locked code.** Each file that a product installs has a name, a purpose and a public source.
+- **The list before the act.** A product writes what it reads, and what leaves the machine, before the version that does it.
+- **A program that states its doors.** Haro, our language, lets a program show which parts of the machine it reaches: files, network, clock. A page written from that answer would be worth more than a promise written by hand.
 
 ## What it prepares for later
 
