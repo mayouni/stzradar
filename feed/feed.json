@@ -127,6 +127,26 @@
       ]
     },
     {
+      "id": "2027-01-01-warp-kernels-that-know-their-slope",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-warp-kernels-that-know-their-slope.md",
+      "title": "NVIDIA Warp: a GPU program that also knows its slope",
+      "summary": "Warp is NVIDIA's free framework for writing programs for the graphics card in Python. A short Python function becomes a program that the card runs for a million elements at once. Warp can also write the second half by itself: the derivative of that program, which says how the result changes when each input changes a little. A computer can then adjust a simulation until it matches what was measured.",
+      "content_text": "Warp is NVIDIA's free framework for writing programs for the graphics card in Python. A short Python function becomes a program that the card runs for a million elements at once. Warp can also write the second half by itself: the derivative of that program, which says how the result changes when each input changes a little. A computer can then adjust a simulation until it matches what was measured.",
+      "date_published": "2027-01-01T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "warp",
+        "nvidia",
+        "gpu",
+        "derivative",
+        "simulation",
+        "robotics",
+        "kernels"
+      ]
+    },
+    {
       "id": "2026-12-31-audio-cpp-many-voices-one-engine",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-audio-cpp-many-voices-one-engine.md",
       "title": "audio.cpp: one free engine for hundreds of sound models, and why a number should be written in words before it is spoken",

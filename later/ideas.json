@@ -1127,6 +1127,28 @@
       "look_by": "2027-07-01",
       "closed": "2027-01-01",
       "reason": "Sent the same day as part (c) of RADAR-QUIETERROR-01."
+    },
+    {
+      "id": "simulation-tuned-by-its-slope",
+      "idea": "A kernel gives its own derivative, so a simulation adjusts itself step by step to what was really measured.",
+      "for": [
+        "gpu",
+        "zindara",
+        "softanza"
+      ],
+      "when": "A simulation must match real readings, or a learner looks for an unknown starting value.",
+      "signs": [
+        "fit a model",
+        "calibration",
+        "gradient",
+        "inverse problem"
+      ],
+      "from": "2027-01-01-warp-kernels-that-know-their-slope",
+      "state": "sent",
+      "since": "2027-01-01",
+      "look_by": "2027-07-01",
+      "closed": "2027-01-01",
+      "reason": "Sent the same day as RADAR-SLOPEKERNEL-01."
     }
   ],
   "nothing_kept": [

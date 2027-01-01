@@ -155,6 +155,32 @@ Sources:
 - Semagentic, code and documents at 0631d49: https://github.com/semagentic/semagentic
 - The announcement: https://lnkd.in/gHAfz6MG
 
+## NVIDIA Warp: a GPU program that also knows its slope
+
+- id: 2027-01-01-warp-kernels-that-know-their-slope
+- date: 2027-01-01
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-01-warp-kernels-that-know-their-slope.md
+
+Warp is NVIDIA's free framework for writing programs for the graphics card in Python. A short Python function becomes a program that the card runs for a million elements at once. Warp can also write the second half by itself: the derivative of that program, which says how the result changes when each input changes a little. A computer can then adjust a simulation until it matches what was measured.
+
+For each reader:
+- developer: If you write a derivative by hand, compare it with one obtained another way before you trust it. Warp offers a ready function for this, gradcheck.
+- learner: A derivative answers a simple question: if I move this input a little, how much does the result move? That is what lets a machine correct itself step by step.
+- maintainer: Ask whether two runs of the same GPU program give exactly the same number. In Warp, this is a setting to turn on.
+
+Proposed:
+- stzlib.gpu: Study a kernel description that gives its own derivative, checked against the exact derivative of the engine. (routed)
+
+Sources:
+- Warp, source code and presentation: https://github.com/NVIDIA/warp
+- Warp 1.20.0, release notes: https://github.com/NVIDIA/warp/releases/tag/v1.20.0
+- Warp documentation, Differentiability: https://github.com/NVIDIA/warp/blob/main/docs/user_guide/differentiability.rst
+- Warp documentation, Deterministic Execution: https://github.com/NVIDIA/warp/blob/main/docs/user_guide/execution_and_performance/deterministic_execution.rst
+
 ## audio.cpp: one free engine for hundreds of sound models, and why a number should be written in words before it is spoken
 
 - id: 2026-12-31-audio-cpp-many-voices-one-engine
