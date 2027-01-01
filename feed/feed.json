@@ -46,6 +46,27 @@
       ]
     },
     {
+      "id": "2027-01-01-semagentic-each-agent-in-its-own-room",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-semagentic-each-agent-in-its-own-room.md",
+      "title": "Semagentic: each agent works in its own closed room, and the plan shows where information goes",
+      "summary": "Semagentic is a free editor to build AI agents, join them in a plan, and open them to visitors on a web page, Telegram, Slack or Discord. Each agent runs in its own container, with its own files and tools; passwords stay outside; and a door checks every address it contacts. Radar read its documents and the main parts of its code: the separation is carefully made, and its authors write its limits plainly. One of these limits is the lesson. Every agent may respect its rights, and a private detail may still leave, passed from the agent that reads the memory to the agent that searches the web. The plan already contains this path, so a program can find it before the agents start.",
+      "content_text": "Semagentic is a free editor to build AI agents, join them in a plan, and open them to visitors on a web page, Telegram, Slack or Discord. Each agent runs in its own container, with its own files and tools; passwords stay outside; and a door checks every address it contacts. Radar read its documents and the main parts of its code: the separation is carefully made, and its authors write its limits plainly. One of these limits is the lesson. Every agent may respect its rights, and a private detail may still leave, passed from the agent that reads the memory to the agent that searches the web. The plan already contains this path, so a program can find it before the agents start.",
+      "date_published": "2027-01-01T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "advice",
+        "agents",
+        "sandbox",
+        "egress",
+        "workflow",
+        "mcp",
+        "memory",
+        "telegram",
+        "data-leak"
+      ]
+    },
+    {
       "id": "2026-12-31-audio-cpp-many-voices-one-engine",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-audio-cpp-many-voices-one-engine.md",
       "title": "audio.cpp: one free engine for hundreds of sound models, and why a number should be written in words before it is spoken",

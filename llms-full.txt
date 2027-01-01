@@ -54,6 +54,30 @@ Sources:
 - The code and the results, at 324478dd6: https://github.com/mmubarek/universal-8kb-llm-fpga
 - QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks: https://arxiv.org/abs/2402.04396
 
+## Semagentic: each agent works in its own closed room, and the plan shows where information goes
+
+- id: 2027-01-01-semagentic-each-agent-in-its-own-room
+- date: 2027-01-01
+- level: advice
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-01-semagentic-each-agent-in-its-own-room.md
+
+Semagentic is a free editor to build AI agents, join them in a plan, and open them to visitors on a web page, Telegram, Slack or Discord. Each agent runs in its own container, with its own files and tools; passwords stay outside; and a door checks every address it contacts. Radar read its documents and the main parts of its code: the separation is carefully made, and its authors write its limits plainly. One of these limits is the lesson. Every agent may respect its rights, and a private detail may still leave, passed from the agent that reads the memory to the agent that searches the web. The plan already contains this path, so a program can find it before the agents start.
+
+For each reader:
+- developer: Draw your agents and their links. Then look for each path that goes from a private source to a tool that talks to the outside, across several agents.
+- user: Before you tell something personal to a public assistant, ask what it remembers, and which outside services receive your words.
+- maintainer: In a list of permitted addresses, decide what an empty list means, and write it. "Nothing is permitted" is the safe meaning.
+
+Proposed:
+- stzlib.security: In a plan of several agents, find before the start each path from a private source to an outside recipient, and ask a person to accept it by name; give an empty list of addresses one meaning, nothing. (routed)
+
+Sources:
+- Semagentic, code and documents at 0631d49: https://github.com/semagentic/semagentic
+- The announcement: https://lnkd.in/gHAfz6MG
+
 ## audio.cpp: one free engine for hundreds of sound models, and why a number should be written in words before it is spoken
 
 - id: 2026-12-31-audio-cpp-many-voices-one-engine

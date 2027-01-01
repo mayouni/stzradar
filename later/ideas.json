@@ -1040,6 +1040,28 @@
       "look_by": "2027-07-01",
       "closed": "2027-01-01",
       "reason": "Sent the same day as part (c) of RADAR-THREEBITS-01."
+    },
+    {
+      "id": "private-paths-before-opening",
+      "idea": "Before several agents open to the public, their manager receives the list of every path from a private source to an outside service, and accepts each one by name.",
+      "for": [
+        "agents",
+        "security",
+        "aicha"
+      ],
+      "when": "Several agents work together and one of them reads private records.",
+      "signs": [
+        "agent graph",
+        "data leak",
+        "exfiltration",
+        "visitor memory"
+      ],
+      "from": "2027-01-01-semagentic-each-agent-in-its-own-room",
+      "state": "sent",
+      "since": "2027-01-01",
+      "look_by": "2027-07-01",
+      "closed": "2027-01-01",
+      "reason": "Sent the same day as part (a) of RADAR-PRIVATEPATH-01."
     }
   ],
   "nothing_kept": [
