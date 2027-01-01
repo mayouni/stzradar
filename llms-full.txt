@@ -2,6 +2,31 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Ajax: a 9B agent for the home, and the tiny model that picks its tools
+
+- id: 2027-01-01-ajax-a-small-model-that-picks-the-tools
+- date: 2027-01-01
+- level: info
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-01-ajax-a-small-model-that-picks-the-tools.md
+
+PewDiePie published Ajax, a model of 9 billion parameters that searches the web, reads files and uses tools on a personal computer. It is Qwen 3.5 9B, trained further and freed of its refusals. On the GAIA test the score goes from 26.2 to 54.7, and almost half of that gain comes from the program around the model. The best idea is beside the model: a tiny second model looks at about 100 tools and hands the main one the 8 that fit the request. Our own small test shows that a sentence model of 132 MB, already in Softanza, makes such a short list well in English, French and Arabic.
+
+For each reader:
+- developer: When an agent has many tools, show it a short list for each request. Keep a way to ask for the others, and check permissions separately.
+- user: Ajax asks for a good graphics card or a recent Mac: from 6 to 12 GB of memory for the small versions. Its refusals were removed, so the limits must come from the program that uses it.
+
+Proposed:
+- stzlib.intelligence: Study a short list of tools for an agent, made by the multilingual sentence model, with a door to the full list. (routed)
+
+Sources:
+- Ajax 9B, model card: https://huggingface.co/pewdsiepie/Ajax-9B
+- Ajax Router, model card: https://huggingface.co/pewdsiepie/Ajax-Router
+- Odysseus, source code and threat model: https://github.com/odysseus-dev/odysseus
+- PewDiePie unveils 'uncensored' Ajax AI model built to run on home PCs: https://www.tomshardware.com/tech-industry/artificial-intelligence/pewdiepie-unveils-uncensored-ajax-ai-model-built-to-run-on-home-pcs-creator-says-openai-banned-him-twice-while-making-it
+
 ## A 26-year-old hole in Linux: one name forgotten in a list
 
 - id: 2027-01-01-glibc-the-forgotten-name-in-a-list

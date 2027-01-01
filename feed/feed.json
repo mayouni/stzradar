@@ -7,6 +7,26 @@
   "language": "en",
   "items": [
     {
+      "id": "2027-01-01-ajax-a-small-model-that-picks-the-tools",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-ajax-a-small-model-that-picks-the-tools.md",
+      "title": "Ajax: a 9B agent for the home, and the tiny model that picks its tools",
+      "summary": "PewDiePie published Ajax, a model of 9 billion parameters that searches the web, reads files and uses tools on a personal computer. It is Qwen 3.5 9B, trained further and freed of its refusals. On the GAIA test the score goes from 26.2 to 54.7, and almost half of that gain comes from the program around the model. The best idea is beside the model: a tiny second model looks at about 100 tools and hands the main one the 8 that fit the request. Our own small test shows that a sentence model of 132 MB, already in Softanza, makes such a short list well in English, French and Arabic.",
+      "content_text": "PewDiePie published Ajax, a model of 9 billion parameters that searches the web, reads files and uses tools on a personal computer. It is Qwen 3.5 9B, trained further and freed of its refusals. On the GAIA test the score goes from 26.2 to 54.7, and almost half of that gain comes from the program around the model. The best idea is beside the model: a tiny second model looks at about 100 tools and hands the main one the 8 that fit the request. Our own small test shows that a sentence model of 132 MB, already in Softanza, makes such a short list well in English, French and Arabic.",
+      "date_published": "2027-01-01T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "info",
+        "ajax",
+        "odysseus",
+        "qwen",
+        "local-model",
+        "tool-choice",
+        "gaia",
+        "agents"
+      ]
+    },
+    {
       "id": "2027-01-01-glibc-the-forgotten-name-in-a-list",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-glibc-the-forgotten-name-in-a-list.md",
       "title": "A 26-year-old hole in Linux: one name forgotten in a list",

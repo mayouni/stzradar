@@ -1083,6 +1083,28 @@
       "look_by": "2027-07-01",
       "closed": "2027-01-01",
       "reason": "Sent the same day as part (a) of RADAR-ODDSETTINGS-01."
+    },
+    {
+      "id": "short-list-of-tools",
+      "idea": "Before an agent thinks, a small sentence model gives it the eight tools nearest to the request, in any language, and a door to ask for the others.",
+      "for": [
+        "agents",
+        "aicha",
+        "softanza"
+      ],
+      "when": "An agent of Softanza receives more than about fifteen tools.",
+      "signs": [
+        "tool choice",
+        "many tools",
+        "small model",
+        "router"
+      ],
+      "from": "2027-01-01-ajax-a-small-model-that-picks-the-tools",
+      "state": "sent",
+      "since": "2027-01-01",
+      "look_by": "2027-07-01",
+      "closed": "2027-01-01",
+      "reason": "Sent the same day as RADAR-TOOLSHORTLIST-01."
     }
   ],
   "nothing_kept": [
