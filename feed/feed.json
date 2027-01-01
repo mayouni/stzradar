@@ -27,6 +27,25 @@
       ]
     },
     {
+      "id": "2027-01-01-one-small-table-for-every-model",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-one-small-table-for-every-model.md",
+      "title": "One small table of 8 KB for every layer of a language model",
+      "summary": "A language model is slow on a small machine because its numbers must travel from the memory to the chip for every word. Mubarek Mohammed stores a 3-billion-parameter model in 994 MB, 5.3 times less than its original form, with one table of 8 KB shared by every layer: the memory keeps only short references to the table. Radar tried the idea on a speech model of another family, and it holds. Radar also built the table from random numbers alone, without any model, and it served as well. The announced speed of 72 words a second is the time of the multiplications, run on random numbers; on the 3-billion model, the usual 4-bit form is a little faster in the author's own results.",
+      "content_text": "A language model is slow on a small machine because its numbers must travel from the memory to the chip for every word. Mubarek Mohammed stores a 3-billion-parameter model in 994 MB, 5.3 times less than its original form, with one table of 8 KB shared by every layer: the memory keeps only short references to the table. Radar tried the idea on a speech model of another family, and it holds. Radar also built the table from random numbers alone, without any model, and it served as well. The announced speed of 72 words a second is the time of the multiplications, run on random numbers; on the 3-billion model, the usual 4-bit form is a little faster in the author's own results.",
+      "date_published": "2027-01-01T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "info",
+        "quantization",
+        "codebook",
+        "fpga",
+        "edge",
+        "model-compression",
+        "benchmark"
+      ]
+    },
+    {
       "id": "2026-12-31-audio-cpp-many-voices-one-engine",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-audio-cpp-many-voices-one-engine.md",
       "title": "audio.cpp: one free engine for hundreds of sound models, and why a number should be written in words before it is spoken",

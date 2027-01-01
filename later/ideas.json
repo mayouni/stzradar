@@ -1019,6 +1019,27 @@
       "look_by": "2027-07-01",
       "closed": "2027-01-01",
       "reason": "Sent the same day as part (b) of RADAR-SAMESTART-01."
+    },
+    {
+      "id": "one-table-for-every-model",
+      "idea": "One small table of typical weights, made once from the bell curve, lives in the chip or in the page; each new model arrives as short references to it.",
+      "for": [
+        "softanza",
+        "harobanda-edge"
+      ],
+      "when": "A model of ours must run on a small board, or be downloaded by a visitor.",
+      "signs": [
+        "codebook",
+        "vector quantization",
+        "3-bit",
+        "hadamard"
+      ],
+      "from": "2027-01-01-one-small-table-for-every-model",
+      "state": "sent",
+      "since": "2027-01-01",
+      "look_by": "2027-07-01",
+      "closed": "2027-01-01",
+      "reason": "Sent the same day as part (c) of RADAR-THREEBITS-01."
     }
   ],
   "nothing_kept": [

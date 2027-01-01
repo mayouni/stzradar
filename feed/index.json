@@ -99,6 +99,83 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-model-in-the-browser-and-a-fair-stopwatch.md"
     },
     {
+      "id": "2027-01-01-one-small-table-for-every-model",
+      "date": "2027-01-01",
+      "title": "One small table of 8 KB for every layer of a language model",
+      "kind": "paper",
+      "summary": "A language model is slow on a small machine because its numbers must travel from the memory to the chip for every word. Mubarek Mohammed stores a 3-billion-parameter model in 994 MB, 5.3 times less than its original form, with one table of 8 KB shared by every layer: the memory keeps only short references to the table. Radar tried the idea on a speech model of another family, and it holds. Radar also built the table from random numbers alone, without any model, and it served as well. The announced speed of 72 words a second is the time of the multiplications, run on random numbers; on the 3-billion model, the usual 4-bit form is a little faster in the author's own results.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "developer",
+        "learner",
+        "maintainer"
+      ],
+      "notice": {
+        "developer": "When a compression method announces a gain over the full 16-bit form, look for the line that compares it with the 4-bit file you would really use.",
+        "learner": "To store many numbers in little space, keep a short list of typical groups, and write only the position of the closest group in the list.",
+        "maintainer": "A score on 200 questions moves by several points by chance alone. A difference of one point is two questions."
+      },
+      "areas": [
+        "softanza",
+        "harobanda-edge",
+        "stzlib.intelligence"
+      ],
+      "domains": [
+        "models",
+        "devices"
+      ],
+      "concerns": [
+        "speed",
+        "cost",
+        "sovereignty"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "For small models in a browser page, measure the 4-bit and 5-bit forms that the engine already reads: size of the first visit, time, and the same answers; then weigh a shared table.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-01",
+            "routed": "2027-01-01"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Universal 8 KB Codebooks for On-the-Fly Edge LLM Weight Synthesis",
+          "url": "https://arxiv.org/abs/2612.48589",
+          "by": "Mubarek Mohammed",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "The code and the results, at 324478dd6",
+          "url": "https://github.com/mmubarek/universal-8kb-llm-fpga",
+          "by": "Mubarek Mohammed",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks",
+          "url": "https://arxiv.org/abs/2402.04396",
+          "by": "Albert Tseng, Jerry Chee, Qingyao Sun, Volodymyr Kuleshov, Christopher De Sa",
+          "read": "2027-01-01"
+        }
+      ],
+      "review_by": "2027-07-01",
+      "tags": [
+        "quantization",
+        "codebook",
+        "fpga",
+        "edge",
+        "model-compression",
+        "benchmark"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-one-small-table-for-every-model.md"
+    },
+    {
       "id": "2026-12-31-audio-cpp-many-voices-one-engine",
       "date": "2026-12-31",
       "title": "audio.cpp: one free engine for hundreds of sound models, and why a number should be written in words before it is spoken",
