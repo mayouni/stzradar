@@ -1,10 +1,94 @@
 {
   "feed": "radar",
   "version": 1,
-  "updated": "2027-01-01T00:00:00Z",
+  "updated": "2027-01-02T00:00:00Z",
   "home": "https://github.com/mayouni/stzradar",
   "title": "Softanza Radar",
   "items": [
+    {
+      "id": "2027-01-02-tinyasr-web-hearing-in-a-page",
+      "date": "2027-01-02",
+      "title": "tinyasr-web: a web page that listens in Arabic, with a 31 megabyte download and no server",
+      "kind": "release",
+      "summary": "tinyasr-web is a free package, under Apache 2.0, that lets any web page write down speech on the visitor's own device. It carries TinyASR, the small hearing models published by Telegram, and adds what a page needs: the microphone, files, subtitles, a download that resumes, a check of each file, and use without a connection. Radar gave its public page 15 Arabic and 15 French recordings. Arabic had 22 word errors of 310, about the same as with TinyASR's own page. The 3 minutes 21 seconds of Arabic took 8.9 seconds on four threads at most. The browser's record shows the model coming in and no recording going out. Softanza's author tried it in Arabic and in Tunisian and found it excellent. Times of day need a second look: six thirty and seven thirty came out as 36 and 37.",
+      "stance": "adopt",
+      "relevance": "high",
+      "level": "action",
+      "audiences": [
+        "developer",
+        "user",
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "developer": "You can add dictation to a page with a few lines. Ask for one language, show the download, and serve the model files from your own address. Use HTTPS: the microphone and the check of the files both depend on it.",
+        "user": "Your browser can write down what you say while your voice stays on your device. Read numbers and hours again before you use the text.",
+        "maintainer": "A page that listens is now within reach for Softanza: about 34 megabytes on the first visit for Arabic. Take the small-first, full-next start as a pattern.",
+        "learner": "A program can start with a small model that arrives at once, then change to a better one during a pause in your speech."
+      },
+      "areas": [
+        "softanza",
+        "foundry",
+        "aicha",
+        "zindara"
+      ],
+      "domains": [
+        "models",
+        "web",
+        "devices"
+      ],
+      "concerns": [
+        "sovereignty",
+        "speed",
+        "correctness",
+        "cost"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "Put hearing in the first public page of Softanza's small models: Arabic and French packs served from our own address, a test of hours and numbers, and a measure on a phone.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-02",
+            "routed": "2027-01-02"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "tinyasr-web (source code)",
+          "url": "https://github.com/hksharma2004/tinyasr-web",
+          "by": "hksharma2004",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "tinyASR[web] (public page)",
+          "url": "https://asr.harsh1.me",
+          "by": "hksharma2004",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "tinyASR[web] documentation",
+          "url": "https://asr.harsh1.me/docs/",
+          "by": "hksharma2004",
+          "read": "2027-01-02"
+        }
+      ],
+      "review_by": "2027-07-02",
+      "tags": [
+        "speech-recognition",
+        "arabic",
+        "tunisian",
+        "french",
+        "browser",
+        "webassembly",
+        "on-device",
+        "measured"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-tinyasr-web-hearing-in-a-page.md"
+    },
     {
       "id": "2027-01-01-ajax-a-small-model-that-picks-the-tools",
       "date": "2027-01-01",

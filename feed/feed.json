@@ -7,6 +7,27 @@
   "language": "en",
   "items": [
     {
+      "id": "2027-01-02-tinyasr-web-hearing-in-a-page",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-tinyasr-web-hearing-in-a-page.md",
+      "title": "tinyasr-web: a web page that listens in Arabic, with a 31 megabyte download and no server",
+      "summary": "tinyasr-web is a free package, under Apache 2.0, that lets any web page write down speech on the visitor's own device. It carries TinyASR, the small hearing models published by Telegram, and adds what a page needs: the microphone, files, subtitles, a download that resumes, a check of each file, and use without a connection. Radar gave its public page 15 Arabic and 15 French recordings. Arabic had 22 word errors of 310, about the same as with TinyASR's own page. The 3 minutes 21 seconds of Arabic took 8.9 seconds on four threads at most. The browser's record shows the model coming in and no recording going out. Softanza's author tried it in Arabic and in Tunisian and found it excellent. Times of day need a second look: six thirty and seven thirty came out as 36 and 37.",
+      "content_text": "tinyasr-web is a free package, under Apache 2.0, that lets any web page write down speech on the visitor's own device. It carries TinyASR, the small hearing models published by Telegram, and adds what a page needs: the microphone, files, subtitles, a download that resumes, a check of each file, and use without a connection. Radar gave its public page 15 Arabic and 15 French recordings. Arabic had 22 word errors of 310, about the same as with TinyASR's own page. The 3 minutes 21 seconds of Arabic took 8.9 seconds on four threads at most. The browser's record shows the model coming in and no recording going out. Softanza's author tried it in Arabic and in Tunisian and found it excellent. Times of day need a second look: six thirty and seven thirty came out as 36 and 37.",
+      "date_published": "2027-01-02T00:00:00Z",
+      "tags": [
+        "release",
+        "adopt",
+        "action",
+        "speech-recognition",
+        "arabic",
+        "tunisian",
+        "french",
+        "browser",
+        "webassembly",
+        "on-device",
+        "measured"
+      ]
+    },
+    {
       "id": "2027-01-01-ajax-a-small-model-that-picks-the-tools",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-ajax-a-small-model-that-picks-the-tools.md",
       "title": "Ajax: a 9B agent for the home, and the tiny model that picks its tools",

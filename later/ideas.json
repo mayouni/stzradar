@@ -1194,6 +1194,28 @@
       "look_by": "2027-07-01",
       "closed": "2027-01-01",
       "reason": "Sent the same day as RADAR-SAYSFIRST-01."
+    },
+    {
+      "id": "small-first-full-next",
+      "idea": "A page that carries a model starts at once with a very small one, and the full model takes its place at the next pause, when its download ends.",
+      "for": [
+        "softanza",
+        "aicha",
+        "zindara"
+      ],
+      "when": "A page of ours ships a model that takes more than a few seconds to arrive.",
+      "signs": [
+        "instant start",
+        "progressive model",
+        "browser model",
+        "first visit"
+      ],
+      "from": "2027-01-02-tinyasr-web-hearing-in-a-page",
+      "state": "sent",
+      "since": "2027-01-02",
+      "look_by": "2027-07-02",
+      "closed": "2027-01-02",
+      "reason": "Sent the same day in RADAR-PAGEHEARING-01."
     }
   ],
   "nothing_kept": [
