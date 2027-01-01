@@ -581,6 +581,114 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-semagentic-each-agent-in-its-own-room.md"
     },
     {
+      "id": "2027-01-01-umber-finch-say-it-before-you-look",
+      "date": "2027-01-01",
+      "title": "Umber Finch: a program says what it looks at, before it looks",
+      "kind": "security",
+      "summary": "In December 2026, the Claude Desktop application carried a locked file named Umber Finch. On some personal accounts, Anthropic's server sent the key, and the file then examined the computer: its identifiers, its antivirus, its disk encryption, its network. Anthropic says this was a test against fraud, has stopped it, and is deleting the data. The lesson for anyone who makes software is simple: tell the person before you look.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "action",
+      "audiences": [
+        "user",
+        "developer",
+        "maintainer"
+      ],
+      "notice": {
+        "user": "If you use Claude Desktop, install its latest version, then restart it. On a phone, install the next update of the application too.",
+        "developer": "Write, on one page, each thing your program reads on a person's computer and each thing that leaves it. Publish that page before the version that does it.",
+        "maintainer": "Look inside what you install for files that nobody can read. Ask the publisher what each one does, and when its key arrives."
+      },
+      "areas": [
+        "security",
+        "softanza",
+        "aicha",
+        "harobanda",
+        "agents"
+      ],
+      "domains": [
+        "security",
+        "society",
+        "devices"
+      ],
+      "concerns": [
+        "trust",
+        "sovereignty",
+        "clarity"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.security",
+          "do": "Study a stricter reading of everything that arrives inside an agent's skill.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-01",
+            "routed": "2027-01-01"
+          }
+        },
+        {
+          "area": "softanza",
+          "do": "Weigh one common page for each product: what it reads on the machine, what leaves it, and why.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-01",
+            "routed": "2027-01-01"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Umber Finch: What Claude Could See",
+          "url": "https://symbioticarc.substack.com/p/umber-finch-what-claude-could-see",
+          "by": "Eric Davis, Symbiotic Arc",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "Removing a fraud prevention test from Claude",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "by": "Anthropic",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "Chat titles and location data erroneously shared with our fraud prevention provider",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "by": "Anthropic",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "Analysis of Claude Desktop for macOS",
+          "url": "https://objective-see.org/blog/blog_0x8B.html",
+          "by": "Patrick Wardle, Objective-See",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "An interactive map of the fields of Umber Finch",
+          "url": "https://symbolic.software/blog/2026-12-29-umber-finch/",
+          "by": "Symbolic Software",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "umber-finch-check, a reader of the traces left on a computer",
+          "url": "https://github.com/LayoutXML/Umber-Finch-check",
+          "by": "Rokas (LayoutXML)",
+          "read": "2027-01-01"
+        }
+      ],
+      "review_by": "2027-02-01",
+      "tags": [
+        "anthropic",
+        "claude-desktop",
+        "privacy",
+        "fingerprinting",
+        "transparency",
+        "consent",
+        "fraud"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-umber-finch-say-it-before-you-look.md"
+    },
+    {
       "id": "2027-01-01-warp-kernels-that-know-their-slope",
       "date": "2027-01-01",
       "title": "NVIDIA Warp: a GPU program that also knows its slope",

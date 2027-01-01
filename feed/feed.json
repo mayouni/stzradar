@@ -146,6 +146,26 @@
       ]
     },
     {
+      "id": "2027-01-01-umber-finch-say-it-before-you-look",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-umber-finch-say-it-before-you-look.md",
+      "title": "Umber Finch: a program says what it looks at, before it looks",
+      "summary": "In December 2026, the Claude Desktop application carried a locked file named Umber Finch. On some personal accounts, Anthropic's server sent the key, and the file then examined the computer: its identifiers, its antivirus, its disk encryption, its network. Anthropic says this was a test against fraud, has stopped it, and is deleting the data. The lesson for anyone who makes software is simple: tell the person before you look.",
+      "content_text": "In December 2026, the Claude Desktop application carried a locked file named Umber Finch. On some personal accounts, Anthropic's server sent the key, and the file then examined the computer: its identifiers, its antivirus, its disk encryption, its network. Anthropic says this was a test against fraud, has stopped it, and is deleting the data. The lesson for anyone who makes software is simple: tell the person before you look.",
+      "date_published": "2027-01-01T00:00:00Z",
+      "tags": [
+        "security",
+        "learn",
+        "action",
+        "anthropic",
+        "claude-desktop",
+        "privacy",
+        "fingerprinting",
+        "transparency",
+        "consent",
+        "fraud"
+      ]
+    },
+    {
       "id": "2027-01-01-warp-kernels-that-know-their-slope",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-warp-kernels-that-know-their-slope.md",
       "title": "NVIDIA Warp: a GPU program that also knows its slope",

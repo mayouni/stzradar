@@ -1171,6 +1171,29 @@
       "look_by": "2027-07-01",
       "closed": "2027-01-01",
       "reason": "Sent the same day as RADAR-VISITORCLUES-01."
+    },
+    {
+      "id": "page-of-what-i-look-at",
+      "idea": "Each product makes, from its own code, the page of what it reads on the machine and what leaves it; a new version fails its test when the two disagree.",
+      "for": [
+        "softanza",
+        "security",
+        "harobanda",
+        "aicha"
+      ],
+      "when": "A Softanza product is installed on a customer's machine.",
+      "signs": [
+        "privacy page",
+        "telemetry",
+        "data leaving the device",
+        "hidden check"
+      ],
+      "from": "2027-01-01-umber-finch-say-it-before-you-look",
+      "state": "sent",
+      "since": "2027-01-01",
+      "look_by": "2027-07-01",
+      "closed": "2027-01-01",
+      "reason": "Sent the same day as RADAR-SAYSFIRST-01."
     }
   ],
   "nothing_kept": [

@@ -180,6 +180,35 @@ Sources:
 - Semagentic, code and documents at 0631d49: https://github.com/semagentic/semagentic
 - The announcement: https://lnkd.in/gHAfz6MG
 
+## Umber Finch: a program says what it looks at, before it looks
+
+- id: 2027-01-01-umber-finch-say-it-before-you-look
+- date: 2027-01-01
+- level: action
+- kind: security
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-01-umber-finch-say-it-before-you-look.md
+
+In December 2026, the Claude Desktop application carried a locked file named Umber Finch. On some personal accounts, Anthropic's server sent the key, and the file then examined the computer: its identifiers, its antivirus, its disk encryption, its network. Anthropic says this was a test against fraud, has stopped it, and is deleting the data. The lesson for anyone who makes software is simple: tell the person before you look.
+
+For each reader:
+- user: If you use Claude Desktop, install its latest version, then restart it. On a phone, install the next update of the application too.
+- developer: Write, on one page, each thing your program reads on a person's computer and each thing that leaves it. Publish that page before the version that does it.
+- maintainer: Look inside what you install for files that nobody can read. Ask the publisher what each one does, and when its key arrives.
+
+Proposed:
+- stzlib.security: Study a stricter reading of everything that arrives inside an agent's skill. (routed)
+- softanza: Weigh one common page for each product: what it reads on the machine, what leaves it, and why. (routed)
+
+Sources:
+- Umber Finch: What Claude Could See: https://symbioticarc.substack.com/p/umber-finch-what-claude-could-see
+- Removing a fraud prevention test from Claude: https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude
+- Chat titles and location data erroneously shared with our fraud prevention provider: https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
+- Analysis of Claude Desktop for macOS: https://objective-see.org/blog/blog_0x8B.html
+- An interactive map of the fields of Umber Finch: https://symbolic.software/blog/2026-12-29-umber-finch/
+- umber-finch-check, a reader of the traces left on a computer: https://github.com/LayoutXML/Umber-Finch-check
+
 ## NVIDIA Warp: a GPU program that also knows its slope
 
 - id: 2027-01-01-warp-kernels-that-know-their-slope
