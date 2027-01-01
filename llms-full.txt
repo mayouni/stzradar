@@ -2,6 +2,33 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## A speech model in the browser, and a stopwatch that must start at the same place
+
+- id: 2027-01-01-model-in-the-browser-and-a-fair-stopwatch
+- date: 2027-01-01
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-01-model-in-the-browser-and-a-fair-stopwatch.md
+
+A developer shows a page where a speech model of Cohere listens and writes inside the browser, on the visitor's own graphics chip: the voice stays on the computer. The same page announces that a model reaches the chip 8.3 times faster with a new way of loading, inspired by FutureTensor of the LightSeek Foundation. Radar read the code and repeated the comparison with programs of its own. The slow side reads the file from the disk; the fast side starts with the file already in memory. When both start from the disk, the gain measured here is 1.14 times. The idea stays good, for a clear reason: what makes a second start fast is to keep the file in memory. Two lessons follow. A comparison needs the same starting point, and a proof of identity must see the order of the bytes.
+
+For each reader:
+- developer: Before you believe "8 times faster", look where each stopwatch starts. Then give both sides the same start, and change one thing at a time.
+- learner: A checksum is a short number that summarises a file. A good one changes when the content changes, and also when the pieces change places.
+- maintainer: To prove that two files are the same, use a known method such as SHA-256. A formula written for the occasion may miss an exchange of two pieces.
+
+Proposed:
+- stzlib.intelligence: For models in a browser page, read the file straight into its final place, group the small pieces, and report the time of a first visit, a return visit and a restart separately. (routed)
+- testoor: Consider two checks for performance claims: both sides start from the same place, and a proof of identity fails when two pieces are exchanged. (routed)
+
+Sources:
+- futuretensor-web, code at 2643c991: https://github.com/anusheel/futuretensor-web
+- The announcement: https://lnkd.in/p/dgPSK4mh
+- FutureTensor: a successor to Safetensors: https://lightseek.org/blog/lightseek-futuretensor.html
+- cohere-transcribe-2.0-nano, version for the browser: https://huggingface.co/onnx-community/cohere-transcribe-2.0-nano-ONNX
+
 ## audio.cpp: one free engine for hundreds of sound models, and why a number should be written in words before it is spoken
 
 - id: 2026-12-31-audio-cpp-many-voices-one-engine

@@ -7,6 +7,26 @@
   "language": "en",
   "items": [
     {
+      "id": "2027-01-01-model-in-the-browser-and-a-fair-stopwatch",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-model-in-the-browser-and-a-fair-stopwatch.md",
+      "title": "A speech model in the browser, and a stopwatch that must start at the same place",
+      "summary": "A developer shows a page where a speech model of Cohere listens and writes inside the browser, on the visitor's own graphics chip: the voice stays on the computer. The same page announces that a model reaches the chip 8.3 times faster with a new way of loading, inspired by FutureTensor of the LightSeek Foundation. Radar read the code and repeated the comparison with programs of its own. The slow side reads the file from the disk; the fast side starts with the file already in memory. When both start from the disk, the gain measured here is 1.14 times. The idea stays good, for a clear reason: what makes a second start fast is to keep the file in memory. Two lessons follow. A comparison needs the same starting point, and a proof of identity must see the order of the bytes.",
+      "content_text": "A developer shows a page where a speech model of Cohere listens and writes inside the browser, on the visitor's own graphics chip: the voice stays on the computer. The same page announces that a model reaches the chip 8.3 times faster with a new way of loading, inspired by FutureTensor of the LightSeek Foundation. Radar read the code and repeated the comparison with programs of its own. The slow side reads the file from the disk; the fast side starts with the file already in memory. When both start from the disk, the gain measured here is 1.14 times. The idea stays good, for a clear reason: what makes a second start fast is to keep the file in memory. Two lessons follow. A comparison needs the same starting point, and a proof of identity must see the order of the bytes.",
+      "date_published": "2027-01-01T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "webgpu",
+        "browser",
+        "speech",
+        "model-loading",
+        "benchmark",
+        "checksum",
+        "performance"
+      ]
+    },
+    {
       "id": "2026-12-31-audio-cpp-many-voices-one-engine",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2026/2026-12-31-audio-cpp-many-voices-one-engine.md",
       "title": "audio.cpp: one free engine for hundreds of sound models, and why a number should be written in words before it is spoken",

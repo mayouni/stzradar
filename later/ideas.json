@@ -999,6 +999,26 @@
       "look_by": "2027-06-30",
       "closed": "2026-12-31",
       "reason": "Sent the same day as part (d) of RADAR-TRUEREPAIR-01."
+    },
+    {
+      "id": "three-times-for-a-page-model",
+      "idea": "A page that carries a model promises three times: the first visit, the return visit, and the restart inside the page.",
+      "for": [
+        "softanza"
+      ],
+      "when": "A page of ours ships a model to its visitors.",
+      "signs": [
+        "webgpu",
+        "browser",
+        "model loading",
+        "cold start"
+      ],
+      "from": "2027-01-01-model-in-the-browser-and-a-fair-stopwatch",
+      "state": "sent",
+      "since": "2027-01-01",
+      "look_by": "2027-07-01",
+      "closed": "2027-01-01",
+      "reason": "Sent the same day as part (b) of RADAR-SAMESTART-01."
     }
   ],
   "nothing_kept": [
