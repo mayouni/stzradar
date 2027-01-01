@@ -6,6 +6,99 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2027-01-01-glibc-the-forgotten-name-in-a-list",
+      "date": "2027-01-01",
+      "title": "A 26-year-old hole in Linux: one name forgotten in a list",
+      "kind": "security",
+      "summary": "On most Linux systems, a person with an ordinary account could become the administrator without a password. AI agents of the company Wakefield found it in glibc, the basic library that almost every Linux program uses, and the repair is available since December 8, 2026. The cause is small: glibc keeps a list of settings that a powerful program must ignore, and one name, OUTPUT_CHARSET, was absent from it since 1999. Two changes of 2020, each correct alone, made the omission dangerous. Alpine and the other systems built on musl are safe, and so is Harobanda. Two lessons stay: write what is permitted, because a list of what is forbidden always misses a name; and test the error messages of a program in another language.",
+      "stance": "defend",
+      "relevance": "medium",
+      "level": "action",
+      "audiences": [
+        "developer",
+        "user",
+        "maintainer"
+      ],
+      "notice": {
+        "developer": "When you start another program, give it only the settings it needs, by name. Avoid passing everything and removing the dangerous ones.",
+        "user": "If you use Linux, install the updates of your system today. On Ubuntu, versions 22.04 and later have the repair.",
+        "maintainer": "Search your servers for glibc older than the repaired version of your system. Begin with machines where several people or services have an account, and with the official PostgreSQL container images."
+      },
+      "areas": [
+        "security",
+        "testoor",
+        "harobanda",
+        "stzlib.security"
+      ],
+      "domains": [
+        "security",
+        "code"
+      ],
+      "concerns": [
+        "trust",
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "testoor",
+          "do": "Consider a family of tests that runs a command's error messages under another language and an unusual character set.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-01",
+            "routed": "2027-01-01"
+          }
+        },
+        {
+          "area": "stzlib.security",
+          "do": "Keep the environment given to a started program as a list of permitted names, and make that list the usual way.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-01",
+            "routed": "2027-01-01"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "A 26-year-old glibc bug gives you root without a password",
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+          "by": "Yigit Colakoglu, Toon Kling, Ozgun Kultekin, Taha Biyikli, Wakefield",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "CVE-2026-136270",
+          "url": "https://ubuntu.com/security/CVE-2026-136270",
+          "by": "Ubuntu",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "CVE-2026-136270",
+          "url": "https://security-tracker.debian.org/tracker/CVE-2026-136270",
+          "by": "Debian",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "AI agents find a 26-year-old Linux flaw that gives any user full control",
+          "url": "https://thenextweb.com/news/glibc-flaw-ai-agents-linux-wakefield",
+          "by": "Ana Maria Constantin, The Next Web",
+          "read": "2027-01-01"
+        }
+      ],
+      "review_by": "2027-07-01",
+      "tags": [
+        "linux",
+        "glibc",
+        "privilege-escalation",
+        "ai-agents",
+        "environment",
+        "locale",
+        "cve-2026-136270"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-glibc-the-forgotten-name-in-a-list.md"
+    },
+    {
       "id": "2027-01-01-model-in-the-browser-and-a-fair-stopwatch",
       "date": "2027-01-01",
       "title": "A speech model in the browser, and a stopwatch that must start at the same place",

@@ -1062,6 +1062,27 @@
       "look_by": "2027-07-01",
       "closed": "2027-01-01",
       "reason": "Sent the same day as part (a) of RADAR-PRIVATEPATH-01."
+    },
+    {
+      "id": "errors-in-every-language",
+      "idea": "The tests of a program run its error messages again in Arabic, in French and with an unusual character set, and compare what comes out.",
+      "for": [
+        "testoor",
+        "softanza"
+      ],
+      "when": "A command or a library gives messages in several languages.",
+      "signs": [
+        "locale",
+        "gettext",
+        "character set",
+        "environment variable"
+      ],
+      "from": "2027-01-01-glibc-the-forgotten-name-in-a-list",
+      "state": "sent",
+      "since": "2027-01-01",
+      "look_by": "2027-07-01",
+      "closed": "2027-01-01",
+      "reason": "Sent the same day as part (a) of RADAR-ODDSETTINGS-01."
     }
   ],
   "nothing_kept": [

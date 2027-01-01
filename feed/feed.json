@@ -7,6 +7,26 @@
   "language": "en",
   "items": [
     {
+      "id": "2027-01-01-glibc-the-forgotten-name-in-a-list",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-glibc-the-forgotten-name-in-a-list.md",
+      "title": "A 26-year-old hole in Linux: one name forgotten in a list",
+      "summary": "On most Linux systems, a person with an ordinary account could become the administrator without a password. AI agents of the company Wakefield found it in glibc, the basic library that almost every Linux program uses, and the repair is available since December 8, 2026. The cause is small: glibc keeps a list of settings that a powerful program must ignore, and one name, OUTPUT_CHARSET, was absent from it since 1999. Two changes of 2020, each correct alone, made the omission dangerous. Alpine and the other systems built on musl are safe, and so is Harobanda. Two lessons stay: write what is permitted, because a list of what is forbidden always misses a name; and test the error messages of a program in another language.",
+      "content_text": "On most Linux systems, a person with an ordinary account could become the administrator without a password. AI agents of the company Wakefield found it in glibc, the basic library that almost every Linux program uses, and the repair is available since December 8, 2026. The cause is small: glibc keeps a list of settings that a powerful program must ignore, and one name, OUTPUT_CHARSET, was absent from it since 1999. Two changes of 2020, each correct alone, made the omission dangerous. Alpine and the other systems built on musl are safe, and so is Harobanda. Two lessons stay: write what is permitted, because a list of what is forbidden always misses a name; and test the error messages of a program in another language.",
+      "date_published": "2027-01-01T00:00:00Z",
+      "tags": [
+        "security",
+        "defend",
+        "action",
+        "linux",
+        "glibc",
+        "privilege-escalation",
+        "ai-agents",
+        "environment",
+        "locale",
+        "cve-2026-136270"
+      ]
+    },
+    {
       "id": "2027-01-01-model-in-the-browser-and-a-fair-stopwatch",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-model-in-the-browser-and-a-fair-stopwatch.md",
       "title": "A speech model in the browser, and a stopwatch that must start at the same place",

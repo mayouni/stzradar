@@ -2,6 +2,33 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## A 26-year-old hole in Linux: one name forgotten in a list
+
+- id: 2027-01-01-glibc-the-forgotten-name-in-a-list
+- date: 2027-01-01
+- level: action
+- kind: security
+- stance: defend
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-01-glibc-the-forgotten-name-in-a-list.md
+
+On most Linux systems, a person with an ordinary account could become the administrator without a password. AI agents of the company Wakefield found it in glibc, the basic library that almost every Linux program uses, and the repair is available since December 8, 2026. The cause is small: glibc keeps a list of settings that a powerful program must ignore, and one name, OUTPUT_CHARSET, was absent from it since 1999. Two changes of 2020, each correct alone, made the omission dangerous. Alpine and the other systems built on musl are safe, and so is Harobanda. Two lessons stay: write what is permitted, because a list of what is forbidden always misses a name; and test the error messages of a program in another language.
+
+For each reader:
+- developer: When you start another program, give it only the settings it needs, by name. Avoid passing everything and removing the dangerous ones.
+- user: If you use Linux, install the updates of your system today. On Ubuntu, versions 22.04 and later have the repair.
+- maintainer: Search your servers for glibc older than the repaired version of your system. Begin with machines where several people or services have an account, and with the official PostgreSQL container images.
+
+Proposed:
+- testoor: Consider a family of tests that runs a command's error messages under another language and an unusual character set. (routed)
+- stzlib.security: Keep the environment given to a started program as a list of permitted names, and make that list the usual way. (routed)
+
+Sources:
+- A 26-year-old glibc bug gives you root without a password: https://wakefield.co/research/glibc-local-privilege-escalation
+- CVE-2026-136270: https://ubuntu.com/security/CVE-2026-136270
+- CVE-2026-136270: https://security-tracker.debian.org/tracker/CVE-2026-136270
+- AI agents find a 26-year-old Linux flaw that gives any user full control: https://thenextweb.com/news/glibc-flaw-ai-agents-linux-wakefield
+
 ## A speech model in the browser, and a stopwatch that must start at the same place
 
 - id: 2027-01-01-model-in-the-browser-and-a-fair-stopwatch
