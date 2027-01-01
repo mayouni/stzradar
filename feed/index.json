@@ -166,6 +166,85 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-artex-five-layers-of-defence.md"
     },
     {
+      "id": "2027-01-01-attacking-agents-have-an-accent",
+      "date": "2027-01-01",
+      "title": "Attacking agents have an accent: how to recognise them from their requests",
+      "kind": "practice",
+      "summary": "Soufiane Tahiri, who leads offensive security at Peaksys, let two AI attack tools work on three deliberately weak sites, in a closed laboratory. Every request was recorded. The agents betray themselves by small habits, and three different habits from one visitor are enough to raise an alert. All 393 attacks were recognised. On encrypted sites, which are now the usual case, the agent reported its first weakness before the alert in the median attack.",
+      "stance": "defend",
+      "relevance": "high",
+      "level": "action",
+      "audiences": [
+        "maintainer",
+        "developer",
+        "learner"
+      ],
+      "notice": {
+        "maintainer": "Limit the number of requests per visitor in the server itself. Then run the detection rules in observation for one or two weeks, and see which of your real visitors they name.",
+        "developer": "If you give an agent a limit, write it in the code that sends the requests. In this study, agents passed the limit written in their instructions in 187 attacks of 213.",
+        "learner": "One clue proves little. Three clues of different kinds, from the same visitor, in a short time, make a serious reason to look."
+      },
+      "areas": [
+        "security",
+        "softanza",
+        "agents",
+        "haroserv"
+      ],
+      "domains": [
+        "security",
+        "agents",
+        "web"
+      ],
+      "concerns": [
+        "trust",
+        "correctness",
+        "speed"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.security",
+          "do": "Study an alert for a web server that joins several kinds of clue about one visitor, tried first in observation.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-01",
+            "routed": "2027-01-01"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Detecting AI pentest agents: rules, lab and captures",
+          "url": "https://github.com/soufianetahiri/ai-pentest-agent-defense",
+          "by": "Soufiane Tahiri",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "Summary report: AI pentest agents observed in a local lab",
+          "url": "https://github.com/soufianetahiri/ai-pentest-agent-defense/blob/main/lab/reports/SUMMARY-en.md",
+          "by": "Soufiane Tahiri",
+          "read": "2027-01-01"
+        },
+        {
+          "title": "Detecting LLM pentest agents during the attack, the rules document",
+          "url": "https://github.com/soufianetahiri/ai-pentest-agent-defense/blob/main/ai-pentest-agent-defense-rules.md",
+          "by": "Soufiane Tahiri",
+          "read": "2027-01-01"
+        }
+      ],
+      "review_by": "2027-04-01",
+      "tags": [
+        "artex",
+        "agents",
+        "attack-detection",
+        "web-server",
+        "rate-limit",
+        "false-positives"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-attacking-agents-have-an-accent.md"
+    },
+    {
       "id": "2027-01-01-glibc-the-forgotten-name-in-a-list",
       "date": "2027-01-01",
       "title": "A 26-year-old hole in Linux: one name forgotten in a list",

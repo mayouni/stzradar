@@ -1149,6 +1149,28 @@
       "look_by": "2027-07-01",
       "closed": "2027-01-01",
       "reason": "Sent the same day as RADAR-SLOPEKERNEL-01."
+    },
+    {
+      "id": "suspicion-in-one-sentence",
+      "idea": "A server joins several kinds of clue about one visitor and tells its owner, in one sentence, why this visitor looks like an attacker.",
+      "for": [
+        "security",
+        "haroserv",
+        "softanza"
+      ],
+      "when": "A Softanza server answers visitors from the internet.",
+      "signs": [
+        "attack detection",
+        "bot traffic",
+        "web firewall",
+        "false alarms"
+      ],
+      "from": "2027-01-01-attacking-agents-have-an-accent",
+      "state": "sent",
+      "since": "2027-01-01",
+      "look_by": "2027-07-01",
+      "closed": "2027-01-01",
+      "reason": "Sent the same day as RADAR-VISITORCLUES-01."
     }
   ],
   "nothing_kept": [

@@ -52,6 +52,31 @@ Sources:
 - ARTEX and Friends: Enter Agentic Offensive Frameworks: https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks
 - Adaptive Protection overview: https://docs.cloud.google.com/armor/docs/adaptive-protection-overview
 
+## Attacking agents have an accent: how to recognise them from their requests
+
+- id: 2027-01-01-attacking-agents-have-an-accent
+- date: 2027-01-01
+- level: action
+- kind: practice
+- stance: defend
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-01-attacking-agents-have-an-accent.md
+
+Soufiane Tahiri, who leads offensive security at Peaksys, let two AI attack tools work on three deliberately weak sites, in a closed laboratory. Every request was recorded. The agents betray themselves by small habits, and three different habits from one visitor are enough to raise an alert. All 393 attacks were recognised. On encrypted sites, which are now the usual case, the agent reported its first weakness before the alert in the median attack.
+
+For each reader:
+- maintainer: Limit the number of requests per visitor in the server itself. Then run the detection rules in observation for one or two weeks, and see which of your real visitors they name.
+- developer: If you give an agent a limit, write it in the code that sends the requests. In this study, agents passed the limit written in their instructions in 187 attacks of 213.
+- learner: One clue proves little. Three clues of different kinds, from the same visitor, in a short time, make a serious reason to look.
+
+Proposed:
+- stzlib.security: Study an alert for a web server that joins several kinds of clue about one visitor, tried first in observation. (routed)
+
+Sources:
+- Detecting AI pentest agents: rules, lab and captures: https://github.com/soufianetahiri/ai-pentest-agent-defense
+- Summary report: AI pentest agents observed in a local lab: https://github.com/soufianetahiri/ai-pentest-agent-defense/blob/main/lab/reports/SUMMARY-en.md
+- Detecting LLM pentest agents during the attack, the rules document: https://github.com/soufianetahiri/ai-pentest-agent-defense/blob/main/ai-pentest-agent-defense-rules.md
+
 ## A 26-year-old hole in Linux: one name forgotten in a list
 
 - id: 2027-01-01-glibc-the-forgotten-name-in-a-list

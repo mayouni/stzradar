@@ -47,6 +47,25 @@
       ]
     },
     {
+      "id": "2027-01-01-attacking-agents-have-an-accent",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-attacking-agents-have-an-accent.md",
+      "title": "Attacking agents have an accent: how to recognise them from their requests",
+      "summary": "Soufiane Tahiri, who leads offensive security at Peaksys, let two AI attack tools work on three deliberately weak sites, in a closed laboratory. Every request was recorded. The agents betray themselves by small habits, and three different habits from one visitor are enough to raise an alert. All 393 attacks were recognised. On encrypted sites, which are now the usual case, the agent reported its first weakness before the alert in the median attack.",
+      "content_text": "Soufiane Tahiri, who leads offensive security at Peaksys, let two AI attack tools work on three deliberately weak sites, in a closed laboratory. Every request was recorded. The agents betray themselves by small habits, and three different habits from one visitor are enough to raise an alert. All 393 attacks were recognised. On encrypted sites, which are now the usual case, the agent reported its first weakness before the alert in the median attack.",
+      "date_published": "2027-01-01T00:00:00Z",
+      "tags": [
+        "practice",
+        "defend",
+        "action",
+        "artex",
+        "agents",
+        "attack-detection",
+        "web-server",
+        "rate-limit",
+        "false-positives"
+      ]
+    },
+    {
       "id": "2027-01-01-glibc-the-forgotten-name-in-a-list",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-glibc-the-forgotten-name-in-a-list.md",
       "title": "A 26-year-old hole in Linux: one name forgotten in a list",
