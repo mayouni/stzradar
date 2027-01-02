@@ -134,7 +134,7 @@ Radar took a copy of a real board of four layers, which KiCad's check accepts wi
 
 | On the copy | KiCad's check |
 |---|---|
-| The power track is narrowed from 2 mm to 0.15 mm, over 48 mm | **0 errors** |
+| The power track is narrowed from 2 mm to 0.15 mm, over 48 mm | **0 errors**, and 4 warnings about holes, none about the width |
 | The same, after one rule asks for at least 0.3 mm on power tracks | 5 errors, one for each narrowed piece |
 | The board as designed, with the same rule | 0 errors |
 
