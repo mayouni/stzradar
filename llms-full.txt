@@ -2,6 +2,33 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## ASTER: say what moves, and the model draws what follows
+
+- id: 2027-01-02-aster-say-what-moves
+- date: 2027-01-02
+- level: info
+- kind: release
+- stance: watch
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-02-aster-say-what-moves.md
+
+ASTER is a model from NVIDIA that receives a first picture and the path of one moving thing, a hand, a tool or a ball, and produces a short video of what happens around it. Robots, human hands and simulated objects are all described in the same way, by points that move in space, so 80,000 hours of very different videos could train one model. Its error is 19.3% lower than that of the model it started from. The weights are free and need a graphics card of 80 gigabytes. Its authors say it works offline, and knows where a thing goes, never how hard it pushes. Two of their tests are useful to everyone: give the model the wrong input and see whether its answer changes, and judge how a result was reached beside the result itself.
+
+For each reader:
+- developer: Before you trust a model that reads an input, exchange that input for another one. If the answer stays the same, the model was guessing from the rest.
+- maintainer: Score the way beside the result. Here, 12 of the 20 good results of a rival model were reached by an impossible path.
+- learner: A video can look right and be physically wrong. Watch the moment of contact: does the paint appear where the roller touches, and after it arrives?
+- user: These videos are predictions drawn by a model. They show what is likely to be seen, and a real trial still decides.
+
+Proposed:
+- testoor: Propose a test for programs that use a model: exchange the input for that of another case, and expect the answer to change; and score the path beside the result. (routed)
+
+Sources:
+- ASTER: Interaction Pretraining for Video World Simulator: https://arxiv.org/abs/2612.49319
+- ASTER (weights and model card): https://huggingface.co/nvidia/ASTER
+- ASTER: Scaling Physical Interaction in Video World Models: https://haoyangli16.github.io/blog/aster/
+- Announcement of ASTER: https://lnkd.in/p/dMkcjtcU
+
 ## Ishara: the Arabic sign alphabet, taught by a small network that reads 21 points of the hand
 
 - id: 2027-01-02-ishara-a-hand-in-21-points

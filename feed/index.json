@@ -6,6 +6,93 @@
   "title": "Softanza Radar",
   "items": [
     {
+      "id": "2027-01-02-aster-say-what-moves",
+      "date": "2027-01-02",
+      "title": "ASTER: say what moves, and the model draws what follows",
+      "kind": "release",
+      "summary": "ASTER is a model from NVIDIA that receives a first picture and the path of one moving thing, a hand, a tool or a ball, and produces a short video of what happens around it. Robots, human hands and simulated objects are all described in the same way, by points that move in space, so 80,000 hours of very different videos could train one model. Its error is 19.3% lower than that of the model it started from. The weights are free and need a graphics card of 80 gigabytes. Its authors say it works offline, and knows where a thing goes, never how hard it pushes. Two of their tests are useful to everyone: give the model the wrong input and see whether its answer changes, and judge how a result was reached beside the result itself.",
+      "stance": "watch",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "learner",
+        "user"
+      ],
+      "notice": {
+        "developer": "Before you trust a model that reads an input, exchange that input for another one. If the answer stays the same, the model was guessing from the rest.",
+        "maintainer": "Score the way beside the result. Here, 12 of the 20 good results of a rival model were reached by an impossible path.",
+        "learner": "A video can look right and be physically wrong. Watch the moment of contact: does the paint appear where the roller touches, and after it arrives?",
+        "user": "These videos are predictions drawn by a model. They show what is likely to be seen, and a real trial still decides."
+      },
+      "areas": [
+        "testoor",
+        "foundry",
+        "harobanda-edge",
+        "zindara"
+      ],
+      "domains": [
+        "models",
+        "devices",
+        "agents"
+      ],
+      "concerns": [
+        "correctness",
+        "trust",
+        "cost"
+      ],
+      "actions": [
+        {
+          "area": "testoor",
+          "do": "Propose a test for programs that use a model: exchange the input for that of another case, and expect the answer to change; and score the path beside the result.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-02",
+            "routed": "2027-01-02"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "ASTER: Interaction Pretraining for Video World Simulator",
+          "url": "https://arxiv.org/abs/2612.49319",
+          "by": "Haoyang Li and others, NVIDIA",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "ASTER (weights and model card)",
+          "url": "https://huggingface.co/nvidia/ASTER",
+          "by": "NVIDIA",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "ASTER: Scaling Physical Interaction in Video World Models",
+          "url": "https://haoyangli16.github.io/blog/aster/",
+          "by": "Haoyang Li",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "Announcement of ASTER",
+          "url": "https://lnkd.in/p/dMkcjtcU",
+          "by": "Javier Medel",
+          "read": "2027-01-02"
+        }
+      ],
+      "review_by": "2027-07-02",
+      "tags": [
+        "world-model",
+        "robotics",
+        "video",
+        "nvidia",
+        "evaluation",
+        "simulation"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-aster-say-what-moves.md"
+    },
+    {
       "id": "2027-01-02-ishara-a-hand-in-21-points",
       "date": "2027-01-02",
       "title": "Ishara: the Arabic sign alphabet, taught by a small network that reads 21 points of the hand",

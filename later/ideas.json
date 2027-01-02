@@ -1260,6 +1260,28 @@
       "look_by": "2027-07-02",
       "closed": "2027-01-02",
       "reason": "Sent the same day to the intelligence desk, in RADAR-HAUSAHEARING-01."
+    },
+    {
+      "id": "exchange-the-input",
+      "idea": "To know whether a program really reads its input, give it the input of another case: an answer that stays the same was guessed.",
+      "for": [
+        "testoor",
+        "aicha",
+        "foundry"
+      ],
+      "when": "A desk tests an assistant, a vision model or a hearing model before it is trusted.",
+      "signs": [
+        "grounded answer",
+        "ignores the document",
+        "model test",
+        "guessing"
+      ],
+      "from": "2027-01-02-aster-say-what-moves",
+      "state": "sent",
+      "since": "2027-01-02",
+      "look_by": "2027-07-02",
+      "closed": "2027-01-02",
+      "reason": "Sent the same day to the Testoor desk, in RADAR-SWAPINPUT-01."
     }
   ],
   "nothing_kept": [
