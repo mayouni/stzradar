@@ -2,6 +2,33 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## A walking robot in 1,599 readable lines, written by agents
+
+- id: 2027-01-02-a-walking-robot-in-readable-rules
+- date: 2027-01-02
+- level: info
+- kind: practice
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-02-a-walking-robot-in-readable-rules.md
+
+A robot with two legs usually learns to walk by training a neural network. Researchers at the University of Minnesota asked coding agents to write the rules of walking as an ordinary program instead: 1,599 lines of C++ and 44 settings. In simulation, along 39 corridors, the program covered 97.8% of the distance on average and a public learned controller 98.7%. Radar recounted the published trials: the averages are right, and the program fails badly more often, 43 times against 11 in 3,744 starts. Their earlier program, which chooses how a robot hand takes an object, matched or beat a learned model. What to keep: try readable rules before a model, accept a change only when it wins on fresh cases, and count the bad cases beside the average.
+
+For each reader:
+- developer: Before training a model for a narrow task, ask an agent for a readable program and give both the same test. The program may be enough, and you can correct it.
+- maintainer: Keep a change only when it wins by more than two standard errors on cases it was not tuned on. Publish the number of serious failures beside the average.
+- learner: An average of 97.8% against 98.7% looks like a tie. Count the walks that stopped before half of the way: 43 against 11. Always look behind an average.
+- user: The robot walks in a simulation that you can drive in the browser. The authors announce trials on the real robot.
+
+Proposed:
+- stzlib.intelligence: Propose that a readable program written by an agent takes the same test as each small model for a narrow task, that a change is kept only when it wins on fresh cases, and that serious failures are counted beside the average. (routed)
+
+Sources:
+- Old Ideas, New Authors: Agent-Tuned Classical Controllers for Perceptive Humanoid Locomotion: https://rpm-lab-umn.github.io/perceptive-locomotion/
+- The controller and its demonstration (code): https://github.com/sri299792458/perceptive-humanoid-locomotion
+- Old Ideas, New Authors: Agent-Tuned Grasp Programs Rival Learned Models: https://rpm-lab-umn.github.io/graspprog/
+- Announcement of the walking controller: https://lnkd.in/p/diN7D6kF
+
 ## An AI draws the tracks of a circuit board: the rules decide what "correct" means
 
 - id: 2027-01-02-ai-draws-the-tracks-of-a-board

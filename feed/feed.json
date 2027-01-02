@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2027-01-02-a-walking-robot-in-readable-rules",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-a-walking-robot-in-readable-rules.md",
+      "title": "A walking robot in 1,599 readable lines, written by agents",
+      "summary": "A robot with two legs usually learns to walk by training a neural network. Researchers at the University of Minnesota asked coding agents to write the rules of walking as an ordinary program instead: 1,599 lines of C++ and 44 settings. In simulation, along 39 corridors, the program covered 97.8% of the distance on average and a public learned controller 98.7%. Radar recounted the published trials: the averages are right, and the program fails badly more often, 43 times against 11 in 3,744 starts. Their earlier program, which chooses how a robot hand takes an object, matched or beat a learned model. What to keep: try readable rules before a model, accept a change only when it wins on fresh cases, and count the bad cases beside the average.",
+      "content_text": "A robot with two legs usually learns to walk by training a neural network. Researchers at the University of Minnesota asked coding agents to write the rules of walking as an ordinary program instead: 1,599 lines of C++ and 44 settings. In simulation, along 39 corridors, the program covered 97.8% of the distance on average and a public learned controller 98.7%. Radar recounted the published trials: the averages are right, and the program fails badly more often, 43 times against 11 in 3,744 starts. Their earlier program, which chooses how a robot hand takes an object, matched or beat a learned model. What to keep: try readable rules before a model, accept a change only when it wins on fresh cases, and count the bad cases beside the average.",
+      "date_published": "2027-01-02T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "info",
+        "coding-agents",
+        "robotics",
+        "control",
+        "readable-rules",
+        "evaluation",
+        "simulation"
+      ]
+    },
+    {
       "id": "2027-01-02-ai-draws-the-tracks-of-a-board",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-ai-draws-the-tracks-of-a-board.md",
       "title": "An AI draws the tracks of a circuit board: the rules decide what \"correct\" means",

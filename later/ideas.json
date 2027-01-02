@@ -1304,6 +1304,29 @@
       "look_by": "2027-07-02",
       "closed": "2027-01-02",
       "reason": "Sent the same day to the desk that designs our small devices, in RADAR-BOARDRULES-01."
+    },
+    {
+      "id": "rules-before-a-model",
+      "idea": "For a narrow task with a clear measure, an agent writes a readable program first, and a model is adopted only if it beats that program on fresh cases.",
+      "for": [
+        "foundry",
+        "testoor",
+        "harobanda-edge"
+      ],
+      "when": "A desk is about to train or choose a small model for one narrow task, or to let an assistant change the rules of a device.",
+      "signs": [
+        "small model",
+        "train a model",
+        "baseline",
+        "tuning",
+        "controller"
+      ],
+      "from": "2027-01-02-a-walking-robot-in-readable-rules",
+      "state": "sent",
+      "since": "2027-01-02",
+      "look_by": "2027-07-02",
+      "closed": "2027-01-02",
+      "reason": "Sent the same day to the intelligence desk, in RADAR-RULESFIRST-01."
     }
   ],
   "nothing_kept": [
