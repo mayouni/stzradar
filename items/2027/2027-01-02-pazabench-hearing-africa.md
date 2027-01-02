@@ -136,8 +136,8 @@ four threads of an ordinary computer, with no mention of the language.
 | Arabic, 15 recordings | 55 of 310 | 20 for TinyASR, 31 megabytes |
 | French, 15 recordings | 104 of 448 | 43 for TinyASR's page |
 
-- **For Hausa it is a serious candidate.** It makes fewer errors with a file less than half the size, and a third of the
-  character errors.
+- **For Hausa it is a serious candidate.** It makes fewer errors with a file less than half the size, and 229 character
+  errors against 572.
 - **The proof needs more recordings.** omniASR is better on 14 recordings, the other on 10. Chance alone could give this. Much
   of the distance comes from one recording: the present model wrote its first sentence and stopped, and 42 words were lost
   without a sign.
