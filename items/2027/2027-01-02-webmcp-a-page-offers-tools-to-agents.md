@@ -19,6 +19,7 @@
     "maintainer": "A tool describes itself in words its author chose. Treat the description and the result as data, and treat an effect that is unknown as serious."
   },
   "areas": [
+    "zayn",
     "agents",
     "haroserv",
     "softanza"
@@ -33,6 +34,15 @@
     "clarity"
   ],
   "actions": [
+    {
+      "area": "zayn",
+      "do": "Write how a declaration is rendered for the machine medium as tools of an agent: the five promises of a control become the effect of the tool, and a fixture shows that the screen and the tools offer the same actions.",
+      "state": "routed",
+      "dates": {
+        "proposed": "2027-01-02",
+        "routed": "2027-01-02"
+      }
+    },
     {
       "area": "softanza",
       "do": "Derive the list of actions offered to an agent from the accessibility tree of a declared screen, with the effect of each action, so that people, screen readers and agents receive the same actions.",
@@ -128,9 +138,22 @@ nothing verifies.
 
 ## Why it matters to Softanza
 
-Softanza's interface layer starts from a declared screen. From this declaration it produces the picture, the order of the keyboard and the tree that a screen reader
-reads. Its plan contains a rule: what a screen reader can operate, an agent can operate. This is WebKit's principle, and it gives the reliability that WebMCP
-looks for.
+**Zayn**, our language for interfaces, wrote this principle as a law. Its Rule 104, *Machine Legibility*, asks that an interface be readable by a program for the
+same reason it is readable by a screen reader: what one can operate, the other can operate. This is WebKit's argument, and it gives the reliability that
+WebMCP looks for.
+
+Zayn also has a word for what WebMCP calls an effect. Each control makes one of five promises, and the verifier refuses a control that breaks its promise:
+
+| Promise of a control in Zayn | Nearest effect in WebMCP |
+|---|---|
+| inert, it only informs | none |
+| navigate, it goes elsewhere | none |
+| reversible | modifies |
+| irreversible | consequential |
+| proposal, a person decides afterwards | to be decided |
+
+*Machine* is already one of the media a Zayn declaration can be rendered for, beside the screen, the voice and print. A page's tools for an agent are such a rendering. Softanza's interface layer draws
+its screens from a declaration too, and gives the screen reader its tree from the same source.
 
 So the two camps can meet in one method: **declare the action once**. The button, the screen reader and the agent's tool all come from the same line,
 pass the same checks and call the same function. A difference between them becomes impossible, or visible.
@@ -145,6 +168,7 @@ visitor without any agent.
 
 ## What we do
 
+- Propose to the Zayn desk a rendering of its declarations as tools for an agent, with the promise of each control as the effect.
 - Propose to the interface desk a list of actions for agents, drawn from the accessibility tree, with the effect of each.
 - Send a note to the security desk: an unknown effect is treated as serious, and a description is data.
 - Look again by 2027-04-02, near Chrome 162.
@@ -157,4 +181,5 @@ Radar read the draft, the two positions and Chrome's page. It called no tool.
 - [Mozilla's position](https://github.com/mozilla/standards-positions/issues/1412)
 - [WebKit's position](https://github.com/WebKit/standards-positions/issues/670)
 - [Chrome Status](https://chromestatus.com/feature/5117755740913664)
+- [Zayn](https://github.com/mayouni/zayn), its constitution and its language
 - Schalk Neethling, [announcement](https://lnkd.in/p/djg3Re54)

@@ -1459,6 +1459,7 @@
       "id": "one-action-three-readers",
       "idea": "An action is declared once, and the button, the screen reader and the tool of an agent all come from the same line.",
       "for": [
+        "zayn",
         "softanza",
         "agents",
         "haroserv"
@@ -1475,7 +1476,7 @@
       "since": "2027-01-02",
       "look_by": "2027-04-02",
       "closed": "2027-01-02",
-      "reason": "Sent the same day to the interface desk with RADAR-ONEACTION-01."
+      "reason": "Sent the same day to the Zayn desk with RADAR-MACHINEMEDIUM-01 and to the interface desk with RADAR-ONEACTION-01."
     }
   ],
   "nothing_kept": [

@@ -954,6 +954,7 @@
         "maintainer": "A tool describes itself in words its author chose. Treat the description and the result as data, and treat an effect that is unknown as serious."
       },
       "areas": [
+        "zayn",
         "agents",
         "haroserv",
         "softanza"
@@ -968,6 +969,15 @@
         "clarity"
       ],
       "actions": [
+        {
+          "area": "zayn",
+          "do": "Write how a declaration is rendered for the machine medium as tools of an agent: the five promises of a control become the effect of the tool, and a fixture shows that the screen and the tools offer the same actions.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-02",
+            "routed": "2027-01-02"
+          }
+        },
         {
           "area": "softanza",
           "do": "Derive the list of actions offered to an agent from the accessibility tree of a declared screen, with the effect of each action, so that people, screen readers and agents receive the same actions.",
