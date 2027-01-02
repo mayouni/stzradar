@@ -244,6 +244,30 @@ Sources:
 - tinyASR[web] (public page): https://asr.harsh1.me
 - tinyASR[web] documentation: https://asr.harsh1.me/docs/
 
+## When the graphics card is full: overflow into the memory of the computer, with a limit
+
+- id: 2027-01-02-when-the-card-is-full
+- date: 2027-01-02
+- level: info
+- kind: idea
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-02-when-the-card-is-full.md
+
+Ishan Gambhir and colleagues ask PyTorch, the most used library for training models, to accept a new option: when the graphics card is full, the next pieces of memory are taken from the computer itself, up to a limit the user sets, and the card reads them from a distance. On one NVIDIA H200 their prototype trains with batches about twice as large, and runs up to 5.25 times faster than the automatic method of the driver. Radar divided the published times by the number of examples: a larger batch then costs more per example, 51 percent more at the top. So the option saves work that would otherwise stop, and smaller batches remain the faster way when they fit.
+
+For each reader:
+- developer: Before you enlarge a batch beyond the card, compute the time per example. If it rises, two smaller batches whose corrections are added give the same learning sooner.
+- maintainer: A fallback needs a limit and a visible sign. This proposal sets one, and past it the program stops with the usual message.
+- learner: Divide the time by the work done. 20.65 seconds for 120 examples is slower per example than 5.47 seconds for 48.
+
+Proposed:
+- stzlib.gpu: When the memory budget of the card is reached, offer to keep a copy of a computed result in the memory of the computer, up to a stated limit, before its place on the card is given away. (routed)
+
+Sources:
+- Enable Host-Backed Memory Overflow in CUDA Expandable Segments (PyTorch issue 212418): https://github.com/pytorch/pytorch/issues/212418
+- Announcement of the request: https://lnkd.in/p/dpjphDJS
+
 ## Ajax: a 9B agent for the home, and the tiny model that picks its tools
 
 - id: 2027-01-01-ajax-a-small-model-that-picks-the-tools

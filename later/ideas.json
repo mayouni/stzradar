@@ -1391,6 +1391,27 @@
       "look_by": "2027-07-02",
       "closed": "2027-01-02",
       "reason": "Sent the same day to the desk of our Arabic games, which is to build a real road."
+    },
+    {
+      "id": "memory-plan-before-the-run",
+      "idea": "Before a long calculation, the program states what fits on the card, what goes to the memory of the computer, and what it will cost in time.",
+      "for": [
+        "gpu",
+        "foundry"
+      ],
+      "when": "A model or a calculation is larger than the card of a modest computer.",
+      "signs": [
+        "memory",
+        "card",
+        "batch",
+        "out of memory"
+      ],
+      "from": "2027-01-02-when-the-card-is-full",
+      "state": "sent",
+      "since": "2027-01-02",
+      "look_by": "2027-07-02",
+      "closed": "2027-01-02",
+      "reason": "Sent the same day to the GPU desk with RADAR-SOFTLANDING-01."
     }
   ],
   "nothing_kept": [

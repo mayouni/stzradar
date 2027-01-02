@@ -180,6 +180,24 @@
       ]
     },
     {
+      "id": "2027-01-02-when-the-card-is-full",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-when-the-card-is-full.md",
+      "title": "When the graphics card is full: overflow into the memory of the computer, with a limit",
+      "summary": "Ishan Gambhir and colleagues ask PyTorch, the most used library for training models, to accept a new option: when the graphics card is full, the next pieces of memory are taken from the computer itself, up to a limit the user sets, and the card reads them from a distance. On one NVIDIA H200 their prototype trains with batches about twice as large, and runs up to 5.25 times faster than the automatic method of the driver. Radar divided the published times by the number of examples: a larger batch then costs more per example, 51 percent more at the top. So the option saves work that would otherwise stop, and smaller batches remain the faster way when they fit.",
+      "content_text": "Ishan Gambhir and colleagues ask PyTorch, the most used library for training models, to accept a new option: when the graphics card is full, the next pieces of memory are taken from the computer itself, up to a limit the user sets, and the card reads them from a distance. On one NVIDIA H200 their prototype trains with batches about twice as large, and runs up to 5.25 times faster than the automatic method of the driver. Radar divided the published times by the number of examples: a larger batch then costs more per example, 51 percent more at the top. So the option saves work that would otherwise stop, and smaller batches remain the faster way when they fit.",
+      "date_published": "2027-01-02T00:00:00Z",
+      "tags": [
+        "idea",
+        "learn",
+        "info",
+        "gpu",
+        "memory",
+        "pytorch",
+        "training",
+        "benchmarks"
+      ]
+    },
+    {
       "id": "2027-01-01-ajax-a-small-model-that-picks-the-tools",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-01-ajax-a-small-model-that-picks-the-tools.md",
       "title": "Ajax: a 9B agent for the home, and the tiny model that picks its tools",

@@ -789,6 +789,75 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-tinyasr-web-hearing-in-a-page.md"
     },
     {
+      "id": "2027-01-02-when-the-card-is-full",
+      "date": "2027-01-02",
+      "title": "When the graphics card is full: overflow into the memory of the computer, with a limit",
+      "kind": "idea",
+      "summary": "Ishan Gambhir and colleagues ask PyTorch, the most used library for training models, to accept a new option: when the graphics card is full, the next pieces of memory are taken from the computer itself, up to a limit the user sets, and the card reads them from a distance. On one NVIDIA H200 their prototype trains with batches about twice as large, and runs up to 5.25 times faster than the automatic method of the driver. Radar divided the published times by the number of examples: a larger batch then costs more per example, 51 percent more at the top. So the option saves work that would otherwise stop, and smaller batches remain the faster way when they fit.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "developer": "Before you enlarge a batch beyond the card, compute the time per example. If it rises, two smaller batches whose corrections are added give the same learning sooner.",
+        "maintainer": "A fallback needs a limit and a visible sign. This proposal sets one, and past it the program stops with the usual message.",
+        "learner": "Divide the time by the work done. 20.65 seconds for 120 examples is slower per example than 5.47 seconds for 48."
+      },
+      "areas": [
+        "gpu",
+        "foundry"
+      ],
+      "domains": [
+        "models",
+        "code"
+      ],
+      "concerns": [
+        "speed",
+        "cost",
+        "clarity"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.gpu",
+          "do": "When the memory budget of the card is reached, offer to keep a copy of a computed result in the memory of the computer, up to a stated limit, before its place on the card is given away.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-02",
+            "routed": "2027-01-02"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Enable Host-Backed Memory Overflow in CUDA Expandable Segments (PyTorch issue 212418)",
+          "url": "https://github.com/pytorch/pytorch/issues/212418",
+          "by": "CO18326",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "Announcement of the request",
+          "url": "https://lnkd.in/p/dpjphDJS",
+          "by": "Ishan Gambhir",
+          "read": "2027-01-02"
+        }
+      ],
+      "review_by": "2027-07-02",
+      "tags": [
+        "gpu",
+        "memory",
+        "pytorch",
+        "training",
+        "benchmarks"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-when-the-card-is-full.md"
+    },
+    {
       "id": "2027-01-01-ajax-a-small-model-that-picks-the-tools",
       "date": "2027-01-01",
       "title": "Ajax: a 9B agent for the home, and the tiny model that picks its tools",
