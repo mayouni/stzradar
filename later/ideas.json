@@ -1238,6 +1238,28 @@
       "look_by": "2027-07-02",
       "closed": "2027-01-02",
       "reason": "Sent the same day to the desk that designs the entrances for people at work."
+    },
+    {
+      "id": "text-covers-the-recording",
+      "idea": "A program that writes down speech compares the length of the recording with the words it wrote, and says when the end seems to be lost.",
+      "for": [
+        "foundry",
+        "aicha"
+      ],
+      "when": "A desk turns recordings into texts that a person will trust without listening again.",
+      "signs": [
+        "transcription",
+        "meeting notes",
+        "dictation",
+        "stopped early",
+        "hearing model"
+      ],
+      "from": "2027-01-02-pazabench-hearing-africa",
+      "state": "sent",
+      "since": "2027-01-02",
+      "look_by": "2027-07-02",
+      "closed": "2027-01-02",
+      "reason": "Sent the same day to the intelligence desk, in RADAR-HAUSAHEARING-01."
     }
   ],
   "nothing_kept": [

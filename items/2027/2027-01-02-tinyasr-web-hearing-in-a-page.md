@@ -6,7 +6,7 @@
   "date": "2027-01-02",
   "title": "tinyasr-web: a web page that listens in Arabic, with a 31 megabyte download and no server",
   "kind": "release",
-  "summary": "tinyasr-web is a free package, under Apache 2.0, that lets any web page write down speech on the visitor's own device. It carries TinyASR, the small hearing models published by Telegram, and adds what a page needs: the microphone, files, subtitles, a download that resumes, a check of each file, and use without a connection. Radar gave its public page 15 Arabic and 15 French recordings. Arabic had 22 word errors of 310, about the same as with TinyASR's own page. The 3 minutes 21 seconds of Arabic took 8.9 seconds on four threads at most. The browser's record shows the model coming in and no recording going out. Softanza's author tried it in Arabic and in Tunisian and found it excellent. Times of day need a second look: six thirty and seven thirty came out as 36 and 37.",
+  "summary": "tinyasr-web is a free package, under Apache 2.0, that lets any web page write down speech on the visitor's own device. It carries TinyASR, the small hearing models published by Telegram, and adds what a page needs: the microphone, files, subtitles, a download that resumes, a check of each file, and use without a connection. Radar gave its public page 15 Arabic and 15 French recordings. Arabic had 22 word errors of 310, about the same as with TinyASR's own page. The 3 minutes 21 seconds of Arabic took 8.9 seconds on four threads at most. The browser's record shows the model coming in and no recording going out. Softanza's author tried it in Arabic and in Tunisian and found it excellent. In one sentence the speaker reads 06:30 and 07:30 as thirty-six and thirty-seven, and the page writes 36 and 37, as it hears.",
   "stance": "adopt",
   "relevance": "high",
   "level": "action",
@@ -112,7 +112,7 @@ Radar opened the public page in a desktop browser and gave it the recordings of 
 - **It is faster.** The December page used one thread and took 28 seconds for the same Arabic speech. This one uses up to four.
 - **The voice stayed in the browser.** The browser's record of requests shows the program and the models coming in. It shows no recording going out. The page itself counts its visits with
   two common services.
-- **Hours are fragile.** "Between 06:30 and 07:30" became "between 36 and 37". The sentence reads well, and the information is wrong.
+- **It writes what it hears.** "Between 06:30 and 07:30" came out as "between 36 and 37". Corrected on January 2, 2027: Radar first called this an error of the model. Several independent models write the same, one in full words, because the speaker reads the hours that way.
 
 Softanza's author tried the page too, in Arabic and in Tunisian, and the verdict was "excellent". Radar's December count on ten short Tunisian recordings was 28 errors of 72 words, many of
 them a second correct spelling. A person who knows the language judges whether the message came through; a count of words judges the spelling. Both are useful.

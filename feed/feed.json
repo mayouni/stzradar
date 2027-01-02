@@ -26,11 +26,30 @@
       ]
     },
     {
+      "id": "2027-01-02-pazabench-hearing-africa",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-pazabench-hearing-africa.md",
+      "title": "PazaBench: 70 hearing models compared on 237 African languages",
+      "summary": "PazaBench, by Microsoft Research Africa in Nairobi, compares programs that write down speech in African languages. The paper tests 52 models on 39 languages; the public page now covers 70 models and 237 languages. Meta's free omniASR family leads in most of them. Its fast version comes close to its best one while running 17 times faster. Radar tried the smallest fast version, 366 megabytes, on 25 Hausa recordings: 172 word errors of 641, against 225 for the Hausa model Softanza uses, 966 megabytes in the form tested. The lead comes mostly from one recording, where the second model stopped after its first sentence, so a larger test must decide. The Whisper figures of the public page look too low for that model, and Radar explains why.",
+      "content_text": "PazaBench, by Microsoft Research Africa in Nairobi, compares programs that write down speech in African languages. The paper tests 52 models on 39 languages; the public page now covers 70 models and 237 languages. Meta's free omniASR family leads in most of them. Its fast version comes close to its best one while running 17 times faster. Radar tried the smallest fast version, 366 megabytes, on 25 Hausa recordings: 172 word errors of 641, against 225 for the Hausa model Softanza uses, 966 megabytes in the form tested. The lead comes mostly from one recording, where the second model stopped after its first sentence, so a larger test must decide. The Whisper figures of the public page look too low for that model, and Radar explains why.",
+      "date_published": "2027-01-02T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "info",
+        "speech",
+        "african-languages",
+        "hausa",
+        "arabic",
+        "evaluation",
+        "omniasr"
+      ]
+    },
+    {
       "id": "2027-01-02-tinyasr-web-hearing-in-a-page",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-tinyasr-web-hearing-in-a-page.md",
       "title": "tinyasr-web: a web page that listens in Arabic, with a 31 megabyte download and no server",
-      "summary": "tinyasr-web is a free package, under Apache 2.0, that lets any web page write down speech on the visitor's own device. It carries TinyASR, the small hearing models published by Telegram, and adds what a page needs: the microphone, files, subtitles, a download that resumes, a check of each file, and use without a connection. Radar gave its public page 15 Arabic and 15 French recordings. Arabic had 22 word errors of 310, about the same as with TinyASR's own page. The 3 minutes 21 seconds of Arabic took 8.9 seconds on four threads at most. The browser's record shows the model coming in and no recording going out. Softanza's author tried it in Arabic and in Tunisian and found it excellent. Times of day need a second look: six thirty and seven thirty came out as 36 and 37.",
-      "content_text": "tinyasr-web is a free package, under Apache 2.0, that lets any web page write down speech on the visitor's own device. It carries TinyASR, the small hearing models published by Telegram, and adds what a page needs: the microphone, files, subtitles, a download that resumes, a check of each file, and use without a connection. Radar gave its public page 15 Arabic and 15 French recordings. Arabic had 22 word errors of 310, about the same as with TinyASR's own page. The 3 minutes 21 seconds of Arabic took 8.9 seconds on four threads at most. The browser's record shows the model coming in and no recording going out. Softanza's author tried it in Arabic and in Tunisian and found it excellent. Times of day need a second look: six thirty and seven thirty came out as 36 and 37.",
+      "summary": "tinyasr-web is a free package, under Apache 2.0, that lets any web page write down speech on the visitor's own device. It carries TinyASR, the small hearing models published by Telegram, and adds what a page needs: the microphone, files, subtitles, a download that resumes, a check of each file, and use without a connection. Radar gave its public page 15 Arabic and 15 French recordings. Arabic had 22 word errors of 310, about the same as with TinyASR's own page. The 3 minutes 21 seconds of Arabic took 8.9 seconds on four threads at most. The browser's record shows the model coming in and no recording going out. Softanza's author tried it in Arabic and in Tunisian and found it excellent. In one sentence the speaker reads 06:30 and 07:30 as thirty-six and thirty-seven, and the page writes 36 and 37, as it hears.",
+      "content_text": "tinyasr-web is a free package, under Apache 2.0, that lets any web page write down speech on the visitor's own device. It carries TinyASR, the small hearing models published by Telegram, and adds what a page needs: the microphone, files, subtitles, a download that resumes, a check of each file, and use without a connection. Radar gave its public page 15 Arabic and 15 French recordings. Arabic had 22 word errors of 310, about the same as with TinyASR's own page. The 3 minutes 21 seconds of Arabic took 8.9 seconds on four threads at most. The browser's record shows the model coming in and no recording going out. Softanza's author tried it in Arabic and in Tunisian and found it excellent. In one sentence the speaker reads 06:30 and 07:30 as thirty-six and thirty-seven, and the page writes 36 and 37, as it hears.",
       "date_published": "2027-01-02T00:00:00Z",
       "tags": [
         "release",

@@ -101,11 +101,98 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-ishara-a-hand-in-21-points.md"
     },
     {
+      "id": "2027-01-02-pazabench-hearing-africa",
+      "date": "2027-01-02",
+      "title": "PazaBench: 70 hearing models compared on 237 African languages",
+      "kind": "paper",
+      "summary": "PazaBench, by Microsoft Research Africa in Nairobi, compares programs that write down speech in African languages. The paper tests 52 models on 39 languages; the public page now covers 70 models and 237 languages. Meta's free omniASR family leads in most of them. Its fast version comes close to its best one while running 17 times faster. Radar tried the smallest fast version, 366 megabytes, on 25 Hausa recordings: 172 word errors of 641, against 225 for the Hausa model Softanza uses, 966 megabytes in the form tested. The lead comes mostly from one recording, where the second model stopped after its first sentence, so a larger test must decide. The Whisper figures of the public page look too low for that model, and Radar explains why.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "info",
+      "audiences": [
+        "developer",
+        "user",
+        "maintainer",
+        "learner"
+      ],
+      "notice": {
+        "developer": "Before you choose a hearing model for an African language, look at that language's own line on the PazaBench page. Then test two or three models on your own recordings.",
+        "user": "Free programs now write down Hausa, Swahili or Kabyle with useful quality. In most other languages, read the text again before you trust it.",
+        "maintainer": "Add omniASR 300M to the Hausa test, count character errors beside word errors, and check that a text covers the whole recording.",
+        "learner": "An average over all models can mislead: it mixes the models that learned a language with those that never heard it. Look at the best ones first."
+      },
+      "areas": [
+        "foundry",
+        "aicha",
+        "softanza",
+        "zindara"
+      ],
+      "domains": [
+        "models",
+        "society",
+        "devices"
+      ],
+      "concerns": [
+        "correctness",
+        "speed",
+        "sovereignty"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "Propose omniASR 300M as a candidate for Hausa on a larger test, with character errors counted beside word errors and a check that the text covers the whole recording.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-02",
+            "routed": "2027-01-02"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "PazaBench: Large-Scale ASR Benchmark for Low-Resource Languages in Africa",
+          "url": "https://doi.org/10.24963/ijcai.symp.2026/22",
+          "by": "Mercy Muchai, Nick Mumero Mwangi, Kevin Chege, Samuel Chege Maina",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "PazaBench leaderboard",
+          "url": "https://huggingface.co/spaces/microsoft/paza-bench",
+          "by": "Microsoft Research Africa",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "Omnilingual ASR (source code and models)",
+          "url": "https://github.com/facebookresearch/omnilingual-asr",
+          "by": "Meta",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "Announcement of the paper",
+          "url": "https://lnkd.in/p/dPnarC_G",
+          "by": "Nick Mumero",
+          "read": "2027-01-02"
+        }
+      ],
+      "review_by": "2027-07-02",
+      "tags": [
+        "speech",
+        "african-languages",
+        "hausa",
+        "arabic",
+        "evaluation",
+        "omniasr"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-pazabench-hearing-africa.md"
+    },
+    {
       "id": "2027-01-02-tinyasr-web-hearing-in-a-page",
       "date": "2027-01-02",
       "title": "tinyasr-web: a web page that listens in Arabic, with a 31 megabyte download and no server",
       "kind": "release",
-      "summary": "tinyasr-web is a free package, under Apache 2.0, that lets any web page write down speech on the visitor's own device. It carries TinyASR, the small hearing models published by Telegram, and adds what a page needs: the microphone, files, subtitles, a download that resumes, a check of each file, and use without a connection. Radar gave its public page 15 Arabic and 15 French recordings. Arabic had 22 word errors of 310, about the same as with TinyASR's own page. The 3 minutes 21 seconds of Arabic took 8.9 seconds on four threads at most. The browser's record shows the model coming in and no recording going out. Softanza's author tried it in Arabic and in Tunisian and found it excellent. Times of day need a second look: six thirty and seven thirty came out as 36 and 37.",
+      "summary": "tinyasr-web is a free package, under Apache 2.0, that lets any web page write down speech on the visitor's own device. It carries TinyASR, the small hearing models published by Telegram, and adds what a page needs: the microphone, files, subtitles, a download that resumes, a check of each file, and use without a connection. Radar gave its public page 15 Arabic and 15 French recordings. Arabic had 22 word errors of 310, about the same as with TinyASR's own page. The 3 minutes 21 seconds of Arabic took 8.9 seconds on four threads at most. The browser's record shows the model coming in and no recording going out. Softanza's author tried it in Arabic and in Tunisian and found it excellent. In one sentence the speaker reads 06:30 and 07:30 as thirty-six and thirty-seven, and the page writes 36 and 37, as it hears.",
       "stance": "adopt",
       "relevance": "high",
       "level": "action",

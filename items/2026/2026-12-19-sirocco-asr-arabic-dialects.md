@@ -164,7 +164,7 @@ both sides, since writers and models put them in or leave them out freely.
 - **With numbers written as digits, as FLEURS writes them, Sirocco leads on all four counts.** Its default writes
   numbers as words ("ألف وتسعمائة تمانية وثمانين" for "1988"); two recordings with numbers hold 49 of its 51
   character errors, and on the other 13 it makes 2 where Voxtral makes 16.
-- **Both mishear the same time of day**: the reference reads "06:30 و 07:30", and both write "36 و 37".
+- **Both write the same time of day differently from the reference**: it reads "06:30 و 07:30", and both write "36 و 37". Corrected on January 2, 2027: the speaker says thirty-six and thirty-seven, so both heard well.
 - **The 30 transcripts are free of loops, of text past the speech and of empty answers.**
 - **It costs memory**: 11.6 GB at its peak in float32 on a CPU, against Voxtral's 3.2 GB file, and 236 seconds for
   the 179 seconds of audio on four threads. Voxtral writes while it listens; Sirocco hears the whole recording first.
