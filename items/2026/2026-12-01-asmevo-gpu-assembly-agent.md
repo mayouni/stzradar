@@ -20,14 +20,16 @@
   "domains": ["code", "devices"],
   "concerns": ["correctness", "speed"],
   "actions": [
-    {"area": "stzlib.gpu", "do": "add guard zones with known values around every buffer in the GPU guards, and fail a run that changes one, so a write outside a buffer is caught even when the output looks right", "state": "routed", "dates": {"proposed": "2026-12-01", "routed": "2026-12-01"}},
-    {"area": "stzlib.gpu", "do": "accept an agent's change to a GPU routine only after it matches the previous version on recorded inputs (exact for integers, within a stated tolerance for decimals), measured before its speed is compared, and keep the record of each accepted change", "state": "routed", "dates": {"proposed": "2026-12-01", "routed": "2026-12-01"}}
+    {"area": "stzlib.gpu", "do": "add guard zones with known values around every buffer in the GPU guards, and fail a run that changes one, so a write outside a buffer is caught even when the output looks right", "state": "done", "dates": {"proposed": "2026-12-01", "routed": "2026-12-01", "done": "2026-12-01"}},
+    {"area": "stzlib.gpu", "do": "accept an agent's change to a GPU routine only after it matches the previous version on recorded inputs (exact for integers, within a stated tolerance for decimals), measured before its speed is compared, and keep the record of each accepted change", "state": "done", "dates": {"proposed": "2026-12-01", "routed": "2026-12-01", "done": "2026-12-01"}},
+    {"area": "stzlib.gpu", "do": "when a tuned GPU routine is chosen among many attempts, time the winner again with fresh measurements and announce only that second gain", "state": "routed", "dates": {"proposed": "2027-01-02", "routed": "2027-01-02"}}
   ],
   "status": "routed",
   "confidence": "read",
   "sources": [
     {"title": "AsmEvo: Agentic Assembly-Level Optimization of AMD GPU Kernels with Functional Equivalence Verification", "url": "https://arxiv.org/abs/2608.20711", "by": "Ji Liu, Puyuan Yang, Emad Barsoum and others (AMD; Southern University of Science and Technology)", "read": "2026-12-01"}
   ],
+  "updated": "2027-01-02",
   "review_by": "2027-03-01",
   "tags": ["gpu", "kernels", "assembly", "agents", "verification", "amd"]
 }
@@ -75,6 +77,24 @@ a formal proof; new input shapes need new inputs or captures; and the rebuild wo
 GPUs. The LinkedIn post's "no human" and "zero broken outputs" go further than the paper, which describes engineers
 choosing the routines and inputs, and an equivalence that holds on what was tested.
 
+## Small gains after many attempts (added on 2027-01-02)
+
+A new post presents the same paper under the words "CUDA is officially cooked". The work is the one of August 2026, and it
+improves routines for AMD cards that already exist. Its eight production routines gained 31, 0.7, 2.5 and 4.9% for AITer, and 23, 2.5, 34 and
+13% for vLLM and SGLang: **four of the eight are under 5%**.
+
+Small gains need care, because each routine received about 138 attempts, and the authors say that the speed of their shared cards could not
+be fixed. Radar simulated 138 rewrites that change nothing, judged by the acceptance rule given in the paper. The paper does not
+say how many runs each timing uses, so two cases were tried, with a speed that varies by 2% from one run to the next:
+
+| Each timing is the median of | Useless rewrites announce, on average | The same winner, timed again |
+|---|---|---|
+| 7 runs | a gain of 1.9% | 0% |
+| 31 runs | a gain of 0.2% | 0% |
+
+The best of many attempts is partly the luckiest one. The large gains, 1.3 or 3.88 times, are far above this effect. For the small
+ones, the remedy costs a few seconds: **time the winner again, and announce the second figure**.
+
 ## Why it matters to Softanza
 
 Softanza's engine has its own GPU routines, and AI agents help write and tune them. AsmEvo's lesson is the same one as
@@ -92,6 +112,9 @@ code:
 
 - Send to the GPU part of Softanza's library: guard zones in the GPU guards, and a rule that an agent's change to a
   GPU routine is accepted only after it matches the previous version on recorded inputs, before its speed counts.
+- Both were answered the same day. The checker of Softanza already compared before it timed, on inputs that the candidate does not see;
+  and the sorts, scans and sparse products of the engine received a guard zone after their output, which came back intact.
+- RADAR-TIMEAGAIN-01 (2027-01-02), to the same desk: a winner chosen among many attempts is timed again before its gain is announced.
 - Look again by 2027-03-01.
 
 ## Sources

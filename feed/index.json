@@ -13012,19 +13012,30 @@
         {
           "area": "stzlib.gpu",
           "do": "add guard zones with known values around every buffer in the GPU guards, and fail a run that changes one, so a write outside a buffer is caught even when the output looks right",
-          "state": "routed",
+          "state": "done",
           "dates": {
             "proposed": "2026-12-01",
-            "routed": "2026-12-01"
+            "routed": "2026-12-01",
+            "done": "2026-12-01"
           }
         },
         {
           "area": "stzlib.gpu",
           "do": "accept an agent's change to a GPU routine only after it matches the previous version on recorded inputs (exact for integers, within a stated tolerance for decimals), measured before its speed is compared, and keep the record of each accepted change",
-          "state": "routed",
+          "state": "done",
           "dates": {
             "proposed": "2026-12-01",
-            "routed": "2026-12-01"
+            "routed": "2026-12-01",
+            "done": "2026-12-01"
+          }
+        },
+        {
+          "area": "stzlib.gpu",
+          "do": "when a tuned GPU routine is chosen among many attempts, time the winner again with fresh measurements and announce only that second gain",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-02",
+            "routed": "2027-01-02"
           }
         }
       ],
@@ -13038,6 +13049,7 @@
           "read": "2026-12-01"
         }
       ],
+      "updated": "2027-01-02",
       "review_by": "2027-03-01",
       "tags": [
         "gpu",

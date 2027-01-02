@@ -4188,8 +4188,9 @@ For each reader:
 - learner: A program can be made faster after it has been compiled, by changing its machine instructions. The danger is a change that looks faster because it quietly computes something else. AsmEvo keeps the original program as the judge: every change must give the same answers first.
 
 Proposed:
-- stzlib.gpu: add guard zones with known values around every buffer in the GPU guards, and fail a run that changes one, so a write outside a buffer is caught even when the output looks right (routed)
-- stzlib.gpu: accept an agent's change to a GPU routine only after it matches the previous version on recorded inputs (exact for integers, within a stated tolerance for decimals), measured before its speed is compared, and keep the record of each accepted change (routed)
+- stzlib.gpu: add guard zones with known values around every buffer in the GPU guards, and fail a run that changes one, so a write outside a buffer is caught even when the output looks right (done)
+- stzlib.gpu: accept an agent's change to a GPU routine only after it matches the previous version on recorded inputs (exact for integers, within a stated tolerance for decimals), measured before its speed is compared, and keep the record of each accepted change (done)
+- stzlib.gpu: when a tuned GPU routine is chosen among many attempts, time the winner again with fresh measurements and announce only that second gain (routed)
 
 Sources:
 - AsmEvo: Agentic Assembly-Level Optimization of AMD GPU Kernels with Functional Equivalence Verification: https://arxiv.org/abs/2608.20711
