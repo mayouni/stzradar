@@ -83,6 +83,25 @@
       ]
     },
     {
+      "id": "2027-01-02-flashsfm-photos-to-a-3d-scene",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-flashsfm-photos-to-a-3d-scene.md",
+      "title": "FlashSfM: from a folder of photos to a 3D scene in about one second",
+      "summary": "Hao Xuan Zhang and Zhengbo Zou published FlashSfM, a program that takes a folder of photos of one place and finds where each photo was taken. It needs 0.42 second on average on nine public scenes, and with a second program, InstantGS, the whole way from the photos to a 3D scene takes 0.95 second. These times are measured on a strong graphics card, in a program already running and warmed up on the same scene. No step is new, say the authors: the gain comes from removing work that does not change the result, above all most comparisons between photos. Days after the code opened, another developer brought it to the cards of five other makers, phones included.",
+      "content_text": "Hao Xuan Zhang and Zhengbo Zou published FlashSfM, a program that takes a folder of photos of one place and finds where each photo was taken. It needs 0.42 second on average on nine public scenes, and with a second program, InstantGS, the whole way from the photos to a 3D scene takes 0.95 second. These times are measured on a strong graphics card, in a program already running and warmed up on the same scene. No step is new, say the authors: the gain comes from removing work that does not change the result, above all most comparisons between photos. Days after the code opened, another developer brought it to the cards of five other makers, phones included.",
+      "date_published": "2027-01-02T00:00:00Z",
+      "tags": [
+        "paper",
+        "learn",
+        "info",
+        "3d",
+        "photos",
+        "gpu",
+        "gaussian-splatting",
+        "benchmarks",
+        "vulkan"
+      ]
+    },
+    {
       "id": "2027-01-02-ishara-a-hand-in-21-points",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-ishara-a-hand-in-21-points.md",
       "title": "Ishara: the Arabic sign alphabet, taught by a small network that reads 21 points of the hand",

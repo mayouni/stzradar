@@ -357,6 +357,92 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-aster-say-what-moves.md"
     },
     {
+      "id": "2027-01-02-flashsfm-photos-to-a-3d-scene",
+      "date": "2027-01-02",
+      "title": "FlashSfM: from a folder of photos to a 3D scene in about one second",
+      "kind": "paper",
+      "summary": "Hao Xuan Zhang and Zhengbo Zou published FlashSfM, a program that takes a folder of photos of one place and finds where each photo was taken. It needs 0.42 second on average on nine public scenes, and with a second program, InstantGS, the whole way from the photos to a 3D scene takes 0.95 second. These times are measured on a strong graphics card, in a program already running and warmed up on the same scene. No step is new, say the authors: the gain comes from removing work that does not change the result, above all most comparisons between photos. Days after the code opened, another developer brought it to the cards of five other makers, phones included.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "info",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "learner",
+        "user"
+      ],
+      "notice": {
+        "developer": "Before you make a step faster, measure what it adds. Here, comparing all pairs of photos costs five times the total time and adds half a point of accuracy.",
+        "maintainer": "When you publish a speed, say what was already warm. This paper gives the warm time, the first run on a new scene and the start of the program, each with its number.",
+        "learner": "All the steps are classical and explained in ten pages: find points, match them, place the cameras, refine. It is a good map of the subject.",
+        "user": "A few dozen overlapping photos of a place can become a scene that you turn around. The program needs a computer with a recent graphics card."
+      },
+      "areas": [
+        "gpu",
+        "foundry",
+        "atelier"
+      ],
+      "domains": [
+        "models",
+        "devices",
+        "interfaces"
+      ],
+      "concerns": [
+        "speed",
+        "correctness",
+        "clarity"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.intelligence",
+          "do": "Compare a folder of photos in two passes: a cheap look at every pair, then the exact comparison for the best partners only; measure what the second pass loses.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-02",
+            "routed": "2027-01-02"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Subsecond Structure from Motion: From Photos to Trained Gaussians in About One Second",
+          "url": "https://arxiv.org/abs/2612.45186",
+          "by": "Hao Xuan Zhang, Zhengbo Zou",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "FlashSfM (code)",
+          "url": "https://github.com/harryzhangzhx/FlashSfM",
+          "by": "Hao Xuan Zhang, Zhengbo Zou",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "InstantGS: Redesigning 3D Gaussian Splatting for Subsecond Training",
+          "url": "https://arxiv.org/abs/2612.29510",
+          "by": "Jongyoon Kim, Jungdam Won",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "FlashSfM Vulkan (a version for other graphics cards and phones)",
+          "url": "https://github.com/unclearness/flashsfm-vulkan",
+          "by": "unclearness",
+          "read": "2027-01-02"
+        }
+      ],
+      "review_by": "2027-07-02",
+      "tags": [
+        "3d",
+        "photos",
+        "gpu",
+        "gaussian-splatting",
+        "benchmarks",
+        "vulkan"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-flashsfm-photos-to-a-3d-scene.md"
+    },
+    {
       "id": "2027-01-02-ishara-a-hand-in-21-points",
       "date": "2027-01-02",
       "title": "Ishara: the Arabic sign alphabet, taught by a small network that reads 21 points of the hand",

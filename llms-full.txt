@@ -110,6 +110,33 @@ Sources:
 - ASTER: Scaling Physical Interaction in Video World Models: https://haoyangli16.github.io/blog/aster/
 - Announcement of ASTER: https://lnkd.in/p/dMkcjtcU
 
+## FlashSfM: from a folder of photos to a 3D scene in about one second
+
+- id: 2027-01-02-flashsfm-photos-to-a-3d-scene
+- date: 2027-01-02
+- level: info
+- kind: paper
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-02-flashsfm-photos-to-a-3d-scene.md
+
+Hao Xuan Zhang and Zhengbo Zou published FlashSfM, a program that takes a folder of photos of one place and finds where each photo was taken. It needs 0.42 second on average on nine public scenes, and with a second program, InstantGS, the whole way from the photos to a 3D scene takes 0.95 second. These times are measured on a strong graphics card, in a program already running and warmed up on the same scene. No step is new, say the authors: the gain comes from removing work that does not change the result, above all most comparisons between photos. Days after the code opened, another developer brought it to the cards of five other makers, phones included.
+
+For each reader:
+- developer: Before you make a step faster, measure what it adds. Here, comparing all pairs of photos costs five times the total time and adds half a point of accuracy.
+- maintainer: When you publish a speed, say what was already warm. This paper gives the warm time, the first run on a new scene and the start of the program, each with its number.
+- learner: All the steps are classical and explained in ten pages: find points, match them, place the cameras, refine. It is a good map of the subject.
+- user: A few dozen overlapping photos of a place can become a scene that you turn around. The program needs a computer with a recent graphics card.
+
+Proposed:
+- stzlib.intelligence: Compare a folder of photos in two passes: a cheap look at every pair, then the exact comparison for the best partners only; measure what the second pass loses. (routed)
+
+Sources:
+- Subsecond Structure from Motion: From Photos to Trained Gaussians in About One Second: https://arxiv.org/abs/2612.45186
+- FlashSfM (code): https://github.com/harryzhangzhx/FlashSfM
+- InstantGS: Redesigning 3D Gaussian Splatting for Subsecond Training: https://arxiv.org/abs/2612.29510
+- FlashSfM Vulkan (a version for other graphics cards and phones): https://github.com/unclearness/flashsfm-vulkan
+
 ## Ishara: the Arabic sign alphabet, taught by a small network that reads 21 points of the hand
 
 - id: 2027-01-02-ishara-a-hand-in-21-points
