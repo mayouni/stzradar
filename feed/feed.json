@@ -7,6 +7,25 @@
   "language": "en",
   "items": [
     {
+      "id": "2027-01-02-ishara-a-hand-in-21-points",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-ishara-a-hand-in-21-points.md",
+      "title": "Ishara: the Arabic sign alphabet, taught by a small network that reads 21 points of the hand",
+      "summary": "Ishara is a free page, under the MIT licence, where anyone can practise the Arabic sign alphabet. A 3D hand shows a letter, the learner copies it, and the camera checks it on the learner's own device. Google's hand finder turns the picture into 21 points, and a small network made for the project reads those points: 379,040 numbers, 1.5 megabytes. On 7,653 photos of people from another country, it reads 88.8 of 100. Its author also shows how a careless test would have given 94.9 in place of 89.5. Radar wrote the network's arithmetic again and found the same answers. Its tests show a hand may lean by 45 degrees with little loss, and that the network fits in a quarter of its size with every answer unchanged.",
+      "content_text": "Ishara is a free page, under the MIT licence, where anyone can practise the Arabic sign alphabet. A 3D hand shows a letter, the learner copies it, and the camera checks it on the learner's own device. Google's hand finder turns the picture into 21 points, and a small network made for the project reads those points: 379,040 numbers, 1.5 megabytes. On 7,653 photos of people from another country, it reads 88.8 of 100. Its author also shows how a careless test would have given 94.9 in place of 89.5. Radar wrote the network's arithmetic again and found the same answers. Its tests show a hand may lean by 45 degrees with little loss, and that the network fits in a quarter of its size with every answer unchanged.",
+      "date_published": "2027-01-02T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "info",
+        "sign-language",
+        "arabic",
+        "small-model",
+        "browser",
+        "evaluation",
+        "accessibility"
+      ]
+    },
+    {
       "id": "2027-01-02-tinyasr-web-hearing-in-a-page",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-tinyasr-web-hearing-in-a-page.md",
       "title": "tinyasr-web: a web page that listens in Arabic, with a 31 megabyte download and no server",

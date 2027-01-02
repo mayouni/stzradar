@@ -1216,6 +1216,28 @@
       "look_by": "2027-07-02",
       "closed": "2027-01-02",
       "reason": "Sent the same day in RADAR-PAGEHEARING-01."
+    },
+    {
+      "id": "signs-of-the-hand-as-orders",
+      "idea": "A few signs of the hand give orders where hands are busy or the room is noisy: 21 points, a very small network, and a sign that must be held for a moment before it counts.",
+      "for": [
+        "foundry",
+        "harobanda-edge"
+      ],
+      "when": "A desk designs how a person gives orders to a machine without touching it.",
+      "signs": [
+        "hand sign",
+        "gesture",
+        "gloves",
+        "noisy room",
+        "touchless"
+      ],
+      "from": "2027-01-02-ishara-a-hand-in-21-points",
+      "state": "sent",
+      "since": "2027-01-02",
+      "look_by": "2027-07-02",
+      "closed": "2027-01-02",
+      "reason": "Sent the same day to the desk that designs the entrances for people at work."
     }
   ],
   "nothing_kept": [

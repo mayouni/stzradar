@@ -2,6 +2,34 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## Ishara: the Arabic sign alphabet, taught by a small network that reads 21 points of the hand
+
+- id: 2027-01-02-ishara-a-hand-in-21-points
+- date: 2027-01-02
+- level: info
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-02-ishara-a-hand-in-21-points.md
+
+Ishara is a free page, under the MIT licence, where anyone can practise the Arabic sign alphabet. A 3D hand shows a letter, the learner copies it, and the camera checks it on the learner's own device. Google's hand finder turns the picture into 21 points, and a small network made for the project reads those points: 379,040 numbers, 1.5 megabytes. On 7,653 photos of people from another country, it reads 88.8 of 100. Its author also shows how a careless test would have given 94.9 in place of 89.5. Radar wrote the network's arithmetic again and found the same answers. Its tests show a hand may lean by 45 degrees with little loss, and that the network fits in a quarter of its size with every answer unchanged.
+
+For each reader:
+- learner: Open the page, type a word and copy each letter with your hand. Then open 'How it works' to see the network change its mind while your hand moves.
+- developer: When a ready-made tool can turn a picture into a few points, train on the points. The network becomes small enough to write by hand in 170 lines, with no library.
+- user: You can practise the alphabet with a camera and keep your picture on your device. Learn the signs themselves with deaf signers of your own country: alphabets differ.
+- maintainer: Split the examples by person and place before you measure. The same network gained 5.4 points from a careless split, and those points were false.
+
+Proposed:
+- stzlib.intelligence: Propose a split of the examples by group (person, place, recording) when a small model is trained, with the result of both splits printed side by side. (routed)
+- zindara: Propose a lesson where learners train a small network on the points of their own hands, look inside it, and discover why the test must use other people. (routed)
+
+Sources:
+- Ishara (source code): https://github.com/oussamatannir/ishara
+- Ishara: results and how they were measured: https://github.com/oussamatannir/ishara/blob/main/docs/RESULTS.md
+- Ishara (public page): https://ishara-signs.vercel.app/
+- Announcement of Ishara: https://lnkd.in/p/d76YE8Xa
+
 ## tinyasr-web: a web page that listens in Arabic, with a 31 megabyte download and no server
 
 - id: 2027-01-02-tinyasr-web-hearing-in-a-page
