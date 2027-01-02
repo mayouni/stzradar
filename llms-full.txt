@@ -2,6 +2,33 @@
 
 > What changed in AI and software engineering this week, and what it means for what we build in Softanza. Generated from the signed feed (https://mayouni.github.io/stzradar/feed/index.json); the feed is the reference.
 
+## An AI draws the tracks of a circuit board: the rules decide what "correct" means
+
+- id: 2027-01-02-ai-draws-the-tracks-of-a-board
+- date: 2027-01-02
+- level: advice
+- kind: practice
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-02-ai-draws-the-tracks-of-a-board.md
+
+An engineer had the same circuit board connected twice: once by Freerouting, a free program made for this work, and once by the AI model Claude Opus 5.6. The results were close, with 193 and 199 holes between the faces, and 5.15 and 5.25 metres of track. The program took about 4 minutes and the model 36. The engineer had prepared rules and checks for the model beforehand, and the board is still a drawing. Two studies measure the same idea on many boards: a model that plans, guided by a program that draws and checks, goes further than either alone. Radar then tried the check itself on a copy of a real board. A power track made 13 times too narrow passed with no error, until one line of rule asked for its width.
+
+For each reader:
+- developer: For each rule you care about, damage a copy of your work on purpose and see the check refuse it. A rule that lives only in your head protects nothing.
+- maintainer: Let the specialised program do the long work, and give the model the plan and the difficult cases. Compare with the latest version of the program: this one improved greatly in 2026.
+- learner: A check answers one question: does the work respect the rules it was given? Always ask which rules were given.
+- user: A board that passes its check can still fail on the table. Before paying for twenty, have a few made and measured.
+
+Proposed:
+- harobanda-edge: Propose that each electrical intention of a board, such as the width of a supply or the equal length of a pair, becomes a rule of its check, proved by a fault planted on a copy. (routed)
+
+Sources:
+- Claude Opus 5.6 manual routing vs an autorouter, on the same PCB: https://lnkd.in/p/dscAQTcQ
+- PCBRouteAgent: How Close Are LLM Agents to Becoming PCB Routing Engineers?: https://arxiv.org/abs/2611.08175
+- PCBWorld: A Benchmark Environment for Engine-Grounded PCB Routing Automation: https://arxiv.org/abs/2607.05915
+- Freerouting 2.6.0: https://github.com/freerouting/freerouting/releases/tag/v2.6.0
+
 ## ASTER: say what moves, and the model draws what follows
 
 - id: 2027-01-02-aster-say-what-moves

@@ -1282,6 +1282,28 @@
       "look_by": "2027-07-02",
       "closed": "2027-01-02",
       "reason": "Sent the same day to the Testoor desk, in RADAR-SWAPINPUT-01."
+    },
+    {
+      "id": "intention-written-once",
+      "idea": "The description of a device gives both its drawing and the rules that judge the drawing, and each rule is proved by a fault planted on a copy.",
+      "for": [
+        "harobanda-edge",
+        "testoor",
+        "softanza"
+      ],
+      "when": "A desk designs a board, a part or a screen from a declaration and checks it with another program.",
+      "signs": [
+        "design rules",
+        "circuit board",
+        "zero errors",
+        "agent designs hardware"
+      ],
+      "from": "2027-01-02-ai-draws-the-tracks-of-a-board",
+      "state": "sent",
+      "since": "2027-01-02",
+      "look_by": "2027-07-02",
+      "closed": "2027-01-02",
+      "reason": "Sent the same day to the desk that designs our small devices, in RADAR-BOARDRULES-01."
     }
   ],
   "nothing_kept": [
