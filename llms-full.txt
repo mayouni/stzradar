@@ -138,6 +138,32 @@ Sources:
 - Ishara (public page): https://ishara-signs.vercel.app/
 - Announcement of Ishara: https://lnkd.in/p/d76YE8Xa
 
+## Khat Al-Bilad: a driving game on ten real Yemeni roads, made in about a day
+
+- id: 2027-01-02-khat-albilad-a-game-on-real-roads
+- date: 2027-01-02
+- level: info
+- kind: release
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-02-khat-albilad-a-game-on-real-roads.md
+
+Osama Almamari, a software engineer, published an Arabic driving game that runs in the browser, on ten real roads of Yemen: streets of Sana'a, the coasts of Aden and Mukalla, mountain passes. The author says that it took one day, with Claude Code, as a first experience of making games. The lines of the roads, their heights, the names and the outlines of the buildings come from open maps; cars, walls and music are made by the program. Radar opened it: about 1.2 megabytes arrive, and the car drives a second later. Three habits are worth keeping: the game says what is real and what is estimated, the map data carries its own licence beside that of the code, and a small automatic driver tries the roads before the player does.
+
+For each reader:
+- developer: Write a driver for your own game: it follows the map to each place and reports arrived, stuck or too late. It finds the blocked gate before a player does.
+- maintainer: Code and map data have two licences. Here the code is MIT, and the roads taken from OpenStreetMap are under ODbL: cite the source, and share a changed version of the data under the same licence.
+- learner: A road that you know makes a good first project: the map gives its line, and you build the rest. Note beside each part whether it was measured or imagined.
+- user: The game opens in a browser, on a phone or a computer, with an internet connection. It is in Arabic, from right to left.
+
+Proposed:
+- testoor: Keep for the work on agentic testing: a small automatic user that walks the whole product and reports, for each place, arrived, stuck or too late. (routed)
+
+Sources:
+- Khat Al-Bilad (the game): https://khat-albilad.almamari.dev
+- khat-albilad (code and road data): https://github.com/OsamaAlmamri/khat-albilad
+- Announcement of the game, in Arabic: https://lnkd.in/p/dd7T48iY
+
 ## PazaBench: 70 hearing models compared on 237 African languages
 
 - id: 2027-01-02-pazabench-hearing-africa

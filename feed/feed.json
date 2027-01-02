@@ -102,6 +102,25 @@
       ]
     },
     {
+      "id": "2027-01-02-khat-albilad-a-game-on-real-roads",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-khat-albilad-a-game-on-real-roads.md",
+      "title": "Khat Al-Bilad: a driving game on ten real Yemeni roads, made in about a day",
+      "summary": "Osama Almamari, a software engineer, published an Arabic driving game that runs in the browser, on ten real roads of Yemen: streets of Sana'a, the coasts of Aden and Mukalla, mountain passes. The author says that it took one day, with Claude Code, as a first experience of making games. The lines of the roads, their heights, the names and the outlines of the buildings come from open maps; cars, walls and music are made by the program. Radar opened it: about 1.2 megabytes arrive, and the car drives a second later. Three habits are worth keeping: the game says what is real and what is estimated, the map data carries its own licence beside that of the code, and a small automatic driver tries the roads before the player does.",
+      "content_text": "Osama Almamari, a software engineer, published an Arabic driving game that runs in the browser, on ten real roads of Yemen: streets of Sana'a, the coasts of Aden and Mukalla, mountain passes. The author says that it took one day, with Claude Code, as a first experience of making games. The lines of the roads, their heights, the names and the outlines of the buildings come from open maps; cars, walls and music are made by the program. Radar opened it: about 1.2 megabytes arrive, and the car drives a second later. Three habits are worth keeping: the game says what is real and what is estimated, the map data carries its own licence beside that of the code, and a small automatic driver tries the roads before the player does.",
+      "date_published": "2027-01-02T00:00:00Z",
+      "tags": [
+        "release",
+        "learn",
+        "info",
+        "game",
+        "arabic",
+        "openstreetmap",
+        "browser",
+        "coding-agents",
+        "maps"
+      ]
+    },
+    {
       "id": "2027-01-02-pazabench-hearing-africa",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-pazabench-hearing-africa.md",
       "title": "PazaBench: 70 hearing models compared on 237 African languages",

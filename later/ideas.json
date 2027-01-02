@@ -1349,6 +1349,27 @@
       "look_by": "2027-07-02",
       "closed": "2027-01-02",
       "reason": "Sent the same day, as a note, to the desk that designs our small devices."
+    },
+    {
+      "id": "a-street-you-know",
+      "idea": "A learner takes the real line of a street they know from the free map, and builds a world on it: road, trees, rules.",
+      "for": [
+        "zindara",
+        "atelier"
+      ],
+      "when": "A game, a lesson of geography or a first project in three dimensions is planned for learners.",
+      "signs": [
+        "game",
+        "street",
+        "lesson",
+        "first project"
+      ],
+      "from": "2027-01-02-khat-albilad-a-game-on-real-roads",
+      "state": "sent",
+      "since": "2027-01-02",
+      "look_by": "2027-07-02",
+      "closed": "2027-01-02",
+      "reason": "Sent the same day to the desk of our Arabic games."
     }
   ],
   "nothing_kept": [
