@@ -618,6 +618,74 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-khat-albilad-a-game-on-real-roads.md"
     },
     {
+      "id": "2027-01-02-netflix-people-click-approve",
+      "date": "2027-01-02",
+      "title": "Netflix puts its agents in a sandbox, and learns that people click \"approve\"",
+      "kind": "practice",
+      "summary": "Netflix lets its developers choose their AI agents, so it protects the place where an agent runs instead of the agent itself. Each agent starts in a closed environment on the developer's own machine, without valid credentials, and a program outside it attaches the agent's identity, applies the rules and records the activity. The technical part went quickly. The rules were harder: when every new access had to be approved, most people simply approved, and the list of what was allowed kept growing. Netflix then gave the rules to one central team, which learns from the activity of all agents.",
+      "stance": "learn",
+      "relevance": "medium",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "user"
+      ],
+      "notice": {
+        "developer": "Count the approvals your tool asks for in a day. A question that always receives yes protects little: turn it into a rule, or remove it.",
+        "maintainer": "When you let people switch a protection off, ask for the reason and keep it. At Netflix these reasons became the list of repairs.",
+        "user": "When an agent asks you to approve something you do not understand, ask what it will change before you say yes."
+      },
+      "areas": [
+        "agents",
+        "security"
+      ],
+      "domains": [
+        "agents",
+        "security"
+      ],
+      "concerns": [
+        "trust",
+        "clarity"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.security",
+          "do": "Record each request for approval with its answer and the time it took, and report the approvers and the kinds of request that always receive yes.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-02",
+            "routed": "2027-01-02"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Isolating, observing and controlling AI agents",
+          "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7",
+          "by": "Netflix Technology Blog",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "Comment on the article",
+          "url": "https://lnkd.in/p/dunqg2uT",
+          "by": "Kai Waehner",
+          "read": "2027-01-02"
+        }
+      ],
+      "review_by": "2027-07-02",
+      "tags": [
+        "sandbox",
+        "approval",
+        "agents",
+        "netflix",
+        "policy"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-netflix-people-click-approve.md"
+    },
+    {
       "id": "2027-01-02-pazabench-hearing-africa",
       "date": "2027-01-02",
       "title": "PazaBench: 70 hearing models compared on 237 African languages",

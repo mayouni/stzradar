@@ -140,6 +140,24 @@
       ]
     },
     {
+      "id": "2027-01-02-netflix-people-click-approve",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-netflix-people-click-approve.md",
+      "title": "Netflix puts its agents in a sandbox, and learns that people click \"approve\"",
+      "summary": "Netflix lets its developers choose their AI agents, so it protects the place where an agent runs instead of the agent itself. Each agent starts in a closed environment on the developer's own machine, without valid credentials, and a program outside it attaches the agent's identity, applies the rules and records the activity. The technical part went quickly. The rules were harder: when every new access had to be approved, most people simply approved, and the list of what was allowed kept growing. Netflix then gave the rules to one central team, which learns from the activity of all agents.",
+      "content_text": "Netflix lets its developers choose their AI agents, so it protects the place where an agent runs instead of the agent itself. Each agent starts in a closed environment on the developer's own machine, without valid credentials, and a program outside it attaches the agent's identity, applies the rules and records the activity. The technical part went quickly. The rules were harder: when every new access had to be approved, most people simply approved, and the list of what was allowed kept growing. Netflix then gave the rules to one central team, which learns from the activity of all agents.",
+      "date_published": "2027-01-02T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "advice",
+        "sandbox",
+        "approval",
+        "agents",
+        "netflix",
+        "policy"
+      ]
+    },
+    {
       "id": "2027-01-02-pazabench-hearing-africa",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-pazabench-hearing-africa.md",
       "title": "PazaBench: 70 hearing models compared on 237 African languages",

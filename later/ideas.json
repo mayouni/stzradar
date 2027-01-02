@@ -1412,6 +1412,27 @@
       "look_by": "2027-07-02",
       "closed": "2027-01-02",
       "reason": "Sent the same day to the GPU desk with RADAR-SOFTLANDING-01."
+    },
+    {
+      "id": "questions-that-always-get-yes",
+      "idea": "A monthly page shows which requests for approval always received yes, and proposes to replace each one by a rule or to remove it.",
+      "for": [
+        "security",
+        "agents"
+      ],
+      "when": "A person approves the acts of an agent every day.",
+      "signs": [
+        "approval",
+        "approve",
+        "permission",
+        "fatigue"
+      ],
+      "from": "2027-01-02-netflix-people-click-approve",
+      "state": "sent",
+      "since": "2027-01-02",
+      "look_by": "2027-07-02",
+      "closed": "2027-01-02",
+      "reason": "Sent the same day to the security desk with RADAR-YESHABIT-01."
     }
   ],
   "nothing_kept": [
