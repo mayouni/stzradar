@@ -1454,6 +1454,28 @@
       "look_by": "2027-07-02",
       "closed": "2027-01-02",
       "reason": "Sent the same day to the security desk with RADAR-WEAKSIGNS-01."
+    },
+    {
+      "id": "one-action-three-readers",
+      "idea": "An action is declared once, and the button, the screen reader and the tool of an agent all come from the same line.",
+      "for": [
+        "softanza",
+        "agents",
+        "haroserv"
+      ],
+      "when": "A Softanza screen or site is offered to an AI agent.",
+      "signs": [
+        "webmcp",
+        "web agent",
+        "accessibility tree",
+        "browser agent"
+      ],
+      "from": "2027-01-02-webmcp-a-page-offers-tools-to-agents",
+      "state": "sent",
+      "since": "2027-01-02",
+      "look_by": "2027-04-02",
+      "closed": "2027-01-02",
+      "reason": "Sent the same day to the interface desk with RADAR-ONEACTION-01."
     }
   ],
   "nothing_kept": [

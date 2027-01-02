@@ -937,6 +937,92 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-tinyasr-web-hearing-in-a-page.md"
     },
     {
+      "id": "2027-01-02-webmcp-a-page-offers-tools-to-agents",
+      "date": "2027-01-02",
+      "title": "WebMCP: a web page offers tools to agents, and the browser makers disagree",
+      "kind": "feature",
+      "summary": "WebMCP lets a web page declare functions that an AI agent can call, such as searching a catalogue or booking a place, so the agent does not guess where to click. Google and Microsoft write the proposal. Mozilla moved from neutral to positive on December 16, 2026. WebKit, the engine of Safari, is opposed: an agent acts for a person, like a screen reader, so the page itself should be clearer for everyone. Google prepares the function for Chrome 162. Softanza can take the useful part now: declare an action once, and give it to people, to screen readers and to agents.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer"
+      ],
+      "notice": {
+        "developer": "Keep one function behind the button and the agent's tool, with the same checks. Two separate paths soon follow different rules.",
+        "maintainer": "A tool describes itself in words its author chose. Treat the description and the result as data, and treat an effect that is unknown as serious."
+      },
+      "areas": [
+        "agents",
+        "haroserv",
+        "softanza"
+      ],
+      "domains": [
+        "web",
+        "agents",
+        "interfaces"
+      ],
+      "concerns": [
+        "trust",
+        "clarity"
+      ],
+      "actions": [
+        {
+          "area": "softanza",
+          "do": "Derive the list of actions offered to an agent from the accessibility tree of a declared screen, with the effect of each action, so that people, screen readers and agents receive the same actions.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-02",
+            "routed": "2027-01-02"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "WebMCP, draft of December 29, 2026",
+          "url": "https://webmachinelearning.github.io/webmcp/",
+          "by": "W3C Web Machine Learning Community Group",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "Position of Mozilla, issue 1412",
+          "url": "https://github.com/mozilla/standards-positions/issues/1412",
+          "by": "Mozilla",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "Position of WebKit, issue 670",
+          "url": "https://github.com/WebKit/standards-positions/issues/670",
+          "by": "WebKit",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "WebMCP in Chrome Status",
+          "url": "https://chromestatus.com/feature/5117755740913664",
+          "by": "Google",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "Announcement",
+          "url": "https://lnkd.in/p/djg3Re54",
+          "by": "Schalk Neethling",
+          "read": "2027-01-02"
+        }
+      ],
+      "review_by": "2027-04-02",
+      "tags": [
+        "webmcp",
+        "browser",
+        "agents",
+        "accessibility",
+        "standards"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-webmcp-a-page-offers-tools-to-agents.md"
+    },
+    {
       "id": "2027-01-02-when-the-card-is-full",
       "date": "2027-01-02",
       "title": "When the graphics card is full: overflow into the memory of the computer, with a limit",

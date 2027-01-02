@@ -294,6 +294,32 @@ Sources:
 - tinyASR[web] (public page): https://asr.harsh1.me
 - tinyASR[web] documentation: https://asr.harsh1.me/docs/
 
+## WebMCP: a web page offers tools to agents, and the browser makers disagree
+
+- id: 2027-01-02-webmcp-a-page-offers-tools-to-agents
+- date: 2027-01-02
+- level: advice
+- kind: feature
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-02-webmcp-a-page-offers-tools-to-agents.md
+
+WebMCP lets a web page declare functions that an AI agent can call, such as searching a catalogue or booking a place, so the agent does not guess where to click. Google and Microsoft write the proposal. Mozilla moved from neutral to positive on December 16, 2026. WebKit, the engine of Safari, is opposed: an agent acts for a person, like a screen reader, so the page itself should be clearer for everyone. Google prepares the function for Chrome 162. Softanza can take the useful part now: declare an action once, and give it to people, to screen readers and to agents.
+
+For each reader:
+- developer: Keep one function behind the button and the agent's tool, with the same checks. Two separate paths soon follow different rules.
+- maintainer: A tool describes itself in words its author chose. Treat the description and the result as data, and treat an effect that is unknown as serious.
+
+Proposed:
+- softanza: Derive the list of actions offered to an agent from the accessibility tree of a declared screen, with the effect of each action, so that people, screen readers and agents receive the same actions. (routed)
+
+Sources:
+- WebMCP, draft of December 29, 2026: https://webmachinelearning.github.io/webmcp/
+- Position of Mozilla, issue 1412: https://github.com/mozilla/standards-positions/issues/1412
+- Position of WebKit, issue 670: https://github.com/WebKit/standards-positions/issues/670
+- WebMCP in Chrome Status: https://chromestatus.com/feature/5117755740913664
+- Announcement: https://lnkd.in/p/djg3Re54
+
 ## When the graphics card is full: overflow into the memory of the computer, with a limit
 
 - id: 2027-01-02-when-the-card-is-full

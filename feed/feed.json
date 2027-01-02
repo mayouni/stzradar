@@ -216,6 +216,24 @@
       ]
     },
     {
+      "id": "2027-01-02-webmcp-a-page-offers-tools-to-agents",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-webmcp-a-page-offers-tools-to-agents.md",
+      "title": "WebMCP: a web page offers tools to agents, and the browser makers disagree",
+      "summary": "WebMCP lets a web page declare functions that an AI agent can call, such as searching a catalogue or booking a place, so the agent does not guess where to click. Google and Microsoft write the proposal. Mozilla moved from neutral to positive on December 16, 2026. WebKit, the engine of Safari, is opposed: an agent acts for a person, like a screen reader, so the page itself should be clearer for everyone. Google prepares the function for Chrome 162. Softanza can take the useful part now: declare an action once, and give it to people, to screen readers and to agents.",
+      "content_text": "WebMCP lets a web page declare functions that an AI agent can call, such as searching a catalogue or booking a place, so the agent does not guess where to click. Google and Microsoft write the proposal. Mozilla moved from neutral to positive on December 16, 2026. WebKit, the engine of Safari, is opposed: an agent acts for a person, like a screen reader, so the page itself should be clearer for everyone. Google prepares the function for Chrome 162. Softanza can take the useful part now: declare an action once, and give it to people, to screen readers and to agents.",
+      "date_published": "2027-01-02T00:00:00Z",
+      "tags": [
+        "feature",
+        "learn",
+        "advice",
+        "webmcp",
+        "browser",
+        "agents",
+        "accessibility",
+        "standards"
+      ]
+    },
+    {
       "id": "2027-01-02-when-the-card-is-full",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-when-the-card-is-full.md",
       "title": "When the graphics card is full: overflow into the memory of the computer, with a limit",
