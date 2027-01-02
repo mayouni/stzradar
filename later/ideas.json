@@ -1327,6 +1327,28 @@
       "look_by": "2027-07-02",
       "closed": "2027-01-02",
       "reason": "Sent the same day to the intelligence desk, in RADAR-RULESFIRST-01."
+    },
+    {
+      "id": "listen-before-you-install",
+      "idea": "Before small radio devices are installed in a place, a five-dollar board shows which Wi-Fi, Zigbee and Bluetooth channels are already busy.",
+      "for": [
+        "harobanda-edge",
+        "harobanda"
+      ],
+      "when": "Sensors or boxes that speak by radio are about to be installed on a site.",
+      "signs": [
+        "radio",
+        "sensor",
+        "channel",
+        "interference",
+        "installation"
+      ],
+      "from": "2027-01-02-a-wifi-chip-that-hears-more",
+      "state": "sent",
+      "since": "2027-01-02",
+      "look_by": "2027-07-02",
+      "closed": "2027-01-02",
+      "reason": "Sent the same day, as a note, to the desk that designs our small devices."
     }
   ],
   "nothing_kept": [

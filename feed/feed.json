@@ -26,6 +26,25 @@
       ]
     },
     {
+      "id": "2027-01-02-a-wifi-chip-that-hears-more",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-a-wifi-chip-that-hears-more.md",
+      "title": "A five-dollar Wi-Fi chip that hears far more than its data sheet says",
+      "summary": "The ESP32-C6 is a five-dollar chip sold for Wi-Fi and Bluetooth, at 2.4 GHz. A hobby program published on December 29, 2026 turns an unmodified board into a general radio receiver: it heard walkie-talkies at 433 and 446 MHz, telephone masts, and 5 GHz Wi-Fi from a phone placed beside it. It only listens. The announcement says that it tunes from 363 MHz to 7.3 GHz; the author's own table shows gaps in this range, and real reception confirmed on 1,751 MHz of the 6,299 that can be tuned. Two lessons travel far beyond radio: what a chip can do is decided by its program more than by its data sheet, and a good report says for each result whether it was seen in reality or only on invented data.",
+      "content_text": "The ESP32-C6 is a five-dollar chip sold for Wi-Fi and Bluetooth, at 2.4 GHz. A hobby program published on December 29, 2026 turns an unmodified board into a general radio receiver: it heard walkie-talkies at 433 and 446 MHz, telephone masts, and 5 GHz Wi-Fi from a phone placed beside it. It only listens. The announcement says that it tunes from 363 MHz to 7.3 GHz; the author's own table shows gaps in this range, and real reception confirmed on 1,751 MHz of the 6,299 that can be tuned. Two lessons travel far beyond radio: what a chip can do is decided by its program more than by its data sheet, and a good report says for each result whether it was seen in reality or only on invented data.",
+      "date_published": "2027-01-02T00:00:00Z",
+      "tags": [
+        "practice",
+        "learn",
+        "info",
+        "esp32",
+        "radio",
+        "hardware",
+        "firmware",
+        "evidence",
+        "embedded"
+      ]
+    },
+    {
       "id": "2027-01-02-ai-draws-the-tracks-of-a-board",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-ai-draws-the-tracks-of-a-board.md",
       "title": "An AI draws the tracks of a circuit board: the rules decide what \"correct\" means",

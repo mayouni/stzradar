@@ -29,6 +29,33 @@ Sources:
 - Old Ideas, New Authors: Agent-Tuned Grasp Programs Rival Learned Models: https://rpm-lab-umn.github.io/graspprog/
 - Announcement of the walking controller: https://lnkd.in/p/diN7D6kF
 
+## A five-dollar Wi-Fi chip that hears far more than its data sheet says
+
+- id: 2027-01-02-a-wifi-chip-that-hears-more
+- date: 2027-01-02
+- level: info
+- kind: practice
+- stance: learn
+- relevance: medium
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-02-a-wifi-chip-that-hears-more.md
+
+The ESP32-C6 is a five-dollar chip sold for Wi-Fi and Bluetooth, at 2.4 GHz. A hobby program published on December 29, 2026 turns an unmodified board into a general radio receiver: it heard walkie-talkies at 433 and 446 MHz, telephone masts, and 5 GHz Wi-Fi from a phone placed beside it. It only listens. The announcement says that it tunes from 363 MHz to 7.3 GHz; the author's own table shows gaps in this range, and real reception confirmed on 1,751 MHz of the 6,299 that can be tuned. Two lessons travel far beyond radio: what a chip can do is decided by its program more than by its data sheet, and a good report says for each result whether it was seen in reality or only on invented data.
+
+For each reader:
+- developer: Write beside each result how it was obtained: on a real signal, on invented data, or by calculation. Here, a decoder of aircraft messages reads 92% of the invented ones and has received no real aircraft.
+- maintainer: A device is limited by the program it runs. Let only signed programs in, and make the build refuse a rule that touches a part of the chip the declaration does not name.
+- learner: To show that a small change has an effect, switch it on and off every tenth of a second while the signal is present. Heard with it, silent without it, six times out of six: that is a proof.
+- user: A cheap connected object contains a radio that another program could use differently. Accept updates only from its maker.
+
+Proposed:
+- harobanda-edge: Propose that the build reads the behaviour written beside a device declaration, and names every access to a part of the chip that the declaration leaves out. (routed)
+- testoor: Propose that a report says for each result whether it rests on a real case, on invented data or on a calculation. (routed)
+
+Sources:
+- esp32-multiband-sdr (code and measurements): https://github.com/kbeckmann/esp32-multiband-sdr
+- ESP32-C6 as a multiband SDR receiver (technical report): https://kbeckmann.github.io/esp32-multiband-sdr/docs/findings.html
+- Announcement of the project: https://lnkd.in/p/dFK4YceN
+
 ## An AI draws the tracks of a circuit board: the rules decide what "correct" means
 
 - id: 2027-01-02-ai-draws-the-tracks-of-a-board
