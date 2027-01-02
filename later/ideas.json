@@ -1433,6 +1433,27 @@
       "look_by": "2027-07-02",
       "closed": "2027-01-02",
       "reason": "Sent the same day to the security desk with RADAR-YESHABIT-01."
+    },
+    {
+      "id": "signs-of-the-trade",
+      "idea": "A business program arrives with a small set of signs for its own trade, and says in one sentence what it noticed, what it did and how to undo it.",
+      "for": [
+        "security",
+        "softanza"
+      ],
+      "when": "A business application built with Softanza is given to a shop, a school or a workshop.",
+      "signs": [
+        "detection",
+        "business application",
+        "fraud",
+        "insider"
+      ],
+      "from": "2027-01-02-applications-that-notice-an-attack",
+      "state": "sent",
+      "since": "2027-01-02",
+      "look_by": "2027-07-02",
+      "closed": "2027-01-02",
+      "reason": "Sent the same day to the security desk with RADAR-WEAKSIGNS-01."
     }
   ],
   "nothing_kept": [

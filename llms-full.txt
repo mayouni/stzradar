@@ -83,6 +83,32 @@ Sources:
 - PCBWorld: A Benchmark Environment for Engine-Grounded PCB Routing Automation: https://arxiv.org/abs/2607.05915
 - Freerouting 2.6.0: https://github.com/freerouting/freerouting/releases/tag/v2.6.0
 
+## Can a business application notice an attack against itself?
+
+- id: 2027-01-02-applications-that-notice-an-attack
+- date: 2027-01-02
+- level: advice
+- kind: idea
+- stance: learn
+- relevance: high
+- page: https://mayouni.github.io/stzradar/items/2027/2027-01-02-applications-that-notice-an-attack.md
+
+Sébastien Brunin asks that business software take part in its own defence. An accounting or stock program knows its users, its data and the usual order of its operations, so it can notice that several permitted actions together look like an attack. The idea has a solid ancestor: the OWASP project AppSensor published a catalogue of signs to watch inside an application, and a scale of answers from a simple note to the closing of the application. Radar compared this catalogue with Softanza's own detection and proposes two additions: signs that add up, and softer answers.
+
+For each reader:
+- developer: Begin with the signs only your application can see: a step taken out of order, a feature used far more than usual, a trap record that only an intruder would open.
+- maintainer: Give each sign an answer of the right size. Asking for the password again costs an honest user ten seconds; a locked account can cost a day.
+- user: When you choose a business program, ask its maker: how does your application notice an attack against itself, and what does it do then?
+
+Proposed:
+- stzlib.security: Let several different weak signs of one person add up to a finding, let an application declare its own events, and add two softer answers: ask for identity again, and hold one operation. (routed)
+
+Sources:
+- Et si les applications apprenaient à se défendre elles-mêmes ?: https://lnkd.in/p/dZcy_g97
+- OWASP AppSensor: https://owasp.org/www-project-appsensor/
+- AppSensor detection points: https://wiki.owasp.org/index.php/AppSensor_DetectionPoints
+- AppSensor response actions: https://wiki.owasp.org/index.php/AppSensor_ResponseActions
+
 ## ASTER: say what moves, and the model draws what follows
 
 - id: 2027-01-02-aster-say-what-moves

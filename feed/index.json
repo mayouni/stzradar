@@ -270,6 +270,86 @@
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-ai-draws-the-tracks-of-a-board.md"
     },
     {
+      "id": "2027-01-02-applications-that-notice-an-attack",
+      "date": "2027-01-02",
+      "title": "Can a business application notice an attack against itself?",
+      "kind": "idea",
+      "summary": "Sébastien Brunin asks that business software take part in its own defence. An accounting or stock program knows its users, its data and the usual order of its operations, so it can notice that several permitted actions together look like an attack. The idea has a solid ancestor: the OWASP project AppSensor published a catalogue of signs to watch inside an application, and a scale of answers from a simple note to the closing of the application. Radar compared this catalogue with Softanza's own detection and proposes two additions: signs that add up, and softer answers.",
+      "stance": "learn",
+      "relevance": "high",
+      "level": "advice",
+      "audiences": [
+        "developer",
+        "maintainer",
+        "user"
+      ],
+      "notice": {
+        "developer": "Begin with the signs only your application can see: a step taken out of order, a feature used far more than usual, a trap record that only an intruder would open.",
+        "maintainer": "Give each sign an answer of the right size. Asking for the password again costs an honest user ten seconds; a locked account can cost a day.",
+        "user": "When you choose a business program, ask its maker: how does your application notice an attack against itself, and what does it do then?"
+      },
+      "areas": [
+        "security",
+        "softanza"
+      ],
+      "domains": [
+        "security",
+        "code"
+      ],
+      "concerns": [
+        "trust",
+        "correctness"
+      ],
+      "actions": [
+        {
+          "area": "stzlib.security",
+          "do": "Let several different weak signs of one person add up to a finding, let an application declare its own events, and add two softer answers: ask for identity again, and hold one operation.",
+          "state": "routed",
+          "dates": {
+            "proposed": "2027-01-02",
+            "routed": "2027-01-02"
+          }
+        }
+      ],
+      "status": "routed",
+      "confidence": "read",
+      "sources": [
+        {
+          "title": "Et si les applications apprenaient à se défendre elles-mêmes ?",
+          "url": "https://lnkd.in/p/dZcy_g97",
+          "by": "Sébastien Brunin",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "OWASP AppSensor",
+          "url": "https://owasp.org/www-project-appsensor/",
+          "by": "OWASP",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "AppSensor detection points",
+          "url": "https://wiki.owasp.org/index.php/AppSensor_DetectionPoints",
+          "by": "OWASP",
+          "read": "2027-01-02"
+        },
+        {
+          "title": "AppSensor response actions",
+          "url": "https://wiki.owasp.org/index.php/AppSensor_ResponseActions",
+          "by": "OWASP",
+          "read": "2027-01-02"
+        }
+      ],
+      "review_by": "2027-07-02",
+      "tags": [
+        "appsensor",
+        "owasp",
+        "detection",
+        "business-software",
+        "response"
+      ],
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-applications-that-notice-an-attack.md"
+    },
+    {
       "id": "2027-01-02-aster-say-what-moves",
       "date": "2027-01-02",
       "title": "ASTER: say what moves, and the model draws what follows",

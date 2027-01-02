@@ -64,6 +64,24 @@
       ]
     },
     {
+      "id": "2027-01-02-applications-that-notice-an-attack",
+      "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-applications-that-notice-an-attack.md",
+      "title": "Can a business application notice an attack against itself?",
+      "summary": "Sébastien Brunin asks that business software take part in its own defence. An accounting or stock program knows its users, its data and the usual order of its operations, so it can notice that several permitted actions together look like an attack. The idea has a solid ancestor: the OWASP project AppSensor published a catalogue of signs to watch inside an application, and a scale of answers from a simple note to the closing of the application. Radar compared this catalogue with Softanza's own detection and proposes two additions: signs that add up, and softer answers.",
+      "content_text": "Sébastien Brunin asks that business software take part in its own defence. An accounting or stock program knows its users, its data and the usual order of its operations, so it can notice that several permitted actions together look like an attack. The idea has a solid ancestor: the OWASP project AppSensor published a catalogue of signs to watch inside an application, and a scale of answers from a simple note to the closing of the application. Radar compared this catalogue with Softanza's own detection and proposes two additions: signs that add up, and softer answers.",
+      "date_published": "2027-01-02T00:00:00Z",
+      "tags": [
+        "idea",
+        "learn",
+        "advice",
+        "appsensor",
+        "owasp",
+        "detection",
+        "business-software",
+        "response"
+      ]
+    },
+    {
       "id": "2027-01-02-aster-say-what-moves",
       "url": "https://github.com/mayouni/stzradar/blob/main/items/2027/2027-01-02-aster-say-what-moves.md",
       "title": "ASTER: say what moves, and the model draws what follows",
