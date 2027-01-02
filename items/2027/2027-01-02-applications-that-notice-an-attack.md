@@ -103,8 +103,8 @@ The post cites AppSensor, a project of OWASP, the foundation for the security of
 - **The signs to watch**: about sixty, in groups. Some are general, such as many failed passwords. The most interesting belong to the application: an
   intermediate step requested out of order, a form filled faster than a human can, one feature used much more than usual, or a *honey trap*, a
   false record meant to attract an intruder.
-- **The answers**: fourteen, ordered by what the user feels. They start with "no response" and a more detailed record. Then come a message to an
-  administrator, a slower answer, one function disabled, the end of the session, a locked account and, last, the application closed.
+- **The answers**: fifteen, grouped by what the user feels. They start with "no response" and a more detailed record. Then come a message to an
+  administrator, a slower answer, one function disabled, the end of the session, a locked account, and even the application closed.
 
 The reference program is under the MIT licence. Its last release dates from June 2018 and its last change from December 2022. The ideas remain useful; the
 code should be read as history.
